@@ -78,5 +78,12 @@ def get_stats(items):
     return {{"count": len(items), "sample": items[0]}}
 
 
+def sanitize(text):
+    """Remove potentially unsafe characters."""
+    if not isinstance(text, str):
+        return text
+    return text.strip().replace("<", "").replace(">", "")
+
+
 if __name__ == "__main__":
     main()
