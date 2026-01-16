@@ -32,3 +32,4 @@ python -m pytest test_main.py -v
 - Added retry logic
 - Added more examples
 - Improved performance
+- Added output formatting
