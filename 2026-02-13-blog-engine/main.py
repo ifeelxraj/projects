@@ -74,5 +74,11 @@ def cache_result(key, value, cache=None):
     return cache
 
 
+def paginate(items, page=1, per_page=10):
+    """Paginate a list of items."""
+    start = (page - 1) * per_page
+    return items[start:start + per_page]
+
+
 if __name__ == "__main__":
     main()
