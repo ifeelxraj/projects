@@ -1,0 +1,25 @@
+# Form Builder
+
+Build forms with validation.
+
+**Date:** 2026-02-16
+**Slug:** `form-builder`
+
+## Features
+
+- Core functionality in `main.py`
+- Tests in `test_main.py`
+- Simple CLI usage
+
+## Usage
+
+```bash
+python main.py
+python -m pytest test_main.py -v
+```
+
+## Project Info
+
+- Built as a daily mini-project
+- Language: Python 3
+- License: MIT
