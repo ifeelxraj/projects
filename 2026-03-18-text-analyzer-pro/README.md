@@ -1,0 +1,25 @@
+# Text Analyzer Pro
+
+Word count, reading time and keyword frequency.
+
+**Date:** 2026-03-18
+**Slug:** `text-analyzer-pro`
+
+## Features
+
+- Core functionality in `main.py`
+- Tests in `test_main.py`
+- Simple CLI usage
+
+## Usage
+
+```bash
+python main.py
+python -m pytest test_main.py -v
+```
+
+## Project Info
+
+- Built as a daily mini-project
+- Language: Python 3
+- License: MIT
