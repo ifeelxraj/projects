@@ -1,0 +1,41 @@
+"""Survey Builder Pro - survey-builder-pro
+
+Multiple-choice quiz with scoring.
+"""
+import random
+
+QUESTIONS = [
+    {"q": "What is 2 + 2?", "options": ["3", "4", "5"], "answer": 1},
+    {"q": "What is the capital of France?", "options": ["London", "Paris", "Rome"], "answer": 1},
+    {"q": "Which language is this?", "options": ["Python", "Java", "C"], "answer": 0},
+]
+
+class Quiz:
+    def __init__(self, questions=None):
+        self.questions = questions or QUESTIONS
+        self.score = 0
+        self.answered = 0
+
+    def ask(self, index, choice):
+        q = self.questions[index]
+        self.answered += 1
+        if choice == q["answer"]:
+            self.score += 1
+            return True
+        return False
+
+    def result(self):
+        return {"score": self.score, "answered": self.answered,
+                 "total": len(self.questions)}
+
+def main():
+    print("Survey Builder Pro")
+    quiz = Quiz()
+    for i, q in enumerate(quiz.questions):
+        print(f"Q{i+1}: {q['q']}")
+        for j, opt in enumerate(q["options"]):
+            print(f"  {j}) {opt}")
+    print(quiz.result())
+
+if __name__ == "__main__":
+    main()
