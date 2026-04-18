@@ -52,5 +52,10 @@ def cache_result(key, value, cache=None):
     return cache
 
 
+def sort_items(items, key=None, reverse=False):
+    """Sort items with optional key."""
+    return sorted(items, key=key, reverse=reverse)
+
+
 if __name__ == "__main__":
     main()
