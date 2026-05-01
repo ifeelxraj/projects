@@ -131,5 +131,13 @@ def sanitize(text):
     return text.strip().replace("<", "").replace(">", "")
 
 
+def cache_result(key, value, cache=None):
+    """Store a value in a simple cache dict."""
+    if cache is None:
+        cache = {{}}
+    cache[key] = value
+    return cache
+
+
 if __name__ == "__main__":
     main()
