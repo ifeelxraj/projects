@@ -1,0 +1,12 @@
+"""Tests for Expense Tracker Lite (expense-tracker-lite)"""
+import main
+
+def test_module_exists():
+    assert hasattr(main, "main")
+
+def test_basic_import():
+    assert main is not None
+
+def test_validate_input_exists():
+    assert hasattr(main, "validate_input")
+    assert callable(getattr(main, "validate_input"))
