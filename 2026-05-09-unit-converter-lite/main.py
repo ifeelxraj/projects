@@ -1,0 +1,34 @@
+"""Unit Converter Lite - unit-converter-lite
+
+Utility functions for everyday tasks.
+"""
+import re
+import json
+import base64
+
+def clean_text(text):
+    return re.sub(r"\s+", " ", text.strip())
+
+def word_count(text):
+    return len(clean_text(text).split()) if text.strip() else 0
+
+def to_json(data):
+    return json.dumps(data, indent=2)
+
+def from_json(text):
+    return json.loads(text)
+
+def encode_b64(text):
+    return base64.b64encode(text.encode()).decode()
+
+def decode_b64(text):
+    return base64.b64decode(text.encode()).decode()
+
+def main():
+    print("Unit Converter Lite")
+    sample = "Hello world from Unit Converter Lite"
+    print(f"Words: {word_count(sample)}")
+    print(to_json({"sample": sample}))
+
+if __name__ == "__main__":
+    main()
