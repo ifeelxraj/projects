@@ -25,3 +25,4 @@ python -m pytest test_main.py -v
 - License: MIT
 
 - Added output formatting
+- Added retry logic
