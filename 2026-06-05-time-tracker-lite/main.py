@@ -1,0 +1,42 @@
+"""Time Tracker Lite - time-tracker-lite
+
+Track entries with categories and summary stats.
+"""
+from datetime import datetime
+from collections import defaultdict
+
+class Tracker:
+    def __init__(self):
+        self.entries = []
+
+    def add(self, title, category, amount=1):
+        entry = {"title": title, "category": category, "amount": amount,
+                  "date": datetime.now().isoformat()}
+        self.entries.append(entry)
+        return entry
+
+    def total(self):
+        return sum(e["amount"] for e in self.entries)
+
+    def by_category(self):
+        result = defaultdict(float)
+        for e in self.entries:
+            result[e["category"]] += e["amount"]
+        return dict(result)
+
+    def filter_by(self, category):
+        return [e for e in self.entries if e["category"] == category]
+
+    def summary(self):
+        return {"count": len(self.entries), "total": self.total(),
+                "categories": self.by_category()}
+
+def main():
+    print("Time Tracker Lite")
+    t = Tracker()
+    t.add("Sample entry", "general", 10)
+    t.add("Another entry", "general", 20)
+    print(t.summary())
+
+if __name__ == "__main__":
+    main()
