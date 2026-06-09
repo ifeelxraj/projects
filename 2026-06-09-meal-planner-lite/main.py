@@ -1,0 +1,42 @@
+"""Meal Planner Lite - meal-planner-lite
+
+Manage items with search and filtering.
+"""
+from datetime import datetime
+
+class Manager:
+    def __init__(self):
+        self.items = []
+
+    def add(self, title, **kwargs):
+        item = {"id": len(self.items) + 1, "title": title,
+                 "created": datetime.now().isoformat(), **kwargs}
+        self.items.append(item)
+        return item
+
+    def get(self, item_id):
+        for item in self.items:
+            if item["id"] == item_id:
+                return item
+        return None
+
+    def search(self, query):
+        q = query.lower()
+        return [i for i in self.items if q in i["title"].lower()]
+
+    def remove(self, item_id):
+        self.items = [i for i in self.items if i["id"] != item_id]
+
+    def list_all(self):
+        return self.items
+
+def main():
+    print("Meal Planner Lite")
+    m = Manager()
+    m.add("First item")
+    m.add("Second item")
+    print(f"Items: {len(m.list_all())}")
+    print(m.search("first"))
+
+if __name__ == "__main__":
+    main()
