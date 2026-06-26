@@ -23,3 +23,5 @@ python -m pytest test_main.py -v
 - Built as a daily mini-project
 - Language: Python 3
 - License: MIT
+
+- Added output formatting
