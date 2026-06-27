@@ -1,0 +1,36 @@
+"""Sudoku Solver Lite - sudoku-solver-lite
+
+Game logic with state and moves.
+"""
+import random
+
+class Game:
+    def __init__(self):
+        self.moves = []
+        self.score = 0
+        self.won = False
+
+    def play(self, move):
+        self.moves.append(move)
+        self.score += 1
+        return {"move": move, "score": self.score, "moves": len(self.moves)}
+
+    def reset(self):
+        self.moves = []
+        self.score = 0
+        self.won = False
+
+    def status(self):
+        return {"moves": len(self.moves), "score": self.score, "won": self.won}
+
+def random_move(options):
+    return random.choice(options)
+
+def main():
+    print("Sudoku Solver Lite")
+    game = Game()
+    print(game.play("start"))
+    print(game.status())
+
+if __name__ == "__main__":
+    main()
