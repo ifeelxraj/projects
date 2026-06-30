@@ -1,0 +1,47 @@
+"""Calculator Advanced - calculator-advanced
+
+A command-line calculator with arithmetic operations.
+"""
+import sys
+
+def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+
+def multiply(a, b):
+    return a * b
+
+def divide(a, b):
+    if b == 0:
+        raise ValueError("Cannot divide by zero")
+    return a / b
+
+def power(a, b):
+    return a ** b
+
+def evaluate(expr):
+    """Evaluate a simple expression like '2 + 3'."""
+    expr = expr.strip()
+    for op, fn in [("+", add), ("-", subtract), ("*", multiply), ("/", divide)]:
+        if op in expr:
+            parts = expr.split(op)
+            if len(parts) == 2:
+                return fn(float(parts[0]), float(parts[1]))
+    raise ValueError(f"Unsupported expression: {expr}")
+
+def main():
+    print("Calculator Advanced")
+    print("Usage: python main.py <expression>")
+    if len(sys.argv) > 1:
+        expr = " ".join(sys.argv[1:])
+        try:
+            print(f"Result: {evaluate(expr)}")
+        except Exception as e:
+            print(f"Error: {e}")
+    else:
+        print("Example: 2 + 3")
+
+if __name__ == "__main__":
+    main()
