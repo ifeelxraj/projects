@@ -1,0 +1,48 @@
+"""Todo List Advanced - todo-list-advanced
+
+A simple task manager with add, complete and list features.
+"""
+import json
+from datetime import datetime
+
+class TodoList:
+    def __init__(self):
+        self.tasks = []
+
+    def add(self, title, priority="medium"):
+        task = {"id": len(self.tasks) + 1, "title": title, "priority": priority,
+                 "done": False, "created": datetime.now().isoformat()}
+        self.tasks.append(task)
+        return task
+
+    def complete(self, task_id):
+        for t in self.tasks:
+            if t["id"] == task_id:
+                t["done"] = True
+                return t
+        return None
+
+    def list_pending(self):
+        return [t for t in self.tasks if not t["done"]]
+
+    def list_all(self):
+        return self.tasks
+
+    def stats(self):
+        total = len(self.tasks)
+        done = sum(1 for t in self.tasks if t["done"])
+        return {"total": total, "done": done, "pending": total - done}
+
+def main():
+    print("Todo List Advanced")
+    todos = TodoList()
+    todos.add("Learn Python", "high")
+    todos.add("Build a project", "medium")
+    todos.complete(1)
+    print(todos.stats())
+    for t in todos.list_all():
+        mark = "x" if t["done"] else " "
+        print(f" [{mark}] {t['title']} ({t['priority']})")
+
+if __name__ == "__main__":
+    main()
