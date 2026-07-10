@@ -1,0 +1,25 @@
+# Markdown Editor Advanced
+
+Convert markdown-like text to plain output.
+
+**Date:** 2026-07-10
+**Slug:** `markdown-editor-advanced`
+
+## Features
+
+- Core functionality in `main.py`
+- Tests in `test_main.py`
+- Simple CLI usage
+
+## Usage
+
+```bash
+python main.py
+python -m pytest test_main.py -v
+```
+
+## Project Info
+
+- Built as a daily mini-project
+- Language: Python 3
+- License: MIT
