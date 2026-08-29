@@ -43,5 +43,12 @@ def main():
     else:
         print("Example: 2 + 3")
 
+def log_event(event, details=None):
+    """Log an event with timestamp."""
+    from datetime import datetime
+    entry = {{"event": event, "details": details, "time": datetime.now().isoformat()}}
+    return entry
+
+
 if __name__ == "__main__":
     main()
