@@ -44,5 +44,12 @@ def main():
         mark = "x" if t["done"] else " "
         print(f" [{mark}] {t['title']} ({t['priority']})")
 
+def log_event(event, details=None):
+    """Log an event with timestamp."""
+    from datetime import datetime
+    entry = {{"event": event, "details": details, "time": datetime.now().isoformat()}}
+    return entry
+
+
 if __name__ == "__main__":
     main()
