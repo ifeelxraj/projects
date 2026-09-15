@@ -94,5 +94,10 @@ def paginate(items, page=1, per_page=10):
     return items[start:start + per_page]
 
 
+def sort_items(items, key=None, reverse=False):
+    """Sort items with optional key."""
+    return sorted(items, key=key, reverse=reverse)
+
+
 if __name__ == "__main__":
     main()
