@@ -42,3 +42,7 @@ def test_parse_args_exists():
 def test_validate_input_exists():
     assert hasattr(main, "validate_input")
     assert callable(getattr(main, "validate_input"))
+
+def test_parse_args_exists():
+    assert hasattr(main, "parse_args")
+    assert callable(getattr(main, "parse_args"))
