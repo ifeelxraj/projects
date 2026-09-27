@@ -1,0 +1,25 @@
+# CSV Parser Mini
+
+Parse and summarize CSV data.
+
+**Date:** 2026-09-27
+**Slug:** `csv-parser-mini`
+
+## Features
+
+- Core functionality in `main.py`
+- Tests in `test_main.py`
+- Simple CLI usage
+
+## Usage
+
+```bash
+python main.py
+python -m pytest test_main.py -v
+```
+
+## Project Info
+
+- Built as a daily mini-project
+- Language: Python 3
+- License: MIT
