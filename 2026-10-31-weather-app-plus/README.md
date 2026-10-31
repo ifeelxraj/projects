@@ -1,0 +1,25 @@
+# Weather App Plus
+
+Mock weather display with forecast data.
+
+**Date:** 2026-10-31
+**Slug:** `weather-app-plus`
+
+## Features
+
+- Core functionality in `main.py`
+- Tests in `test_main.py`
+- Simple CLI usage
+
+## Usage
+
+```bash
+python main.py
+python -m pytest test_main.py -v
+```
+
+## Project Info
+
+- Built as a daily mini-project
+- Language: Python 3
+- License: MIT
