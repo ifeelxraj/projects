@@ -192,5 +192,12 @@ def log_event(event, details=None):
     return entry
 
 
+def get_stats(items):
+    """Return basic stats for a list of items."""
+    if not items:
+        return {{"count": 0}}
+    return {{"count": len(items), "sample": items[0]}}
+
+
 if __name__ == "__main__":
     main()
