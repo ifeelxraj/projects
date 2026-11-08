@@ -38,5 +38,12 @@ def main():
     print(f"Items: {len(m.list_all())}")
     print(m.search("first"))
 
+def log_event(event, details=None):
+    """Log an event with timestamp."""
+    from datetime import datetime
+    entry = {{"event": event, "details": details, "time": datetime.now().isoformat()}}
+    return entry
+
+
 if __name__ == "__main__":
     main()
