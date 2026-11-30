@@ -1,2 +1,4 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {deck,optionsFor} from '../date-night/date_night_deck.mjs';
 test('the date deck has unique, actionable ideas and respects energy and time budget',()=>{assert.equal(new Set(deck.map(i=>i.id)).size,deck.length);assert.ok(deck.every(i=>i.steps.length>=3&&i.kit));const v=optionsFor({energy:'quiet',budget:15});assert.ok(v.length>=2);assert.ok(v.every(i=>i.minutes<=15&&i.energy==='quiet'));assert.deepEqual(optionsFor({budget:2}),[]);});
+import {draw} from '../date-night/date_night_deck.mjs';
+test('draws cycle through matching recipes before repeating and avoid immediate repeats',()=>{let seen=[],got=[];const pool=deck.slice(0,3);for(let i=0;i<4;i++){const d=draw(pool,seen,()=>0);got.push(d.item.id);seen=d.seen;}assert.equal(new Set(got.slice(0,3)).size,3);assert.notEqual(got[2],got[3]);assert.equal(draw([],[]),null);});

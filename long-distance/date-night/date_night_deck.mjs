@@ -11,3 +11,5 @@ export const deck=[
  {id:'future',name:'A postcard from next year',minutes:30,energy:'creative',kit:'A writing surface',steps:['Imagine an ordinary good day one year from now.','Write four sentences from that day.','Read them aloud and keep the postcards.']}
 ];
 export function optionsFor({energy='',budget=Infinity}={}){return deck.filter(i=>(!energy||i.energy===energy)&&i.minutes<=budget);}
+
+export function draw(pool,seen=[],random=Math.random){if(!pool.length)return null;const eligible=pool.filter(i=>!seen.includes(i.id));const cycle=eligible.length?eligible:(pool.length>1?pool.filter(i=>i.id!==seen.at(-1)):pool);const item=cycle[Math.min(cycle.length-1,Math.floor(random()*cycle.length))];return {item,seen:[...(eligible.length?seen:[]),item.id]};}
