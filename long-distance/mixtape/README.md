@@ -12,3 +12,18 @@ A private, temporary listening room for two distant windows. Paste a public musi
 No downloads, DRM bypass, OAuth tokens or provider polling are needed. Providers may show ads, restrict embedding, offer previews or require a user gesture/account. This is best-effort co-listening, not guaranteed sample-accurate playback or Spotify Jam. Open-provider links remain available. An enabled third-party player receives ordinary connection information.
 
 Anyone holding the complete invitation can read/control the room. The token is in the fragment and sent only in the Authorization header. Queues/notes are in server RAM, not encrypted end-to-end. Rooms expire after 2h idle or 12h total and vanish on restart. Do not put sensitive details in dedications.
+
+## Isolate third-party players in a deployment
+
+The room's page loads only first-party modules. After **Enable player**, a dedicated document loads the official SDK. Its message port receives only the selected provider ID, a queue identity and a clock—not the invitation, notes or song labels. Only the provider device document sends its embedding **origin** as referrer for player identification. Without an isolated origin, provider scripts run with the same browser origin as the notebooks. Enable them only on a trusted profile.
+
+For a deployment that holds private journals, use a **separate HTTPS origin** for the device. Deploy the same `long-distance/` code on two hosts:
+
+```sh
+# Main host (replace the example origin with your real HTTPS device origin)
+PLAYER_ORIGIN=https://player.example.org npm start
+# Separate player host: route its HTTPS origin to this process
+PLAYER_ONLY=1 PORT=3001 npm start
+```
+
+`PLAYER_ONLY=1` serves only the bridge and media adapter files. Browser origin isolation separates provider scripts from the main host's local storage, DOM and room API. The player host must allow framing by your main host; do not put room secrets in either hostname or proxy logs.
