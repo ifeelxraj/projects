@@ -38,3 +38,6 @@ test('polling backs off on failure and never schedules again after stop',async()
 
 import {youtubeControls} from '../mixtape/mixtape_youtube.mjs';
 test('YouTube adapter seeks in seconds and recognizes actual play state',()=>{let moved;const a=youtubeControls({getCurrentTime:()=>5,getPlayerState:()=>1,seekTo:(s,jump)=>moved=[s,jump]});assert.equal(a.seconds(),5);assert.ok(a.playing());a.seek(20);assert.deepEqual(moved,[20,true]);});
+
+import {spotifyControls} from '../mixtape/mixtape_spotify.mjs';
+test('Spotify event milliseconds normalize to seconds and pause stops extrapolation',()=>{let event,t=1000;const a=spotifyControls({addListener:(name,fn)=>event=fn},()=>t);event({data:{position:5000,isPaused:false}});t+=1000;assert.equal(a.seconds(),6);event({data:{position:6100,isPaused:true}});t+=2000;assert.equal(a.seconds(),6.1);assert.equal(a.playing(),false);});
