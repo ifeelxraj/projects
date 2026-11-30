@@ -1,2 +1,4 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {Rooms} from '../server/mixtape_rooms.mjs';
 test('a random capability is required and snapshots never disclose it',()=>{const rooms=new Rooms(),a=rooms.create(),b=rooms.create();assert.notEqual(a.key,b.key);assert.throws(()=>rooms.snapshot(a.id,b.key),/unavailable/);assert.ok(!JSON.stringify(rooms.snapshot(a.id,a.key)).includes(a.key));});
+
+test('rooms expire on inactivity or absolute lifetime and capacity is reclaimed',()=>{let now=0;const rooms=new Rooms({now:()=>now,limit:1,idle:5,life:10}),a=rooms.create();assert.throws(()=>rooms.create());now=4;rooms.snapshot(a.id,a.key);now=8;rooms.snapshot(a.id,a.key);now=10;assert.throws(()=>rooms.snapshot(a.id,a.key));const b=rooms.create();now=16;assert.throws(()=>rooms.snapshot(b.id,b.key));});
