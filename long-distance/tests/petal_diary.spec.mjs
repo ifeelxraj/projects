@@ -3,3 +3,5 @@ const day=(date,extra={})=>({date,flow:'not logged',note:'',...extra});
 test('private entries are keyed by real civil dates; a new version replaces that day',()=>{let list=saveDay([],day('2026-11-02',{note:'tea'}));list=saveDay(list,day('2026-11-01',{flow:'light'}));list=saveDay(list,day('2026-11-02',{note:'rest'}));assert.deepEqual(list.map(v=>v.date),['2026-11-01','2026-11-02']);assert.equal(list[1].note,'rest');assert.throws(()=>entry(day('2026-02-31')));assert.throws(()=>entry(day('2026-11-01',{flow:'???'})));});
 
 test('a mood can be recorded with or without a flow observation',()=>{assert.equal(entry(day('2026-11-01',{mood:'tender'})).mood,'tender');assert.equal(entry(day('2026-11-01')).mood,'not logged');assert.throws(()=>entry(day('2026-11-01',{mood:42})));});
+
+test('care tags preserve chosen order without duplicates or unknown labels',()=>{const v=entry(day('2026-11-01',{care:['rest','a call','rest']}));assert.deepEqual(v.care,['rest','a call']);assert.throws(()=>entry({...v,care:['invented']}));});
