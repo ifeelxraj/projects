@@ -11,3 +11,5 @@ test('choosing the second repeated hour changes the instant by one hour, not par
 import {plan,plans,keep} from '../date-night/date_night_plans.mjs';
 const draft={id:'d',title:'Tea for two',start:Date.UTC(2026,10,30,12),minutes:30,home:'UTC',away:'Asia/Kolkata'};
 test('date plans retain an absolute minute, both named zones and a bounded duration',()=>{assert.equal(plan(draft).start,draft.start);assert.throws(()=>plan({...draft,minutes:0}));assert.throws(()=>plan({...draft,start:draft.start+1}));assert.equal(keep(keep([],draft),{...draft,title:'A call'}).length,1);});
+import {agenda,conflicts} from '../date-night/date_night_plans.mjs';
+test('adjacent dates need not conflict; live dates remain upcoming until their end',()=>{const r=plans([draft,{...draft,id:'b',start:draft.start+1800000}]);assert.equal(agenda(r,'upcoming',draft.start+60000).length,2);assert.equal(conflicts(r,r[0]).length,0);assert.equal(conflicts(r,{...r[0],minutes:31})[0].id,'b');});
