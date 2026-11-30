@@ -7,3 +7,6 @@ async function refresh(){const id=generation,sent=Date.now(),next=await client.r
 async function enter(a){const sent=Date.now(),next=await client.read(a);stop();generation++;snap=null;invite=a;history.replaceState(null,'',inviteUrl(location.href,a));$('lobby').hidden=true;$('room').hidden=false;accept(next,sent);stop=polling(refresh,{onError:e=>say(e.message,true)});say('Your listening room is ready.');}
 async function task(button,fn){button.disabled=true;try{await fn();}catch(e){say(e.message,true);}finally{button.disabled=false;}}
 $('create').onclick=()=>task($('create'),async()=>{const {id,key}=await client.create();await enter({id,key});});
+
+const incoming=inviteFrom(location.hash);if(incoming){$('join-link').value=inviteUrl(location.href,incoming);say('Someone saved you a seat. Choose Join their room.');}
+$('join-form').onsubmit=e=>{e.preventDefault();task(e.submitter,()=>enter(pastedInvite($('join-link').value.trim(),location.href)));};
