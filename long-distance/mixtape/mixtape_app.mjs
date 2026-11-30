@@ -10,3 +10,6 @@ $('create').onclick=()=>task($('create'),async()=>{const {id,key}=await client.c
 
 const incoming=inviteFrom(location.hash);if(incoming){$('join-link').value=inviteUrl(location.href,incoming);say('Someone saved you a seat. Choose Join their room.');}
 $('join-form').onsubmit=e=>{e.preventDefault();task(e.submitter,()=>enter(pastedInvite($('join-link').value.trim(),location.href)));};
+
+import {copyText,revealCopy} from '../shared/between_us_share.mjs';
+$('copy-room').onclick=async()=>{const link=inviteUrl(location.href,invite);if(await copyText(link))say('Invitation copied. Send it to your person.');else{$('manual-invite').hidden=false;revealCopy($('room-link'),link);say('Copy the selected link.');}};
