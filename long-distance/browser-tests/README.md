@@ -1,0 +1,13 @@
+# Between Us · optional browser verification
+
+The apps and Node tests need **no npm install**. This separate, development-only package drives Chrome to check the actual pages. It starts loopback servers on two ephemeral ports: one for the apps and one for the isolated media device. It creates fresh temporary browser contexts and closes them after each scenario.
+
+```sh
+# From long-distance/browser-tests/ with Node 22+ and a compatible Chrome/Chromium installed:
+npm ci --ignore-scripts
+CHROME_PATH=/absolute/path/to/chrome npm test
+```
+
+`CHROME_PATH` is your local browser executable, not an account token. Alternatively install the driver's matching browser with `npx playwright-core install chromium` and omit the variable. Linux needs that browser's normal runtime libraries (including NSS). CI uses the Chrome shipped on Ubuntu 24.04 hosted runners.
+
+Files ending in `.scenario.mjs` are discovered automatically. The matching project name identifies the feature. Tests use fictional inputs, temporary downloads and generated color swatches, not real journal entries or photos. Provider scripts are offline doubles; unexpected outside traffic fails the check. This validates controls, **not** the availability of a particular video, Spotify account, track or region.
