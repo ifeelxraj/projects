@@ -1,10 +1,11 @@
 import {readFile} from 'node:fs/promises';
-import {asset} from './between_us_static.mjs';
+import {asset,canonicalDirectory} from './between_us_static.mjs';
 const root=new URL('../',import.meta.url);
 export async function site(req,res,playerOrigin=null){
   res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('Referrer-Policy','no-referrer');
   if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,{Allow:'GET, HEAD'});return res.end();}
+  const canonical=canonicalDirectory(req.url);if(canonical){res.writeHead(308,{Location:canonical});return res.end();}
   const file=asset(req.url);
   if(file?.name==='mixtape/mixtape_device.html')res.setHeader('Referrer-Policy','origin');
   else if(file?.name.endsWith('.html')){const room=file.name==='mixtape/index.html';res.setHeader('Content-Security-Policy',[

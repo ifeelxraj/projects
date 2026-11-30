@@ -9,3 +9,5 @@ export function asset(raw){
   if(parts.length>1&&!folders.has(parts[0]))return null;
   const type=types[name.split('.').pop()];return type?{name,type}:null;
 }
+
+export function canonicalDirectory(raw){const [pathname,...query]=raw.split('?');if(!/^\/[a-z-]+$/.test(pathname))return null;const slug=pathname.slice(1);if(slug==='shared'||!folders.has(slug))return null;return pathname+'/'+(query.length?'?'+query.join('?'):'');}
