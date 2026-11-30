@@ -39,3 +39,6 @@ test('notebook updates use current device data and a failing update cannot erase
 
 import {records,identity} from '../shared/between_us_records.mjs';
 test('notebook imports reject duplicate keys, over-cap arrays and invalid identities',()=>{const validate=v=>({id:identity(v.id)});assert.throws(()=>records([{id:'x'},{id:'x'}],validate));assert.throws(()=>records([{id:'x'}],validate,0));assert.throws(()=>identity({}));assert.deepEqual(records([{id:'x',extra:true}],validate),[{id:'x'}]);});
+
+import {envelope,unpack} from '../shared/between_us_backup.mjs';
+test('restoring a backup cannot mistake a love letter file for a journal',()=>{const b=envelope('letters',[1]);assert.throws(()=>unpack(b,'diary',v=>v));assert.deepEqual(unpack(b,'letters',v=>v),[1]);assert.throws(()=>unpack({...b,version:0},'letters',v=>v));});
