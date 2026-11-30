@@ -13,7 +13,11 @@ export function parseTrack(input) {
   const parts = u.pathname.split('/').filter(Boolean);
   let id;
   if (u.hostname === 'youtu.be' && parts.length === 1) id = parts[0];
-  if (['www.youtube.com', 'youtube.com', 'm.youtube.com'].includes(u.hostname)) {
+  if (
+    ['www.youtube.com', 'youtube.com', 'm.youtube.com', 'music.youtube.com'].includes(
+      u.hostname,
+    )
+  ) {
     if (u.pathname === '/watch') id = u.searchParams.get('v');
     else if (['shorts', 'embed', 'live'].includes(parts[0]) && parts.length === 2)
       id = parts[1];

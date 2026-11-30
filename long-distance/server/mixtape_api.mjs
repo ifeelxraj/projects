@@ -26,7 +26,7 @@ export function roomApi(rooms = new Rooms(), allow = creationGate()) {
           json(res, 200, rooms.snapshot(id, key, listener));
           break;
         case 'edit':
-          json(res, 200, rooms.apply(id, key, revision, action));
+          json(res, 200, await rooms.apply(id, key, revision, action));
           break;
         case 'close':
           rooms.close(id, key);
@@ -43,7 +43,7 @@ export function roomApi(rooms = new Rooms(), allow = creationGate()) {
       json(res, 200, rooms.snapshot(id, key, req.headers['x-listener']));
     else if (req.method === 'POST') {
       const m = await body(req);
-      json(res, 200, rooms.apply(id, key, m.revision, m.action));
+      json(res, 200, await rooms.apply(id, key, m.revision, m.action));
     } else if (req.method === 'DELETE') {
       rooms.close(id, key);
       json(res, 200, { closed: true });

@@ -1,3 +1,4 @@
+import { fakeYouTube } from './mixtape_providers.fixture.mjs';
 // Reproduce a preview that consumes Authorization and doesn't forward custom headers.
 async function previewRequests(page, base, beforeForward = () => {}) {
   await page.route(
@@ -48,6 +49,7 @@ export async function run({ page, newContext, base, assert }) {
 
   const partner = await (await newContext()).newPage();
   await previewRequests(partner, base);
+  await fakeYouTube(partner);
   const bad = invitation.slice(0, -1) + (invitation.endsWith('A') ? 'B' : 'A');
   await partner.goto(base + '/mixtape/');
   await partner.locator('#join-link').fill(bad);

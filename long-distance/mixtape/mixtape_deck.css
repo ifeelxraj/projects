@@ -1,0 +1,234 @@
+/* Keep all listening-desk styles local to Mixtape. */
+#deck {
+  padding: 0;
+  border: 1px solid #d7c8c4;
+  background: var(--card);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.deck-face {
+  padding: clamp(16px, 3vw, 30px);
+  color: #fff9ef;
+  background: radial-gradient(ellipse at 100% 0%, #63444d, transparent 65%), #332c38;
+}
+.deck-mast,
+.device-line,
+.timeline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+.deck-face .eyebrow {
+  color: #edc4aa;
+}
+#room-state {
+  font-size: 0.78rem;
+  color: #ffeadd;
+  border: 1px solid #9c8287;
+  padding: 0.16rem 0.65rem;
+  border-radius: 20px;
+}
+.now-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.8rem, 2.5vw, 1.6rem);
+  margin: 1.35rem 0;
+}
+#deck #current-title {
+  font: 500 clamp(1.45rem, 4vw, 2.6rem) / 1.14 var(--serif);
+  letter-spacing: -0.035em;
+  color: inherit;
+  margin: 0.3rem 0;
+  overflow-wrap: anywhere;
+}
+#track-info {
+  font-size: 0.85rem;
+  color: #efdbcf;
+}
+.record {
+  width: clamp(58px, 9vw, 94px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid #99878c;
+  background:
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      transparent 0 3px,
+      #d4c7cf28 4px,
+      transparent 5px
+    ),
+    conic-gradient(from 40deg, #211e28, #62515c, #25212b, #4b3a4a, #211e28);
+}
+.record i {
+  width: 37%;
+  height: 37%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(35deg, #d58a83 49%, #f3c8a5 50%);
+}
+.record i::after {
+  content: '';
+  border-radius: 50%;
+  background: #312735;
+  width: 21%;
+  height: 21%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #deck[data-rolling='true'] .record {
+    animation: mixtape-turn 6s linear infinite;
+  }
+  @keyframes mixtape-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+.transport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+#deck button {
+  min-height: 44px;
+}
+.transport button.action {
+  background: #f5d9ba;
+  border-color: #f5d9ba;
+  color: #392632;
+}
+.transport button.subtle {
+  color: #fff9ef;
+  background: transparent;
+  border-color: #9c8287;
+}
+.timeline {
+  gap: 0.55rem;
+  margin: 0.7rem 0 0;
+}
+#scrub-wrap {
+  flex: 1;
+  min-width: 105px;
+  margin: 0;
+}
+#scrub {
+  width: 100%;
+  accent-color: #f3c8a5;
+  cursor: pointer;
+  min-height: 30px;
+  margin: 0;
+}
+.deck-time {
+  font: 600 0.9rem var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: #ffeadd;
+}
+#seek-form {
+  margin: 0.6rem 0 0;
+  align-items: flex-end;
+}
+#seek-form label {
+  max-width: 13rem;
+  margin: 0;
+  color: #efdbcf;
+}
+#player-tools {
+  padding: clamp(14px, 2.5vw, 24px);
+}
+.device-line {
+  justify-content: flex-start;
+  gap: 0.6rem;
+}
+#local-state {
+  font-size: 0.86rem;
+}
+#player-tools[data-phase='playing'] #local-state {
+  color: #396350;
+}
+#player-tools[data-phase='blocked'] #local-state,
+#player-tools[data-phase='muted'] #local-state,
+#player-tools[data-phase='error'] #local-state {
+  color: #883a44;
+}
+#player-msg {
+  margin: 0.3rem 0 0.7rem;
+}
+.device-privacy {
+  margin: 0.8rem 0 0;
+}
+#open-song {
+  font-weight: 650;
+  white-space: nowrap;
+}
+#song-hint {
+  margin: -0.3rem 0 0.8rem;
+}
+#queue .list-row {
+  padding: 0.85rem;
+  margin: 0.45rem 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+#queue [aria-current='true'] {
+  background: #f7eee4;
+  border-inline-start: 4px solid var(--rose);
+}
+#queue button {
+  min-height: 42px;
+}
+
+#name-form {
+  margin: 1rem;
+  align-items: flex-end;
+}
+#name-form label {
+  margin: 0;
+}
+
+#embed:not(:empty) {
+  margin: 0.5rem 0 0.75rem;
+}
+.queue-title {
+  display: block;
+  width: 100%;
+  padding: 0.15rem 0;
+  border: 0;
+  text-align: start;
+  background: transparent;
+  font: 600 1.07rem/1.35 var(--serif);
+  overflow-wrap: anywhere;
+  color: var(--rose);
+}
+.queue-title:not(:disabled):hover {
+  text-decoration: underline;
+}
+.queue-title:disabled {
+  opacity: 1;
+  color: var(--ink);
+}
+
+@media (max-width: 520px) {
+  .transport {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 0.4rem;
+  }
+  .transport .step-text {
+    display: none;
+  }
+  .transport button.action {
+    min-width: 0;
+    padding: 0.5rem 0.25rem;
+    line-height: 1.2;
+  }
+  .transport button.subtle {
+    font-size: 1.45rem;
+    line-height: 1;
+  }
+}

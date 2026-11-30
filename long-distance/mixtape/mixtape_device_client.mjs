@@ -1,12 +1,16 @@
-import { publicSong, publicClock } from './mixtape_wire.mjs';
+import { publicSong, publicClock, deviceStatus } from './mixtape_wire.mjs';
 
 export function deviceClient(host, report, getOrigin = async () => location.origin) {
   let frame,
     port,
     epoch = 0,
-    latest = null;
+    latest = null,
+    active = false,
+    watchdog;
   function disable() {
     epoch++;
+    active = false;
+    clearTimeout(watchdog);
     port?.close();
     frame?.remove();
     frame = null;
@@ -17,7 +21,17 @@ export function deviceClient(host, report, getOrigin = async () => location.orig
     disable,
     async enable(song) {
       disable();
+      active = true;
       const my = epoch;
+      const unavailable = () => {
+        if (my === epoch)
+          report({
+            state: 'error',
+            key: latest?.song?.key || song.key,
+            duration: null,
+            text: 'Player could not connect. Retry this player or open the song on its provider.',
+          });
+      };
       try {
         const origin = await getOrigin();
         if (epoch !== my) return;
@@ -25,29 +39,37 @@ export function deviceClient(host, report, getOrigin = async () => location.orig
         frame.title = 'Consented music player';
         frame.allow = 'autoplay; encrypted-media; fullscreen';
         frame.referrerPolicy = 'no-referrer';
-        frame.height = '230';
+        frame.height = '296';
         frame.width = '100%';
         frame.src = new URL('/mixtape/mixtape_device.html', origin).href;
+        frame.onerror = unavailable;
+        watchdog = setTimeout(unavailable, 10000);
         frame.onload = () => {
           if (my !== epoch) return;
           port?.close();
           const channel = new MessageChannel();
           port = channel.port1;
           port.onmessage = ({ data }) => {
-            if (my === epoch && typeof data?.text === 'string')
-              report(data.text.slice(0, 240), data.error === true);
+            const event = deviceStatus(data);
+            if (my === epoch && event) {
+              clearTimeout(watchdog);
+              report(event);
+            }
           };
           frame.contentWindow.postMessage('between-us-player-v1', origin, [channel.port2]);
-          port.postMessage({ kind: 'mount', song: publicSong(song) });
+          port.postMessage({
+            kind: 'mount',
+            song: latest ? latest.song : publicSong(song),
+          });
           if (latest) port.postMessage(latest);
         };
         host.replaceChildren(frame);
       } catch {
-        if (my === epoch) report('Player host unavailable. Use the provider link.', true);
+        unavailable();
       }
     },
     update(song, clock, now, force = false) {
-      if (!frame) return;
+      if (!active) return;
       latest = {
         kind: 'tick',
         song: publicSong(song),

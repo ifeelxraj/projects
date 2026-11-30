@@ -281,3 +281,33 @@ test('the player wire omits invitation keys, dedications, labels and all noteboo
   });
   assert.throws(() => publicSong({ provider: 'unknown' }));
 });
+
+test('next and previous move both seats to the adjacent song and preserve playing/paused intent', () => {
+  const two = addSong(addSong(emptyRoom(0)));
+  assert.throws(() => change(two, { kind: 'skip', by: -1 }, 100));
+  const playing = change(two, { kind: 'play' }, 100),
+    next = change(playing, { kind: 'skip', by: 1 }, 8000);
+  assert.equal(next.current, two.queue[1].key);
+  assert.deepEqual(next.timeline, { seconds: 0, stamp: 8000, playing: true });
+  assert.throws(() => change(next, { kind: 'skip', by: 1 }, 8001));
+  const back = change(
+    change(next, { kind: 'pause' }, 8500),
+    { kind: 'skip', by: -1 },
+    9000,
+  );
+  assert.equal(back.current, two.current);
+  assert.equal(back.timeline.playing, false);
+  assert.equal(back.timeline.seconds, 0);
+});
+
+test('a listener can name a fallback entry without changing the selected track or playhead', () => {
+  const r = change(addSong(emptyRoom(0)), { kind: 'play' }, 100),
+    action = { kind: 'rename', key: r.current, label: '  Our Sunday song  ' },
+    next = change(r, action, 200);
+  assert.equal(next.queue[0].label, 'Our Sunday song');
+  assert.equal(next.current, r.current);
+  assert.deepEqual(next.timeline, r.timeline);
+  for (const label of ['', 'x'.repeat(81), false])
+    assert.throws(() => change(r, { ...action, label }, 100));
+  assert.throws(() => change(r, { ...action, key: 'missing' }, 100));
+});

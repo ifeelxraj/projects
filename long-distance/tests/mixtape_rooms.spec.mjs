@@ -27,16 +27,16 @@ test('rooms expire on inactivity or absolute lifetime and capacity is reclaimed'
   assert.throws(() => rooms.snapshot(b.id, b.key));
 });
 
-test('simultaneous partners cannot overwrite a newer queue revision', () => {
+test('simultaneous partners cannot overwrite a newer queue revision', async () => {
   const rooms = new Rooms(),
     { id, key } = rooms.create();
-  const first = rooms.apply(id, key, 0, { kind: 'dedicate', text: 'hi' });
+  const first = await rooms.apply(id, key, 0, { kind: 'dedicate', text: 'hi' });
   assert.equal(first.revision, 1);
-  assert.throws(
-    () => rooms.apply(id, key, 0, { kind: 'dedicate', text: 'old' }),
+  await assert.rejects(
+    rooms.apply(id, key, 0, { kind: 'dedicate', text: 'old' }),
     (e) => e.status === 409,
   );
-  assert.throws(() => rooms.apply(id, key, 1, { kind: '???' }));
+  await assert.rejects(rooms.apply(id, key, 1, { kind: '???' }));
   assert.equal(rooms.snapshot(id, key).state.dedication, 'hi');
   assert.equal(rooms.snapshot(id, key).revision, 1);
 });
