@@ -81,6 +81,7 @@ jobs:
 
   publish:
     needs: [plan, verify]
+    if: github.event_name == 'schedule' && github.run_attempt == '1' && needs.plan.outputs.count != '0'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions: { contents: write }
@@ -120,6 +121,7 @@ jobs:
 
   deliver:
     needs: [plan, publish]
+    if: github.event_name == 'schedule' && github.run_attempt == '1' && needs.plan.outputs.count != '0'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
