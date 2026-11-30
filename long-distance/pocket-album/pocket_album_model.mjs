@@ -5,7 +5,7 @@ export function albums(list){const a=records(list,album,24);if(!a.length)throw n
 export function addAlbum(data,name,id=uniqueId()){return {...data,albums:albums([...data.albums,{id,name}])};}
 
 import {jpegData} from './pocket_album_image.mjs';
-export function photo(v){dayNumber(v.date);const caption=bounded(v.caption,160,'Caption');if(!caption)throw new Error('Give this memory a caption.');return {id:identity(v.id),album:identity(v.album),date:v.date,caption,alt:bounded(v.alt??'',220,'Image description'),image:jpegData(v.image)};}
+export function photo(v){dayNumber(v.date);const caption=bounded(v.caption,160,'Caption');if(!caption)throw new Error('Give this memory a caption.');if(v.favorite!==undefined&&typeof v.favorite!=='boolean')throw new Error('Invalid favorite flag.');return {id:identity(v.id),favorite:v.favorite===true,album:identity(v.album),date:v.date,caption,alt:bounded(v.alt??'',220,'Image description'),image:jpegData(v.image)};}
 export function shelfData(v){const a=albums(v.albums),p=records(v.photos,photo,250),ids=new Set(a.map(e=>e.id));if(p.some(e=>!ids.has(e.album)))throw new Error('A photo refers to a missing album.');if(p.reduce((sum,e)=>sum+e.image.length,0)>3_200_000)throw new Error('This pocket is full. Export a backup and remove some photos first.');return {albums:a,photos:p};}
 export function addPhoto(s,v){return shelfData({...s,photos:[...s.photos,v]});}
 
@@ -14,3 +14,5 @@ export function removeAlbum(s,id){if(s.albums.length===1)throw new Error('Keep o
 
 export function updatePhoto(s,id,edits){const original=s.photos.find(p=>p.id===id);if(!original)throw new Error('Memory no longer on the shelf.');const value=photo({...original,...edits,id:original.id,image:original.image});return shelfData({...s,photos:s.photos.map(p=>p.id===id?value:p)});}
 export function removePhoto(s,id){return {...s,photos:s.photos.filter(p=>p.id!==id)};}
+
+export function gallery(s,id,{query='',date='',favorites=false,order='album'}={}){const q=query.trim().toLocaleLowerCase();const photos=s.photos.filter(p=>p.album===id&&(!date||p.date===date)&&(!favorites||p.favorite)&&[p.caption,p.alt,p.date].join(' ').toLocaleLowerCase().includes(q));if(order==='newest'||order==='oldest')photos.sort((a,b)=>order==='newest'?b.date.localeCompare(a.date):a.date.localeCompare(b.date));return photos;}
