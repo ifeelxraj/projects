@@ -46,3 +46,5 @@ test('restoring a backup cannot mistake a love letter file for a journal',()=>{c
 import {uniqueId} from '../shared/between_us_records.mjs';
 test('notebook identifiers have a strong-random fallback where randomUUID is unavailable',()=>{const id=uniqueId({getRandomValues:b=>b.fill(235)});assert.equal(id,'eb'.repeat(16));assert.equal(identity(id),id);});
 test('blocked reads and erasures produce actionable errors without an implied success',()=>{const blocked=()=>{throw Error('blocked');},s=shelf({getItem:blocked,removeItem:blocked},'sample',v=>v);assert.throws(()=>s.read([]),/blocking device storage/);assert.throws(()=>s.clear(),/did not allow erasing/);});
+import {keepsakesDemo} from '../examples/between_us_keepsakes_demo.mjs';
+test('the synthetic keepsake walkthrough demonstrates five spaces without persistence',()=>{const lines=keepsakesDemo();assert.equal(lines.length,5);assert.ok(lines.includes('Anniversary: 3 days away'));assert.match(lines.at(-1),/2030-06-02T01:30/);});
