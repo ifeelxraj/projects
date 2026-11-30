@@ -11,3 +11,7 @@ test('partners can label a song; repeated songs retain distinct queue identities
 
 import {playback,position} from '../mixtape/mixtape_timeline.mjs';
 test('room position advances only while playing and survives a paused seek',()=>{let x={seconds:3,stamp:0,playing:false};x=playback(x,'play',null,2000);assert.equal(position(x,5500),6.5);x=playback(x,'pause',null,5500);assert.equal(position(x,9000),6.5);assert.equal(playback(x,'seek',1,9000).seconds,1);assert.throws(()=>playback(x,'seek',-2,0));});
+
+import {change,emptyRoom} from '../mixtape/mixtape_queue.mjs';
+const addSong=r=>change(r,{kind:'add',url},0);
+test('first song becomes current and a failed change leaves the prior mix untouched',()=>{const r=emptyRoom(0);assert.throws(()=>change(r,{kind:'play'},1));const q=addSong(r);assert.equal(q.current,q.queue[0].key);assert.equal(r.queue.length,0);let full=q;while(full.queue.length<30)full=addSong(full);assert.throws(()=>addSong(full));});
