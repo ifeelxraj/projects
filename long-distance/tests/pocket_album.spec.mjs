@@ -9,3 +9,5 @@ const pic=(id='a',album='us')=>({id,album,date:'2026-11-01',caption:' A fictiona
 test('each memory belongs to an existing album and has a dated caption',()=>{assert.equal(addPhoto(empty(),pic()).photos[0].caption,'A fictional sunset');assert.throws(()=>addPhoto(empty(),pic('a','no-album')));assert.throws(()=>photo({...pic(),caption:' '}));assert.throws(()=>shelfData({albums:empty().albums,photos:[pic(),pic()]}));});
 import {fit} from '../pocket-album/pocket_album_image.mjs';
 test('photo fitting preserves proportions, does not upscale and bounds decoded area',()=>{assert.deepEqual(fit(2000,1000),[960,480]);assert.deepEqual(fit(1,1900),[1,960]);assert.deepEqual(fit(120,80),[120,80]);assert.throws(()=>fit(30000,30000));});
+import {rasterFile} from '../pocket-album/pocket_album_image.mjs';
+test('image intake checks actual file signatures rather than trusting an extension',async()=>{await assert.rejects(rasterFile(new Blob(['<svg></svg>'],{type:'image/jpeg'})),/actual/);const png=new Blob([Uint8Array.of(137,80,78,71,13,10,26,10)]);assert.equal(await rasterFile(png),png);});
