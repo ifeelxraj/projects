@@ -15,3 +15,5 @@ import {agenda,conflicts} from '../date-night/date_night_plans.mjs';
 test('adjacent dates need not conflict; live dates remain upcoming until their end',()=>{const r=plans([draft,{...draft,id:'b',start:draft.start+1800000}]);assert.equal(agenda(r,'upcoming',draft.start+60000).length,2);assert.equal(conflicts(r,r[0]).length,0);assert.equal(conflicts(r,{...r[0],minutes:31})[0].id,'b');});
 import {pack,unpack} from '../date-night/date_night_invite.mjs';
 test('partner invitations swap local perspectives but keep one instant and exclude private notes',()=>{const p=plan({...draft,note:'private',state:'done'}),r=unpack(pack(p),'recipient');assert.equal(r.start,p.start);assert.equal(r.home,p.away);assert.equal(r.note,'');assert.equal(r.state,'planned');});
+import {appointment} from '../date-night/date_night_calendar.mjs';
+test('timed calendar exports end after the real elapsed duration and do not leak date notes',()=>{const ics=appointment(plan({...draft,note:'private'}),0);assert.match(ics,/DTSTART:20261130T120000Z/);assert.match(ics,/DTEND:20261130T123000Z/);assert.ok(!ics.includes('private'));});
