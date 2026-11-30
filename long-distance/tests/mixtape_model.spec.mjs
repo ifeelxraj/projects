@@ -41,3 +41,6 @@ test('YouTube adapter seeks in seconds and recognizes actual play state',()=>{le
 
 import {spotifyControls} from '../mixtape/mixtape_spotify.mjs';
 test('Spotify event milliseconds normalize to seconds and pause stops extrapolation',()=>{let event,t=1000;const a=spotifyControls({addListener:(name,fn)=>event=fn},()=>t);event({data:{position:5000,isPaused:false}});t+=1000;assert.equal(a.seconds(),6);event({data:{position:6100,isPaused:true}});t+=2000;assert.equal(a.seconds(),6.1);assert.equal(a.playing(),false);});
+
+import {corrections} from '../mixtape/mixtape_sync.mjs';
+test('synchronizer tolerates small drift and seeks before starting a late joiner',()=>{const t={seconds:8,playing:true,stamp:1000};assert.deepEqual(corrections(t,2000,{seconds:8,playing:true}),[]);assert.deepEqual(corrections(t,3000,{seconds:1,playing:false}),[['seek',10],['play']]);assert.deepEqual(corrections({...t,playing:false},3000,{seconds:20,playing:true}),[['pause'],['seek',8]]);});
