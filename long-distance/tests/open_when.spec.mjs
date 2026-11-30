@@ -4,3 +4,5 @@ test('envelopes keep an occasion and sign-off and reject incomplete writing',()=
 
 import {eligible} from '../open-when/open_when_letters.mjs';
 test('open-on dates use calendar days inclusively and allow undated letters',()=>{const e=letter({...draft,after:'2030-03-01'});assert.ok(!eligible(e,'2030-02-28'));assert.ok(eligible(e,'2030-03-01'));assert.ok(eligible(letter(draft),'2030-01-01'));assert.throws(()=>letter({...draft,after:'2030-02-30'}));});
+import {unseal} from '../open-when/open_when_letters.mjs';
+test('a kept envelope remembers its first opening without changing on reread',()=>{const r=save([],{...draft,after:'2030-03-01',box:'received'});assert.throws(()=>unseal(r,'a','2030-02-01'));const n=unseal(r,'a','2030-03-01');assert.equal(unseal(n,'a','2030-04-01')[0].opened,'2030-03-01');});
