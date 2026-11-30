@@ -23,3 +23,6 @@ test('HEAD advertises size without sending content; static writes are refused',(
 
 import {json} from '../server/between_us_json.mjs';
 test('room API responses are explicitly non-cacheable JSON',()=>serving((q,s)=>json(s,201,{ok:true}),async base=>{const r=await fetch(base);assert.equal(r.status,201);assert.equal(r.headers.get('cache-control'),'no-store');assert.deepEqual(await r.json(),{ok:true});}));
+
+import {body} from '../server/between_us_json.mjs';
+test('room messages require an object and a bounded payload',()=>serving(async(q,s)=>{try{json(s,200,await body(q,20));}catch(e){json(s,e.status,{error:e.message});}},async base=>{for(const [data,expect] of [['{}',200],['[]',400],['{',400],['x'.repeat(30),413]]){const r=await fetch(base,{method:'POST',headers:{'Content-Type':'application/json'},body:data});assert.equal(r.status,expect);}}));
