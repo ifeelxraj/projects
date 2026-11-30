@@ -5,3 +5,7 @@ export function dayNumber(iso){
 }
 export function isoDay(n){if(!Number.isSafeInteger(n))throw new Error('Expected a whole day.');return new Date(n*DAY).toISOString().slice(0,10);}
 export function localToday(now=new Date()){return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;}
+
+export const daysApart=(a,b)=>dayNumber(b)-dayNumber(a);
+export const shiftDays=(date,n)=>isoDay(dayNumber(date)+n);
+export function prettyDay(date,options={month:'short',day:'numeric',year:'numeric'}){dayNumber(date);return new Intl.DateTimeFormat(undefined,{...options,timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));}
