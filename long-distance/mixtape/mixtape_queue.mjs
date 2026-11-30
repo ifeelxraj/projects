@@ -7,5 +7,9 @@ export function change(room,action,now){
   const item=trackEntry(action.url,action.label);return {...room,queue:[...room.queue,item],current:room.current||item.key};
  }
  if(['play','pause','seek'].includes(action.kind)){if(!room.current)throw new Error('Add a song first.');return {...room,timeline:playback(room.timeline,action.kind,action.seconds,now)};}
+ if(action.kind==='select'){
+  if(!room.queue.some(s=>s.key===action.key))throw new Error('That song is no longer in the queue.');
+  return {...room,current:action.key,timeline:fresh(now)};
+ }
  throw new Error('Unknown room control.');
 }

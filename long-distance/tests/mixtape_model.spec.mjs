@@ -15,3 +15,5 @@ test('room position advances only while playing and survives a paused seek',()=>
 import {change,emptyRoom} from '../mixtape/mixtape_queue.mjs';
 const addSong=r=>change(r,{kind:'add',url},0);
 test('first song becomes current and a failed change leaves the prior mix untouched',()=>{const r=emptyRoom(0);assert.throws(()=>change(r,{kind:'play'},1));const q=addSong(r);assert.equal(q.current,q.queue[0].key);assert.equal(r.queue.length,0);let full=q;while(full.queue.length<30)full=addSong(full);assert.throws(()=>addSong(full));});
+
+test('selecting another song resets the timeline without reordering the mix',()=>{const r=addSong(addSong(emptyRoom(1))),next=change(r,{kind:'select',key:r.queue[1].key},99);assert.equal(next.current,r.queue[1].key);assert.deepEqual(next.timeline,{seconds:0,stamp:99,playing:false});assert.throws(()=>change(r,{kind:'select',key:'missing'},1));});
