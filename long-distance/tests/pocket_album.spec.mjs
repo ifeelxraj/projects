@@ -21,3 +21,5 @@ import {movePhoto} from '../pocket-album/pocket_album_model.mjs';
 test('manual album reorder skips unrelated albums and respects both edges',()=>{let s=addAlbum(empty(),'Two','v');for(const p of [pic('a'),pic('other','v'),pic('b')])s=addPhoto(s,p);assert.deepEqual(movePhoto(s,'a',1).photos.map(p=>p.id),['b','other','a']);assert.throws(()=>movePhoto(s,'a',-1));});
 import {parcel,inspectParcel,receive} from '../pocket-album/pocket_album_parcel.mjs';
 test('a partner parcel transfers just the chosen album and merges as new identities',()=>{const s=addPhoto(addPhoto(addAlbum(empty(),'Other','v'),pic()),pic('b','v')),box=parcel(s,'v');assert.equal(box.photos.length,1);assert.ok(!('id' in box.photos[0]));let n=0;const saved=receive(empty(),inspectParcel(box),()=>String(++n));assert.equal(saved.albums.length,2);assert.equal(saved.photos[0].album,'1');assert.throws(()=>inspectParcel({version:1}));});
+import {storageUse} from '../pocket-album/pocket_album_model.mjs';
+test('photo budget is based on encoded images rather than the number of albums',()=>{assert.equal(storageUse(empty()).chars,0);assert.equal(storageUse(addPhoto(empty(),pic())).chars,photoData.length);});
