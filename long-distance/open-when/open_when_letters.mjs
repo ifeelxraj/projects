@@ -7,3 +7,5 @@ export function save(rows,v){const item=letter(v);return letters([...rows.filter
 export function eligible(e,today){dayNumber(today);return !e.after||e.after<=today;}
 
 export function unseal(rows,id,today){const e=rows.find(v=>v.id===id);if(!e)throw new Error('Envelope not found.');if(!eligible(e,today))throw new Error('This letter is waiting for its date.');return e.opened?rows:save(rows,{...e,opened:today});}
+
+export function mailbox(rows,{box='',occasion='',onlyReady=false,today,query=''}={}){const q=query.trim().toLocaleLowerCase();return rows.filter(e=>(!box||e.box===box)&&(!occasion||e.occasion===occasion)&&(!onlyReady||eligible(e,today))&&[e.title,e.signature].join(' ').toLocaleLowerCase().includes(q)).slice().reverse();}
