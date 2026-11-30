@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {entry,diary,saveDay} from '../petal-diary/petal_diary_model.mjs';
+const day=(date,extra={})=>({date,flow:'not logged',note:'',...extra});
+test('private entries are keyed by real civil dates; a new version replaces that day',()=>{let list=saveDay([],day('2026-11-02',{note:'tea'}));list=saveDay(list,day('2026-11-01',{flow:'light'}));list=saveDay(list,day('2026-11-02',{note:'rest'}));assert.deepEqual(list.map(v=>v.date),['2026-11-01','2026-11-02']);assert.equal(list[1].note,'rest');assert.throws(()=>entry(day('2026-02-31')));assert.throws(()=>entry(day('2026-11-01',{flow:'???'})));});
