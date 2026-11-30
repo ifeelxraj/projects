@@ -1,7 +1,7 @@
-import {RoomClient} from './mixtape_client.mjs';import {inviteFrom,inviteUrl,pastedInvite} from './mixtape_invites.mjs';import {polling} from './mixtape_poll.mjs';import {clockOffset} from './mixtape_timeline.mjs';import {el,notice} from '../shared/between_us_dom.mjs';
+import {RoomClient} from './mixtape_client.mjs';import {inviteFrom,inviteUrl,pastedInvite} from './mixtape_invites.mjs';import {polling} from './mixtape_poll.mjs';import {clockOffset,position,timecode,readTime} from './mixtape_timeline.mjs';import {el,notice} from '../shared/between_us_dom.mjs';
 const $=id=>document.getElementById(id),client=new RoomClient(),say=(s,e=false)=>notice($('status'),s,e);
 let invite=null,snap=null,offset=0,stop=()=>{},generation=0;
-function render(){if(!snap)return;$('presence').textContent=(snap.listeners>1?'Your person is here too.':'Your seat is ready.')+' · '+snap.state.queue.length+' songs';renderQueue();}
+function render(){if(!snap)return;$('presence').textContent=(snap.listeners>1?'Your person is here too.':'Your seat is ready.')+' · '+snap.state.queue.length+' songs';renderQueue();renderTransport();}
 function accept(next,sent){if(snap&&next.revision<snap.revision)return;offset=clockOffset(sent,Date.now(),next.now);snap=next;render();}
 async function refresh(){const id=generation,sent=Date.now(),next=await client.read(invite);if(id===generation)accept(next,sent);}
 async function enter(a){const sent=Date.now(),next=await client.read(a);stop();generation++;snap=null;invite=a;history.replaceState(null,'',inviteUrl(location.href,a));$('lobby').hidden=true;$('room').hidden=false;accept(next,sent);stop=polling(refresh,{onError:e=>say(e.message,true)});say('Your listening room is ready.');}
@@ -20,3 +20,8 @@ $('song-form').onsubmit=e=>{e.preventDefault();task(e.submitter,async()=>{await 
 function control(text,action,disabled=false){const b=el('button',{type:'button',class:'subtle',disabled},text);b.onclick=()=>task(b,()=>edit(action));return b;}
 let queueRevision=-1;function renderQueue(){if(queueRevision===snap.revision)return;queueRevision=snap.revision;const list=$('queue');list.replaceChildren();if(!snap.state.queue.length){list.append(el('p',{class:'empty'},'Your mixtape is a blank cassette. Add the first song.'));return;}
  for(const [i,s] of snap.state.queue.entries()){const active=s.key===snap.state.current;list.append(el('div',{class:'list-row'},el('strong',{},`${i+1}. ${s.label}`),el('p',{class:'small'},(active?'Now selected · ':'')+s.provider),el('div',{class:'row'},control('Select',{kind:'select',key:s.key},active),control('Earlier ↑',{kind:'move',key:s.key,by:-1},i===0),control('Later ↓',{kind:'move',key:s.key,by:1},i===snap.state.queue.length-1),control('Remove',{kind:'remove',key:s.key}))));}}
+
+function current(){return snap?.state.queue.find(s=>s.key===snap.state.current);}
+function renderTransport(){const song=current();$('current-title').textContent=song?.label||'No song selected';$('play').disabled=!song||snap.state.timeline.playing;$('pause').disabled=!song||!snap.state.timeline.playing;tick();}
+function tick(){if(snap)$('position').textContent=timecode(position(snap.state.timeline,Date.now()+offset));}
+for(const kind of ['play','pause'])$(kind).onclick=()=>task($(kind),async()=>{await edit({kind});renderTransport();});setInterval(tick,500);
