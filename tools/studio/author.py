@@ -7,14 +7,10 @@ import subprocess
 import tempfile
 
 from .editions import HERE, compact, compile_js, generate, identity
+from .fieldwork import templates as field_templates
+from .fieldwork.catalog import LABELS as KINDS, TOPICS
 
 SHELF = Path("nightly")
-KINDS = {
-    "planner": "Planning workbench",
-    "agenda": "Two-person itinerary planner",
-    "lantern": "Switchboard game",
-    "ribbon": "Keepsake game",
-}
 TEMPLATE = ("index.html", "studio.css", "play.js", "check.cjs")
 HEADER = "'use strict';\nglobalThis.NightCards = [];\n"
 
@@ -60,13 +56,19 @@ def card_line(card):
 
 def render(folder, meta, cards):
     folder.mkdir(parents=True, exist_ok=False)
-    for name in TEMPLATE:
-        shutil.copyfile(HERE / "site" / name, folder / name)
+    if meta["kind"] in TOPICS:
+        field_templates.render(folder, meta, HERE / "site/studio.css")
+    else:
+        for name in TEMPLATE:
+            shutil.copyfile(HERE / "site" / name, folder / name)
     (folder / "edition.json").write_text(
         json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     (folder / "rules.js").write_text(compile_js(meta), encoding="utf-8")
     (folder / "cards.js").write_text(HEADER + "".join(map(card_line, cards)), encoding="utf-8")
+    if meta["kind"] in TOPICS:
+        (folder / "README.md").write_text(field_templates.guide(meta), encoding="utf-8")
+        return
     rules = (
         "Use the calculator with your own whole-number inputs. For a challenge, read the two output clues, "
         "then pick quantities that meet both."
@@ -102,6 +104,10 @@ def checked(folder):
 
 
 def subject(meta, card, first):
+    if meta["kind"] in TOPICS:
+        if first:
+            return f"feat(studio): open {meta['name']} with its first checked case"
+        return f"feat({meta['kind']}): add the {card['title']} case and its evidence checks"
     if first:
         return f"feat(studio): open {meta['name']} with its first playable activity"
     kind = meta["kind"]

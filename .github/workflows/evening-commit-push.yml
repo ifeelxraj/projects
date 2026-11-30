@@ -46,6 +46,7 @@ jobs:
     outputs:
       head: ${{ steps.build.outputs.head }}
       name: ${{ steps.build.outputs.name }}
+      kind: ${{ steps.build.outputs.kind }}
     env:
       OLD: ${{ needs.plan.outputs.base }}
       COUNT: ${{ needs.plan.outputs.count }}
@@ -102,12 +103,20 @@ jobs:
           node "nightly/$DAY/check.cjs"
           npm ci --prefix long-distance/browser-tests --ignore-scripts --no-audit --no-fund
           export CHROME_PATH="$(command -v google-chrome)"
-          node long-distance/browser-tests/studio_edition_smoke.mjs "nightly/$DAY"
+          STUDIO_MEDIA_DIR="$RUNNER_TEMP/studio-media" node long-distance/browser-tests/studio_edition_smoke.mjs "nightly/$DAY"
           npm --prefix long-distance/browser-tests test
       - uses: actions/upload-artifact@v4
         with:
           name: night-school-${{ needs.plan.outputs.day }}
           path: nightly/${{ needs.plan.outputs.day }}/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Keep the decoded sample clip on storyboard nights (no binary in Git)
+        if: needs.author.outputs.kind == 'claude-video'
+        uses: actions/upload-artifact@v4
+        with:
+          name: motion-sample-${{ needs.plan.outputs.day }}
+          path: ${{ runner.temp }}/studio-media/
           if-no-files-found: error
           retention-days: 14
 
@@ -240,7 +249,7 @@ jobs:
           {
             echo "# Evening project studio · $day UTC"
             echo "Trigger: $GITHUB_EVENT_NAME (attempt $GITHUB_RUN_ATTEMPT). Only a scheduled first attempt can push."
-            echo "$RESULTS" | jq -r '"Project: \(.author.outputs.name // "none"). Plan: \(.plan.outputs.state // "unavailable"). Selected: \(.plan.outputs.count // "unknown")."'
+            echo "$RESULTS" | jq -r '"Project: \(.author.outputs.name // "none"). Topic: \(.author.outputs.kind // "none"). Plan: \(.plan.outputs.state // "unavailable"). Selected: \(.plan.outputs.count // "unknown")."'
             echo "$RESULTS" | jq -r 'to_entries[] | "- \(.key): \(.value.result)"'
             echo "$RESULTS" | jq -r '"Pushed: \(if .publish.result == "success" then .plan.outputs.count elif .publish.result == "failure" then "unconfirmed; compare the remote head" else "0" end). PR: \(.deliver.outputs.pr // "none")."'
             echo 'A verified preview supplies a downloadable offline project, not a published branch. A branch push is not necessarily a main merge.'

@@ -1,6 +1,6 @@
-# Night School for Two
+# Fieldwork · the evening project shelf
 
-A shelf of standalone evening projects made by the [hosted studio](../tools/projects-evening-publisher.md). Each row links to a complete, offline-friendly browser app for two people. The six original [Between Us spaces](../long-distance/) are separate.
+The [hosted studio](../tools/projects-evening-publisher.md) makes standalone, offline-friendly apps. The [11-night rotation](../tools/projects-evening-publisher.md#the-topic-rotation) covers defensive security, OSINT evidence, Claude workbenches and video, engineering, accessibility, energy and audio before revisiting a couples project. Each published row below links to the actual app’s folder. The original six [Between Us spaces](../long-distance/) remain separate.
 
 Open an edition's `index.html` in a browser, or serve its directory using any static host. No account, installation, music service or API key is needed. To check an edition, run `node check.cjs` in its folder.
 

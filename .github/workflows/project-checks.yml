@@ -87,3 +87,7 @@ jobs:
           export CHROME_PATH="$(command -v google-chrome)"
           node long-distance/browser-tests/studio_edition_smoke.mjs
           npm --prefix long-distance/browser-tests test
+      - name: Exercise all ten field labs, including a real offline video export
+        run: |
+          python3 -m tools.studio.preview render fieldwork "$RUNNER_TEMP/fieldwork" --start 2030-01-01 --cards 3
+          CHROME_PATH="$(command -v google-chrome)" node long-distance/browser-tests/studio_edition_smoke.mjs "$RUNNER_TEMP"/fieldwork/*/

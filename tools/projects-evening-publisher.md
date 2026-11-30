@@ -1,25 +1,43 @@
 # The 8 PM UTC project studio
 
-**Nothing has to be staged on a laptop.** At `0 20 * * *` the [Evening project studio](../.github/workflows/evening-commit-push.yml) starts on a GitHub-hosted Ubuntu runner. It authors a standalone couples project, exercises it, and pushes its original commits to `arena/b0d3de78-projects`. GitHub can start cron late; the push follows the checks. Closing Arena, turning off a computer, or not leaving a comment does not stop the job.
+**Nothing has to be staged on a laptop.** At `0 20 * * *` the [Evening project studio](../.github/workflows/evening-commit-push.yml) starts on a GitHub-hosted Ubuntu runner. It authors a standalone field lab or an occasional legacy couples project, exercises it, and pushes its original commits to `arena/b0d3de78-projects`. GitHub can start cron late; the push follows the checks. Closing Arena, turning off a computer, or not leaving a comment does not stop the job.
 
 ## What gets made?
 
 Each project lives in [`nightly/YYYY-MM-DD/`](../nightly/) with setup instructions, executable rules, activities, solution keys and its own `node check.cjs`. Download the folder and open `index.html`—even without a server or internet connection. To share a playable URL, put that folder on a static host. Pushing source to GitHub is **not** a public web deployment.
 
-The author is a **procedural project compiler**, not an open-ended AI agent. It rotates among:
+### The topic rotation
 
-| Project | What changes | How it is checked |
-| --- | --- | --- |
-| Couples planning desks | A specific useful calculator, e.g. saving for a visit or dividing a picnic bill, with compiled input/output rules. | A worked example, valid input bounds, and enumeration of every choice in each two-person planning challenge. |
-| Date-itinerary planners | The studio designs parallel task lists and joint check-ins for an actual activity. Enter both partners’ speeds to get a timed run sheet, total duration and waiting time. | Rejects schedules with previously used critical-path ratios. Replays both partners’ timelines in JS; for the game mode, neither output clue can solve a card alone. |
-| Constellation games | A new switch network and a deck of target boards for two players. | Enumerates all 4,096 states and certifies a shortest switch set for each target. |
-| Keepsake puzzles | A new move system for arranging seven keepsakes, not just a different title for yesterday’s game. | Reverse search proves reachability; an independent JS search verifies the shortest routes. |
+**Ten different field labs, then one legacy night.** The first slot is anchored to **2026-11-30 UTC**. The topic is predictable; the daily commit count is still selected separately. This is a reviewed procedural compiler, not an agent authorized to target arbitrary systems or run third-party code.
 
-The compiler reads the **published archive**, rejects repeat rule fingerprints and builds a new runnable app. There is a finite set of reviewed basic calculators, but no finite idea queue to refill: later runs compose new itineraries or synthesize new games. No inference service, subscription, model download, personal token or application secret is used.
+| Slot | Topic | What you can do in the app |
+| ---: | --- | --- |
+| 1 | **Claude storyboard → video** | Write or import a shot list. Scrub a captioned animation, render and download a **silent WebM**, and export WebVTT captions. The optional Claude brief specifies the edition’s exact shot contract. |
+| 2 | **Ransomware recovery** | Compare **fictional backup records**: clean-point evidence, independently held copies, integrity checks, acceptable data loss, transfer time and restore drills. No files are scanned, changed or encrypted. |
+| 3 | **Software reliability** | Check a synthetic canary window against traffic, error rate, p95 latency and unused capacity. No deployment or network target. |
+| 4 | **Phishing response** | Triage an **already-reported** incident by observed impact, independently verified contact, acknowledgement and handoff deadlines. No emails, lures, links, tracking or credential collection. |
+| 5 | **Accessibility** | Measure actual sRGB text contrast, focus visibility, target size and reduced motion. This is a design review, not a full certification. |
+| 6 | **OSINT source verification** | Evaluate fictional civic claims. Group copies by origin, exclude reprints, stale and withdrawn records, and flag original evidence that disagrees. No scraping, personal profiles or live lookups. |
+| 7 | **Claude tool development** | Export a Claude-compatible JSON tool definition and prompt pack, and validate trial inputs against the schema. The edition also exposes a read-only local MCP tool. |
+| 8 | **Data engineering** | Check measurement batches for duplicate IDs, unexpected units, out-of-range values and sampling gaps before import. |
+| 9 | **Sustainable technology** | Compare solar harvest, daytime/overnight demand, usable battery capacity and reserve in watt-hours. |
+| 10 | **Audio production** | Budget a podcast edit: program length, crossfade overlap, inserted silence and uncompressed PCM storage. |
+| 11 | **Legacy slot** | Rotate across planning desks, constellation games, date itineraries and keepsake puzzles in successive cycles. Existing editions keep their original rules. If a basic planner would repeat, its original procedural fallback still applies. |
+
+Each field edition has a genuinely different **acceptance contract** (e.g. restoration limits, corroboration requirements, schema bounds or film format). It includes an editable local workbench, exportable review notes, and cases with one qualifying record and two independently checked near misses. The archive rejects reused contracts, not just repeated names. Security projects are defensive exercises using invented evidence, not autonomous offensive workflows.
+
+**Claude is optional.** The two Claude workbenches include a real local stdio MCP adapter (`node rules.js --mcp`); each exposes exactly one side-effect-free validation/preparation tool. Their own README explains how to attach a compatible client. The nightly runner never signs in to Claude or calls a model. In the video lab, **the browser**, not Claude, draws and encodes the motion graphic. Current Chrome/Chromium supports the tested WebM path; where WebM recording is unavailable, storyboard JSON and subtitles still work. Do not give private material to an optional external model.
+
+To see the next 11 topics, run `make evening-topics`. To explore ten real sample apps without a GitHub write (use a new output directory):
+
+```sh
+python3 -m tools.studio.preview render fieldwork build/fieldwork-demo --cards 3
+# Open build/fieldwork-demo/index.html: the atlas links to all ten workbenches.
+```
 
 ## Why 100, 150, 200, 250 or 300 commits?
 
-One of those five sizes is selected pseudo-randomly using the repository and UTC date. It does **not** depend on any unpushed commits. The first commit contains a usable, indexed app with its first activity. Each following commit adds one whole playable card: a uniquely solvable planning brief, a target constellation, or a keepsake arrangement with a verified solution. The deck discovers those cards immediately. It is **one project with that many activities**, not a claim to have invented hundreds of separate apps or manually coded features each night. The compiler verifies the complete rendered deck before committing its exact bytes; each addition is checked for whitespace errors as it is staged. No empty commits, backdating, counter-only edits or impersonation. The author is `github-actions[bot]`.
+One of those five sizes is selected pseudo-randomly using the repository and UTC date. It does **not** depend on any unpushed commits. The first commit contains a usable, indexed app with its first case. Each following commit adds one whole solver-checked case or legacy activity—not a date-only change. The deck discovers those cards immediately. It is **one project with that many activities**, not a claim to have invented hundreds of separate apps or manually coded features each night. The compiler verifies the complete rendered deck before committing its exact bytes; each addition is checked for whitespace errors as it is staged. No empty commits, backdating, counter-only edits or impersonation. The author is `github-actions[bot]`.
 
 ## What runs with permission to write?
 
@@ -32,6 +50,6 @@ A successful **branch push** and a successful **merge to `main`** are different.
 
 ## See the result without waiting for the clock
 
-The [Actions page](https://github.com/ifeelxraj/projects/actions/workflows/evening-commit-push.yml) lists each run. A manual **Run workflow** on `main` is an optional **full rehearsal**, never a second push: it really creates the day’s commits in runner storage and runs all pre-push checks. If the date is already in Git history, it does not author it again. Successful verification attaches the actual standalone project as `night-school-YYYY-MM-DD` (14 days). `evening-handoff` (30 days) and the job summaries distinguish selection, authoring, verification, push and PR. Inspect the first failed job and compare its candidate SHA with the remote; a failed final confirmation is not proof that no push occurred. GitHub Actions availability and repository policies still apply.
+The [Actions page](https://github.com/ifeelxraj/projects/actions/workflows/evening-commit-push.yml) lists each run. A manual **Run workflow** on `main` is an optional **full rehearsal**, never a second push: it really creates the day’s commits in runner storage and runs all pre-push checks. If the date is already in Git history, it does not author it again. Successful verification attaches the actual standalone project as `night-school-YYYY-MM-DD` (14 days). On storyboard nights there is also a `motion-sample-YYYY-MM-DD` artifact with a real browser-encoded and decoded WebM, its storyboard and captions; no media binaries are committed. `evening-handoff` (30 days) and the job summaries distinguish selection, authoring, verification, push and PR. Inspect the first failed job and compare its candidate SHA with the remote; a failed final confirmation is not proof that no push occurred. GitHub Actions availability and repository policies still apply.
 
 `git fetch --no-tags origin && make evening-plan` is an optional read-only inspection. It is **not** required to run the studio. The previous draft-release stager was retired after confirming its inventory was empty; no old release assets were deleted. `make evening-stage` is no longer part of the workflow.

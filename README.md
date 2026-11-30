@@ -1,5 +1,11 @@
 # Small projects
 
+## Fieldwork · a different project at 8 PM UTC
+
+Open the [evening project shelf](nightly/) or the [topic calendar and guide](tools/projects-evening-publisher.md#the-topic-rotation). **Ten nights out of eleven** are practical labs: Claude tools and storyboard-to-video, ransomware recovery, phishing response, OSINT source verification, software reliability, accessibility, data engineering, energy and audio. The eleventh keeps a legacy couples project in the mix.
+
+GitHub builds and tests each standalone app without a laptop, prompt, local staging or paid AI key. `make evening-topics` shows the next 11 slots. To try the topics before they publish, see the guide’s offline demo atlas command.
+
 ## Between Us · six projects for long-distance couples
 
 [Open the collection guide](long-distance/) for setup, privacy and the two-person walkthrough. Start the web apps with `cd long-distance && npm start` (Node 22+, no API keys). Open `http://localhost:3000/` on the host; to invite someone elsewhere, share a reachable HTTPS deployment, **not** a localhost URL.
@@ -12,10 +18,6 @@
 | [Pocket Album](long-distance/pocket-album/) | Keep anniversary photo albums and exchange a selected album as a file. | [Photo and album rules](long-distance/pocket-album/pocket_album_model.mjs) | Runnable · local + parcels |
 | [Open When](long-distance/open-when/) | Write a love letter to open later; optionally seal its link with a passphrase. | [Letterbox rules](long-distance/open-when/open_when_letters.mjs) | Runnable · local + links |
 | [Date Night Post](long-distance/date-night/) | Draw a date idea and plan a call across two time zones. | [Two-clock scheduling](long-distance/date-night/date_night_zones.mjs) | Runnable · local + invites |
-
-## Night School for Two · a new project at 8 PM UTC
-
-The [evening shelf](nightly/) collects standalone planning desks, two-person date itineraries, and co-op puzzle games. GitHub Actions **builds and tests a new project itself**; it does not wait for a laptop, staged commits or a chat prompt. Each edition can be downloaded and opened offline. The original six Between Us spaces above stay available separately.
 
 ## General-purpose projects
 

@@ -1,7 +1,7 @@
 """Author small offline projects, not date-stamped copies of a fixed application.
 
-Planners compile reviewed formulae. The other two families synthesize new switch
-networks and move systems, then search their state spaces for playable challenges.
+Fieldwork authors practical workbenches and case files. The original four families
+remain available as the occasional legacy slot and retain their archive identities.
 """
 
 from collections import Counter, deque
@@ -13,10 +13,12 @@ from pathlib import Path
 import random
 
 from . import agenda, design
+from .fieldwork import cases
+from .fieldwork.catalog import LEGACY, TOPICS, slot
 
 HERE = Path(__file__).resolve().parent
 FIRST = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[:7]
-FAMILIES = ("planner", "lantern", "agenda", "ribbon")
+FAMILIES = (*TOPICS, *LEGACY)
 TIMES = "Dawn Dusk Midnight Moonrise Sunrise Sunset Morning Evening Spring Summer Autumn Winter Solstice Equinox Rainy Misty Starry Sunny Breezy Velvet Amber Silver Golden Violet Indigo Ruby Jade Coral Opal Ivory".split()
 PLACES = "Jetty Orchard Garden Harbor Terrace Meadow Island Ferry Lighthouse Footbridge Station Pier Arcade Cove Crossing Lookout Courtyard Market Pavilion Gallery Library Balcony Lake Cottage Loft Workshop Bistro Promenade Conservatory Atrium".split()
 
@@ -28,6 +30,8 @@ def compact(obj):
 
 
 def identity(kind, rules):
+    if kind in TOPICS:
+        return cases.signature(kind, rules)
     if kind == "agenda":
         return agenda.signature(rules)
     if kind == "planner":
@@ -172,7 +176,9 @@ def generate(day, count, prior, *, family=None):
     used = {p["fingerprint"] for p in prior}
     names = {p["name"] for p in prior}
     rng = random.Random("between-us/studio/v1/" + day)
-    family = family or FAMILIES[calendar_day.toordinal() % len(FAMILIES)]
+    family = family or slot(calendar_day)
+    if family in TOPICS:
+        return cases.build(family, day, count, used, names)
     if family not in FAMILIES:
         raise ValueError("Unknown studio family.")
     if family == "planner":
@@ -237,6 +243,8 @@ def generate(day, count, prior, *, family=None):
 def compile_js(meta):
     """Emit executable edition-specific rules, independently replayed by Node."""
     kind, rules = meta["kind"], meta["rules"]
+    if kind in TOPICS:
+        return cases.compile_js(meta)
     if kind == "agenda":
         logic, api = agenda.javascript(rules), "calculate, timeline"
     elif kind == "planner":
