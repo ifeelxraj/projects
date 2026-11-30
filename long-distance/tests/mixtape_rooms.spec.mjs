@@ -6,3 +6,5 @@ test('rooms expire on inactivity or absolute lifetime and capacity is reclaimed'
 test('simultaneous partners cannot overwrite a newer queue revision',()=>{const rooms=new Rooms(),{id,key}=rooms.create();const first=rooms.apply(id,key,0,{kind:'dedicate',text:'hi'});assert.equal(first.revision,1);assert.throws(()=>rooms.apply(id,key,0,{kind:'dedicate',text:'old'}),e=>e.status===409);assert.throws(()=>rooms.apply(id,key,1,{kind:'???'}));assert.equal(rooms.snapshot(id,key).state.dedication,'hi');assert.equal(rooms.snapshot(id,key).revision,1);});
 
 test('closing a room invalidates the invitation for both devices',()=>{const r=new Rooms(),a=r.create();assert.throws(()=>r.close(a.id,'wrong'));r.close(a.id,a.key);assert.throws(()=>r.snapshot(a.id,a.key));});
+
+test('listener presence counts devices without exposing identities and ages out',()=>{let t=0;const r=new Rooms({now:()=>t}),a=r.create();r.snapshot(a.id,a.key,'listenerA');assert.equal(r.snapshot(a.id,a.key,'listenerB').listeners,2);t=21000;const s=r.snapshot(a.id,a.key,'listenerB');assert.equal(s.listeners,1);assert.ok(!JSON.stringify(s).includes('listenerB'));});
