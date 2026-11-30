@@ -9,3 +9,5 @@ import {creationGate} from '../server/mixtape_rate.mjs';
 test('creation quotas expire and cannot grow unbounded',()=>{let t=0;const allow=creationGate({limit:2,span:5,capacity:1,now:()=>t});assert.ok(allow('a'));assert.ok(allow('a'));assert.equal(allow('a'),false);assert.equal(allow('b'),false);t=6;assert.ok(allow('b'));});
 
 test('malformed commands and stale writes leave the room intact over HTTP',()=>serving(app(roomApi()),async base=>{const a=await (await fetch(base+'/api/rooms',{method:'POST',headers,body:'{}'})).json(),u=base+'/api/rooms/'+a.id,h={...headers,Authorization:'Bearer '+a.key};for(const [data,status] of [[{revision:0,action:{kind:'add',url:'not a URL'}},422],[{revision:7,action:{kind:'pause'}},409]])assert.equal((await fetch(u,{headers:h,method:'POST',body:JSON.stringify(data)})).status,status);assert.equal((await (await fetch(u,{headers:h})).json()).revision,0);}));
+
+test('cross-site browser requests cannot operate the private room service',()=>serving(app(roomApi()),async base=>{const r=await fetch(base+'/api/rooms',{method:'POST',headers:{...headers,'Sec-Fetch-Site':'cross-site'},body:'{}'});assert.equal(r.status,403);}));
