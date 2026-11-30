@@ -6,7 +6,8 @@ GitHub stores the source; it does not run the Node room service. Static hosting 
 
 - Use Node 22+ and run `npm start` in `long-distance/`. `PORT` defaults to `3000`; the app binds to `0.0.0.0`. Route both `/api/` and the public space paths to this service. `/api/health` returns JSON. Do not expose the repository itself as a static directory.
 - Keep room state on **one process**: there is no database, cross-worker coordination or restart recovery. The room limit, idle expiry and maximum lifetime bound retention. Room creation is rate-limited by the connection address (a shared reverse proxy may share that allowance).
-- Terminate HTTPS at your host or reverse proxy. Do not log authorization headers, request bodies or invitation fragments. The app does not need provider credentials. Enforce a sensible request-size limit at the proxy too. A fragment is excluded from ordinary HTTP requests but is still readable by the person holding the full link.
+- Forward JSON POSTs to `/api/rooms` (create) and `/api/rooms/:id/session` (read, edit, close). The room key is in the session request body; the browser does not need cookies or a forwarded Authorization header to prove room access. The original bearer-protected `/api/rooms/:id` is still supported for direct clients.
+- Terminate HTTPS at your host or reverse proxy. Do not log request bodies, authorization headers or invitation fragments. The app does not need provider credentials. Enforce a sensible request-size limit at the proxy too. A fragment is excluded from ordinary HTTP requests but is still readable by the person holding the full link.
 - For provider isolation, deploy the optional [separate media origin](mixtape/README.md#isolate-third-party-players-in-a-deployment). Do not host notebooks on that origin. Changing host or browser profile also changes which local notebooks you can see. Back up intentionally before migration.
 
 ## A real two-person acceptance test

@@ -35,7 +35,7 @@
           Share an invitation with your person. Both of you can add songs and control the
           room clock. Rooms disappear after inactivity or a server restart.
         </p>
-        <button class="action" id="create">Create our room ♫</button>
+        <button type="button" class="action" id="create">Create our room ♫</button>
         <hr />
         <form id="join-form">
           <label
@@ -44,7 +44,7 @@
               type="url"
               placeholder="Paste your invitation"
               required /></label
-          ><button class="subtle">Join their room</button>
+          ><button type="submit" class="subtle" id="join">Join their room</button>
         </form>
       </section>
       <section id="room" class="panel" hidden>
@@ -57,7 +57,10 @@
         <label id="manual-invite" hidden
           >Copy this private invitation<input id="room-link" readonly
         /></label>
-        <p class="small">Anyone with this link can control the room. Send it privately.</p>
+        <p class="small">
+          Use Copy invitation, not the preview’s address bar. Anyone with that link can
+          control the room; send it privately.
+        </p>
         <section class="player-box">
           <div class="eyebrow">Room transport</div>
           <h2 id="current-title">No song selected</h2>

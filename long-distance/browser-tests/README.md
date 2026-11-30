@@ -10,4 +10,6 @@ CHROME_PATH=/absolute/path/to/chrome npm test
 
 `CHROME_PATH` is your local browser executable, not an account token. Alternatively install the driver's matching browser with `npx playwright-core install chromium` and omit the variable. Linux needs that browser's normal runtime libraries (including NSS). CI uses the Chrome shipped on Ubuntu 24.04 hosted runners.
 
+The Mixtape room scenario creates a room in an embedded preview without clipboard access, history updates or native form submissions, copies its private link, and joins from a **separate browser context**. It replaces the Authorization header like a gateway, checks edits in both directions, and rejects incorrect and closed invitations.
+
 Files ending in `.scenario.mjs` are discovered automatically. The matching project name identifies the feature. Tests use fictional inputs, temporary downloads and generated color swatches, not real journal entries or photos. Provider scripts are offline doubles; unexpected outside traffic fails the check. This validates controls, **not** the availability of a particular video, Spotify account, track or region.
