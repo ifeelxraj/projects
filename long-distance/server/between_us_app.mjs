@@ -3,5 +3,5 @@ export function app(api=async()=>false,playerOrigin=null){return async(req,res)=
  if(req.url==='/api/player-host'&&req.method==='GET')return json(res,200,{origin:playerOrigin});
  if(req.url==='/api/health'&&req.method==='GET')return json(res,200,{service:'Between Us',ok:true});
  if(req.url.startsWith('/api/')){if(!await api(req,res))json(res,404,{error:'Unknown endpoint.'});return;}
- await site(req,res);
+ await site(req,res,playerOrigin);
  }catch(e){if(!res.headersSent)json(res,e instanceof HttpError?e.status:500,{error:e instanceof HttpError?e.message:'Service unavailable.'});else res.end();}};}
