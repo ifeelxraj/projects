@@ -1,5 +1,5 @@
 import {dayNumber} from '../shared/between_us_dates.mjs';import {bounded} from '../shared/between_us_dom.mjs';import {identity,records,choice} from '../shared/between_us_records.mjs';
 export const kinds=['anniversary','reunion','first','little ritual'];
-export function event(v){dayNumber(v.date);const title=bounded(v.title,80,'Milestone title');if(!title)throw new Error('Name this milestone.');return {id:identity(v.id),date:v.date,title,kind:choice(v.kind??'anniversary',kinds,'milestone type'),note:bounded(v.note??'',1000,'Milestone note')};}
+export function event(v){dayNumber(v.date);const title=bounded(v.title,80,'Milestone title');if(!title)throw new Error('Name this milestone.');return {id:identity(v.id),repeat:choice(v.repeat??'once',['once','yearly'],'repeat rule'),leap:choice(v.leap??'feb28',['feb28','mar01'],'leap-day policy'),date:v.date,title,kind:choice(v.kind??'anniversary',kinds,'milestone type'),note:bounded(v.note??'',1000,'Milestone note')};}
 export const milestones=rows=>records(rows,event,500);
 export function keep(rows,input){const e=event(input);return milestones([...rows.filter(r=>r.id!==e.id),e]);}
