@@ -1,3 +1,4 @@
+import {uniqueId} from '../shared/between_us_records.mjs';
 const video=/^[A-Za-z0-9_-]{11}$/;
 export function parseTrack(input){
  let u;try{u=new URL(String(input).trim());}catch{throw new Error('Paste a full YouTube or Spotify track link.');}
@@ -14,6 +15,6 @@ export function parseTrack(input){
  throw new Error('Use a supported YouTube video or Spotify track link.');
 }
 
-export function trackEntry(input,label='',key=crypto.randomUUID()){
+export function trackEntry(input,label='',key=uniqueId()){
  const track=parseTrack(input);if(typeof label!=='string'||label.trim().length>80)throw new Error('Keep the song label under 81 characters.');
  return {...track,key,label:label.trim()||(track.provider==='spotify'?'Spotify track':'YouTube song')};}

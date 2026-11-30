@@ -42,3 +42,6 @@ test('notebook imports reject duplicate keys, over-cap arrays and invalid identi
 
 import {envelope,unpack} from '../shared/between_us_backup.mjs';
 test('restoring a backup cannot mistake a love letter file for a journal',()=>{const b=envelope('letters',[1]);assert.throws(()=>unpack(b,'diary',v=>v));assert.deepEqual(unpack(b,'letters',v=>v),[1]);assert.throws(()=>unpack({...b,version:0},'letters',v=>v));});
+
+import {uniqueId} from '../shared/between_us_records.mjs';
+test('notebook identifiers have a strong-random fallback where randomUUID is unavailable',()=>{const id=uniqueId({getRandomValues:b=>b.fill(235)});assert.equal(id,'eb'.repeat(16));assert.equal(identity(id),id);});

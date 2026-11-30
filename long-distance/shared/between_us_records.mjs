@@ -4,4 +4,4 @@ export function records(items,validate,max=500,key='id'){
 }
 export function choice(value,allowed,label){if(!allowed.includes(value))throw new Error(`Choose a valid ${label}.`);return value;}
 export function identity(id){if(typeof id!=='string'||!/^[a-zA-Z0-9_-]{1,80}$/.test(id))throw new Error('Invalid entry identity.');return id;}
-export const uniqueId=()=>crypto.randomUUID();
+export function uniqueId(source=globalThis.crypto){if(typeof source.randomUUID==='function')return source.randomUUID();return Array.from(source.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');}
