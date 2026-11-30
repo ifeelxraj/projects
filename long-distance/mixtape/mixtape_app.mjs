@@ -1,10 +1,10 @@
 import {RoomClient} from './mixtape_client.mjs';import {inviteFrom,inviteUrl,pastedInvite} from './mixtape_invites.mjs';import {polling} from './mixtape_poll.mjs';import {clockOffset,position,timecode,readTime} from './mixtape_timeline.mjs';import {el,notice} from '../shared/between_us_dom.mjs';
 const $=id=>document.getElementById(id),client=new RoomClient(),say=(s,e=false)=>notice($('status'),s,e);
-let invite=null,snap=null,offset=0,stop=()=>{},generation=0;
+let invite=null,snap=null,offset=0,stop=()=>{},generation=0,reconnecting=false;
 function render(){if(!snap)return;$('presence').textContent=(snap.listeners>1?'Your person is here too.':'Your seat is ready.')+' · '+snap.state.queue.length+' songs';renderQueue();renderTransport();$('pinned').textContent=snap.state.dedication;}
-function accept(next,sent){if(snap&&next.revision<snap.revision)return;offset=clockOffset(sent,Date.now(),next.now);snap=next;render();}
-async function refresh(){if(document.hidden||!invite)return;const id=generation,sent=Date.now(),next=await client.read(invite);if(id===generation)accept(next,sent);}
-async function enter(a){const sent=Date.now(),next=await client.read(a);stop();generation++;snap=null;invite=a;history.replaceState(null,'',inviteUrl(location.href,a));$('lobby').hidden=true;$('room').hidden=false;accept(next,sent);stop=polling(refresh,{onError:e=>{if(e.status===404)leave('This room ended or expired. Make a fresh one to reconnect.');else say('Reconnecting to the room… '+e.message,true);}});say('Your listening room is ready.');}
+function accept(next,sent){if(snap&&(next.revision<snap.revision||(next.revision===snap.revision&&next.now<snap.now)))return;offset=clockOffset(sent,Date.now(),next.now);snap=next;render();}
+async function refresh(){if(document.hidden||!invite)return;const id=generation,sent=Date.now(),next=await client.read(invite);if(id===generation){accept(next,sent);if(reconnecting){reconnecting=false;say('Connected to your room again.');}}}
+async function enter(a){const sent=Date.now(),next=await client.read(a);stop();generation++;snap=null;invite=a;history.replaceState(null,'',inviteUrl(location.href,a));$('lobby').hidden=true;$('room').hidden=false;accept(next,sent);stop=polling(refresh,{onError:e=>{if(e.status===404)leave('This room ended or expired. Make a fresh one to reconnect.');else{reconnecting=true;say('Reconnecting to the room… '+e.message,true);}}});say('Your listening room is ready.');}
 async function task(button,fn){button.disabled=true;try{await fn();}catch(e){say(e.message,true);}finally{button.disabled=false;if(snap&&(button.id==='play'||button.id==='pause'))renderTransport();}}
 $('create').onclick=()=>task($('create'),async()=>{const {id,key}=await client.create();await enter({id,key});});
 
@@ -34,7 +34,7 @@ $('seek-form').onsubmit=e=>{e.preventDefault();task(e.submitter,()=>edit({kind:'
 
 $('dedicate-form').onsubmit=e=>{e.preventDefault();task(e.submitter,()=>edit({kind:'dedicate',text:$('dedicate').value}));};
 $('resync').onclick=()=>{if(snap)dock.update(current(),snap.state.timeline,Date.now()+offset,true);};
-function leave(message){stop();generation++;dock.disable();queueRevision=-1;snap=null;invite=null;history.replaceState(null,'',location.pathname);$('room').hidden=true;$('lobby').hidden=false;$('queue').replaceChildren();$('pinned').textContent='';$('room-link').value='';$('join-link').value='';$('dedicate').value='';$('manual-invite').hidden=true;$('enable-player').hidden=false;$('disable-player').hidden=true;$('resync').hidden=true;say(message);}
+function leave(message){reconnecting=false;stop();generation++;dock.disable();queueRevision=-1;snap=null;invite=null;history.replaceState(null,'',location.pathname);$('room').hidden=true;$('lobby').hidden=false;$('queue').replaceChildren();$('pinned').textContent='';$('room-link').value='';$('join-link').value='';$('dedicate').value='';$('manual-invite').hidden=true;$('enable-player').hidden=false;$('disable-player').hidden=true;$('resync').hidden=true;say(message);}
 $('leave').onclick=()=>leave('You left this device. Your partner can keep the room.');$('end-room').onclick=()=>$('end-dialog').showModal();$('keep-room').onclick=()=>$('end-dialog').close();$('confirm-end').onclick=()=>task($('confirm-end'),async()=>{await client.close(invite);$('end-dialog').close();leave('Room closed for both of you.');});
 
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&invite)refresh().catch(e=>say(e.message,true));});
