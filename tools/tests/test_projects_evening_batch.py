@@ -130,3 +130,42 @@ class GitQueueTests(unittest.TestCase):
                     self.assertEqual((later['count'], later['available']), (0, 15))
             finally:
                 os.chdir(before)
+
+    def test_stage_uploads_original_tip_once_without_pushing_or_clobbering(self):
+        import os
+        import subprocess
+
+        tip = self.commit('fix: preserve the fixture', 'work.txt', 'checked')
+        uploads = set()
+        commands = []
+        real_call = evening.call
+
+        def local_api(*args, **kwargs):
+            if args[0] != 'gh':
+                return real_call(*args, **kwargs)
+            commands.append(args)
+            if args[:3] == ('gh', 'release', 'upload'):
+                bundle = Path(args[4])
+                self.assertEqual(evening.bundle_tip(bundle), tip)
+                self.assertNotIn('--clobber', args)
+                uploads.add(bundle.name)
+            return ''
+
+        before = Path.cwd()
+        try:
+            os.chdir(self.repo)
+            with patch.object(evening, 'remote_tip', return_value=self.base), \
+                 patch.object(evening, 'inventory', side_effect=lambda _: uploads or None), \
+                 patch.object(evening, 'call', local_api):
+                # Provide the offline verify command in this disposable fixture only.
+                (self.repo / '.git/info/exclude').write_text('Makefile\n', encoding='utf-8')
+                (self.repo / 'Makefile').write_text('verify:\n\t@true\n', encoding='utf-8')
+                evening.stage('sample/repo')
+                evening.stage('sample/repo')
+                self.assertEqual([cmd[2] for cmd in commands], ['create', 'upload'])
+                self.assertIn('--draft', commands[0])
+                self.assertEqual(uploads, {f'ready-{tip}.bundle'})
+                self.assertEqual(evening.git('rev-parse', 'refs/remotes/origin/' + evening.BRANCH), self.base)
+                self.assertEqual(subprocess.check_output(['git', 'status', '--porcelain'], text=True), '')
+        finally:
+            os.chdir(before)
