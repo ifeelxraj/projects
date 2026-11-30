@@ -6,3 +6,5 @@ import {zone,wall} from '../date-night/date_night_zones.mjs';
 test('the same instant has correct fractional offsets and may land on a different civil day',()=>{const t=Date.parse('2026-11-01T20:00Z');assert.equal(wall(t,'Asia/Kolkata'),'2026-11-02T01:30');assert.equal(wall(t,'Asia/Kathmandu'),'2026-11-02T01:45');assert.throws(()=>zone('Mars/Olympus'));});
 import {instants} from '../date-night/date_night_zones.mjs';
 test('local scheduling rejects nonexistent times and enumerates a repeated fall-back hour',()=>{assert.deepEqual(instants('2026-03-08T02:30','America/New_York'),[]);assert.deepEqual(instants('2026-11-01T01:30','America/New_York').map(t=>new Date(t).toISOString()),['2026-11-01T05:30:00.000Z','2026-11-01T06:30:00.000Z']);assert.throws(()=>instants('2026-02-30T12:00','UTC'));});
+import {moment,paired} from '../date-night/date_night_zones.mjs';
+test('choosing the second repeated hour changes the instant by one hour, not partner intent',()=>{const t='2026-11-01T01:30',z='America/New_York';assert.equal(moment(t,z,'later')-moment(t,z),3600000);assert.equal(paired(Date.parse('2026-11-01T20:00Z'),'UTC','Asia/Kolkata').dayDifference,1);});

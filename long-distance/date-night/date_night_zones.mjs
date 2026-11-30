@@ -7,3 +7,6 @@ export function localZone(){return Intl.DateTimeFormat().resolvedOptions().timeZ
 export function instants(text,z){zone(z);if(typeof text!=='string'||!/^20\d\d-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d$/.test(text))throw new Error('Choose a time between the years 2000 and 2099.');dayNumber(text.slice(0,10));const anchor=Date.parse(text+':00Z'),offsets=new Set();
  for(const h of [-36,-12,0,12,36]){const t=anchor+h*3600000;offsets.add(Date.parse(wall(t,z)+':00Z')-t);}
  return [...offsets].map(o=>anchor-o).filter(t=>wall(t,z)===text).sort((a,b)=>a-b);}
+
+export function moment(text,z,which='earlier'){const candidates=instants(text,z);if(!candidates.length)throw new Error('That local time is skipped by a clock change. Pick another.');if(!['earlier','later'].includes(which))throw new Error('Choose an occurrence.');return which==='later'?candidates.at(-1):candidates[0];}
+export function paired(t,home,away){return {home:wall(t,home),away:wall(t,away),dayDifference:dayNumber(wall(t,away).slice(0,10))-dayNumber(wall(t,home).slice(0,10))};}
