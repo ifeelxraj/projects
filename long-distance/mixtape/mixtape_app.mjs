@@ -5,7 +5,7 @@ function render(){if(!snap)return;$('presence').textContent=(snap.listeners>1?'Y
 function accept(next,sent){if(snap&&next.revision<snap.revision)return;offset=clockOffset(sent,Date.now(),next.now);snap=next;render();}
 async function refresh(){if(document.hidden||!invite)return;const id=generation,sent=Date.now(),next=await client.read(invite);if(id===generation)accept(next,sent);}
 async function enter(a){const sent=Date.now(),next=await client.read(a);stop();generation++;snap=null;invite=a;history.replaceState(null,'',inviteUrl(location.href,a));$('lobby').hidden=true;$('room').hidden=false;accept(next,sent);stop=polling(refresh,{onError:e=>{if(e.status===404)leave('This room ended or expired. Make a fresh one to reconnect.');else say('Reconnecting to the room… '+e.message,true);}});say('Your listening room is ready.');}
-async function task(button,fn){button.disabled=true;try{await fn();}catch(e){say(e.message,true);}finally{button.disabled=false;}}
+async function task(button,fn){button.disabled=true;try{await fn();}catch(e){say(e.message,true);}finally{button.disabled=false;if(snap&&(button.id==='play'||button.id==='pause'))renderTransport();}}
 $('create').onclick=()=>task($('create'),async()=>{const {id,key}=await client.create();await enter({id,key});});
 
 const incoming=inviteFrom(location.hash);if(incoming){$('join-link').value=inviteUrl(location.href,incoming);say('Someone saved you a seat. Choose Join their room.');}
