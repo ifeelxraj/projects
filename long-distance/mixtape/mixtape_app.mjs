@@ -34,3 +34,5 @@ $('seek-form').onsubmit=e=>{e.preventDefault();task(e.submitter,()=>edit({kind:'
 
 $('dedicate-form').onsubmit=e=>{e.preventDefault();task(e.submitter,()=>edit({kind:'dedicate',text:$('dedicate').value}));};
 $('resync').onclick=()=>{if(snap)dock.update(current(),snap.state.timeline,Date.now()+offset,true);};
+function leave(message){stop();generation++;dock.disable();queueRevision=-1;snap=null;invite=null;history.replaceState(null,'',location.pathname);$('room').hidden=true;$('lobby').hidden=false;$('queue').replaceChildren();$('pinned').textContent='';$('room-link').value='';$('join-link').value='';$('dedicate').value='';$('manual-invite').hidden=true;$('enable-player').hidden=false;$('disable-player').hidden=true;$('resync').hidden=true;say(message);}
+$('leave').onclick=()=>leave('You left this device. Your partner can keep the room.');$('end-room').onclick=()=>$('end-dialog').showModal();$('keep-room').onclick=()=>$('end-dialog').close();$('confirm-end').onclick=()=>task($('confirm-end'),async()=>{await client.close(invite);$('end-dialog').close();leave('Room closed for both of you.');});
