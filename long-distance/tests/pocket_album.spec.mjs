@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {empty,addAlbum,albums} from '../pocket-album/pocket_album_model.mjs';
+test('a new photo shelf starts with one album and never accepts blank or duplicate identities',()=>{const s=empty(),v=addAlbum(s,' Our first visit ','visit');assert.equal(v.albums[1].name,'Our first visit');assert.equal(s.albums.length,1);assert.throws(()=>addAlbum(s,' ', 'b'));assert.throws(()=>addAlbum(s,'Copy','us'));assert.throws(()=>albums([]));});
