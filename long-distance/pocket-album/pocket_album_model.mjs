@@ -8,3 +8,6 @@ import {jpegData} from './pocket_album_image.mjs';
 export function photo(v){dayNumber(v.date);const caption=bounded(v.caption,160,'Caption');if(!caption)throw new Error('Give this memory a caption.');return {id:identity(v.id),album:identity(v.album),date:v.date,caption,alt:bounded(v.alt??'',220,'Image description'),image:jpegData(v.image)};}
 export function shelfData(v){const a=albums(v.albums),p=records(v.photos,photo,250),ids=new Set(a.map(e=>e.id));if(p.some(e=>!ids.has(e.album)))throw new Error('A photo refers to a missing album.');if(p.reduce((sum,e)=>sum+e.image.length,0)>3_200_000)throw new Error('This pocket is full. Export a backup and remove some photos first.');return {albums:a,photos:p};}
 export function addPhoto(s,v){return shelfData({...s,photos:[...s.photos,v]});}
+
+export function renameAlbum(s,id,name){if(!s.albums.some(a=>a.id===id))throw new Error('Album not found.');return {...s,albums:albums(s.albums.map(a=>a.id===id?{id,name}:a))};}
+export function removeAlbum(s,id){if(s.albums.length===1)throw new Error('Keep one album; use Erase to clear your shelf.');if(!s.albums.some(a=>a.id===id))throw new Error('Album not found.');return shelfData({albums:s.albums.filter(a=>a.id!==id),photos:s.photos.filter(p=>p.album!==id)});}
