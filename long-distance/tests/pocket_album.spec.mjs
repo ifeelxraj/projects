@@ -1,2 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {empty,addAlbum,albums} from '../pocket-album/pocket_album_model.mjs';
 test('a new photo shelf starts with one album and never accepts blank or duplicate identities',()=>{const s=empty(),v=addAlbum(s,' Our first visit ','visit');assert.equal(v.albums[1].name,'Our first visit');assert.equal(s.albums.length,1);assert.throws(()=>addAlbum(s,' ', 'b'));assert.throws(()=>addAlbum(s,'Copy','us'));assert.throws(()=>albums([]));});
+
+import {jpegData} from '../pocket-album/pocket_album_image.mjs';
+const photoData='data:image/jpeg;base64,'+Buffer.from([255,216,255,224,0,0,255,217]).toString('base64');
+test('album image fields allow only bounded inline JPEGs, not scriptable or remote sources',()=>{assert.equal(jpegData(photoData),photoData);for(const v of ['https://example.org/img.jpg','data:image/svg+xml;base64,ABC','data:image/jpeg;base64,/9j/AAAA','x'.repeat(300000)])assert.throws(()=>jpegData(v));});
