@@ -1,1 +1,13 @@
-{"name":"between-us-local","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"start":"node server/between_us_start.mjs","test":"node --test tests/between_us_suite.test.mjs"}}
+{
+  "name": "between-us-local",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server/between_us_start.mjs",
+    "test": "node --test tests/between_us_suite.test.mjs",
+    "demo": "node examples/between_us_date_demo.mjs"
+  }
+}

@@ -25,3 +25,5 @@ Use a second terminal in this folder for `npm test`. `localhost` is for a same-c
 ### Privacy in plain words
 
 A local notebook is not a cloud account or an encrypted vault. Other users of the same browser profile can see it; clearing site data can erase it. Backups are readable files. Only a listening room syncs live; all other transfers are explicit copies. Keep room invitations private, and use the [separate player origin](mixtape/README.md#isolate-third-party-players-in-a-deployment) to isolate provider code from notebook storage. No app requests real health records, credentials or personal photos as sample data.
+
+For a non-interactive walkthrough, run `npm run demo` here. It starts a temporary loopback-only room, checks a second client can read its track, closes it, then exercises the five private spaces with fictional data. No provider streams, real photos or saved notebooks are used.
