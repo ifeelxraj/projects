@@ -26,3 +26,6 @@ test('room dedications are replaceable and bounded',()=>{const r=change(emptyRoo
 
 import {inviteFrom,inviteUrl,pastedInvite} from '../mixtape/mixtape_invites.mjs';
 test('invitations remain on this origin and contain both random parts',()=>{const a={id:'a'.repeat(12),key:'b'.repeat(32)},base='https://example.org/mixtape/',link=inviteUrl(base,a);assert.deepEqual(pastedInvite(link,base),a);assert.deepEqual(inviteFrom(new URL(link).hash),a);assert.throws(()=>pastedInvite(link,'https://other.example/mixtape/'));assert.equal(inviteFrom('#room=bad'),null);});
+
+import {RoomClient} from '../mixtape/mixtape_client.mjs';
+test('client sends room secrets only in authorization header and preserves conflicts',async()=>{let call;const c=new RoomClient(async(u,opts)=>{call={u,opts};return Response.json({error:'changed'},{status:409});});await assert.rejects(c.edit({id:'r',key:'secret'},0,{kind:'play'}),e=>e.status===409);assert.equal(call.u,'/api/rooms/r');assert.equal(call.opts.headers.Authorization,'Bearer secret');assert.equal(JSON.parse(call.opts.body).revision,0);});
