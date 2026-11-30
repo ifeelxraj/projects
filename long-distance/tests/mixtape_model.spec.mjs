@@ -8,3 +8,6 @@ test('media references cannot point players at arbitrary external sites',()=>{fo
 
 import {trackEntry} from '../mixtape/mixtape_track.mjs';
 test('partners can label a song; repeated songs retain distinct queue identities',()=>{const a=trackEntry(url,' our song '),b=trackEntry(url);assert.equal(a.label,'our song');assert.notEqual(a.key,b.key);assert.equal(b.label,'YouTube song');assert.throws(()=>trackEntry(url,'x'.repeat(81)));});
+
+import {playback,position} from '../mixtape/mixtape_timeline.mjs';
+test('room position advances only while playing and survives a paused seek',()=>{let x={seconds:3,stamp:0,playing:false};x=playback(x,'play',null,2000);assert.equal(position(x,5500),6.5);x=playback(x,'pause',null,5500);assert.equal(position(x,9000),6.5);assert.equal(playback(x,'seek',1,9000).seconds,1);assert.throws(()=>playback(x,'seek',-2,0));});
