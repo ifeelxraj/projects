@@ -8,3 +8,6 @@ import {instants} from '../date-night/date_night_zones.mjs';
 test('local scheduling rejects nonexistent times and enumerates a repeated fall-back hour',()=>{assert.deepEqual(instants('2026-03-08T02:30','America/New_York'),[]);assert.deepEqual(instants('2026-11-01T01:30','America/New_York').map(t=>new Date(t).toISOString()),['2026-11-01T05:30:00.000Z','2026-11-01T06:30:00.000Z']);assert.throws(()=>instants('2026-02-30T12:00','UTC'));});
 import {moment,paired} from '../date-night/date_night_zones.mjs';
 test('choosing the second repeated hour changes the instant by one hour, not partner intent',()=>{const t='2026-11-01T01:30',z='America/New_York';assert.equal(moment(t,z,'later')-moment(t,z),3600000);assert.equal(paired(Date.parse('2026-11-01T20:00Z'),'UTC','Asia/Kolkata').dayDifference,1);});
+import {plan,plans,keep} from '../date-night/date_night_plans.mjs';
+const draft={id:'d',title:'Tea for two',start:Date.UTC(2026,10,30,12),minutes:30,home:'UTC',away:'Asia/Kolkata'};
+test('date plans retain an absolute minute, both named zones and a bounded duration',()=>{assert.equal(plan(draft).start,draft.start);assert.throws(()=>plan({...draft,minutes:0}));assert.throws(()=>plan({...draft,start:draft.start+1}));assert.equal(keep(keep([],draft),{...draft,title:'A call'}).length,1);});
