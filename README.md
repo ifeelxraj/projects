@@ -1,6 +1,8 @@
 # Small projects
 
-There are three programs here. You don't need to read or run them in order.
+For the new couples collection, start at [Between Us](long-distance/).
+
+There are three general-purpose programs below. You don't need to read or run them in order.
 **Click a project name for its instructions**, or use the code link to see how
 that program works.
 
