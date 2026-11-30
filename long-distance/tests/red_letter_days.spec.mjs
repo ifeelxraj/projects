@@ -13,7 +13,7 @@ import {story,forget} from '../red-letter-days/red_letter_days_model.mjs';
 test('the story timeline searches dated originals and keeps its input unchanged',()=>{const a=event(first),b=event({...first,id:'b',date:'2025-07-01',title:'Visit',kind:'reunion',note:'First summer'});assert.deepEqual(story([a,b],{query:'first'}).map(e=>e.id),['b','first']);assert.equal(story([a,b],{kind:'reunion'}).length,1);assert.deepEqual(forget([a,b],b.id),[a]);});
 import {calendarFile} from '../red-letter-days/red_letter_days_ics.mjs';
 test('calendar exports are all-day, escape special text and exclude private notes',()=>{const e=event({...first,title:'Roses, tea; us',note:'private words'}),out=calendarFile([{event:e,date:e.date}],new Date(0));assert.ok(out.includes('SUMMARY:Roses\\, tea\\; us'));assert.match(out,/DTSTART;VALUE=DATE:20240229/);assert.ok(!out.includes('private words'));assert.ok(out.endsWith('END:VCALENDAR\r\n'));});
-import {fold} from '../red-letter-days/red_letter_days_ics.mjs';
+import {fold} from '../shared/between_us_ical.mjs';
 test('iCalendar lines fold at octet boundaries without slicing Unicode hearts',()=>{const s='SUMMARY:'+'💌'.repeat(60),v=fold(s);assert.equal(v.replaceAll('\r\n ',''),s);assert.ok(v.split('\r\n').every(l=>Buffer.byteLength(l)<=75));});
 import {packMilestone,openMilestone} from '../red-letter-days/red_letter_days_card.mjs';
 test('a date invitation imports as a new local milestone and intentionally drops notes',()=>{const a=event({...first,note:'do not share',repeat:'yearly'}),b=openMilestone(packMilestone(a),'recipient');assert.equal(b.title,a.title);assert.equal(b.repeat,'yearly');assert.equal(b.note,'');assert.equal(b.id,'recipient');assert.throws(()=>openMilestone('bad','x'));});
