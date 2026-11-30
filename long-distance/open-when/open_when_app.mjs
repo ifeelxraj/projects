@@ -4,9 +4,10 @@ options($('occasion'),occasions.map(v=>[v,v]));function fill(e){writing=e?.id||n
 function value(){return {id:writing||uniqueId(),title:$('title').value,body:$('body-text').value,after:$('after').value,occasion:$('occasion').value,signature:$('signature').value};}
 submit('write',()=>{const v=value();book.update(list=>save(list,v));fill();redraw();report('Envelope saved in this browser.');});command('new',()=>fill());
 function actions(e){return el('div',{class:'row'},btn(e.opened?'Read again':'Open letter',()=>read(e),!eligible(e,localToday())),e.box==='written'?btn('Revise',()=>{fill(e);$('title').focus();}):null);}
-function selection(){return mailbox(rows);}
+function selection(){return mailbox(rows,{box:$('box').value,occasion:$('occasion-filter').value,query:$('query').value,onlyReady:$('ready').checked,today:localToday()});}
 function redraw(){rows=book.read();const list=selection();$('mail').replaceChildren(...(list.length?list.map(e=>el('article',{class:'list-row'},el('span',{class:'eyebrow'},'Open when '+e.occasion),el('h3',{},e.title),e.after?el('p',{class:'small'},'Open on or after '+prettyDay(e.after)):null,el('p',{class:'small'},e.box==='written'?'From your writing desk':'Received from a link'),actions(e))):[el('p',{class:'empty'},'Your letterbox is quiet. Write your first envelope.')]));}
 queueMicrotask(()=>attempt(()=>{fill();redraw();}));
 
 import {promptFor} from './open_when_prompts.mjs';let turn=0;function paintPrompt(){$('prompt').textContent=promptFor($('occasion').value,turn);}$('occasion').onchange=()=>{turn=0;paintPrompt();};command('another',()=>{turn++;paintPrompt();});
 let reading=null;function read(e){const updated=book.update(list=>unseal(list,e.id,localToday()));reading=updated.find(v=>v.id===e.id);$('read-title').textContent=reading.title;$('read-body').textContent=reading.body;$('read-sign').textContent=reading.signature;$('read-date').textContent='First opened '+prettyDay(reading.opened);$('reader').showModal();redraw();}command('close',()=>$('reader').close());$('reader').onclose=()=>{reading=null;$('read-body').textContent='';};
+options($('occasion-filter'),[['','All occasions'],...occasions.map(v=>[v,v])]);for(const id of ['box','occasion-filter','ready'])$(id).onchange=()=>attempt(redraw);$('query').oninput=()=>attempt(redraw);
