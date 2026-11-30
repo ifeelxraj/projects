@@ -30,3 +30,6 @@ test('home discovery filters never mutate project order',()=>{const list=[{categ
 
 import {encodeCard,decodeCard} from '../shared/between_us_exchange.mjs';
 test('portable postcards preserve Unicode and reject partial envelopes',()=>{const card={note:'To the moon 🌙'};assert.deepEqual(decodeCard(encodeCard(card)),card);assert.throws(()=>decodeCard('%'));assert.throws(()=>encodeCard('x'.repeat(5000)));});
+
+import {readJson} from '../shared/between_us_files.mjs';
+test('backup size is checked before reading contents',async()=>{await assert.rejects(readJson({size:5,text(){throw Error('unexpected read');}},4),/smaller/);assert.deepEqual(await readJson(new Blob(['{"v":1}']),32),{v:1});});
