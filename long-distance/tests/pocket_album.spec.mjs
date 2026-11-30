@@ -4,3 +4,6 @@ test('a new photo shelf starts with one album and never accepts blank or duplica
 import {jpegData} from '../pocket-album/pocket_album_image.mjs';
 const photoData='data:image/jpeg;base64,'+Buffer.from([255,216,255,224,0,0,255,217]).toString('base64');
 test('album image fields allow only bounded inline JPEGs, not scriptable or remote sources',()=>{assert.equal(jpegData(photoData),photoData);for(const v of ['https://example.org/img.jpg','data:image/svg+xml;base64,ABC','data:image/jpeg;base64,/9j/AAAA','x'.repeat(300000)])assert.throws(()=>jpegData(v));});
+import {photo,shelfData,addPhoto} from '../pocket-album/pocket_album_model.mjs';
+const pic=(id='a',album='us')=>({id,album,date:'2026-11-01',caption:' A fictional sunset ',image:photoData});
+test('each memory belongs to an existing album and has a dated caption',()=>{assert.equal(addPhoto(empty(),pic()).photos[0].caption,'A fictional sunset');assert.throws(()=>addPhoto(empty(),pic('a','no-album')));assert.throws(()=>photo({...pic(),caption:' '}));assert.throws(()=>shelfData({albums:empty().albums,photos:[pic(),pic()]}));});
