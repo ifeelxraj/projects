@@ -8,3 +8,7 @@ test('care tags preserve chosen order without duplicates or unknown labels',()=>
 
 import {starts} from '../petal-diary/petal_diary_model.mjs';
 test('only explicitly marked starts count, not every logged bleeding day',()=>{const a=diary([day('2026-10-01',{start:true}),day('2026-10-02',{flow:'heavy'})]);assert.deepEqual(starts(a),['2026-10-01']);assert.throws(()=>entry({...a[0],start:'true'}));});
+
+import {intervals,typical} from '../petal-diary/petal_diary_patterns.mjs';
+const sample=['2026-01-01','2026-01-29','2026-02-28'].map(d=>day(d,{start:true}));
+test('observed cycle intervals use adjacent marked starts, not unlogged days',()=>{assert.deepEqual(intervals(sample).map(i=>i.days),[28,30]);assert.equal(typical(sample),29);assert.equal(typical(sample.slice(1)),null);});
