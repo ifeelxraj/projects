@@ -35,3 +35,6 @@ test('playhead estimates correct for round trip and format minute boundaries',()
 
 import {polling} from '../mixtape/mixtape_poll.mjs';
 test('polling backs off on failure and never schedules again after stop',async()=>{let job,ms,tries=0;const stop=polling(async()=>{if(!tries++)throw Error('network');},{delay:10,schedule:(fn,d)=>{job=fn;ms=d;return 1;},cancel:()=>{}});await job();assert.equal(ms,20);await job();assert.equal(ms,10);stop();await job();assert.equal(tries,2);});
+
+import {youtubeControls} from '../mixtape/mixtape_youtube.mjs';
+test('YouTube adapter seeks in seconds and recognizes actual play state',()=>{let moved;const a=youtubeControls({getCurrentTime:()=>5,getPlayerState:()=>1,seekTo:(s,jump)=>moved=[s,jump]});assert.equal(a.seconds(),5);assert.ok(a.playing());a.seek(20);assert.deepEqual(moved,[20,true]);});
