@@ -24,3 +24,6 @@ test('device shelves isolate keys and refuse corrupted records',()=>{const m=new
 
 import {fragmentLink,fragmentValue} from '../shared/between_us_share.mjs';
 test('invite data is carried in a fragment, never query parameters',()=>{const u=new URL(fragmentLink('https://example.org/app/?old=1#prior','note','♥ & ='));assert.equal(u.search,'');assert.equal(fragmentValue(u.hash,'note'),'♥ & =');});
+
+import {byCategory} from '../shared/between_us_spaces.mjs';
+test('home discovery filters never mutate project order',()=>{const list=[{category:'Care'},{category:'Play'}];assert.deepEqual(byCategory(list,'Play'),[list[1]]);assert.equal(byCategory(list,'All spaces'),list);});
