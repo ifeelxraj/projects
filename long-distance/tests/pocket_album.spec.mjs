@@ -7,3 +7,5 @@ test('album image fields allow only bounded inline JPEGs, not scriptable or remo
 import {photo,shelfData,addPhoto} from '../pocket-album/pocket_album_model.mjs';
 const pic=(id='a',album='us')=>({id,album,date:'2026-11-01',caption:' A fictional sunset ',image:photoData});
 test('each memory belongs to an existing album and has a dated caption',()=>{assert.equal(addPhoto(empty(),pic()).photos[0].caption,'A fictional sunset');assert.throws(()=>addPhoto(empty(),pic('a','no-album')));assert.throws(()=>photo({...pic(),caption:' '}));assert.throws(()=>shelfData({albums:empty().albums,photos:[pic(),pic()]}));});
+import {fit} from '../pocket-album/pocket_album_image.mjs';
+test('photo fitting preserves proportions, does not upscale and bounds decoded area',()=>{assert.deepEqual(fit(2000,1000),[960,480]);assert.deepEqual(fit(1,1900),[1,960]);assert.deepEqual(fit(120,80),[120,80]);assert.throws(()=>fit(30000,30000));});
