@@ -46,7 +46,7 @@ async function mediaProvider(page, wav, loaded) {
 async function snapshot(page) {
   // Only return the public room snapshot; never log the invitation.
   return page.evaluate(async () => {
-    const [id, key] = new URLSearchParams(location.hash.slice(1)).get('room').split('.');
+    const { id, key } = JSON.parse(sessionStorage.getItem('mixtape.seat.v2')).seat;
     const r = await fetch(`/api/rooms/${id}/session`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -68,14 +68,20 @@ export async function run({ newContext, base, assert }) {
   await host.locator('#create').tap();
   await host.locator('#room').waitFor();
   await guest.goto(host.url());
+  await guest.locator('#guest-name').fill('June');
   await guest.locator('#join').tap();
+  await guest.locator('#waiting').waitFor();
+  await host.getByRole('button', { name: 'Admit June' }).tap();
   await guest.locator('#room').waitFor();
   for (const [id, title] of [
     ['abcdefghijk', 'June, Side A'],
     ['lmnopqrstuv', 'The Walk Home'],
   ]) {
     await host.locator('#song-url').fill('https://music.youtube.com/watch?v=' + id);
-    await host.locator('#song-hint').filter({ hasText: 'YouTube link ready' }).waitFor();
+    await host
+      .locator('#song-hint')
+      .filter({ hasText: 'Song title: ' + title })
+      .waitFor();
     await host.locator('#add-song').tap();
     await guest.locator('#queue').getByText(new RegExp(title)).first().waitFor();
   }
@@ -113,6 +119,103 @@ export async function run({ newContext, base, assert }) {
   );
   assert.ok(a.playing && b.playing);
   assert.ok(Math.abs(a.at - b.at) < 2.5);
+  // A stale host watch plus asymmetric latency on the explicit read. The old Sync
+  // never read the new seek and misused slow responses as clock observations.
+  let started, held, release;
+  const startedWatch = new Promise((r) => (started = r)),
+    waiting = new Promise((r) => (held = r)),
+    gate = new Promise((r) => (release = r));
+  let clocks = 0,
+    reads = 0;
+  const path = '**/session';
+  const delayed = async (route) => {
+    const op = route.request().postDataJSON().op;
+    if (op === 'clock') clocks++;
+    if (op === 'watch') {
+      started();
+      const r = await route.fetch();
+      held();
+      await gate;
+      return route.fulfill({ response: r });
+    }
+    if (op === 'read') {
+      reads++;
+      const r = await route.fetch();
+      await new Promise((r) => setTimeout(r, 2400));
+      return route.fulfill({ response: r });
+    }
+    return route.continue();
+  };
+  await host.route(path, delayed);
+  // Wake any previous un-intercepted watch so the *subsequent* one is held.
+  await guest.locator('#heart').tap();
+  await guest.locator('#heartbeat').filter({ hasText: 'heart' }).waitFor();
+  await startedWatch;
+  await guest.locator('#scrub').evaluate((input) => {
+    input.value = 8;
+    input.dispatchEvent(new Event('input'));
+    input.dispatchEvent(new Event('change'));
+  });
+  await waiting;
+  await device(host)
+    .locator('audio')
+    .evaluate((a) => {
+      a.currentTime += 1.3;
+    });
+  try {
+    await host.locator('#resync').tap();
+    await host.locator('#status').filter({ hasText: 'Fresh cue sent' }).waitFor();
+    assert.ok(clocks >= 3 && reads >= 1);
+  } finally {
+    release();
+  }
+  await host.unroute(path, delayed);
+  await Promise.all(
+    [host, guest].map((p) => p.locator('#drift').filter({ hasText: 'ms' }).waitFor()),
+  );
+  const mediaTimes = () =>
+    Promise.all(
+      [host, guest].map((p) =>
+        device(p)
+          .locator('audio')
+          .evaluate((a) => ({ at: a.currentTime, playing: !a.paused && !a.muted })),
+      ),
+    );
+  const diffs = [];
+  for (let i = 0; i < 3; i++) {
+    await new Promise((r) => setTimeout(r, 280));
+    const [h, g] = await mediaTimes();
+    assert.ok(h.playing && g.playing);
+    assert.ok(h.at >= 8 && g.at >= 8);
+    diffs.push(Math.abs(h.at - g.at));
+  }
+  console.log(
+    'Manual Sync · measured audio-position differences (ms): ' +
+      diffs.map((x) => Math.round(x * 1000)).join(', '),
+  );
+  assert.ok(Math.max(...diffs) < 0.35);
+  await host
+    .locator('#sync-check')
+    .filter({ hasText: /Host: playing, \d+ ms.*June: playing, \d+ ms/ })
+    .waitFor();
+  const beforeChat = await mediaTimes(),
+    mediaBefore = await snapshot(guest);
+  for (const p of [host, guest]) await p.locator('#view-chat').tap();
+  await host.locator('#chat-text').fill('This chorus reminds me of you.');
+  await host.locator('#send-chat').tap();
+  await guest.locator('#messages').getByText('This chorus reminds me of you.').waitFor();
+  await guest.locator('#chat-text').fill('<b>Right here with you</b>');
+  await guest.locator('#send-chat').tap();
+  await host
+    .locator('#messages')
+    .getByText('<b>Right here with you</b>', { exact: true })
+    .waitFor();
+  assert.equal(await host.locator('#messages b').count(), 0);
+  for (const p of [host, guest]) await p.locator('#view-mix').tap();
+  const afterChat = await mediaTimes();
+  assert.ok(afterChat.every((v, i) => v.playing && v.at > beforeChat[i].at));
+  assert.equal((await snapshot(host)).revision, mediaBefore.revision);
+  assert.deepEqual([hostLoads, guestLoads], [1, 1]);
   const slider = host.locator('#scrub');
   await slider.waitFor();
   const width = (await slider.boundingBox()).width;

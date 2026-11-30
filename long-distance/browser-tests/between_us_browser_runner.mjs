@@ -8,6 +8,8 @@ import { app } from '../server/between_us_app.mjs';
 import { roomApi } from '../server/mixtape_api.mjs';
 import { Rooms } from '../server/mixtape_rooms.mjs';
 import { titleLookup } from '../server/mixtape_titles.mjs';
+import { PlaylistLibrary } from '../server/mixtape_library.mjs';
+import { libraryProvider } from './mixtape_library.fixture.mjs';
 import { fictionalMetadata } from './mixtape_providers.fixture.mjs';
 
 const device = createServer(deviceSite);
@@ -15,10 +17,17 @@ device.listen(0, '127.0.0.1');
 await once(device, 'listening');
 const deviceBase = `http://127.0.0.1:${device.address().port}`;
 const rooms = new Rooms({ lookupTitle: titleLookup(fictionalMetadata) });
-const server = createServer(app(roomApi(rooms), deviceBase));
+const server = createServer();
 server.listen(0, '127.0.0.1');
 await once(server, 'listening');
 const base = `http://127.0.0.1:${server.address().port}`;
+const library = new PlaylistLibrary({
+  send: libraryProvider,
+  clientId: 'fixture-client',
+  redirect: base + '/api/spotify/callback',
+  youtubeKey: 'fixture-key',
+});
+server.on('request', app(roomApi(rooms, undefined, library), deviceBase));
 let browser;
 try {
   browser = await chromium.launch({

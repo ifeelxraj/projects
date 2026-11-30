@@ -1,5 +1,6 @@
 export function youtubeControls(p) {
   return {
+    fresh: () => Number.isFinite(p.getCurrentTime()),
     seconds: () => p.getCurrentTime() || 0,
     playing: () => p.getPlayerState() === 1,
     duration: () => p.getDuration?.(),

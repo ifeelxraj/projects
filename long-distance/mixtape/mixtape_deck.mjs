@@ -21,6 +21,7 @@ export function listeningDeck(commit, now) {
     song = null,
     enabled = false,
     local = null,
+    measuredAt = -Infinity,
     dragging = null,
     working = false,
     session = 0;
@@ -29,6 +30,7 @@ export function listeningDeck(commit, now) {
     (event) => {
       if (!enabled || event.key !== (song?.key || null)) return;
       local = event;
+      measuredAt = performance.now();
       paint();
     },
     async () => {
@@ -119,6 +121,12 @@ export function listeningDeck(commit, now) {
       phase === 'error' ? 'Retry this player' : 'Listen here';
     $('enable-player').disabled = !song;
     $('disable-player').hidden = !enabled;
+    $('resync').disabled = working;
+    $('drift').textContent = !enabled
+      ? ''
+      : local?.driftMs == null
+        ? 'Waiting for a settled player position…'
+        : `Player vs room: ${Math.abs(local.driftMs)} ms ${local.driftMs < 0 ? 'behind' : 'ahead'} (this device’s estimate).`;
     $('resync').hidden = !enabled || !['ready', 'playing', 'ended'].includes(phase);
     time();
   }
@@ -138,9 +146,7 @@ export function listeningDeck(commit, now) {
   }
   $('enable-player').onclick = connect;
   $('disable-player').onclick = disconnect;
-  $('resync').onclick = () => {
-    if (song) device.update(song, room.timeline, now(), true);
-  };
+  $('resync').onclick = () => send($('resync'), { kind: 'align' });
   $('play').onclick = () => {
     if (!enabled) connect(); // Explicit local Play & listen. A remote edit never loads a player.
     void send($('play'), { kind: 'play' });
@@ -166,6 +172,22 @@ export function listeningDeck(commit, now) {
     time();
   };
   return {
+    measurement(since) {
+      if (!enabled) return { phase: 'off' };
+      if (
+        local &&
+        measuredAt >= since &&
+        ['ready', 'playing'].includes(local.state) &&
+        local.driftMs != null
+      )
+        return { phase: local.state, driftMs: local.driftMs };
+      return {
+        phase:
+          local && ['blocked', 'muted', 'error', 'ended'].includes(local.state)
+            ? local.state
+            : 'unknown',
+      };
+    },
     render(state) {
       const next = state.queue.find((s) => s.key === state.current);
       if (next?.key !== song?.key) {

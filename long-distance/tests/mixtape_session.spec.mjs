@@ -13,7 +13,7 @@ const post = (url, data, extra = {}) =>
     body: JSON.stringify(data),
   });
 
-test('both seats can create, join, poll, edit and close when the gateway owns Authorization', () =>
+test('admitted seats can read and edit, but only the host can close when the gateway owns Authorization', () =>
   serving(app(roomApi()), async (base) => {
     const throughGateway = (url, options) =>
       fetch(base + url, {
@@ -25,28 +25,35 @@ test('both seats can create, join, poll, edit and close when the gateway owns Au
       });
     const host = new RoomClient(throughGateway),
       partner = new RoomClient(throughGateway);
-    const { id, key, ...first } = await host.create(),
+    const { id, hostKey: key, inviteKey, ...first } = await host.create(),
       invite = { id, key };
     assert.equal(first.listeners, 1);
     assert.equal(first.revision, 0);
     assert.deepEqual(first.state.queue, []);
-    assert.equal((await partner.read(invite)).listeners, 2);
+    const guest = await partner.session({ id, key: inviteKey }, 'request', {
+      name: 'June',
+    });
+    await assert.rejects(partner.read(guest), (e) => e.status === 403);
+    const { waiting } = await host.read(invite);
+    await host.session(invite, 'admit', { target: waiting[0].id });
+    assert.equal((await partner.read(guest)).listeners, 2);
     await host.edit(invite, 0, { kind: 'dedicate', text: 'Across two browsers' });
     await assert.rejects(
-      partner.edit(invite, 0, { kind: 'dedicate', text: 'stale' }),
+      partner.edit(guest, 0, { kind: 'dedicate', text: 'stale' }),
       (e) => e.status === 409,
     );
-    const current = await partner.read(invite);
+    const current = await partner.read(guest);
     assert.equal(current.state.dedication, 'Across two browsers');
     assert.equal(current.revision, 1);
     assert.ok(!JSON.stringify(current).includes(key));
-    assert.deepEqual(await partner.close(invite), { closed: true });
+    await assert.rejects(partner.close(guest), (e) => e.status === 403);
+    assert.deepEqual(await host.close(invite), { closed: true });
     await assert.rejects(host.read(invite), (e) => e.status === 404);
   }));
 
 test('every session operation requires the correct body capability, even with a valid legacy header', () =>
   serving(app(roomApi()), async (base) => {
-    const { id, key } = await (await post(base + '/api/rooms', {})).json(),
+    const { id, hostKey: key } = await (await post(base + '/api/rooms', {})).json(),
       url = `${base}/api/rooms/${id}/session`;
     const correctHeader = { Authorization: 'Bearer ' + key },
       wrong = (key[0] === 'a' ? 'b' : 'a') + key.slice(1);

@@ -53,5 +53,9 @@ export function deviceStatus(data) {
     text: data.text.slice(0, 240),
     key: data.key,
     duration: mediaDuration(data.duration),
+    driftMs:
+      Number.isFinite(data.driftMs) && Math.abs(data.driftMs) <= 86400000
+        ? data.driftMs
+        : null,
   };
 }

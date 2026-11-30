@@ -165,7 +165,7 @@ test('browser room commands use same-origin, non-redirecting JSON POSTs; no key 
     assert.equal(opts.referrerPolicy, 'no-referrer');
   }
   assert.equal(calls[0].url, '/api/rooms');
-  assert.deepEqual(JSON.parse(calls[0].opts.body), { listener: c.visitor });
+  assert.deepEqual(JSON.parse(calls[0].opts.body), { name: 'Host', guestLimit: 1 });
   const cmds = calls.slice(1).map(({ url, opts }) => {
     assert.equal(url, '/api/rooms/' + a.id + '/session');
     return JSON.parse(opts.body);
@@ -175,7 +175,6 @@ test('browser room commands use same-origin, non-redirecting JSON POSTs; no key 
     ['read', 'edit', 'close'],
   );
   assert.ok(cmds.every((m) => m.key === a.key));
-  assert.equal(cmds[0].listener, c.visitor);
   assert.deepEqual(cmds[1].action, { kind: 'play' });
   assert.equal(cmds[1].revision, 0);
 });
@@ -242,7 +241,7 @@ test('Spotify event milliseconds normalize to seconds and pause stops extrapolat
 
 test('synchronizer tolerates small drift and seeks before starting a late joiner', () => {
   const t = { seconds: 8, playing: true, stamp: 1000 };
-  assert.deepEqual(corrections(t, 2000, { seconds: 8, playing: true }), []);
+  assert.deepEqual(corrections(t, 2000, { seconds: 8.9, playing: true }), []);
   assert.deepEqual(corrections(t, 3000, { seconds: 1, playing: false }), [
     ['seek', 10],
     ['play'],

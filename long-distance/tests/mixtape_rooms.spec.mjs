@@ -49,14 +49,19 @@ test('closing a room invalidates the invitation for both devices', () => {
   assert.throws(() => r.snapshot(a.id, a.key));
 });
 
-test('listener presence counts devices without exposing identities and ages out', () => {
+test('presence is tied to admitted seats, not arbitrary client-supplied ids', () => {
   let t = 0;
   const r = new Rooms({ now: () => t }),
-    a = r.create();
-  r.snapshot(a.id, a.key, 'listenerA');
-  assert.equal(r.snapshot(a.id, a.key, 'listenerB').listeners, 2);
+    h = r.create(),
+    g = r.request(h.id, h.inviteKey, 'Guest');
+  assert.equal(r.snapshot(h.id, h.key, 'pretend').listeners, 1);
+  assert.throws(() => r.snapshot(h.id, g.key));
+  const first = r.snapshot(h.id, h.key);
+  r.decide(h.id, h.key, first.waiting[0].id, true);
+  assert.equal(r.snapshot(h.id, g.key).listeners, 2);
   t = 21000;
-  const s = r.snapshot(a.id, a.key, 'listenerB');
-  assert.equal(s.listeners, 1);
-  assert.ok(!JSON.stringify(s).includes('listenerB'));
+  assert.equal(r.snapshot(h.id, g.key).listeners, 1);
+  t += 180001;
+  assert.throws(() => r.snapshot(h.id, g.key));
+  assert.equal(r.snapshot(h.id, h.key).people.length, 1);
 });
