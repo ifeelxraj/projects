@@ -1,1 +1,132 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Open When · Between Us</title><link rel="icon" href="../shared/between_us_mark.svg"><link rel="stylesheet" href="../shared/between_us_base.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap bar"><a class="brand" href="../"><img alt="" src="../shared/between_us_mark.svg">Between Us</a><nav><a href="../#spaces">← All spaces</a></nav></div></header><main id="main" class="wrap app"><div class="app-intro"><div><div class="eyebrow">05 / Words to keep</div><h1>Open When</h1><p class="lead">An envelope for a hard day, a happy day, or a day you simply miss each other.</p></div><img class="app-art" src="open_when_envelope.svg" alt=""></div><div id="arrival"></div><div class="panels"><form id="write" class="panel"><div class="eyebrow">At the writing desk</div><h2 id="desk-title">Write an envelope</h2><label>Envelope title<input id="title" maxlength="72" required placeholder="For the train ride home"></label><label>Open when…<select id="occasion"></select></label><label>Open on or after <span class="muted">Optional</span><input id="after" type="date"></label><label>Your letter<textarea id="body-text" maxlength="1400" required placeholder="Dear you,"></textarea></label><details><summary>A little writing inspiration</summary><p id="prompt" class="hint"></p><button id="another" class="subtle" type="button">Another prompt</button></details><label>Sign-off<input id="signature" maxlength="48" placeholder="All my love"></label><div class="row"><button class="action">Save envelope</button><button type="button" id="new" class="subtle">New letter</button></div></form><section class="panel"><h2>My letterbox</h2><div class="row"><label>Tray<select id="box"><option value="">All envelopes</option><option value="written">Written here</option><option value="received">Received</option></select></label><label>Occasion<select id="occasion-filter"></select></label></div><label>Find an envelope<input id="query" type="search"></label><label class="check"><input id="ready" type="checkbox"> Ready to open</label><div id="mail"></div></section></div><dialog id="reader"><span class="eyebrow">A letter for you</span><h2 id="read-title"></h2><p id="read-body" class="handwritten"></p><p id="read-sign"></p><p id="read-date" class="small"></p><div class="row"><button id="save-text" class="subtle">Save text keepsake</button><button id="close" class="action">Fold away</button></div></dialog><dialog id="send-dialog"><div class="eyebrow">Intentional sharing</div><h2>Send one envelope</h2><p id="send-title"></p><p class="small">A plain link is readable by anyone who has it, even before its open-on date. Send it privately.</p><label class="check"><input id="protect" type="checkbox"> Protect this link with a passphrase</label><label id="pass-wrap" hidden>Separate passphrase (12–256 characters)<input id="pass" type="password" autocomplete="new-password" maxlength="256"></label><p class="small">Send the passphrase through a different channel. It is not included in the link or saved by the app.</p><label id="link-wrap" hidden>Copy your letter link<input id="link" readonly></label><div class="row"><button id="copy" class="action">Prepare link</button><button id="cancel-send" class="subtle">Done</button></div></dialog><div id="backup"></div><p id="status" role="status" aria-live="polite"></p></main><footer class="wrap foot">Made for the days between hellos. <a href="../">Between Us ↗</a></footer><script type="module" src="open_when_app.mjs"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Open When · Between Us</title>
+    <link rel="icon" href="../shared/between_us_mark.svg" />
+    <link rel="stylesheet" href="../shared/between_us_base.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="../"
+          ><img alt="" src="../shared/between_us_mark.svg" />Between Us</a
+        >
+        <nav><a href="../#spaces">← All spaces</a></nav>
+      </div>
+    </header>
+    <main id="main" class="wrap app">
+      <div class="app-intro">
+        <div>
+          <div class="eyebrow">05 / Words to keep</div>
+          <h1>Open When</h1>
+          <p class="lead">
+            An envelope for a hard day, a happy day, or a day you simply miss each other.
+          </p>
+        </div>
+        <img class="app-art" src="open_when_envelope.svg" alt="" />
+      </div>
+      <div id="arrival"></div>
+      <div class="panels">
+        <form id="write" class="panel">
+          <div class="eyebrow">At the writing desk</div>
+          <h2 id="desk-title">Write an envelope</h2>
+          <label
+            >Envelope title<input
+              id="title"
+              maxlength="72"
+              required
+              placeholder="For the train ride home" /></label
+          ><label>Open when…<select id="occasion"></select></label
+          ><label
+            >Open on or after <span class="muted">Optional</span
+            ><input id="after" type="date" /></label
+          ><label
+            >Your letter<textarea
+              id="body-text"
+              maxlength="1400"
+              required
+              placeholder="Dear you,"
+            ></textarea>
+          </label>
+          <details>
+            <summary>A little writing inspiration</summary>
+            <p id="prompt" class="hint"></p>
+            <button id="another" class="subtle" type="button">Another prompt</button>
+          </details>
+          <label
+            >Sign-off<input id="signature" maxlength="48" placeholder="All my love"
+          /></label>
+          <div class="row">
+            <button class="action">Save envelope</button
+            ><button type="button" id="new" class="subtle">New letter</button>
+          </div>
+        </form>
+        <section class="panel">
+          <h2>My letterbox</h2>
+          <div class="row">
+            <label
+              >Tray<select id="box">
+                <option value="">All envelopes</option>
+                <option value="written">Written here</option>
+                <option value="received">Received</option>
+              </select></label
+            ><label>Occasion<select id="occasion-filter"></select></label>
+          </div>
+          <label>Find an envelope<input id="query" type="search" /></label
+          ><label class="check"><input id="ready" type="checkbox" /> Ready to open</label>
+          <div id="mail"></div>
+        </section>
+      </div>
+      <dialog id="reader">
+        <span class="eyebrow">A letter for you</span>
+        <h2 id="read-title"></h2>
+        <p id="read-body" class="handwritten"></p>
+        <p id="read-sign"></p>
+        <p id="read-date" class="small"></p>
+        <div class="row">
+          <button id="save-text" class="subtle">Save text keepsake</button
+          ><button id="close" class="action">Fold away</button>
+        </div>
+      </dialog>
+      <dialog id="send-dialog">
+        <div class="eyebrow">Intentional sharing</div>
+        <h2>Send one envelope</h2>
+        <p id="send-title"></p>
+        <p class="small">
+          A plain link is readable by anyone who has it, even before its open-on date. Send
+          it privately.
+        </p>
+        <label class="check"
+          ><input id="protect" type="checkbox" /> Protect this link with a passphrase</label
+        ><label id="pass-wrap" hidden
+          >Separate passphrase (12–256 characters)<input
+            id="pass"
+            type="password"
+            autocomplete="new-password"
+            maxlength="256"
+        /></label>
+        <p class="small">
+          Send the passphrase through a different channel. It is not included in the link or
+          saved by the app.
+        </p>
+        <label id="link-wrap" hidden
+          >Copy your letter link<input id="link" readonly
+        /></label>
+        <div class="row">
+          <button id="copy" class="action">Prepare link</button
+          ><button id="cancel-send" class="subtle">Done</button>
+        </div>
+      </dialog>
+      <div id="backup"></div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+    <footer class="wrap foot">
+      Made for the days between hellos. <a href="../">Between Us ↗</a>
+    </footer>
+    <script type="module" src="open_when_app.mjs"></script>
+  </body>
+</html>
