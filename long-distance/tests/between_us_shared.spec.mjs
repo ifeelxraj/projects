@@ -27,3 +27,6 @@ test('invite data is carried in a fragment, never query parameters',()=>{const u
 
 import {byCategory} from '../shared/between_us_spaces.mjs';
 test('home discovery filters never mutate project order',()=>{const list=[{category:'Care'},{category:'Play'}];assert.deepEqual(byCategory(list,'Play'),[list[1]]);assert.equal(byCategory(list,'All spaces'),list);});
+
+import {encodeCard,decodeCard} from '../shared/between_us_exchange.mjs';
+test('portable postcards preserve Unicode and reject partial envelopes',()=>{const card={note:'To the moon 🌙'};assert.deepEqual(decodeCard(encodeCard(card)),card);assert.throws(()=>decodeCard('%'));assert.throws(()=>encodeCard('x'.repeat(5000)));});
