@@ -39,68 +39,141 @@ function accept(next, sent) {
   snap = next;
   render();
 }
+function address(a) {
+  // A sandboxed embed can deny history changes. The live room and Copy invitation
+  // must still work. Change only our fragment, not a preview host's path or query.
+  const url = new URL(location.href);
+  url.hash = a ? new URL(inviteUrl(url, a)).hash : '';
+  try {
+    history.replaceState(null, '', url);
+  } catch (e) {
+    if (e.name !== 'SecurityError') throw e;
+  }
+}
+const roomEnded = () =>
+  leave('This room has ended or expired. Create a new one or ask for a fresh invitation.');
+function connectionError(e) {
+  if (!invite) return;
+  if (e.status === 404) return roomEnded();
+  reconnecting = true;
+  say('Reconnecting to the room… ' + e.message, true);
+}
 async function refresh() {
   if (document.hidden || !invite) return;
   const id = generation,
-    sent = Date.now(),
-    next = await client.read(invite);
-  if (id === generation) {
+    sent = Date.now();
+  try {
+    const next = await client.read(invite);
+    if (id !== generation) return;
     accept(next, sent);
     if (reconnecting) {
       reconnecting = false;
       say('Connected to your room again.');
     }
+  } catch (e) {
+    // Ignore errors from a poll that finished after leaving or switching rooms.
+    if (id === generation) throw e;
   }
 }
-async function enter(a) {
-  const sent = Date.now(),
-    next = await client.read(a);
+function enter(a, initial, sent) {
+  if (
+    !a.key ||
+    !a.id ||
+    !Number.isSafeInteger(initial?.revision) ||
+    !Number.isFinite(initial.now) ||
+    !Array.isArray(initial.state?.queue) ||
+    !initial.state.timeline
+  )
+    throw new Error(
+      'The room service returned an incomplete room. Reload the live preview and try again.',
+    );
+  address(a);
   stop();
   generation++;
   snap = null;
+  reconnecting = false;
+  queueRevision = -1;
   invite = a;
-  history.replaceState(null, '', inviteUrl(location.href, a));
   $('lobby').hidden = true;
   $('room').hidden = false;
-  accept(next, sent);
-  stop = polling(refresh, {
-    onError: (e) => {
-      if (e.status === 404)
-        leave('This room ended or expired. Make a fresh one to reconnect.');
-      else {
-        reconnecting = true;
-        say('Reconnecting to the room… ' + e.message, true);
-      }
-    },
-  });
+  accept(initial, sent);
+  stop = polling(refresh, { onError: connectionError });
   say('Your listening room is ready.');
 }
 async function task(button, fn) {
+  const active = invite;
   button.disabled = true;
   try {
     await fn();
   } catch (e) {
-    say(e.message, true);
+    if (active === invite) {
+      if (active && e.status === 404) roomEnded();
+      else say(e.message, true);
+    }
   } finally {
     button.disabled = false;
     if (snap && (button.id === 'play' || button.id === 'pause')) renderTransport();
   }
 }
-$('create').onclick = () =>
-  task($('create'), async () => {
-    const { id, key } = await client.create();
-    await enter({ id, key });
-  });
-
-const incoming = inviteFrom(location.hash);
-if (incoming) {
-  $('join-link').value = inviteUrl(location.href, incoming);
-  say('Someone saved you a seat. Choose Join their room.');
+// These forms issue JSON commands, not navigation. Some preview frames suppress
+// native form submission before a submit event is dispatched. Intercept the
+// default button activation (including Enter) and keep HTML constraint validation.
+function roomForm(id, run) {
+  const form = $(id),
+    button = form.querySelector('button');
+  function activate(e) {
+    e.preventDefault();
+    if (!button.disabled && form.reportValidity()) run(button, form);
+  }
+  button.addEventListener('click', activate);
+  form.addEventListener('submit', activate);
 }
-$('join-form').onsubmit = (e) => {
-  e.preventDefault();
-  task(e.submitter, () => enter(pastedInvite($('join-link').value.trim(), location.href)));
-};
+async function openRoom(mode) {
+  const creating = mode === 'create';
+  if ($('create').disabled || invite) return;
+  $('create').disabled = $('join').disabled = true;
+  const sent = Date.now();
+  try {
+    if (creating) {
+      say('Creating your listening room…');
+      const { id, key, ...initial } = await client.create();
+      enter({ id, key }, initial, sent);
+    } else {
+      const a = pastedInvite($('join-link').value.trim(), location.href);
+      say('Opening the invitation…');
+      enter(a, await client.read(a), sent);
+    }
+  } catch (e) {
+    if (!creating && e.status === 404)
+      say(
+        'That invitation no longer opens a room. Ask for a fresh link or create your own room.',
+        true,
+      );
+    else say(e.message, true);
+  } finally {
+    $('create').disabled = $('join').disabled = false;
+  }
+}
+$('create').onclick = () => openRoom('create');
+function prefillInvitation() {
+  // Opening a different invitation in an existing lobby changes only the hash:
+  // this module doesn't reload. Never silently switch an active room.
+  if (invite) return;
+  const incoming = inviteFrom(location.hash);
+  if (incoming) {
+    $('join-link').value = inviteUrl(location.href, incoming);
+    say('Someone saved you a seat. Choose Join their room.');
+  } else if (new URLSearchParams(location.hash.slice(1)).has('room')) {
+    $('join-link').value = '';
+    say(
+      'This invitation is incomplete. Paste the full private link or create a new room.',
+      true,
+    );
+  }
+}
+window.addEventListener('hashchange', prefillInvitation);
+prefillInvitation();
+roomForm('join-form', () => openRoom('join'));
 
 $('copy-room').onclick = async () => {
   const link = inviteUrl(location.href, invite);
@@ -117,20 +190,26 @@ async function edit(action) {
     sent = Date.now();
   try {
     const next = await client.edit(invite, snap.revision, action);
-    if (epoch === generation) accept(next, sent);
+    if (epoch !== generation) return false;
+    accept(next, sent);
+    return true;
   } catch (e) {
-    if (e.status === 409) await refresh();
+    if (e.status === 409 && epoch === generation) await refresh();
     throw e;
   }
 }
-$('song-form').onsubmit = (e) => {
-  e.preventDefault();
-  task(e.submitter, async () => {
-    await edit({ kind: 'add', url: $('song-url').value, label: $('song-label').value });
-    e.target.reset();
+roomForm('song-form', (button, form) =>
+  task(button, async () => {
+    const added = await edit({
+      kind: 'add',
+      url: $('song-url').value,
+      label: $('song-label').value,
+    });
+    if (!added) return;
+    form.reset();
     say('Song added for both of you.');
-  });
-};
+  }),
+);
 
 function control(text, action, disabled = false) {
   const b = el('button', { type: 'button', class: 'subtle', disabled }, text);
@@ -227,24 +306,16 @@ function tick() {
   dock.update(current(), snap.state.timeline, now);
 }
 for (const kind of ['play', 'pause'])
-  $(kind).onclick = () =>
-    task($(kind), async () => {
-      await edit({ kind });
-      renderTransport();
-    });
+  $(kind).onclick = () => task($(kind), () => edit({ kind }));
 setInterval(tick, 500);
 
-$('seek-form').onsubmit = (e) => {
-  e.preventDefault();
-  task(e.submitter, () =>
-    edit({ kind: 'seek', seconds: readTime($('seek').value.trim()) }),
-  );
-};
+roomForm('seek-form', (button) =>
+  task(button, () => edit({ kind: 'seek', seconds: readTime($('seek').value.trim()) })),
+);
 
-$('dedicate-form').onsubmit = (e) => {
-  e.preventDefault();
-  task(e.submitter, () => edit({ kind: 'dedicate', text: $('dedicate').value }));
-};
+roomForm('dedicate-form', (button) =>
+  task(button, () => edit({ kind: 'dedicate', text: $('dedicate').value })),
+);
 $('resync').onclick = () => {
   if (snap) dock.update(current(), snap.state.timeline, Date.now() + offset, true);
 };
@@ -256,7 +327,8 @@ function leave(message) {
   queueRevision = -1;
   snap = null;
   invite = null;
-  history.replaceState(null, '', location.pathname);
+  address(null);
+  if ($('end-dialog').open) $('end-dialog').close();
   $('room').hidden = true;
   $('lobby').hidden = false;
   $('queue').replaceChildren();
@@ -275,13 +347,13 @@ $('end-room').onclick = () => $('end-dialog').showModal();
 $('keep-room').onclick = () => $('end-dialog').close();
 $('confirm-end').onclick = () =>
   task($('confirm-end'), async () => {
-    await client.close(invite);
-    $('end-dialog').close();
-    leave('Room closed for both of you.');
+    const active = invite;
+    await client.close(active);
+    if (active === invite) leave('Room closed for both of you.');
   });
 
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && invite) refresh().catch((e) => say(e.message, true));
+  if (!document.hidden && invite) refresh().catch(connectionError);
 });
 $('heart').onclick = () => task($('heart'), () => edit({ kind: 'heart' }));
 $('save-mix').onclick = () => {

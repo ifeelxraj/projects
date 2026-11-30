@@ -123,19 +123,61 @@ test('invitations remain on this origin and contain both random parts', () => {
   assert.equal(inviteFrom('#room=bad'), null);
 });
 
-test('client sends room secrets only in authorization header and preserves conflicts', async () => {
-  let call;
-  const c = new RoomClient(async (u, opts) => {
-    call = { u, opts };
-    return Response.json({ error: 'changed' }, { status: 409 });
-  });
-  await assert.rejects(
-    c.edit({ id: 'r', key: 'secret' }, 0, { kind: 'play' }),
-    (e) => e.status === 409,
+test('index.html and directory invitations interoperate without copying preview query parameters', () => {
+  const a = { id: 'a'.repeat(12), key: 'b'.repeat(32) },
+    base = 'https://preview.example/mixtape/index.html?view=embedded',
+    link = inviteUrl(base, a);
+  const url = new URL(link);
+  assert.equal(url.pathname, '/mixtape/');
+  assert.equal(url.search, '');
+  for (const path of ['/mixtape', '/mixtape/', '/mixtape/index.html']) {
+    url.pathname = path;
+    assert.deepEqual(pastedInvite(url.href, base), a);
+  }
+  assert.throws(() => pastedInvite(link, 'https://preview.example/date-night/'));
+  assert.throws(
+    () => pastedInvite('https://preview.example/mixtape/', base),
+    /Copy invitation/,
   );
-  assert.equal(call.u, '/api/rooms/r');
-  assert.equal(call.opts.headers.Authorization, 'Bearer secret');
-  assert.equal(JSON.parse(call.opts.body).revision, 0);
+});
+
+test('browser room commands use same-origin, non-redirecting JSON POSTs; no key in request URLs or headers', async () => {
+  const calls = [],
+    a = { id: 'a'.repeat(12), key: 'b'.repeat(32) },
+    c = new RoomClient(async (url, opts) => {
+      calls.push({ url, opts });
+      return Response.json({ error: 'changed' }, { status: 409 });
+    });
+  for (const send of [
+    () => c.create(),
+    () => c.read(a),
+    () => c.edit(a, 0, { kind: 'play' }),
+    () => c.close(a),
+  ])
+    await assert.rejects(send, (e) => e.status === 409);
+  for (const { url, opts } of calls) {
+    assert.ok(!url.includes(a.key));
+    assert.deepEqual(opts.headers, { 'Content-Type': 'application/json' });
+    assert.equal(opts.method, 'POST');
+    assert.equal(opts.mode, 'same-origin');
+    assert.equal(opts.redirect, 'error');
+    assert.equal(opts.cache, 'no-store');
+    assert.equal(opts.referrerPolicy, 'no-referrer');
+  }
+  assert.equal(calls[0].url, '/api/rooms');
+  assert.deepEqual(JSON.parse(calls[0].opts.body), { listener: c.visitor });
+  const cmds = calls.slice(1).map(({ url, opts }) => {
+    assert.equal(url, '/api/rooms/' + a.id + '/session');
+    return JSON.parse(opts.body);
+  });
+  assert.deepEqual(
+    cmds.map((m) => m.op),
+    ['read', 'edit', 'close'],
+  );
+  assert.ok(cmds.every((m) => m.key === a.key));
+  assert.equal(cmds[0].listener, c.visitor);
+  assert.deepEqual(cmds[1].action, { kind: 'play' });
+  assert.equal(cmds[1].revision, 0);
 });
 
 test('playhead estimates correct for round trip and format minute boundaries', () => {

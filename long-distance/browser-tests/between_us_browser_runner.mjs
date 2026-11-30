@@ -24,24 +24,30 @@ try {
   for (const file of (await readdir(new URL('./', import.meta.url)))
     .sort()
     .filter((n) => n.endsWith('.scenario.mjs'))) {
-    const context = await browser.newContext(),
+    const contexts = [],
       errors = [];
-    context.on('page', (p) => p.on('pageerror', (e) => errors.push(e.message)));
-    context.setDefaultTimeout(process.env.CI ? 15000 : 8000);
-    // Page-level SDK doubles take precedence. Anything else outside the two fixtures fails the scenario.
-    await context.route(/^https?:/, (route) => {
-      const url = new URL(route.request().url());
-      if (url.origin === base || url.origin === deviceBase) return route.continue();
-      errors.push('Unmocked external request: ' + url.origin);
-      return route.abort();
-    });
+    async function newContext() {
+      const context = await browser.newContext();
+      contexts.push(context);
+      context.on('page', (p) => p.on('pageerror', (e) => errors.push(e.message)));
+      context.setDefaultTimeout(process.env.CI ? 15000 : 8000);
+      // The same traffic guard applies to independent partner devices, not just the host.
+      await context.route(/^https?:/, (route) => {
+        const url = new URL(route.request().url());
+        if (url.origin === base || url.origin === deviceBase) return route.continue();
+        errors.push('Unmocked external request: ' + url.origin);
+        return route.abort();
+      });
+      return context;
+    }
     try {
-      const page = await context.newPage();
-      await (await import('./' + file)).run({ page, context, base, assert });
+      const context = await newContext(),
+        page = await context.newPage();
+      await (await import('./' + file)).run({ page, context, newContext, base, assert });
       assert.deepEqual(errors, []);
       console.log('PASS ' + file);
     } finally {
-      await context.close();
+      await Promise.all(contexts.map((context) => context.close()));
     }
   }
 } finally {

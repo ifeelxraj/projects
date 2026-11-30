@@ -7,7 +7,14 @@ export function inviteFrom(hash) {
   if (!m) return null;
   return { id: m[1], key: m[2] };
 }
-export const inviteUrl = (base, { id, key }) => fragmentLink(base, 'room', id + '.' + key);
+// `/mixtape`, `/mixtape/` and `/mixtape/index.html` are the same listening space.
+const directory = (path) => path.replace(/\/(?:index\.html)?$/, '') + '/';
+export function inviteUrl(base, { id, key }) {
+  const url = new URL(base);
+  url.pathname = directory(url.pathname);
+  url.username = url.password = '';
+  return fragmentLink(url, 'room', id + '.' + key);
+}
 export function pastedInvite(text, base) {
   let u;
   try {
@@ -17,7 +24,16 @@ export function pastedInvite(text, base) {
   }
   const here = new URL(base),
     invite = inviteFrom(u.hash);
-  if (!invite || u.origin !== here.origin || u.pathname !== here.pathname)
-    throw new Error('Use an invitation from this listening space.');
+  if (!invite)
+    throw new Error(
+      'The link is missing its room invitation. Use Copy invitation inside the listening room.',
+    );
+  if (
+    u.username ||
+    u.password ||
+    u.origin !== here.origin ||
+    directory(u.pathname) !== directory(here.pathname)
+  )
+    throw new Error('Open the invitation on the Between Us site that created it.');
   return invite;
 }

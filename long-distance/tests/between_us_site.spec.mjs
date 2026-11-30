@@ -37,6 +37,15 @@ test('HEAD advertises size without sending content; static writes are refused', 
     assert.equal((await fetch(base, { method: 'PUT' })).status, 405);
   }));
 
+test('the preview revalidates room HTML and modules instead of keeping an obsolete API client', () =>
+  serving(site, async (base) => {
+    for (const path of ['/mixtape/', '/mixtape/mixtape_client.mjs']) {
+      const r = await fetch(base + path, { method: 'HEAD' });
+      assert.equal(r.status, 200);
+      assert.equal(r.headers.get('cache-control'), 'no-cache');
+    }
+  }));
+
 test('room API responses are explicitly non-cacheable JSON', () =>
   serving(
     (q, s) => json(s, 201, { ok: true }),

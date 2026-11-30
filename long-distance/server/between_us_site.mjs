@@ -15,6 +15,9 @@ export async function site(req, res, playerOrigin = null) {
     return res.end();
   }
   const file = asset(req.url);
+  // Revalidate unversioned room modules on reload after a preview deployment.
+  if (file?.name.startsWith('mixtape/') && /\.(?:html|mjs)$/.test(file.name))
+    res.setHeader('Cache-Control', 'no-cache');
   if (file?.name === 'mixtape/mixtape_device.html')
     res.setHeader('Referrer-Policy', 'origin');
   else if (file?.name.endsWith('.html')) {

@@ -5,13 +5,13 @@ A private, temporary listening room for two distant windows. Paste a public musi
 ## A date in two browsers
 
 1. Run `npm start` in `long-distance/` on a host reachable by both people. Use HTTPS outside localhost. Hosting just the HTML on GitHub is not a live room service.
-2. Open `/mixtape/`, create a room, and privately send **Copy invitation**. Your partner opens it and chooses **Join**.
+2. Open `/mixtape/` and choose **Create our room**. You do not need an invitation to start one. Use **Copy invitation** inside the room (or copy the selected link if the preview blocks clipboard access). Send that link privately, not the address of the preview wrapper. Your partner opens it and chooses **Join their room**.
 3. Add a YouTube video or Spotify **track**, then both choose **Enable player** on your own device. Use the room's play/pause/seek controls. The server clock is authoritative; readers poll and correct noticeable drift. Resync after a browser blocks playback.
 4. Queue, reorder, pin a dedication or send a heart. **Leave** detaches only your device. **End** deletes the room. **Save track list** downloads public links, not audio or the invitation.
 
 No downloads, DRM bypass, OAuth tokens or provider polling are needed. Providers may show ads, restrict embedding, offer previews or require a user gesture/account. This is best-effort co-listening, not guaranteed sample-accurate playback or Spotify Jam. Open-provider links remain available. An enabled third-party player receives ordinary connection information.
 
-Anyone holding the complete invitation can read/control the room. The token is in the fragment and sent only in the Authorization header. Queues/notes are in server RAM, not encrypted end-to-end. Rooms expire after 2h idle or 12h total and vanish on restart. Do not put sensitive details in dedications.
+Anyone holding the complete invitation can read/control the room. The invitation key lives in the link fragment (`#room=…`), which the browser does not send when opening the page. To read, edit or close a room, the browser sends the key in a same-origin JSON POST body, never in an API URL. This also works when a preview gateway uses the Authorization header itself. Queues/notes are in server RAM, not encrypted end-to-end. Rooms expire after 2h idle or 12h total and vanish on restart. Do not put sensitive details in dedications.
 
 ## Isolate third-party players in a deployment
 
