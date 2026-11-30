@@ -15,3 +15,6 @@ test('observed cycle intervals use adjacent marked starts, not unlogged days',()
 
 import {estimate} from '../petal-diary/petal_diary_patterns.mjs';
 test('an optional estimate ignores future starts and never rolls an old date forward',()=>{assert.equal(estimate(sample,'2026-01-05'),null);assert.deepEqual(estimate(sample,'2026-03-01'),{date:'2026-03-29',interval:29,past:false});assert.ok(estimate(sample,'2026-06-01').past);});
+
+import {checkedSave,removeDay} from '../petal-diary/petal_diary_model.mjs';
+test('an accidental empty save cannot erase a private record',()=>{const list=[entry(day('2026-01-01',{note:'hello'}))];assert.throws(()=>checkedSave(list,day('2026-01-01')));assert.equal(list[0].note,'hello');assert.deepEqual(removeDay(list,'2026-01-01'),[]);});

@@ -8,3 +8,7 @@ export const diary=items=>records(items,entry,1500,'date').sort((a,b)=>a.date.lo
 export function saveDay(items,value){const e=entry(value);return diary([...items.filter(i=>i.date!==e.date),e]);}
 
 export function starts(items){return items.filter(e=>e.start).map(e=>e.date).sort();}
+
+export function meaningful(e){return e.start||e.flow!=='not logged'||e.mood!=='not logged'||e.care.length>0||e.note.length>0;}
+export function removeDay(items,date){dayNumber(date);return items.filter(e=>e.date!==date);}
+export function checkedSave(items,value){const e=entry(value);if(!meaningful(e))throw new Error('Add a note, observation or comfort before saving.');return saveDay(items,e);}
