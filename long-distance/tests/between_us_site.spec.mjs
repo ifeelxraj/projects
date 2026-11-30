@@ -20,3 +20,6 @@ test('HEAD advertises size without sending content; static writes are refused',(
  const head=await fetch(base,{method:'HEAD'});assert.ok(+head.headers.get('content-length')>0);assert.equal(await head.text(),'');
  assert.equal(head.headers.get('referrer-policy'),'no-referrer');assert.equal((await fetch(base,{method:'PUT'})).status,405);
 }));
+
+import {json} from '../server/between_us_json.mjs';
+test('room API responses are explicitly non-cacheable JSON',()=>serving((q,s)=>json(s,201,{ok:true}),async base=>{const r=await fetch(base);assert.equal(r.status,201);assert.equal(r.headers.get('cache-control'),'no-store');assert.deepEqual(await r.json(),{ok:true});}));
