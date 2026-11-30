@@ -9,5 +9,6 @@ export class Rooms{
  apply(id,key,revision,action){const e=this.find(id,key);if(!Number.isSafeInteger(revision)||revision!==e.revision)fail(409,'Your partner changed the room. Refresh and try again.');
   let next;try{next=change(e.state,action,this.now());}catch(err){fail(422,err.message);}e.state=next;e.revision++;return this.snapshot(id,key);
  }
+ close(id,key){this.find(id,key);this.#rooms.delete(id);}
  snapshot(id,key){const e=this.find(id,key);return {state:structuredClone(e.state),revision:e.revision,now:this.now()};}
 }

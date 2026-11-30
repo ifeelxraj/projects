@@ -4,3 +4,5 @@ test('a random capability is required and snapshots never disclose it',()=>{cons
 test('rooms expire on inactivity or absolute lifetime and capacity is reclaimed',()=>{let now=0;const rooms=new Rooms({now:()=>now,limit:1,idle:5,life:10}),a=rooms.create();assert.throws(()=>rooms.create());now=4;rooms.snapshot(a.id,a.key);now=8;rooms.snapshot(a.id,a.key);now=10;assert.throws(()=>rooms.snapshot(a.id,a.key));const b=rooms.create();now=16;assert.throws(()=>rooms.snapshot(b.id,b.key));});
 
 test('simultaneous partners cannot overwrite a newer queue revision',()=>{const rooms=new Rooms(),{id,key}=rooms.create();const first=rooms.apply(id,key,0,{kind:'dedicate',text:'hi'});assert.equal(first.revision,1);assert.throws(()=>rooms.apply(id,key,0,{kind:'dedicate',text:'old'}),e=>e.status===409);assert.throws(()=>rooms.apply(id,key,1,{kind:'???'}));assert.equal(rooms.snapshot(id,key).state.dedication,'hi');assert.equal(rooms.snapshot(id,key).revision,1);});
+
+test('closing a room invalidates the invitation for both devices',()=>{const r=new Rooms(),a=r.create();assert.throws(()=>r.close(a.id,'wrong'));r.close(a.id,a.key);assert.throws(()=>r.snapshot(a.id,a.key));});
