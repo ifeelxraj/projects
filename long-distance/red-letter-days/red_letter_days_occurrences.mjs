@@ -4,3 +4,5 @@ export function nextDate(e,today){if(e.repeat!=='yearly')return e.date<today?nul
 
 export function upcoming(rows,today){return rows.map(e=>{const date=nextDate(e,today);return date?{event:e,date,days:daysApart(today,date),years:Number(date.slice(0,4))-Number(e.date.slice(0,4))}:null;}).filter(Boolean).sort((a,b)=>a.days-b.days||a.event.title.localeCompare(b.event.title)||a.event.id.localeCompare(b.event.id));}
 export function countdown(days){return days===0?'Today ♥':days===1?'Tomorrow':`In ${days} days`;}
+
+export function monthEvents(rows,month){const out=new Map(),year=Number(month.slice(0,4)),prefix=month.slice(0,7);for(const e of rows){const d=inYear(e,year);if(d?.startsWith(prefix)){if(!out.has(d))out.set(d,[]);out.get(d).push(e);}}return out;}
