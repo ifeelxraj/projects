@@ -50,3 +50,5 @@ cleans a room-booking table before looking for free time. Its sample produces
 [`.github/workflows/`](.github/workflows/) runs checks on GitHub. Neither is another project.
 Run `make test` to check the repository or `python3 tools/projects_daily_brief.py` to read the
 latest [work log](logs/). The [contributor guide](CONTRIBUTING.md) covers the workflow.
+
+**Scheduled delivery:** the [8 PM UTC publisher](tools/projects-evening-publisher.md) pushes a random full batch of 100, 150, 200, 250 or 300 prepared commits. No chat prompt starts it; a short or empty outbox waits.
