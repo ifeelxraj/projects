@@ -49,3 +49,6 @@ test('a room heart carries only a timestamp, never alters the shared song',()=>{
 
 import {keepsake} from '../mixtape/mixtape_keepsake.mjs';
 test('playlist keepsake contains public links but no private room invitation',()=>{const text=keepsake({...addSong(emptyRoom(0)),key:'private-info'});assert.match(text,/youtube.com/);assert.ok(!text.includes('private-info'));});
+
+import {publicSong,publicClock} from '../mixtape/mixtape_wire.mjs';
+test('the player wire omits invitation keys, dedications, labels and all notebook fields',()=>{const s=trackEntry(url,'private label','queue-id');assert.deepEqual(publicSong({...s,invite:'secret'}),{provider:'youtube',id,key:'queue-id'});assert.deepEqual(publicClock({playing:true,stamp:1,seconds:2,key:'secret'}),{playing:true,stamp:1,seconds:2});assert.throws(()=>publicSong({provider:'unknown'}));});
