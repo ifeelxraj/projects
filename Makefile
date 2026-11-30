@@ -27,3 +27,10 @@ couples-test:
 
 couples-demo:
 	node long-distance/examples/between_us_date_demo.mjs
+
+.PHONY: evening-plan evening-stage
+evening-plan:
+	python3 tools/projects_evening_batch.py plan
+
+evening-stage:
+	GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 python3 tools/projects_evening_batch.py stage

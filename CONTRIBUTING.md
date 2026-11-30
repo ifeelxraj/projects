@@ -21,7 +21,7 @@ change, understand it before editing; never discard someone else's work.
   in `projects/<name>/`; a Between Us couples space belongs in `long-distance/<space>/`.
 - Register it in the root table: local project link in the `Project` column,
   current state in the `Status` column. Run `python3 tools/projects_catalog_check.py`.
-- Aim for 40 substantive increments per day, not 40 edits to a counter. A
+- Follow the agreed run target, never a counter at the expense of real work. A
   feature, a boundary-case test, or a verified example can stand on its own.
   Make each small change runnable, review its diff, and use a descriptive
   `feat:`, `fix:`, `test:`, `docs:`, `refactor:`, or `chore:` subject.
@@ -70,7 +70,8 @@ people's commits from the calendar. State whether the handoff commit is included
 and verify the final count after committing it. Push only the assigned branch
 (`git push origin "$branch"`), without rewriting history.
 
-The GitHub workflow checks pushes and pull requests; it has read-only
-permissions and never generates commits. A contributor or an external agent
-runner must start each new daily session. Nothing in this repository schedules
-unattended changes or stores credentials for one.
+Project checks remain read-only. For **scheduled** delivery, use `make evening-stage`
+instead of the immediate push above. The [evening publisher](tools/projects-evening-publisher.md)
+starts automatically at 20:00 UTC, picks a full random batch of 100–300 in steps of 50,
+and publishes already-prepared commits. It neither starts new coding sessions nor makes
+filler commits when the outbox is short.
