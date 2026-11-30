@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {Rooms} from '../server/mixtape_rooms.mjs';
+test('a random capability is required and snapshots never disclose it',()=>{const rooms=new Rooms(),a=rooms.create(),b=rooms.create();assert.notEqual(a.key,b.key);assert.throws(()=>rooms.snapshot(a.id,b.key),/unavailable/);assert.ok(!JSON.stringify(rooms.snapshot(a.id,a.key)).includes(a.key));});
