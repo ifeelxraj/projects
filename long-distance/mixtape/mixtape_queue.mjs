@@ -11,5 +11,10 @@ export function change(room,action,now){
   if(!room.queue.some(s=>s.key===action.key))throw new Error('That song is no longer in the queue.');
   return {...room,current:action.key,timeline:fresh(now)};
  }
+ if(action.kind==='remove'){
+  const i=room.queue.findIndex(s=>s.key===action.key);if(i<0)throw new Error('Song not found.');
+  const queue=room.queue.filter(s=>s.key!==action.key);if(room.current!==action.key)return {...room,queue};
+  return {...room,queue,current:queue[Math.min(i,queue.length-1)]?.key||null,timeline:fresh(now)};
+ }
  throw new Error('Unknown room control.');
 }
