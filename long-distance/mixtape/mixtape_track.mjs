@@ -13,3 +13,7 @@ export function parseTrack(input){
  }
  throw new Error('Use a supported YouTube video or Spotify track link.');
 }
+
+export function trackEntry(input,label='',key=crypto.randomUUID()){
+ const track=parseTrack(input);if(typeof label!=='string'||label.trim().length>80)throw new Error('Keep the song label under 81 characters.');
+ return {...track,key,label:label.trim()||(track.provider==='spotify'?'Spotify track':'YouTube song')};}
