@@ -9,3 +9,7 @@ export function localToday(now=new Date()){return `${now.getFullYear()}-${String
 export const daysApart=(a,b)=>dayNumber(b)-dayNumber(a);
 export const shiftDays=(date,n)=>isoDay(dayNumber(date)+n);
 export function prettyDay(date,options={month:'short',day:'numeric',year:'numeric'}){dayNumber(date);return new Intl.DateTimeFormat(undefined,{...options,timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));}
+
+export function monthStart(date,offset=0){dayNumber(date);const d=new Date(date+'T12:00:00Z');d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+offset);return d.toISOString().slice(0,10);}
+export function monthCells(date){const start=monthStart(date),end=monthStart(start,1),padding=(new Date(start+'T12:00:00Z').getUTCDay()+6)%7;
+ return [...Array(padding).fill(null),...Array.from({length:daysApart(start,end)},(_,i)=>shiftDays(start,i))];}

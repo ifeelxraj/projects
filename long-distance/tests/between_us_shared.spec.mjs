@@ -13,3 +13,8 @@ import {daysApart,shiftDays} from '../shared/between_us_dates.mjs';
 test('countdowns and offsets cross leap days and daylight saving transitions',()=>{
  assert.equal(daysApart('2024-02-28','2024-03-01'),2);assert.equal(shiftDays('2026-03-08',-1),'2026-03-07');assert.equal(shiftDays('2026-12-31',1),'2027-01-01');
 });
+
+import {monthStart,monthCells} from '../shared/between_us_dates.mjs';
+test('month grid starts on Monday and preserves leap February',()=>{
+ const cells=monthCells('2024-02-14');assert.equal(cells.indexOf('2024-02-01'),3);assert.equal(cells.at(-1),'2024-02-29');assert.equal(monthStart('2024-12-30',1),'2025-01-01');
+});
