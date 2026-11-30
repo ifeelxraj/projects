@@ -2,9 +2,11 @@ import {el} from '../shared/between_us_dom.mjs';import {$,options,attempt,report
 const book=notebook('date-night',plans,()=>[]);let rows=[],seen=[],idea=null,editing=null;const btn=(label,fn)=>el('button',{type:'button',class:'subtle',onclick:()=>attempt(fn)},label);
 function pick(){const v=draw(optionsFor({energy:$('energy').value,budget:+$('budget').value}),seen);if(!v){idea=null;$('idea').replaceChildren(el('p',{class:'empty'},'No matching recipe. Try another energy or a longer date.'));return;}idea=v.item;seen=v.seen;$('idea').replaceChildren(el('h3',{},idea.name),el('p',{class:'small'},`${idea.minutes} minutes · ${idea.kit}`),el('ol',{},...idea.steps.map(s=>el('li',{},s))),btn('Plan this idea',()=>{$('title').value=idea.name;$('minutes').value=idea.minutes;$('title').focus();}));}
 command('draw',pick);for(const id of ['energy','budget'])$(id).onchange=()=>{seen=[];pick();};
-function zones(){const home=localZone();return {home,away:'UTC'};}
+function zones(){return {home:$('home-zone').value.trim(),away:$('away-zone').value.trim()};}
 function reset(){editing=null;$('plan-heading').textContent='Our next date';$('title').value='';$('note').value='';$('minutes').value=30;$('when').value=wall(Math.ceil((Date.now()+3600000)/1800000)*1800000,zones().home);}
 function value(){const z=zones();return {id:editing||uniqueId(),title:$('title').value,start:moment($('when').value,z.home),minutes:+$('minutes').value,note:$('note').value,...z};}
 function actions(p){return el('p',{class:'small'},p.minutes+' minutes · '+p.home);}
 function redraw(){rows=book.read();const list=agenda(rows,'upcoming',Date.now());$('agenda').replaceChildren(...(list.length?list.map(p=>el('article',{class:'list-row'},el('h3',{},p.title),el('p',{},wall(p.start,p.home).replace('T',' ')),actions(p))):[el('p',{class:'empty'},'No dates in this tray. Choose an idea and save a plan.')]));}
 submit('plan-form',()=>{const p=value();book.update(list=>keep(list,p));reset();redraw();report('Date saved on this device.');});command('new-plan',reset);queueMicrotask(()=>attempt(()=>{reset();pick();redraw();}));
+
+$('home-zone').value=localZone();$('away-zone').value='UTC';const names=Intl.supportedValuesOf?.('timeZone')||['Asia/Kolkata','Europe/London','America/New_York'];$('zones').replaceChildren(...['UTC',...names].map(value=>el('option',{value})));
