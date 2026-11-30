@@ -17,3 +17,5 @@ function showHistory(){const list=matches(),size=8;page=Math.min(page,Math.max(0
 $('query').oninput=()=>{page=0;showHistory();};
 for(const [id,list] of [['filter-flow',flows],['filter-mood',moods]]){options($(id),[['','All'],...list.map(v=>[v,v])]);$(id).onchange=()=>{page=0;showHistory();};}
 command('delete-day',()=>{if(!confirm(`Delete your check-in for ${prettyDay(selected)} from this device?`))return;book.update(list=>removeDay(list,selected));pick(selected);report('That day was deleted.');});
+import {backupPanel} from '../shared/between_us_backup_panel.mjs';
+backupPanel($('backup'),{space:'petal-diary',book,validate:diary,refresh:()=>pick(selected),max:12_000_000});
