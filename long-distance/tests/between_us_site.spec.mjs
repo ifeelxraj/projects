@@ -29,3 +29,5 @@ test('room messages require an object and a bounded payload',()=>serving(async(q
 
 import {app} from '../server/between_us_app.mjs';
 test('health and unknown API routes never fall through to HTML',()=>serving(app(),async base=>{assert.equal((await (await fetch(base+'/api/health')).json()).ok,true);assert.equal((await fetch(base+'/api/missing')).status,404);}));
+
+test('the player alone may identify the embedding origin; notebook pages never send referrers',()=>serving(site,async base=>{assert.equal((await fetch(base+'/mixtape/mixtape_device.html')).headers.get('referrer-policy'),'origin');assert.equal((await fetch(base+'/petal-diary/')).headers.get('referrer-policy'),'no-referrer');}));
