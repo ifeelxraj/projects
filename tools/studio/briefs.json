@@ -1,0 +1,206 @@
+[
+  {
+    "name": "Reunion Jar",
+    "purpose": "Work out the remaining cost of your next visit and a whole-unit weekly saving target.",
+    "inputs": [
+      { "label": "Visit budget", "unit": "coins" },
+      { "label": "Already saved", "unit": "coins" },
+      { "label": "Weeks until departure", "unit": "weeks" }
+    ],
+    "outputs": [
+      { "label": "Still to save", "unit": "coins", "formula": "max(0,a-b)" },
+      {
+        "label": "Weekly target",
+        "unit": "coins per week",
+        "formula": "ceil(max(0,a-b)/c)"
+      }
+    ],
+    "example": { "values": [180, 60, 6], "expected": [120, 20] }
+  },
+  {
+    "name": "Chapter Rendezvous",
+    "purpose": "Choose when to meet for a book chat without leaving the slower reader behind.",
+    "inputs": [
+      { "label": "Shared reading goal", "unit": "pages" },
+      { "label": "Your pages per sitting", "unit": "pages" },
+      { "label": "Their pages per sitting", "unit": "pages" }
+    ],
+    "outputs": [
+      {
+        "label": "Sittings before the chat",
+        "unit": "sittings",
+        "formula": "ceil(a/min(b,c))"
+      },
+      {
+        "label": "Extra sittings for slower reader",
+        "unit": "sittings",
+        "formula": "abs(ceil(a/b)-ceil(a/c))"
+      }
+    ],
+    "example": { "values": [80, 20, 10], "expected": [8, 4] }
+  },
+  {
+    "name": "Ribbon Around Us",
+    "purpose": "Plan trim for matching care parcels from rolls whose offcuts can be joined. See how much ribbon will remain.",
+    "inputs": [
+      { "label": "Ribbon per parcel", "unit": "centimetres" },
+      { "label": "Parcels to wrap", "unit": "parcels" },
+      { "label": "Length of one roll", "unit": "centimetres" }
+    ],
+    "outputs": [
+      { "label": "Full rolls needed", "unit": "rolls", "formula": "ceil(a*b/c)" },
+      { "label": "Ribbon left over", "unit": "centimetres", "formula": "ceil(a*b/c)*c-a*b" }
+    ],
+    "example": { "values": [90, 4, 200], "expected": [2, 40] }
+  },
+  {
+    "name": "Station Hello",
+    "purpose": "Pick the first shuttle you can catch after collecting bags and walking to your reunion stop. Shuttle departures repeat from minute zero.",
+    "inputs": [
+      { "label": "Bag collection time", "unit": "minutes" },
+      { "label": "Walk to the stop", "unit": "minutes" },
+      { "label": "Shuttle interval", "unit": "minutes" }
+    ],
+    "outputs": [
+      {
+        "label": "Departure after arrival",
+        "unit": "minutes",
+        "formula": "ceil((a+b)/c)*c"
+      },
+      { "label": "Wait at the stop", "unit": "minutes", "formula": "ceil((a+b)/c)*c-(a+b)" }
+    ],
+    "example": { "values": [8, 5, 10], "expected": [20, 7] }
+  },
+  {
+    "name": "Picnic Partners",
+    "purpose": "Split a picnic shopping basket in proportion to the portions each partner plans to bring.",
+    "inputs": [
+      { "label": "Shopping total", "unit": "coins" },
+      { "label": "Your share weight", "unit": "parts" },
+      { "label": "Their share weight", "unit": "parts" }
+    ],
+    "outputs": [
+      { "label": "Your contribution", "unit": "coins", "formula": "a*b/(b+c)" },
+      { "label": "Their contribution", "unit": "coins", "formula": "a*c/(b+c)" }
+    ],
+    "example": { "values": [60, 2, 3], "expected": [24, 36] }
+  },
+  {
+    "name": "Photo Garland",
+    "purpose": "Plan a reunion photo garland with a gap between prints but no extra gap at the far end.",
+    "inputs": [
+      { "label": "Print count", "unit": "prints" },
+      { "label": "Width of a print", "unit": "centimetres" },
+      { "label": "Gap between prints", "unit": "centimetres" }
+    ],
+    "outputs": [
+      { "label": "Bare print width", "unit": "centimetres", "formula": "a*b" },
+      { "label": "Garland span", "unit": "centimetres", "formula": "a*b+(a-1)*c" }
+    ],
+    "example": { "values": [5, 10, 2], "expected": [50, 58] }
+  },
+  {
+    "name": "Tea Across Towns",
+    "purpose": "Scale a tea recipe for both tables and find how many kettle refills your shared ritual will take.",
+    "inputs": [
+      { "label": "Cups to serve", "unit": "cups" },
+      { "label": "Water per cup", "unit": "millilitres" },
+      { "label": "Kettle capacity", "unit": "millilitres" }
+    ],
+    "outputs": [
+      { "label": "Tea water needed", "unit": "millilitres", "formula": "a*b" },
+      {
+        "label": "Refills after first kettle",
+        "unit": "refills",
+        "formula": "max(0,ceil(a*b/c)-1)"
+      }
+    ],
+    "example": { "values": [6, 200, 500], "expected": [1200, 2] }
+  },
+  {
+    "name": "Stitch Relay",
+    "purpose": "Estimate how many joint craft sessions are needed when both partners add stitches to the same shared target.",
+    "inputs": [
+      { "label": "Stitches in the pattern", "unit": "stitches" },
+      { "label": "Your stitches per call", "unit": "stitches" },
+      { "label": "Their stitches per call", "unit": "stitches" }
+    ],
+    "outputs": [
+      { "label": "Calls to finish", "unit": "calls", "formula": "ceil(a/(b+c))" },
+      {
+        "label": "Stitches in last call",
+        "unit": "stitches",
+        "formula": "a-(ceil(a/(b+c))-1)*(b+c)"
+      }
+    ],
+    "example": { "values": [120, 20, 30], "expected": [3, 20] }
+  },
+  {
+    "name": "Voice Note Post",
+    "purpose": "Fit a greeting and as many complete little stories as possible into a single voice note.",
+    "inputs": [
+      { "label": "Recording allowance", "unit": "seconds" },
+      { "label": "Greeting length", "unit": "seconds" },
+      { "label": "Length of one story", "unit": "seconds" }
+    ],
+    "outputs": [
+      { "label": "Complete stories", "unit": "stories", "formula": "floor(max(0,a-b)/c)" },
+      {
+        "label": "Unused story time",
+        "unit": "seconds",
+        "formula": "max(0,a-b)-floor(max(0,a-b)/c)*c"
+      }
+    ],
+    "example": { "values": [90, 10, 30], "expected": [2, 20] }
+  },
+  {
+    "name": "Memory Mosaic",
+    "purpose": "Lay a set of printed memories into a fixed-width grid and allow for the height of its last partial row.",
+    "inputs": [
+      { "label": "Snapshots to display", "unit": "photos" },
+      { "label": "Prints across", "unit": "columns" },
+      { "label": "Height of each row", "unit": "centimetres" }
+    ],
+    "outputs": [
+      { "label": "Empty places in last row", "unit": "places", "formula": "ceil(a/b)*b-a" },
+      { "label": "Mosaic height", "unit": "centimetres", "formula": "ceil(a/b)*c" }
+    ],
+    "example": { "values": [10, 4, 8], "expected": [2, 24] }
+  },
+  {
+    "name": "Twin Timetables",
+    "purpose": "See how many pairs of turns fit into a shared practice call and how many minutes remain.",
+    "inputs": [
+      { "label": "Call length", "unit": "minutes" },
+      { "label": "Your turn", "unit": "minutes" },
+      { "label": "Their turn", "unit": "minutes" }
+    ],
+    "outputs": [
+      { "label": "Complete pairs of turns", "unit": "pairs", "formula": "floor(a/(b+c))" },
+      {
+        "label": "Unallocated minutes",
+        "unit": "minutes",
+        "formula": "a-floor(a/(b+c))*(b+c)"
+      }
+    ],
+    "example": { "values": [45, 7, 5], "expected": [3, 9] }
+  },
+  {
+    "name": "Postcard Relay",
+    "purpose": "Compare how long a pile of postcards takes to arrive if you send one batch at regular intervals.",
+    "inputs": [
+      { "label": "Cards to send", "unit": "cards" },
+      { "label": "Cards per mailing", "unit": "cards" },
+      { "label": "Gap between mailings", "unit": "days" }
+    ],
+    "outputs": [
+      { "label": "Mailing days needed", "unit": "mailings", "formula": "ceil(a/b)" },
+      {
+        "label": "Days from first to last mailing",
+        "unit": "days",
+        "formula": "(ceil(a/b)-1)*c"
+      }
+    ],
+    "example": { "values": [9, 4, 7], "expected": [3, 14] }
+  }
+]
