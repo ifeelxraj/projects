@@ -15,3 +15,8 @@ test('only collection public assets are routable',()=>{
   assert.equal(asset('/mixtape/?hello=1').name,'mixtape/index.html');
   for(const path of ['/server/between_us_site.mjs','/tests/x.mjs','/README.md','/../README.md','/%2e%2e/x'])assert.equal(asset(path),null);
 });
+
+test('HEAD advertises size without sending content; static writes are refused',()=>serving(site,async base=>{
+ const head=await fetch(base,{method:'HEAD'});assert.ok(+head.headers.get('content-length')>0);assert.equal(await head.text(),'');
+ assert.equal(head.headers.get('referrer-policy'),'no-referrer');assert.equal((await fetch(base,{method:'PUT'})).status,405);
+}));
