@@ -1,0 +1,3 @@
+import {daysApart,monthCells} from '../shared/between_us_dates.mjs';
+export function inYear(e,year){const original=Number(e.date.slice(0,4));if(year<original||year>9999||(e.repeat!=='yearly'&&year!==original))return null;const prefix=String(year).padStart(4,'0');let md=e.date.slice(5);if(md==='02-29'&&!(year%4===0&&(year%100!==0||year%400===0)))md=e.leap==='mar01'?'03-01':'02-28';return prefix+'-'+md;}
+export function nextDate(e,today){if(e.repeat!=='yearly')return e.date<today?null:e.date;const y=Math.max(Number(today.slice(0,4)),Number(e.date.slice(0,4)));const d=inYear(e,y);return d>=today?d:inYear(e,y+1);}
