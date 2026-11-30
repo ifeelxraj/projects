@@ -15,6 +15,7 @@ jobs:
       - name: Check project index and tooling
         run: |
           python3 tools/projects_catalog_check.py
+          python3 tools/projects_evening_batch.py check
           python3 -m unittest discover -s tools/tests
 
   atm:
@@ -83,4 +84,6 @@ jobs:
       - name: Run two-origin browser scenarios with the runner's installed Chrome
         run: |
           google-chrome --version
-          CHROME_PATH="$(command -v google-chrome)" npm --prefix long-distance/browser-tests test
+          export CHROME_PATH="$(command -v google-chrome)"
+          node long-distance/browser-tests/studio_edition_smoke.mjs
+          npm --prefix long-distance/browser-tests test

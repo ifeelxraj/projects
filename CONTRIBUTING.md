@@ -70,8 +70,4 @@ people's commits from the calendar. State whether the handoff commit is included
 and verify the final count after committing it. Push only the assigned branch
 (`git push origin "$branch"`), without rewriting history.
 
-Project checks remain read-only. For **scheduled** delivery, use `make evening-stage`
-instead of the immediate push above. The [evening publisher](tools/projects-evening-publisher.md)
-starts automatically at 20:00 UTC, picks a full random batch of 100–300 in steps of 50,
-and publishes already-prepared commits. It neither starts new coding sessions nor makes
-filler commits when the outbox is short.
+Project checks remain read-only. The separate [hosted evening studio](tools/projects-evening-publisher.md) authors its own complete projects at 20:00 UTC. It needs **no manual staging**. Its daily edition belongs in `nightly/YYYY-MM-DD/`, its permitted commits stay inside the evening shelf, and it refuses to incorporate unfinished contributor work. Changes to the studio itself go through an ordinary checked PR. The daily commit budget applies to the hosted activity deck, not to setup changes or human contributors.

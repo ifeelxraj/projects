@@ -13,6 +13,10 @@
 | [Open When](long-distance/open-when/) | Write a love letter to open later; optionally seal its link with a passphrase. | [Letterbox rules](long-distance/open-when/open_when_letters.mjs) | Runnable · local + links |
 | [Date Night Post](long-distance/date-night/) | Draw a date idea and plan a call across two time zones. | [Two-clock scheduling](long-distance/date-night/date_night_zones.mjs) | Runnable · local + invites |
 
+## Night School for Two · a new project at 8 PM UTC
+
+The [evening shelf](nightly/) collects standalone planning desks, two-person date itineraries, and co-op puzzle games. GitHub Actions **builds and tests a new project itself**; it does not wait for a laptop, staged commits or a chat prompt. Each edition can be downloaded and opened offline. The original six Between Us spaces above stay available separately.
+
 ## General-purpose projects
 
 There are three general-purpose programs below. You don't need to read or run them in order.
@@ -51,4 +55,4 @@ cleans a room-booking table before looking for free time. Its sample produces
 Run `make test` to check the repository or `python3 tools/projects_daily_brief.py` to read the
 latest [work log](logs/). The [contributor guide](CONTRIBUTING.md) covers the workflow.
 
-**Scheduled delivery:** the [8 PM UTC publisher](tools/projects-evening-publisher.md) pushes a random full batch of 100, 150, 200, 250 or 300 prepared commits. No chat prompt starts it; a short or empty outbox waits.
+**Scheduled delivery:** the [20:00 UTC project studio](tools/projects-evening-publisher.md) authors and publishes a random 100, 150, 200, 250 or 300 checked commits on the assigned branch. A [manual Actions rehearsal](https://github.com/ifeelxraj/projects/actions/workflows/evening-commit-push.yml) builds a downloadable project without pushing.

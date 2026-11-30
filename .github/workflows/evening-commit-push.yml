@@ -1,9 +1,9 @@
-name: Evening commit push
+name: Evening project studio
 
 on:
   schedule:
-    - cron: '0 20 * * *' # 20:00 UTC every day
-  workflow_dispatch: {} # A manual run is a read-only preview, never another push.
+    - cron: '0 20 * * *' # UTC. GitHub may start a scheduled job late.
+  workflow_dispatch: {} # Full authoring + verification rehearsal; never a push.
 
 permissions: {}
 concurrency:
@@ -19,24 +19,52 @@ jobs:
   plan:
     if: github.repository == 'ifeelxraj/projects' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    # GitHub restricts access to draft releases to identities with push access.
-    # This job runs the planner from main; it never checks out or executes queued code.
-    permissions: { contents: write }
+    timeout-minutes: 5
+    permissions: { contents: read, actions: read, pull-requests: read, checks: read, statuses: read }
     outputs:
-      day: ${{ steps.batch.outputs.day }}
-      base: ${{ steps.batch.outputs.base }}
-      main: ${{ steps.batch.outputs.main }}
-      head: ${{ steps.batch.outputs.head }}
-      count: ${{ steps.batch.outputs.count }}
+      day: ${{ steps.plan.outputs.day }}
+      base: ${{ steps.plan.outputs.base }}
+      main: ${{ steps.plan.outputs.main }}
+      count: ${{ steps.plan.outputs.count }}
+      state: ${{ steps.plan.outputs.state }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0, persist-credentials: false }
-      - id: batch
+      - id: plan
         env: { GH_TOKEN: '${{ github.token }}' }
-        run: python3 tools/projects_evening_batch.py plan --batch-dir "$RUNNER_TEMP/evening"
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          python3 tools/projects_evening_batch.py plan
+
+  author:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions: { contents: read }
+    outputs:
+      head: ${{ steps.build.outputs.head }}
+      name: ${{ steps.build.outputs.name }}
+    env:
+      OLD: ${{ needs.plan.outputs.base }}
+      COUNT: ${{ needs.plan.outputs.count }}
+      DAY: ${{ needs.plan.outputs.day }}
+    steps:
+      # Run the compiler from the pinned main SHA; write ONLY in the second,
+      # disposable checkout. No push permission or model/service key here.
+      - uses: actions/checkout@v4
+        with: { path: compiler, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { ref: arena/b0d3de78-projects, path: candidate, fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - id: build
+        run: |
+          set -euo pipefail
+          python3 compiler/tools/projects_evening_batch.py author --worktree candidate \
+            --base "$OLD" --count "$COUNT" --day "$DAY" --batch-dir "$RUNNER_TEMP/evening"
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'schedule' && github.run_attempt == '1' && steps.batch.outputs.count != '0'
         with:
           name: evening-batch
           path: ${{ runner.temp }}/evening/batch.bundle
@@ -44,50 +72,54 @@ jobs:
           retention-days: 2
 
   verify:
-    needs: plan
-    if: github.event_name == 'schedule' && github.run_attempt == '1' && needs.plan.outputs.count != '0'
+    needs: [plan, author]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     permissions: { contents: read }
     env:
       OLD: ${{ needs.plan.outputs.base }}
-      NEW: ${{ needs.plan.outputs.head }}
+      NEW: ${{ needs.author.outputs.head }}
       MAIN: ${{ needs.plan.outputs.main }}
       COUNT: ${{ needs.plan.outputs.count }}
+      DAY: ${{ needs.plan.outputs.day }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: arena/b0d3de78-projects
-          fetch-depth: 0
-          persist-credentials: false
+        with: { fetch-depth: 0, persist-credentials: false }
       - uses: actions/download-artifact@v4
         with: { name: evening-batch, path: '${{ runner.temp }}/evening' }
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
-      - name: Verify the exact range and test its integration with main
+      - name: Audit every commit and test the prospective merge, including the actual browser app
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$OLD"
+          test "$(git rev-parse HEAD)" = "$MAIN"
           git fetch --no-tags "$RUNNER_TEMP/evening/batch.bundle" refs/evening/local-candidate
           test "$(git rev-parse FETCH_HEAD)" = "$NEW"
-          git merge-base --is-ancestor "$OLD" "$NEW"
-          test "$(git rev-list --count "$OLD..$NEW")" = "$COUNT"
-          # In this disposable, read-only job, test the actual prospective merge tree.
+          python3 tools/projects_evening_batch.py audit --base "$OLD" --head "$NEW" --day "$DAY" --count "$COUNT"
           tree=$(git merge-tree --write-tree "$MAIN" "$NEW")
           git read-tree --reset -u "$tree"
           make verify
+          node "nightly/$DAY/check.cjs"
           npm ci --prefix long-distance/browser-tests --ignore-scripts --no-audit --no-fund
-          CHROME_PATH="$(command -v google-chrome)" npm --prefix long-distance/browser-tests test
+          export CHROME_PATH="$(command -v google-chrome)"
+          node long-distance/browser-tests/studio_edition_smoke.mjs "nightly/$DAY"
+          npm --prefix long-distance/browser-tests test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: night-school-${{ needs.plan.outputs.day }}
+          path: nightly/${{ needs.plan.outputs.day }}/
+          if-no-files-found: error
+          retention-days: 14
 
   publish:
-    needs: [plan, verify]
+    needs: [plan, author, verify]
     if: github.event_name == 'schedule' && github.run_attempt == '1' && needs.plan.outputs.count != '0'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 5
     permissions: { contents: write }
     env:
       OLD: ${{ needs.plan.outputs.base }}
-      NEW: ${{ needs.plan.outputs.head }}
+      NEW: ${{ needs.author.outputs.head }}
       MAIN: ${{ needs.plan.outputs.main }}
       DAY: ${{ needs.plan.outputs.day }}
       COUNT: ${{ needs.plan.outputs.count }}
@@ -96,8 +128,7 @@ jobs:
         with: { ref: arena/b0d3de78-projects, fetch-depth: 0 }
       - uses: actions/download-artifact@v4
         with: { name: evening-batch, path: '${{ runner.temp }}/evening' }
-      - name: Reserve this UTC day and fast-forward only the assigned branch
-        env: { GH_TOKEN: '${{ github.token }}' }
+      - name: Atomically publish the checked project and consume its UTC day
         run: |
           set -euo pipefail
           test "$(date -u +%F)" = "$DAY"
@@ -108,38 +139,58 @@ jobs:
           git fetch --no-tags "$RUNNER_TEMP/evening/batch.bundle" refs/evening/local-candidate
           test "$(git rev-parse FETCH_HEAD)" = "$NEW"
           git merge-base --is-ancestor "$OLD" "$NEW"
-          # Move only the local branch ref; never materialize queued files with write credentials.
+          test "$(git rev-list --count "$OLD..$NEW")" = "$COUNT"
+          test -z "$(git rev-list -1 "$OLD" "$MAIN" -- "nightly/$DAY")"
+          git cat-file -e "$NEW:nightly/$DAY/index.html"
+          # Do not check out or execute the generated tree with write credentials.
           git -c core.hooksPath=/dev/null update-ref "refs/heads/$BRANCH" "$NEW" "$OLD"
-          test "$(git rev-parse HEAD)" = "$NEW"
-          test "$(gh release view evening-commit-outbox --json isDraft --jq .isDraft)" = true
-          jq -n --arg day "$DAY" --arg from "$OLD" --arg to "$NEW" --argjson count "$COUNT" \
-            '{day:$day,from:$from,to:$to,count:$count}' > "$RUNNER_TEMP/batch-$DAY.json"
-          # Immutable reservation before publication. Never clobber an earlier run.
-          gh release upload evening-commit-outbox "$RUNNER_TEMP/batch-$DAY.json"
           git -c core.hooksPath=/dev/null push origin "$BRANCH"
           test "$(git ls-remote --exit-code origin "refs/heads/$BRANCH" | cut -f1)" = "$NEW"
 
-  deliver:
-    needs: [plan, publish]
-    if: github.event_name == 'schedule' && github.run_attempt == '1' && needs.plan.outputs.count != '0'
+  checks:
+    needs: [author, publish]
+    if: github.event_name == 'schedule' && github.run_attempt == '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    permissions:
-      contents: write
-      pull-requests: write
-      actions: write
-      checks: read
-      statuses: read
+    permissions: { contents: read, actions: write, checks: read }
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      NEW: ${{ needs.plan.outputs.head }}
-      MAIN: ${{ needs.plan.outputs.main }}
-      COUNT: ${{ needs.plan.outputs.count }}
-      DAY: ${{ needs.plan.outputs.day }}
+      NEW: ${{ needs.author.outputs.head }}
     steps:
-      # No checkout: this credentialed job does not execute code from the branch.
-      - name: Open the PR and explicitly dispatch checks on the published head
+      # Bot pushes do not reliably trigger push workflows. No checkout here.
+      - name: Run Project checks on the exact published head
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GH_REPO/git/ref/heads/$BRANCH" --jq .object.sha)" = "$NEW"
+          since=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
+          gh workflow run project-checks.yml --ref "$BRANCH"
+          for attempt in {1..30}; do
+            run=$(gh api --method GET "repos/$GH_REPO/actions/workflows/project-checks.yml/runs" \
+              -f branch="$BRANCH" -f event=workflow_dispatch -f head_sha="$NEW" -F per_page=10 \
+              --jq "[.workflow_runs[] | select(.head_sha == \"$NEW\" and .created_at >= \"$since\")] | first | .id // empty")
+            if [[ -n "$run" ]]; then break; fi
+            sleep 4
+          done
+          [[ $run =~ ^[1-9][0-9]*$ ]]
+          gh run watch "$run" --interval 10 --exit-status
+          echo "Project checks at $NEW: $GITHUB_SERVER_URL/$GH_REPO/actions/runs/$run" >> "$GITHUB_STEP_SUMMARY"
+
+  deliver:
+    needs: [plan, author, checks]
+    if: github.event_name == 'schedule' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions: { contents: write, pull-requests: write, checks: read, statuses: read }
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NEW: ${{ needs.author.outputs.head }}
+      MAIN: ${{ needs.plan.outputs.main }}
+      DAY: ${{ needs.plan.outputs.day }}
+      PROJECT: ${{ needs.author.outputs.name }}
+    steps:
+      - name: Open or reuse the same-repository PR, respecting repository policy
         id: pr
         run: |
           set -euo pipefail
@@ -147,52 +198,52 @@ jobs:
           number=$(gh pr list --state open --base main --head "$BRANCH" --json number,isCrossRepository,headRefOid \
             --jq "map(select(.isCrossRepository == false and .headRefOid == \"$NEW\")) | .[0].number // empty")
           if [[ -z "$number" ]]; then
-            url=$(gh pr create --base main --head "$BRANCH" --title "Evening batch: $COUNT checked commits ($DAY UTC)" \
-              --body "Scheduled fast-forward of original commits. Merge only after Project checks pass at $NEW.")
+            if ! url=$(gh pr create --base main --head "$BRANCH" --title "Evening studio: $PROJECT ($DAY UTC)" \
+              --body "Standalone project: nightly/$DAY/. Original bot-authored commits; Project checks passed at $NEW." 2>"$RUNNER_TEMP/pr-error"); then
+              cat "$RUNNER_TEMP/pr-error" >&2
+              if grep -qi 'not permitted to create or approve pull requests' "$RUNNER_TEMP/pr-error"; then
+                echo '::warning::Project published and checked on the assigned branch. Repository policy forbids bot PR creation; main was not changed.'
+                echo 'Branch delivered. Repository policy prevented a PR; no merge.' >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+              fi
+              exit 1
+            fi
             number=${url##*/}
           fi
           [[ $number =~ ^[1-9][0-9]*$ ]]
           echo "number=$number" >> "$GITHUB_OUTPUT"
-          # Pushes by GITHUB_TOKEN do not normally trigger another push workflow.
-          since=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
-          gh workflow run project-checks.yml --ref "$BRANCH"
-          for attempt in {1..24}; do
-            run=$(gh run list --workflow project-checks.yml --event workflow_dispatch --branch "$BRANCH" \
-              --commit "$NEW" --limit 10 --json databaseId,createdAt --jq "map(select(.createdAt >= \"$since\")) | .[0].databaseId // empty")
-            if [[ -n "$run" ]]; then break; fi
-            sleep 5
-          done
-          [[ $run =~ ^[1-9][0-9]*$ ]]
-          gh run watch "$run" --interval 10 --exit-status
-      - name: Merge only the checked PR without squashing
+      - name: Merge the green PR without squashing, never bypassing protections
+        if: steps.pr.outputs.number != ''
         env: { NUMBER: '${{ steps.pr.outputs.number }}' }
         run: |
           set -euo pipefail
           gh pr checks "$NUMBER" --watch --interval 10
-          gh pr view "$NUMBER" --json state,isCrossRepository,headRefOid,baseRefName,statusCheckRollup | \
-            jq -e --arg head "$NEW" '.state == "OPEN" and (.isCrossRepository | not) and .headRefOid == $head and .baseRefName == "main" and (.statusCheckRollup | length > 0 and all(.conclusion == "SUCCESS" or .state == "SUCCESS"))'
+          gh pr view "$NUMBER" --json state,isDraft,isCrossRepository,headRefOid,baseRefName,statusCheckRollup | \
+            jq -e --arg head "$NEW" '.state == "OPEN" and (.isDraft | not) and (.isCrossRepository | not) and .headRefOid == $head and .baseRefName == "main" and (.statusCheckRollup | length > 0 and all(.conclusion == "SUCCESS" or .state == "SUCCESS"))'
           test "$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)" = "$MAIN"
           gh pr merge "$NUMBER" --merge --match-head-commit "$NEW"
+    outputs:
+      pr: ${{ steps.pr.outputs.number }}
 
   handoff:
     if: always() && github.repository == 'ifeelxraj/projects' && github.ref == 'refs/heads/main'
-    needs: [plan, verify, publish, deliver]
+    needs: [plan, author, verify, publish, checks, deliver]
     runs-on: ubuntu-24.04
     permissions: {}
     env:
       RESULTS: ${{ toJSON(needs) }}
     steps:
-      - name: Save a dated run note without creating a quota commit or PR comment
+      - name: Report creation, checks, push and merge separately (no PR comments)
         run: |
           set -euo pipefail
-          day=$(date -u +%F)
-          mkdir -p logs
+          day=$(date -u +%F); mkdir -p logs
           {
-            echo "# Evening publisher · $day UTC"
-            echo "Event: $GITHUB_EVENT_NAME (attempt $GITHUB_RUN_ATTEMPT)."
+            echo "# Evening project studio · $day UTC"
+            echo "Trigger: $GITHUB_EVENT_NAME (attempt $GITHUB_RUN_ATTEMPT). Only a scheduled first attempt can push."
+            echo "$RESULTS" | jq -r '"Project: \(.author.outputs.name // "none"). Plan: \(.plan.outputs.state // "unavailable"). Selected: \(.plan.outputs.count // "unknown")."'
             echo "$RESULTS" | jq -r 'to_entries[] | "- \(.key): \(.value.result)"'
-            echo "$RESULTS" | jq -r '"Selected: \(.plan.outputs.count // "unknown"); pushed: \(if .publish.result == "success" then .plan.outputs.count elif .publish.result == "failure" then "unconfirmed; inspect the remote ref" else "0" end)."'
-            echo 'A skipped publish leaves outstanding work in the outbox. On failure, inspect the first failing job and compare the reservation to the remote before recovery.'
+            echo "$RESULTS" | jq -r '"Pushed: \(if .publish.result == "success" then .plan.outputs.count elif .publish.result == "failure" then "unconfirmed; compare the remote head" else "0" end). PR: \(.deliver.outputs.pr // "none")."'
+            echo 'A verified preview supplies a downloadable offline project, not a published branch. A branch push is not necessarily a main merge.'
           } | tee "logs/$day.md" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with: { name: evening-handoff, path: 'logs/*.md', retention-days: 30 }

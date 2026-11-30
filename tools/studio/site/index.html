@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Night School for Two</title>
+    <link rel="stylesheet" href="studio.css" />
+    <script defer src="rules.js"></script>
+    <script defer src="cards.js"></script>
+    <script defer src="play.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#table">Skip to activity</a>
+    <header>
+      <strong>NS<span> / </span>02</strong><span>Night School for Two</span
+      ><small id="edition"></small>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="eyebrow">THE EVENING EDITION <span>✦</span> FIELD NOTES FOR TWO</p>
+        <h1 id="name">Night School</h1>
+        <p id="purpose"></p>
+        <p class="tags">
+          <span id="kind"></span><span>Plays offline</span><span>1–2 people</span>
+        </p>
+      </section>
+      <noscript>Turn on JavaScript to open this offline activity.</noscript>
+      <section id="calculator" class="panel" hidden>
+        <p class="eyebrow">01 / YOUR PLANNING DESK</p>
+        <h2>Try your own numbers</h2>
+        <form id="plan-form">
+          <div id="fields" class="fields"></div>
+          <button>Calculate</button>
+        </form>
+        <p id="estimate" class="note" role="status"></p>
+      </section>
+      <section id="table" class="panel" tabindex="-1" aria-labelledby="card-title">
+        <nav aria-label="Activity deck">
+          <label for="deck">Activity</label>
+          <select id="deck"></select>
+          <button type="button" class="quiet" id="previous" aria-label="Previous activity">
+            ←
+          </button>
+          <button type="button" class="quiet" id="next" aria-label="Next activity">
+            →
+          </button>
+        </nav>
+        <p class="eyebrow" id="number"></p>
+        <h2 id="card-title"></h2>
+        <p id="directions"></p>
+        <div id="board"></div>
+        <div id="moves"></div>
+        <div class="tools">
+          <button type="button" id="hint" class="quiet">Get a hint</button
+          ><button type="button" id="undo" class="quiet">Undo move</button
+          ><button type="button" id="reset" class="quiet">Start again</button>
+        </div>
+        <p id="status" class="note" role="status" aria-live="polite"></p>
+      </section>
+      <aside>
+        <span>✉</span>
+        <div>
+          <h3>Play from two places</h3>
+          <p>
+            Open the same edition and activity, then talk through a plan together. On a
+            hosted copy, the address bar links straight to this card. Moves stay on each
+            screen; there is no live room or account.
+          </p>
+        </div>
+      </aside>
+    </main>
+    <footer>
+      Night School for Two <span>✦</span> A small project for an evening together.
+    </footer>
+  </body>
+</html>
