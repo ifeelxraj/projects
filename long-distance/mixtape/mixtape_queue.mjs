@@ -21,5 +21,9 @@ export function change(room,action,now){
   if(i<0||![1,-1].includes(action.by)||j<0||j>=room.queue.length)throw new Error('Cannot move that song there.');
   const queue=[...room.queue];[queue[i],queue[j]]=[queue[j],queue[i]];return {...room,queue};
  }
+ if(action.kind==='dedicate'){
+  if(typeof action.text!=='string'||action.text.trim().length>160)throw new Error('Dedications hold up to 160 characters.');
+  return {...room,dedication:action.text.trim()};
+ }
  throw new Error('Unknown room control.');
 }

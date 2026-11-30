@@ -21,3 +21,5 @@ test('selecting another song resets the timeline without reordering the mix',()=
 test('removing the active song picks its successor and emptying the room pauses',()=>{let r=addSong(addSong(emptyRoom(1)));r=change(r,{kind:'remove',key:r.current},5);assert.equal(r.current,r.queue[0].key);r=change(r,{kind:'remove',key:r.current},6);assert.equal(r.current,null);assert.equal(r.timeline.playing,false);});
 
 test('reordering preserves both active identity and playhead',()=>{const r=addSong(addSong(emptyRoom(0))),next=change(r,{kind:'move',key:r.current,by:1},8);assert.equal(next.queue[1].key,r.current);assert.equal(next.current,r.current);assert.deepEqual(next.timeline,r.timeline);assert.throws(()=>change(r,{kind:'move',key:r.current,by:-1},0));});
+
+test('room dedications are replaceable and bounded',()=>{const r=change(emptyRoom(0),{kind:'dedicate',text:' for you ♥ '},1);assert.equal(r.dedication,'for you ♥');assert.throws(()=>change(r,{kind:'dedicate',text:'x'.repeat(161)},2));});
