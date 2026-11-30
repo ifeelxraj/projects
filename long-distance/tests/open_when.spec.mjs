@@ -13,3 +13,5 @@ test('a shared envelope has no sender notebook identity or read receipt',()=>{co
 import {seal,unlock} from '../open-when/open_when_seal.mjs';
 test('a passphrase-sealed letter round trips through authenticated encryption',async()=>{const phrase='fictional test phrase',s=await seal(pack(draft),phrase);assert.ok(!s.includes(draft.title));assert.equal(unpack(await unlock(s,phrase),'read').body,draft.body);await assert.rejects(unlock(s,'another test phrase'),/Could not open/);await assert.rejects(seal('short','tiny'),/12/);});
 test('sealed envelope parsing rejects foreign versions and invalid sizes before decryption',async()=>{for(const v of ['v2.s.n.c','v1.AA.AA.AA','x'.repeat(8000)])await assert.rejects(unlock(v,'fictional test phrase'));});
+import {occasions} from '../open-when/open_when_letters.mjs';import {promptFor} from '../open-when/open_when_prompts.mjs';
+test('every envelope occasion has rotating writing prompts',()=>{for(const o of occasions){assert.notEqual(promptFor(o,0),promptFor(o,1));assert.equal(promptFor(o,0),promptFor(o,2));}});
