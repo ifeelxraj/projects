@@ -13,3 +13,6 @@ $('join-form').onsubmit=e=>{e.preventDefault();task(e.submitter,()=>enter(pasted
 
 import {copyText,revealCopy} from '../shared/between_us_share.mjs';
 $('copy-room').onclick=async()=>{const link=inviteUrl(location.href,invite);if(await copyText(link))say('Invitation copied. Send it to your person.');else{$('manual-invite').hidden=false;revealCopy($('room-link'),link);say('Copy the selected link.');}};
+
+async function edit(action){const epoch=generation,sent=Date.now();try{const next=await client.edit(invite,snap.revision,action);if(epoch===generation)accept(next,sent);}catch(e){if(e.status===409)await refresh();throw e;}}
+$('song-form').onsubmit=e=>{e.preventDefault();task(e.submitter,async()=>{await edit({kind:'add',url:$('song-url').value,label:$('song-label').value});e.target.reset();say('Song added for both of you.');});};
