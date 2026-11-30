@@ -26,3 +26,6 @@ test('room API responses are explicitly non-cacheable JSON',()=>serving((q,s)=>j
 
 import {body} from '../server/between_us_json.mjs';
 test('room messages require an object and a bounded payload',()=>serving(async(q,s)=>{try{json(s,200,await body(q,20));}catch(e){json(s,e.status,{error:e.message});}},async base=>{for(const [data,expect] of [['{}',200],['[]',400],['{',400],['x'.repeat(30),413]]){const r=await fetch(base,{method:'POST',headers:{'Content-Type':'application/json'},body:data});assert.equal(r.status,expect);}}));
+
+import {app} from '../server/between_us_app.mjs';
+test('health and unknown API routes never fall through to HTML',()=>serving(app(),async base=>{assert.equal((await (await fetch(base+'/api/health')).json()).ok,true);assert.equal((await fetch(base+'/api/missing')).status,404);}));
