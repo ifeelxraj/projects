@@ -29,3 +29,6 @@ test('invitations remain on this origin and contain both random parts',()=>{cons
 
 import {RoomClient} from '../mixtape/mixtape_client.mjs';
 test('client sends room secrets only in authorization header and preserves conflicts',async()=>{let call;const c=new RoomClient(async(u,opts)=>{call={u,opts};return Response.json({error:'changed'},{status:409});});await assert.rejects(c.edit({id:'r',key:'secret'},0,{kind:'play'}),e=>e.status===409);assert.equal(call.u,'/api/rooms/r');assert.equal(call.opts.headers.Authorization,'Bearer secret');assert.equal(JSON.parse(call.opts.body).revision,0);});
+
+import {clockOffset,timecode,readTime} from '../mixtape/mixtape_timeline.mjs';
+test('playhead estimates correct for round trip and format minute boundaries',()=>{assert.equal(clockOffset(100,300,1200),1000);assert.equal(timecode(60.8),'1:00');assert.equal(readTime('1:03'),63);assert.throws(()=>readTime('1:60'));});
