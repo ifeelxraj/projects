@@ -1,6 +1,6 @@
 import {calendar} from '../shared/between_us_calendar.mjs';import {localToday,prettyDay,monthStart} from '../shared/between_us_dates.mjs';import {notebook} from '../shared/between_us_notebook.mjs';import {$,attempt,command,options,report,submit} from '../shared/between_us_forms.mjs';import {el} from '../shared/between_us_dom.mjs';import {diary,entry,flows,moods,comforts,checkedSave} from './petal_diary_model.mjs';
 const book=notebook('petal-diary',diary,()=>[]);let selected=localToday(),month=monthStart(selected),rows=[];
-function redraw(){rows=book.read();calendar($('calendar'),{month,selected,describe:d=>{const e=rows.find(e=>e.date===d);return !e?'':e.start?'Period start':e.flow!=='not logged'?e.flow+' flow':'Journal check-in';},onMonth:m=>{month=m;attempt(redraw);},onSelect:pick});}
+function redraw(){rows=book.read();calendar($('calendar'),{month,selected,describe:d=>{const e=rows.find(e=>e.date===d);return !e?'':e.start?'Period start':e.flow!=='not logged'?e.flow+' flow':'Journal check-in';},onMonth:m=>{month=m;attempt(redraw);},onSelect:pick});const s=monthSummary(rows,month);$('month-count').textContent=`This month: ${s.days} logged days · ${s.flowDays} flow days · ${s.notes} notes · ${s.starts} period starts.`;}
 function pick(date){selected=date;month=monthStart(date);redraw();const e=rows.find(e=>e.date===date)||entry({date,flow:'not logged',note:''});$('day-title').textContent=prettyDay(date);$('jump').value=date;$('flow').value=e.flow;$('start').checked=e.start;$('note').value=e.note;$('mood').value=e.mood;for(const box of $('care-tags').querySelectorAll('input'))box.checked=e.care.includes(box.value);}
 function formDay(){return {date:selected,start:$('start').checked,flow:$('flow').value,note:$('note').value,mood:$('mood').value,care:[...$('care-tags').querySelectorAll('input:checked')].map(b=>b.value)};}
 options($('flow'),flows.map(v=>[v,v]));submit('day-form',()=>{book.update(list=>checkedSave(list,formDay()));pick(selected);report('Saved on this device only.');});
@@ -8,3 +8,4 @@ queueMicrotask(()=>attempt(()=>pick(selected)));
 
 options($('mood'),moods.map(v=>[v,v]));for(const tag of comforts)$('care-tags').append(el('label',{class:'check'},el('input',{type:'checkbox',value:tag}),tag));
 command('today',()=>pick(localToday()));$('jump').onchange=()=>{if($('jump').value)attempt(()=>pick($('jump').value));};
+import {monthSummary,estimate,intervals} from './petal_diary_patterns.mjs';
