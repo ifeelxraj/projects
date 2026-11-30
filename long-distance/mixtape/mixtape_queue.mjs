@@ -16,5 +16,10 @@ export function change(room,action,now){
   const queue=room.queue.filter(s=>s.key!==action.key);if(room.current!==action.key)return {...room,queue};
   return {...room,queue,current:queue[Math.min(i,queue.length-1)]?.key||null,timeline:fresh(now)};
  }
+ if(action.kind==='move'){
+  const i=room.queue.findIndex(s=>s.key===action.key),j=i+action.by;
+  if(i<0||![1,-1].includes(action.by)||j<0||j>=room.queue.length)throw new Error('Cannot move that song there.');
+  const queue=[...room.queue];[queue[i],queue[j]]=[queue[j],queue[i]];return {...room,queue};
+ }
  throw new Error('Unknown room control.');
 }

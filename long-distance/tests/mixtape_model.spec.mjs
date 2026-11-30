@@ -19,3 +19,5 @@ test('first song becomes current and a failed change leaves the prior mix untouc
 test('selecting another song resets the timeline without reordering the mix',()=>{const r=addSong(addSong(emptyRoom(1))),next=change(r,{kind:'select',key:r.queue[1].key},99);assert.equal(next.current,r.queue[1].key);assert.deepEqual(next.timeline,{seconds:0,stamp:99,playing:false});assert.throws(()=>change(r,{kind:'select',key:'missing'},1));});
 
 test('removing the active song picks its successor and emptying the room pauses',()=>{let r=addSong(addSong(emptyRoom(1)));r=change(r,{kind:'remove',key:r.current},5);assert.equal(r.current,r.queue[0].key);r=change(r,{kind:'remove',key:r.current},6);assert.equal(r.current,null);assert.equal(r.timeline.playing,false);});
+
+test('reordering preserves both active identity and playhead',()=>{const r=addSong(addSong(emptyRoom(0))),next=change(r,{kind:'move',key:r.current,by:1},8);assert.equal(next.queue[1].key,r.current);assert.equal(next.current,r.current);assert.deepEqual(next.timeline,r.timeline);assert.throws(()=>change(r,{kind:'move',key:r.current,by:-1},0));});
