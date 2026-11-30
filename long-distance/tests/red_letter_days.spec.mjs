@@ -17,3 +17,5 @@ import {fold} from '../red-letter-days/red_letter_days_ics.mjs';
 test('iCalendar lines fold at octet boundaries without slicing Unicode hearts',()=>{const s='SUMMARY:'+'💌'.repeat(60),v=fold(s);assert.equal(v.replaceAll('\r\n ',''),s);assert.ok(v.split('\r\n').every(l=>Buffer.byteLength(l)<=75));});
 import {packMilestone,openMilestone} from '../red-letter-days/red_letter_days_card.mjs';
 test('a date invitation imports as a new local milestone and intentionally drops notes',()=>{const a=event({...first,note:'do not share',repeat:'yearly'}),b=openMilestone(packMilestone(a),'recipient');assert.equal(b.title,a.title);assert.equal(b.repeat,'yearly');assert.equal(b.note,'');assert.equal(b.id,'recipient');assert.throws(()=>openMilestone('bad','x'));});
+import {since} from '../red-letter-days/red_letter_days_distance.mjs';
+test('time-since captions distinguish a future reunion from an existing memory',()=>{assert.match(since('2026-06-01','2026-06-02'),/^1 day since/);assert.match(since('2026-06-01','2026-05-30'),/^2 days until/);assert.match(since('2026-06-01','2026-06-01'),/Day one/);});
