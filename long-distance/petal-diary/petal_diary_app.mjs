@@ -9,4 +9,6 @@ queueMicrotask(()=>attempt(()=>pick(selected)));
 options($('mood'),moods.map(v=>[v,v]));for(const tag of comforts)$('care-tags').append(el('label',{class:'check'},el('input',{type:'checkbox',value:tag}),tag));
 command('today',()=>pick(localToday()));$('jump').onchange=()=>{if($('jump').value)attempt(()=>pick($('jump').value));};
 import {monthSummary,estimate,intervals} from './petal_diary_patterns.mjs';
-function showRhythm(){const list=intervals(rows).slice(-6).reverse();$('rhythm').replaceChildren(...(list.length?list.map(i=>el('p',{class:'list-row small'},`${prettyDay(i.from)} → ${prettyDay(i.to)} · ${i.days} days`)):[el('p',{class:'empty'},'Mark two period starts to see your first observed interval.')]));}
+function showRhythm(){showEstimate();const list=intervals(rows).slice(-6).reverse();$('rhythm').replaceChildren(...(list.length?list.map(i=>el('p',{class:'list-row small'},`${prettyDay(i.from)} → ${prettyDay(i.to)} · ${i.days} days`)):[el('p',{class:'empty'},'Mark two period starts to see your first observed interval.')]));}
+function showEstimate(){const box=$('estimate');box.hidden=!$('estimate-toggle').checked;if(box.hidden)return;const v=estimate(rows,localToday());box.textContent=!v?'Three recorded starts are needed for this estimate.':v.past?'The estimated date has passed. No new period is assumed.':`Rough estimate: ${prettyDay(v.date)}, based on a recent median of ${v.interval} days. Timing can vary.`;}
+$('estimate-toggle').onchange=showEstimate;
