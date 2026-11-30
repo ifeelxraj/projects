@@ -39,3 +39,5 @@ $('leave').onclick=()=>leave('You left this device. Your partner can keep the ro
 
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&invite)refresh().catch(e=>say(e.message,true));});
 $('heart').onclick=()=>task($('heart'),()=>edit({kind:'heart'}));
+import {download} from '../shared/between_us_files.mjs';import {keepsake} from './mixtape_keepsake.mjs';
+$('save-mix').onclick=()=>{if(snap)download('our-mixtape.txt',keepsake(snap.state),'text/plain;charset=utf-8');};

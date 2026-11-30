@@ -46,3 +46,6 @@ import {corrections} from '../mixtape/mixtape_sync.mjs';
 test('synchronizer tolerates small drift and seeks before starting a late joiner',()=>{const t={seconds:8,playing:true,stamp:1000};assert.deepEqual(corrections(t,2000,{seconds:8,playing:true}),[]);assert.deepEqual(corrections(t,3000,{seconds:1,playing:false}),[['seek',10],['play']]);assert.deepEqual(corrections({...t,playing:false},3000,{seconds:20,playing:true}),[['pause'],['seek',8]]);});
 
 test('a room heart carries only a timestamp, never alters the shared song',()=>{const r=addSong(emptyRoom(0)),next=change(r,{kind:'heart'},800);assert.equal(next.heartAt,800);assert.equal(next.timeline,r.timeline);assert.equal(next.current,r.current);});
+
+import {keepsake} from '../mixtape/mixtape_keepsake.mjs';
+test('playlist keepsake contains public links but no private room invitation',()=>{const text=keepsake({...addSong(emptyRoom(0)),key:'private-info'});assert.match(text,/youtube.com/);assert.ok(!text.includes('private-info'));});
