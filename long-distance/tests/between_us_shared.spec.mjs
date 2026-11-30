@@ -21,3 +21,6 @@ test('month grid starts on Monday and preserves leap February',()=>{
 
 import {shelf} from '../shared/between_us_store.mjs';
 test('device shelves isolate keys and refuse corrupted records',()=>{const m=new Map(),s={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};const a=shelf(s,'test',v=>v);assert.equal(a.read(3),3);a.write(4);assert.equal(a.read(3),4);m.set([...m.keys()][0],'bad');assert.throws(()=>a.read(3));assert.equal([...m.values()][0],'bad');a.clear();assert.equal(m.size,0);});
+
+import {fragmentLink,fragmentValue} from '../shared/between_us_share.mjs';
+test('invite data is carried in a fragment, never query parameters',()=>{const u=new URL(fragmentLink('https://example.org/app/?old=1#prior','note','♥ & ='));assert.equal(u.search,'');assert.equal(fragmentValue(u.hash,'note'),'♥ & =');});
