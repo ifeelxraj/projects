@@ -1,7 +1,7 @@
 import {el} from '../shared/between_us_dom.mjs';import {$,attempt,options,submit,command,report} from '../shared/between_us_forms.mjs';import {notebook} from '../shared/between_us_notebook.mjs';import {prettyDay,localToday} from '../shared/between_us_dates.mjs';import {uniqueId} from '../shared/between_us_records.mjs';import {empty,shelfData,addAlbum,renameAlbum,removeAlbum,addPhoto,gallery} from './pocket_album_model.mjs';import {preparePhoto} from './pocket_album_image.mjs';
 const book=notebook('pocket-album',shelfData,empty);let data=empty(),active='us';const btn=(label,fn,disabled=false)=>el('button',{type:'button',class:'subtle',disabled,onclick:()=>attempt(fn)},label);
 function redraw(){data=book.read();if(!data.albums.some(a=>a.id===active))active=data.albums[0].id;options($('album'),data.albums.map(a=>[a.id,a.name]));$('album').value=active;$('gallery-heading').textContent=data.albums.find(a=>a.id===active).name;$('delete-album').disabled=data.albums.length<=1;$('rename').value=$('gallery-heading').textContent;showGallery();}
-function visible(){return gallery(data,active);}
+function visible(){return gallery(data,active,{query:$('find').value,order:$('sort').value});}
 function card(p){return el('article',{class:'photo-card'},el('img',{src:p.image,alt:p.alt||p.caption,loading:'lazy'}),el('h3',{},p.caption),el('p',{class:'small'},prettyDay(p.date)));}
 function showGallery(){const list=visible();$('gallery').replaceChildren(...(list.length?list.map(card):[el('p',{class:'empty'},'An empty pocket. Add a photo or try a different filter.')]));}
 $('album').onchange=()=>{active=$('album').value;attempt(redraw);};submit('album-form',()=>{const id=uniqueId();book.update(s=>addAlbum(s,$('album-name').value,id));active=id;$('album-name').value='';redraw();report('Album created.');});
@@ -9,3 +9,4 @@ submit('photo-form',async()=>{const id=uniqueId(),album=active,date=$('date').va
 
 submit('rename-form',()=>{book.update(s=>renameAlbum(s,active,$('rename').value));redraw();report('Album renamed.');});
 command('delete-album',()=>{const count=gallery(data,active).length;if(!confirm(`Delete “${$('gallery-heading').textContent}” and its ${count} photos from this device?`))return;book.update(s=>removeAlbum(s,active));redraw();report('Album and its photos removed.');});
+$('find').oninput=showGallery;$('sort').onchange=showGallery;
