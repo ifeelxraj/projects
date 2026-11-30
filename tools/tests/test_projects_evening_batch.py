@@ -75,3 +75,58 @@ class GitQueueTests(unittest.TestCase):
     def git_without_module_mock(self, *args, **kwargs):
         import subprocess
         return subprocess.check_output(['git', *args], cwd=self.repo, text=True).strip()
+
+    def test_full_batch_from_release_bundle_moves_only_the_selected_original_commits(self):
+        """Use a local bare remote and real Git objects; no GitHub writes or public commits."""
+        import os
+        import shutil
+        import subprocess
+        import time
+
+        with TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            remote, runner = root / 'fixture.git', root / 'runner'
+            self.git('clone', '--quiet', '--bare', str(self.repo), str(remote))
+            self.git('clone', '--quiet', '--no-local', str(remote), str(runner))
+            evening.git('update-ref', 'refs/remotes/origin/main', self.base, cwd=runner)
+
+            stream = []
+            for i in range(115):
+                title, content = f'test: synthetic case {i}', str(i)
+                stream.extend([f'commit refs/heads/{evening.BRANCH}', f'mark :{i + 1}',
+                               f'committer Fixture <fixture@example.invalid> {int(time.time())} +0000',
+                               f'data {len(title)}', title, f'from {self.base if i == 0 else ":" + str(i)}',
+                               'M 100644 inline work.txt', f'data {len(content)}', content, ''])
+            subprocess.run(['git', 'fast-import', '--quiet'], cwd=self.repo, check=True,
+                           input=('\n'.join(stream) + '\ndone\n').encode())
+            tip = self.git('rev-parse', evening.BRANCH)
+            name = f'ready-{tip}.bundle'
+            self.git('bundle', 'create', str(root / name), 'refs/heads/' + evening.BRANCH, '^' + self.base)
+            original = self.git('rev-list', '--reverse', f'{self.base}..{tip}').splitlines()
+            real_call = evening.call
+
+            def local_api(*args, **kwargs):
+                if args[:3] == ('gh', 'release', 'download'):
+                    self.assertEqual(args[args.index('--pattern') + 1], name)
+                    shutil.copyfile(root / name, Path(args[-1]) / name)
+                    return ''
+                return real_call(*args, **kwargs)
+
+            before = Path.cwd()
+            try:
+                os.chdir(runner)
+                with patch.object(evening, 'inventory', return_value={name}), patch.object(evening, 'call', local_api):
+                    result = evening.plan('sample/repo', '2030-01-01', root / 'batch')
+                    self.assertEqual((result['count'], result['head'], result['available']), (100, original[99], 115))
+                    self.assertEqual(evening.git('rev-parse', 'HEAD'), self.base)
+                    self.assertEqual(evening.git('branch', '--show-current'), evening.BRANCH)
+                    evening.git('fetch', '--quiet', str(root / 'batch' / 'batch.bundle'), 'refs/evening/local-candidate')
+                    self.assertEqual(evening.git('rev-parse', 'FETCH_HEAD'), original[99])
+                    evening.git('update-ref', 'refs/heads/' + evening.BRANCH, original[99], self.base)
+                    evening.git('push', '--quiet', 'origin', evening.BRANCH)
+                    self.assertEqual(evening.remote_tip(), original[99])
+                    evening.git('update-ref', 'refs/remotes/origin/main', original[99])
+                    later = evening.plan('sample/repo', '2030-01-02', None)
+                    self.assertEqual((later['count'], later['available']), (0, 15))
+            finally:
+                os.chdir(before)

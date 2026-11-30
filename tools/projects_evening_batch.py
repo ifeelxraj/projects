@@ -15,12 +15,13 @@ from datetime import datetime, timezone
 
 BRANCH = 'arena/b0d3de78-projects'
 BASE = 'main'
+REPO = 'ifeelxraj/projects'
 OUTBOX = 'evening-commit-outbox'
 SIZES = (100, 150, 200, 250, 300)
 OID = r'[0-9a-f]{40}'
 BUNDLE = re.compile(rf'ready-({OID})\.bundle')
 SUBJECT = re.compile(r'^(feat|fix|test|docs|refactor|chore)(\([^)]+\))?!?: \S')
-BLOCKED = ('.github/', 'tools/projects_evening_', '.gitmodules')
+BLOCKED = ('.github/', 'tools/projects_evening_', 'tools/tests/test_projects_evening_', '.gitmodules', '.gitattributes', '.lfsconfig')
 
 
 class Blocked(Exception):
@@ -90,7 +91,11 @@ def remote_tip():
 
 
 def repository():
-    return call('gh', 'repo', 'view', '--json', 'nameWithOwner', '--jq', '.nameWithOwner')
+    url = git('remote', 'get-url', 'origin').removesuffix('.git')
+    if url not in (f'https://github.com/{REPO}', f'git@github.com:{REPO}',
+                   f'ssh://git@github.com/{REPO}'):
+        raise Blocked('This publisher is restricted to the projects repository.')
+    return REPO
 
 
 def inventory(repo):
@@ -179,7 +184,7 @@ def plan(repo, day, directory):
             if directory is not None:
                 directory.mkdir(parents=True, exist_ok=True)
                 # A temporary non-branch ref names the tip; no remote ref is changed.
-                git('update-ref', 'refs/evening/local-candidate', head)
+                git('update-ref', 'refs/evening/local-candidate', head, '0' * 40)
                 try:
                     git('bundle', 'create', str(directory / 'batch.bundle'), 'refs/evening/local-candidate', '^' + base)
                 finally:
