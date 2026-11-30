@@ -1,13 +1,27 @@
-# Between Us · long-distance projects
+# Between Us · a little world for two
 
-A collection of small, affectionate web apps for two people in different places.
-This directory is separate from the older general-purpose projects in `projects/`.
-The listening room is the one shared service; personal journals stay on the device.
+Six runnable long-distance projects, together in one home. This is separate from the [general-purpose projects](../projects/).
 
-Run the collection from this folder with Node.js 22 or later. No account or API key is required.
+## Start here
+
+From the repository root, with **Node.js 22+** (no installs, API keys or accounts):
 
 ```sh
 cd long-distance
-npm start       # open the served address on port 3000; PORT can override it
-npm test        # offline tests, no install needed
+npm start  # http://localhost:3000/; override with PORT if needed
 ```
+
+Use a second terminal in this folder for `npm test`. `localhost` is for a same-computer tryout. Two distant devices need the **same reachable HTTPS service**. GitHub displays these project files; merging them does not host a permanent listening server.
+
+| Space | Try this | Where the data goes |
+| --- | --- | --- |
+| [Mixtape for Two](mixtape/) | Create a room, copy its invitation, join from another browser, add a public YouTube video or Spotify track and enable both players. | Live queue and clock in server RAM; provider streaming is subject to embed/account limits. |
+| [Petal Diary](petal-diary/) | Choose a day, log a note or period flow and mark a start explicitly. | Local browser storage; no automatic partner access. |
+| [Red-Letter Days](red-letter-days/) | Mark an annual first hello, share a date postcard or download upcoming dates. | Local; optional note-free link or all-day `.ics`. |
+| [Pocket Album](pocket-album/) | Create an anniversary album, add a small photo and export that album for your partner. | Resized JPEGs on device; optional private parcel file. |
+| [Open When](open-when/) | Write a letter and send it for a future day, optionally with a separate passphrase. | Local letterbox; explicit plain or encrypted delivery link. |
+| [Date Night Post](date-night/) | Draw an activity and schedule the same instant on two local clocks. | Local datebook; optional note-free invitation or timed `.ics`. |
+
+### Privacy in plain words
+
+A local notebook is not a cloud account or an encrypted vault. Other users of the same browser profile can see it; clearing site data can erase it. Backups are readable files. Only a listening room syncs live; all other transfers are explicit copies. Keep room invitations private, and use the [separate player origin](mixtape/README.md#isolate-third-party-players-in-a-deployment) to isolate provider code from notebook storage. No app requests real health records, credentials or personal photos as sample data.
