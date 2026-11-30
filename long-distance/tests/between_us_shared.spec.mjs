@@ -33,3 +33,6 @@ test('portable postcards preserve Unicode and reject partial envelopes',()=>{con
 
 import {readJson} from '../shared/between_us_files.mjs';
 test('backup size is checked before reading contents',async()=>{await assert.rejects(readJson({size:5,text(){throw Error('unexpected read');}},4),/smaller/);assert.deepEqual(await readJson(new Blob(['{"v":1}']),32),{v:1});});
+
+import {notebook} from '../shared/between_us_notebook.mjs';
+test('notebook updates use current device data and a failing update cannot erase it',()=>{let raw=null;const storage=()=>({getItem:()=>raw,setItem:(k,v)=>{raw=v;}}),n=notebook('demo',v=>{if(v<0)throw Error('invalid');return v;},()=>0,storage);n.update(v=>v+1);n.update(v=>v+3);assert.throws(()=>n.update(()=>-1));assert.equal(n.read(),4);});
