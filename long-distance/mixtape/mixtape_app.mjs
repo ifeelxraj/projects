@@ -21,9 +21,13 @@ function control(text,action,disabled=false){const b=el('button',{type:'button',
 let queueRevision=-1;function renderQueue(){if(queueRevision===snap.revision)return;queueRevision=snap.revision;const list=$('queue');list.replaceChildren();if(!snap.state.queue.length){list.append(el('p',{class:'empty'},'Your mixtape is a blank cassette. Add the first song.'));return;}
  for(const [i,s] of snap.state.queue.entries()){const active=s.key===snap.state.current;list.append(el('div',{class:'list-row'},el('strong',{},`${i+1}. ${s.label}`),el('p',{class:'small'},(active?'Now selected · ':'')+s.provider),el('div',{class:'row'},control('Select',{kind:'select',key:s.key},active),control('Earlier ↑',{kind:'move',key:s.key,by:-1},i===0),control('Later ↓',{kind:'move',key:s.key,by:1},i===snap.state.queue.length-1),control('Remove',{kind:'remove',key:s.key}))));}}
 
+import {playerDock} from './mixtape_player.mjs';
+const dock=playerDock($('embed'),(s,e=false)=>notice($('player-msg'),s,e));
+$('enable-player').onclick=()=>{if(!current()){say('Add a song first.');return;}dock.enable(current());$('enable-player').hidden=true;$('disable-player').hidden=false;};
+$('disable-player').onclick=()=>{dock.disable();$('enable-player').hidden=false;$('disable-player').hidden=true;$('player-msg').textContent='Player disconnected.';};
 function current(){return snap?.state.queue.find(s=>s.key===snap.state.current);}
 function renderTransport(){const song=current();$('current-title').textContent=song?.label||'No song selected';$('open-song').hidden=!song;if(song){$('open-song').href=song.url;$('open-song').textContent='Open on '+(song.provider==='spotify'?'Spotify':'YouTube')+' ↗';}$('play').disabled=!song||snap.state.timeline.playing;$('pause').disabled=!song||!snap.state.timeline.playing;tick();}
-function tick(){if(snap)$('position').textContent=timecode(position(snap.state.timeline,Date.now()+offset));}
+function tick(){if(!snap)return;const now=Date.now()+offset;$('position').textContent=timecode(position(snap.state.timeline,now));dock.update(current(),snap.state.timeline,now);}
 for(const kind of ['play','pause'])$(kind).onclick=()=>task($(kind),async()=>{await edit({kind});renderTransport();});setInterval(tick,500);
 
 $('seek-form').onsubmit=e=>{e.preventDefault();task(e.submitter,()=>edit({kind:'seek',seconds:readTime($('seek').value.trim())}));};
