@@ -29,3 +29,5 @@ A local notebook is not a cloud account or an encrypted vault. Other users of th
 For a non-interactive walkthrough, run `npm run demo` here. It starts a temporary loopback-only room, checks a second client can read its track, closes it, then exercises the five private spaces with fictional data. No provider streams, real photos or saved notebooks are used.
 
 For actual UI coverage (including phones, partner invitations, uploads and playback commands), see the [optional browser verification guide](browser-tests/). A real two-device, provider-permitted playback check is still appropriate before deploying for others.
+
+For deployment, health checks and a two-device acceptance test, use the [hosting checklist](between-us-hosting.md).
