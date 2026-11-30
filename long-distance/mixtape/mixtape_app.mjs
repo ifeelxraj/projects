@@ -22,7 +22,7 @@ let queueRevision=-1;function renderQueue(){if(queueRevision===snap.revision)ret
  for(const [i,s] of snap.state.queue.entries()){const active=s.key===snap.state.current;list.append(el('div',{class:'list-row'},el('strong',{},`${i+1}. ${s.label}`),el('p',{class:'small'},(active?'Now selected · ':'')+s.provider),el('div',{class:'row'},control('Select',{kind:'select',key:s.key},active),control('Earlier ↑',{kind:'move',key:s.key,by:-1},i===0),control('Later ↓',{kind:'move',key:s.key,by:1},i===snap.state.queue.length-1),control('Remove',{kind:'remove',key:s.key}))));}}
 
 import {deviceClient} from './mixtape_device_client.mjs';
-const dock=deviceClient($('embed'),(s,e=false)=>notice($('player-msg'),s,e));
+const dock=deviceClient($('embed'),(s,e=false)=>notice($('player-msg'),s,e),async()=>{const r=await fetch('/api/player-host',{cache:'no-store'});if(!r.ok)throw new Error('Player host unavailable');return (await r.json()).origin||location.origin;});
 $('enable-player').onclick=()=>{if(!current()){say('Add a song first.');return;}dock.enable(current());$('enable-player').hidden=true;$('disable-player').hidden=false;$('resync').hidden=false;};
 $('disable-player').onclick=()=>{dock.disable();$('enable-player').hidden=false;$('disable-player').hidden=true;$('resync').hidden=true;$('player-msg').textContent='Player disconnected.';};
 function current(){return snap?.state.queue.find(s=>s.key===snap.state.current);}

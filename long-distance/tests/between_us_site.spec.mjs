@@ -31,3 +31,5 @@ import {app} from '../server/between_us_app.mjs';
 test('health and unknown API routes never fall through to HTML',()=>serving(app(),async base=>{assert.equal((await (await fetch(base+'/api/health')).json()).ok,true);assert.equal((await fetch(base+'/api/missing')).status,404);}));
 
 test('the player alone may identify the embedding origin; notebook pages never send referrers',()=>serving(site,async base=>{assert.equal((await fetch(base+'/mixtape/mixtape_device.html')).headers.get('referrer-policy'),'origin');assert.equal((await fetch(base+'/petal-diary/')).headers.get('referrer-policy'),'no-referrer');}));
+import {playerOrigin} from '../server/between_us_player_host.mjs';
+test('a host operator can isolate media on an explicit HTTPS origin, never a URL carrying data',()=>{assert.equal(playerOrigin(),null);assert.equal(playerOrigin('https://player.example/'),'https://player.example');for(const v of ['http://player.example','https://a@player.example','https://player.example/?token=1'])assert.throws(()=>playerOrigin(v));});
