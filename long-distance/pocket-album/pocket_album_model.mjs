@@ -11,3 +11,6 @@ export function addPhoto(s,v){return shelfData({...s,photos:[...s.photos,v]});}
 
 export function renameAlbum(s,id,name){if(!s.albums.some(a=>a.id===id))throw new Error('Album not found.');return {...s,albums:albums(s.albums.map(a=>a.id===id?{id,name}:a))};}
 export function removeAlbum(s,id){if(s.albums.length===1)throw new Error('Keep one album; use Erase to clear your shelf.');if(!s.albums.some(a=>a.id===id))throw new Error('Album not found.');return shelfData({albums:s.albums.filter(a=>a.id!==id),photos:s.photos.filter(p=>p.album!==id)});}
+
+export function updatePhoto(s,id,edits){const original=s.photos.find(p=>p.id===id);if(!original)throw new Error('Memory no longer on the shelf.');const value=photo({...original,...edits,id:original.id,image:original.image});return shelfData({...s,photos:s.photos.map(p=>p.id===id?value:p)});}
+export function removePhoto(s,id){return {...s,photos:s.photos.filter(p=>p.id!==id)};}
