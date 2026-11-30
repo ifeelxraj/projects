@@ -9,3 +9,9 @@ export async function serving(handler,run){
 test('collection serves its welcome page',()=>serving(site,async base=>{
   const res=await fetch(base);assert.equal(res.status,200);assert.match(await res.text(),/Between Us/);
 }));
+
+import {asset} from '../server/between_us_static.mjs';
+test('only collection public assets are routable',()=>{
+  assert.equal(asset('/mixtape/?hello=1').name,'mixtape/index.html');
+  for(const path of ['/server/between_us_site.mjs','/tests/x.mjs','/README.md','/../README.md','/%2e%2e/x'])assert.equal(asset(path),null);
+});
