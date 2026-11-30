@@ -22,7 +22,7 @@ let queueRevision=-1;function renderQueue(){if(queueRevision===snap.revision)ret
  for(const [i,s] of snap.state.queue.entries()){const active=s.key===snap.state.current;list.append(el('div',{class:'list-row'},el('strong',{},`${i+1}. ${s.label}`),el('p',{class:'small'},(active?'Now selected · ':'')+s.provider),el('div',{class:'row'},control('Select',{kind:'select',key:s.key},active),control('Earlier ↑',{kind:'move',key:s.key,by:-1},i===0),control('Later ↓',{kind:'move',key:s.key,by:1},i===snap.state.queue.length-1),control('Remove',{kind:'remove',key:s.key}))));}}
 
 function current(){return snap?.state.queue.find(s=>s.key===snap.state.current);}
-function renderTransport(){const song=current();$('current-title').textContent=song?.label||'No song selected';$('play').disabled=!song||snap.state.timeline.playing;$('pause').disabled=!song||!snap.state.timeline.playing;tick();}
+function renderTransport(){const song=current();$('current-title').textContent=song?.label||'No song selected';$('open-song').hidden=!song;if(song){$('open-song').href=song.url;$('open-song').textContent='Open on '+(song.provider==='spotify'?'Spotify':'YouTube')+' ↗';}$('play').disabled=!song||snap.state.timeline.playing;$('pause').disabled=!song||!snap.state.timeline.playing;tick();}
 function tick(){if(snap)$('position').textContent=timecode(position(snap.state.timeline,Date.now()+offset));}
 for(const kind of ['play','pause'])$(kind).onclick=()=>task($(kind),async()=>{await edit({kind});renderTransport();});setInterval(tick,500);
 
