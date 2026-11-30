@@ -17,3 +17,5 @@
 fieldset{border:1px solid var(--line);border-radius:9px;margin:.6rem 0;padding:.65rem .8rem}legend{font-size:.86rem;font-weight:650}.check{display:inline-flex;align-items:center;gap:.35rem;margin:.15rem .75rem .25rem 0;font-weight:500}.check input{accent-color:var(--rose)}
 
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:1rem}.photo-card{min-width:0;padding:.6rem .6rem .85rem;background:#fffbf2;border:1px solid var(--line);box-shadow:0 3px 10px #553b4710}.photo-card>img{width:100%;height:160px;object-fit:cover;display:block}.photo-card h3{font:500 1.3rem var(--serif);margin:.7rem 0 .25rem;overflow-wrap:anywhere}.photo-card p{margin-bottom:.45rem}.photo-card .row{gap:.3rem}.photo-card button{font-size:.78rem}
+
+.lightbox{display:block;width:100%;max-height:55vh;object-fit:contain;background:#f2ece5;border-radius:8px;margin-bottom:.7rem}
