@@ -25,3 +25,5 @@ function current(){return snap?.state.queue.find(s=>s.key===snap.state.current);
 function renderTransport(){const song=current();$('current-title').textContent=song?.label||'No song selected';$('play').disabled=!song||snap.state.timeline.playing;$('pause').disabled=!song||!snap.state.timeline.playing;tick();}
 function tick(){if(snap)$('position').textContent=timecode(position(snap.state.timeline,Date.now()+offset));}
 for(const kind of ['play','pause'])$(kind).onclick=()=>task($(kind),async()=>{await edit({kind});renderTransport();});setInterval(tick,500);
+
+$('seek-form').onsubmit=e=>{e.preventDefault();task(e.submitter,()=>edit({kind:'seek',seconds:readTime($('seek').value.trim())}));};
