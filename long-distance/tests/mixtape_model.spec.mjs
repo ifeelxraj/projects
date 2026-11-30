@@ -23,3 +23,6 @@ test('removing the active song picks its successor and emptying the room pauses'
 test('reordering preserves both active identity and playhead',()=>{const r=addSong(addSong(emptyRoom(0))),next=change(r,{kind:'move',key:r.current,by:1},8);assert.equal(next.queue[1].key,r.current);assert.equal(next.current,r.current);assert.deepEqual(next.timeline,r.timeline);assert.throws(()=>change(r,{kind:'move',key:r.current,by:-1},0));});
 
 test('room dedications are replaceable and bounded',()=>{const r=change(emptyRoom(0),{kind:'dedicate',text:' for you ♥ '},1);assert.equal(r.dedication,'for you ♥');assert.throws(()=>change(r,{kind:'dedicate',text:'x'.repeat(161)},2));});
+
+import {inviteFrom,inviteUrl,pastedInvite} from '../mixtape/mixtape_invites.mjs';
+test('invitations remain on this origin and contain both random parts',()=>{const a={id:'a'.repeat(12),key:'b'.repeat(32)},base='https://example.org/mixtape/',link=inviteUrl(base,a);assert.deepEqual(pastedInvite(link,base),a);assert.deepEqual(inviteFrom(new URL(link).hash),a);assert.throws(()=>pastedInvite(link,'https://other.example/mixtape/'));assert.equal(inviteFrom('#room=bad'),null);});
