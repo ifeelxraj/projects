@@ -1,6 +1,21 @@
 # Small projects
 
-There are three programs here. You don't need to read or run them in order.
+## Between Us · six projects for long-distance couples
+
+[Open the collection guide](long-distance/) for setup, privacy and the two-person walkthrough. Start the web apps with `cd long-distance && npm start` (Node 22+, no API keys). Open `http://localhost:3000/` on the host; to invite someone elsewhere, share a reachable HTTPS deployment, **not** a localhost URL.
+
+| Project | What it does | A good first code file | Status |
+| --- | --- | --- | --- |
+| [Mixtape for Two](long-distance/mixtape/) | Invite a partner, queue YouTube videos or Spotify tracks and share a playhead. | [Room and queue rules](long-distance/mixtape/mixtape_queue.mjs) | Runnable · live room |
+| [Petal Diary](long-distance/petal-diary/) | Log a period, mood and private journal entry on a calendar. | [Daily check-in model](long-distance/petal-diary/petal_diary_model.mjs) | Runnable · device only |
+| [Red-Letter Days](long-distance/red-letter-days/) | Circle anniversaries and reunions, count down and export calendar dates. | [Anniversary recurrence](long-distance/red-letter-days/red_letter_days_occurrences.mjs) | Runnable · local + invites |
+| [Pocket Album](long-distance/pocket-album/) | Keep anniversary photo albums and exchange a selected album as a file. | [Photo and album rules](long-distance/pocket-album/pocket_album_model.mjs) | Runnable · local + parcels |
+| [Open When](long-distance/open-when/) | Write a love letter to open later; optionally seal its link with a passphrase. | [Letterbox rules](long-distance/open-when/open_when_letters.mjs) | Runnable · local + links |
+| [Date Night Post](long-distance/date-night/) | Draw a date idea and plan a call across two time zones. | [Two-clock scheduling](long-distance/date-night/date_night_zones.mjs) | Runnable · local + invites |
+
+## General-purpose projects
+
+There are three general-purpose programs below. You don't need to read or run them in order.
 **Click a project name for its instructions**, or use the code link to see how
 that program works.
 

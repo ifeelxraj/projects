@@ -1,6 +1,6 @@
 .PHONY: test catalog
 
-test: catalog
+test: catalog couples-test
 	$(MAKE) -C projects/atm-simulator test
 	$(MAKE) -C projects/csv-cleaner test
 	$(MAKE) -C projects/slot-finder test
@@ -10,7 +10,7 @@ catalog:
 	python3 -m unittest discover -s tools/tests
 
 .PHONY: demo
-demo:
+demo: couples-demo
 	$(MAKE) -C projects/atm-simulator demo
 	$(MAKE) -C projects/csv-cleaner demo
 	$(MAKE) -C projects/slot-finder demo
@@ -20,3 +20,10 @@ demo:
 verify: test
 	$(MAKE) -C projects/atm-simulator test-ubsan
 	$(MAKE) demo
+
+.PHONY: couples-test couples-demo
+couples-test:
+	node --test long-distance/tests/between_us_suite.test.mjs
+
+couples-demo:
+	node long-distance/examples/between_us_date_demo.mjs

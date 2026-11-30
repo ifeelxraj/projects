@@ -17,7 +17,8 @@ change, understand it before editing; never discard someone else's work.
 ## Work one project at a time
 
 - Finish the active project first. When it is complete, give the next project
-  its own `projects/<name>/` directory and a README with setup and usage.
+  its own directory and a README with setup and usage. General-purpose programs belong
+  in `projects/<name>/`; a Between Us couples space belongs in `long-distance/<space>/`.
 - Register it in the root table: local project link in the `Project` column,
   current state in the `Status` column. Run `python3 tools/projects_catalog_check.py`.
 - Aim for 40 substantive increments per day, not 40 edits to a counter. A
@@ -25,7 +26,8 @@ change, understand it before editing; never discard someone else's work.
   Make each small change runnable, review its diff, and use a descriptive
   `feat:`, `fix:`, `test:`, `docs:`, `refactor:`, or `chore:` subject.
 - Before each commit, run the affected project's checks and exercise the
-  behavior. Each project supports `make -C projects/<name> test`. From the root,
+  behavior. General-purpose projects support `make -C projects/<name> test`;
+  `make couples-test couples-demo` covers the web collection without an install. From the root,
   `make test` runs every project, the index checker, contributor-tool tests, and
   the export-to-slots integration tests. Stage specific paths and inspect
   `git diff --cached --check` and the staged diff. Keep credentials, personal
@@ -46,6 +48,12 @@ and dated logs under their expected names. Shared maintenance scripts use
 `projects_`; an example connecting two projects names both. When renaming a
 file, update imports, sample commands, CI paths and links in the same change.
 Give each project README a short “where to start reading” section.
+
+## Adding a couples space
+
+Use the collection's shared design and date/storage helpers. Include a short setup/usage and privacy guide next to the code, register the real page in `long-distance/shared/between_us_spaces.mjs`, and explicitly allow its public folder in `long-distance/server/between_us_static.mjs`. Keep private tools and fixtures off the public routes. Add the app to both guide tables. Update the hub's no-script fallback and six-space expectations when the collection size changes.
+
+Put model and HTTP regressions in `long-distance/tests/*.spec.mjs`; the no-install Node suite discovers them. Add realistic, synthetic browser flows in the [separate UI suite](long-distance/browser-tests/). Avoid actual photos, health notes, live room tokens, provider accounts or external streams in CI.
 
 ## Stop or hand off
 
