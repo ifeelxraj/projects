@@ -15,7 +15,7 @@ export function removeAlbum(s,id){if(s.albums.length===1)throw new Error('Keep o
 export function updatePhoto(s,id,edits){const original=s.photos.find(p=>p.id===id);if(!original)throw new Error('Memory no longer on the shelf.');const value=photo({...original,...edits,id:original.id,image:original.image});return shelfData({...s,photos:s.photos.map(p=>p.id===id?value:p)});}
 export function removePhoto(s,id){return {...s,photos:s.photos.filter(p=>p.id!==id)};}
 
-export function gallery(s,id,{query='',date='',favorites=false,order='album'}={}){const q=query.trim().toLocaleLowerCase();const photos=s.photos.filter(p=>p.album===id&&(!date||p.date===date)&&(!favorites||p.favorite)&&[p.caption,p.alt,p.date].join(' ').toLocaleLowerCase().includes(q));if(order==='newest'||order==='oldest')photos.sort((a,b)=>order==='newest'?b.date.localeCompare(a.date):a.date.localeCompare(b.date));return photos;}
+export function gallery(s,id,{query='',date='',favorites=false,order='album'}={}){const q=query.trim().toLocaleLowerCase();const photos=s.photos.filter(p=>(id===null||p.album===id)&&(!date||p.date===date)&&(!favorites||p.favorite)&&[p.caption,p.alt,p.date].join(' ').toLocaleLowerCase().includes(q));if(order==='newest'||order==='oldest')photos.sort((a,b)=>order==='newest'?b.date.localeCompare(a.date):a.date.localeCompare(b.date));return photos;}
 
 export function movePhoto(s,id,by){const p=s.photos.find(v=>v.id===id);if(!p||![-1,1].includes(by))throw new Error('Invalid memory move.');const group=gallery(s,p.album),target=group[group.findIndex(v=>v.id===id)+by];if(!target)throw new Error('Already at the edge of this album.');const photos=[...s.photos],i=photos.indexOf(p),j=photos.indexOf(target);[photos[i],photos[j]]=[photos[j],photos[i]];return {...s,photos};}
 
