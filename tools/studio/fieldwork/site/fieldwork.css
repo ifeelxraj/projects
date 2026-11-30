@@ -1,0 +1,167 @@
+/* Shared base plus the field-manual workbench. */
+:root {
+  --night: #1a3843;
+  --mint: #e1eee4;
+  --rose: #f5cb9a;
+}
+body {
+  max-width: 74rem;
+}
+header small,
+.eyebrow,
+.tags,
+#deck,
+.finding-id {
+  font-family: ui-monospace, monospace;
+}
+body[data-topic='claude-video'] {
+  --night: #382c54;
+  --mint: #ece8f4;
+}
+.intro {
+  border-radius: 0.5rem;
+  min-height: 14rem;
+}
+.intro:after {
+  content: '◈';
+  right: 5%;
+  transform: rotate(-8deg);
+}
+.brief {
+  max-width: 58rem;
+  margin: 2.1rem 0;
+}
+.brief h2 {
+  font-size: 1.8rem;
+}
+.panel h2 {
+  font-size: clamp(1.75rem, 4vw, 2.7rem);
+}
+textarea,
+pre {
+  font:
+    0.88rem/1.5 ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+textarea {
+  display: block;
+  width: 100%;
+  color: var(--ink);
+  background: #faf9f4;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  padding: 0.8rem;
+  resize: vertical;
+  min-height: 4.2rem;
+  margin: 0.4rem 0 0.7rem;
+}
+.findings {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+}
+.findings li {
+  border-left: 3px solid #47927e;
+  background: #edf5ed;
+  padding: 0.45rem 0.8rem;
+}
+.findings li[data-pass='false'] {
+  border-color: #a85336;
+  background: #fae9df;
+}
+.findings strong {
+  display: block;
+}
+.tools {
+  margin: 1rem 0;
+}
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  font-weight: 650;
+  margin: 0 0 0.8rem;
+}
+.records {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 0.7rem;
+}
+.records article {
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  padding: 0.65rem;
+  min-width: 0;
+}
+.records label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.records input {
+  min-height: auto;
+  accent-color: var(--night);
+}
+details {
+  margin: 0.4rem 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+pre {
+  margin: 0.5rem 0;
+  max-height: 20rem;
+  overflow: auto;
+  padding: 0.6rem;
+  background: #f2f1e9;
+  border-radius: 0.35rem;
+}
+.records button {
+  font-size: 0.88rem;
+}
+.special-pane {
+  border-top: 1px dashed var(--line);
+  margin-top: 1.3rem;
+  padding-top: 1.2rem;
+}
+.special-pane label {
+  display: block;
+}
+.special-pane input[type='text'] {
+  width: min(100%, 36rem);
+}
+.special-pane input[type='range'] {
+  width: min(100%, 30rem);
+  padding: 0;
+  vertical-align: middle;
+  accent-color: var(--night);
+}
+canvas,
+video {
+  display: block;
+  max-width: 100%;
+  max-height: 60vh;
+  height: auto;
+  border-radius: 0.4rem;
+  background: #181f28;
+}
+.special-pane a {
+  color: var(--night);
+  font-weight: 700;
+}
+.deck-ref {
+  font-size: 0.82rem;
+  color: #465a58;
+}
+#verdict {
+  font-weight: 700;
+}
+.records pre {
+  font-size: 0.77rem;
+}

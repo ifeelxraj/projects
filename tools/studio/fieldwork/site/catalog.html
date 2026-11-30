@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Fieldwork · Topic atlas</title>
+    <style>
+      :root {
+        color: #182e32;
+        background: #f6f4ed;
+        font:
+          1rem/1.55 system-ui,
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: auto;
+        max-width: 76rem;
+        padding: 0 clamp(1rem, 5vw, 3rem) 3rem;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.25rem 0;
+        border-bottom: 1px solid;
+        font: 600 0.85rem/1.2 monospace;
+        letter-spacing: 0.08em;
+      }
+      header b {
+        font:
+          700 1.55rem Georgia,
+          serif;
+      }
+      header i {
+        color: #aa542c;
+      }
+      main {
+        padding: 2rem 0;
+      }
+      .hero {
+        border-radius: 0.6rem;
+        background: #163940;
+        color: #f9f6df;
+        position: relative;
+        overflow: hidden;
+        padding: clamp(1.4rem, 4vw, 3.5rem);
+      }
+      .tag,
+      small {
+        font:
+          700 0.8rem/1.4 ui-monospace,
+          monospace;
+        letter-spacing: 0.08em;
+      }
+      .hero .tag {
+        color: #c3e3ac;
+      }
+      .hero h1 {
+        font:
+          500 clamp(3rem, 7.5vw, 6.2rem) / 0.98 Georgia,
+          serif;
+        letter-spacing: -0.055em;
+        margin: 1rem 0;
+      }
+      .hero p {
+        max-width: 37rem;
+        margin: 0;
+        font-size: 1.08rem;
+      }
+      .strip {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        padding: 1.7rem 0 1rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 0.85rem;
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        background: #fffdf8;
+        color: inherit;
+        padding: 1.2rem;
+        border: 1px solid #a6b7ad;
+        border-radius: 0.45rem;
+        text-decoration: none;
+      }
+      .card:hover,
+      .card:focus-visible {
+        outline: 2px solid #28615a;
+        outline-offset: 2px;
+      }
+      .card .tag {
+        color: #436961;
+      }
+      .card h2 {
+        font:
+          500 1.85rem/1.07 Georgia,
+          serif;
+        margin: 0.55rem 0;
+      }
+      .card p {
+        font-size: 0.95rem;
+        margin: 0.3rem 0 1rem;
+      }
+      .open {
+        margin-top: auto;
+        padding-top: 0.6rem;
+        border-top: 1px dashed #a6b7ad;
+        font-weight: 650;
+      }
+      .foot {
+        border-top: 1px solid;
+        margin: 1.8rem 0 0;
+        padding-top: 1rem;
+        font-size: 0.88rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <b>FW <i>/</i> ATLAS</b><span>EVENING STUDIO · FIELD GUIDE</span>
+    </header>
+    <main>
+      <section class="hero">
+        <span class="tag">VOLUME 01 &nbsp; / &nbsp; INTERACTIVE TOPIC ATLAS</span>
+        <h1>Ten desks.<br />Ten different jobs.</h1>
+        <p>
+          Open a working edition, change a record, or take a case apart. Try a recovery
+          drill, trace a public claim, build a Claude tool pack, or cut a video entirely in
+          your browser.
+        </p>
+      </section>
+      <div class="strip">
+        <small>01–10 / EXPLORE THE WORKBENCHES</small
+        ><small>OFFLINE DEMOS · SYNTHETIC DATA</small>
+      </div>
+      <section class="grid" aria-label="Topic demonstrations"><!-- TOPIC_CARDS --></section>
+      <p class="foot">
+        Each link opens a standalone project. This atlas is a preview, not ten extra nightly
+        pushes. The hosted rotation also keeps an occasional couples project.
+      </p>
+    </main>
+  </body>
+</html>

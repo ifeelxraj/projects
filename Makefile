@@ -32,3 +32,7 @@ couples-demo:
 .PHONY: evening-plan
 evening-plan:
 	python3 tools/projects_evening_batch.py plan
+
+.PHONY: evening-topics
+evening-topics:
+	python3 -m tools.studio.preview calendar
