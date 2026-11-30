@@ -1,0 +1,9 @@
+import {RoomClient} from './mixtape_client.mjs';import {inviteFrom,inviteUrl,pastedInvite} from './mixtape_invites.mjs';import {polling} from './mixtape_poll.mjs';import {clockOffset} from './mixtape_timeline.mjs';import {el,notice} from '../shared/between_us_dom.mjs';
+const $=id=>document.getElementById(id),client=new RoomClient(),say=(s,e=false)=>notice($('status'),s,e);
+let invite=null,snap=null,offset=0,stop=()=>{},generation=0;
+function render(){if(!snap)return;$('presence').textContent=(snap.listeners>1?'Your person is here too.':'Your seat is ready.')+' · '+snap.state.queue.length+' songs';}
+function accept(next,sent){if(snap&&next.revision<snap.revision)return;offset=clockOffset(sent,Date.now(),next.now);snap=next;render();}
+async function refresh(){const id=generation,sent=Date.now(),next=await client.read(invite);if(id===generation)accept(next,sent);}
+async function enter(a){const sent=Date.now(),next=await client.read(a);stop();generation++;snap=null;invite=a;history.replaceState(null,'',inviteUrl(location.href,a));$('lobby').hidden=true;$('room').hidden=false;accept(next,sent);stop=polling(refresh,{onError:e=>say(e.message,true)});say('Your listening room is ready.');}
+async function task(button,fn){button.disabled=true;try{await fn();}catch(e){say(e.message,true);}finally{button.disabled=false;}}
+$('create').onclick=()=>task($('create'),async()=>{const {id,key}=await client.create();await enter({id,key});});
