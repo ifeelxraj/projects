@@ -5,3 +5,6 @@ test('private entries are keyed by real civil dates; a new version replaces that
 test('a mood can be recorded with or without a flow observation',()=>{assert.equal(entry(day('2026-11-01',{mood:'tender'})).mood,'tender');assert.equal(entry(day('2026-11-01')).mood,'not logged');assert.throws(()=>entry(day('2026-11-01',{mood:42})));});
 
 test('care tags preserve chosen order without duplicates or unknown labels',()=>{const v=entry(day('2026-11-01',{care:['rest','a call','rest']}));assert.deepEqual(v.care,['rest','a call']);assert.throws(()=>entry({...v,care:['invented']}));});
+
+import {starts} from '../petal-diary/petal_diary_model.mjs';
+test('only explicitly marked starts count, not every logged bleeding day',()=>{const a=diary([day('2026-10-01',{start:true}),day('2026-10-02',{flow:'heavy'})]);assert.deepEqual(starts(a),['2026-10-01']);assert.throws(()=>entry({...a[0],start:'true'}));});
