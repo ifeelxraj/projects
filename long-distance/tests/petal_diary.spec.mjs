@@ -12,3 +12,6 @@ test('only explicitly marked starts count, not every logged bleeding day',()=>{c
 import {intervals,typical} from '../petal-diary/petal_diary_patterns.mjs';
 const sample=['2026-01-01','2026-01-29','2026-02-28'].map(d=>day(d,{start:true}));
 test('observed cycle intervals use adjacent marked starts, not unlogged days',()=>{assert.deepEqual(intervals(sample).map(i=>i.days),[28,30]);assert.equal(typical(sample),29);assert.equal(typical(sample.slice(1)),null);});
+
+import {estimate} from '../petal-diary/petal_diary_patterns.mjs';
+test('an optional estimate ignores future starts and never rolls an old date forward',()=>{assert.equal(estimate(sample,'2026-01-05'),null);assert.deepEqual(estimate(sample,'2026-03-01'),{date:'2026-03-29',interval:29,past:false});assert.ok(estimate(sample,'2026-06-01').past);});
