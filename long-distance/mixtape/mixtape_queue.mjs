@@ -25,5 +25,6 @@ export function change(room,action,now){
   if(typeof action.text!=='string'||action.text.trim().length>160)throw new Error('Dedications hold up to 160 characters.');
   return {...room,dedication:action.text.trim()};
  }
+ if(action.kind==='heart')return {...room,heartAt:now};
  throw new Error('Unknown room control.');
 }

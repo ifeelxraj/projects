@@ -27,7 +27,7 @@ $('enable-player').onclick=()=>{if(!current()){say('Add a song first.');return;}
 $('disable-player').onclick=()=>{dock.disable();$('enable-player').hidden=false;$('disable-player').hidden=true;$('resync').hidden=true;$('player-msg').textContent='Player disconnected.';};
 function current(){return snap?.state.queue.find(s=>s.key===snap.state.current);}
 function renderTransport(){const song=current();$('current-title').textContent=song?.label||'No song selected';$('open-song').hidden=!song;if(song){$('open-song').href=song.url;$('open-song').textContent='Open on '+(song.provider==='spotify'?'Spotify':'YouTube')+' ↗';}$('play').disabled=!song||snap.state.timeline.playing;$('pause').disabled=!song||!snap.state.timeline.playing;tick();}
-function tick(){if(!snap)return;const now=Date.now()+offset;$('position').textContent=timecode(position(snap.state.timeline,now));dock.update(current(),snap.state.timeline,now);}
+function tick(){if(!snap)return;const now=Date.now()+offset;$('heartbeat').textContent=snap.state.heartAt&&now-snap.state.heartAt<12000?'A little heart just crossed the miles ♥':'';$('position').textContent=timecode(position(snap.state.timeline,now));dock.update(current(),snap.state.timeline,now);}
 for(const kind of ['play','pause'])$(kind).onclick=()=>task($(kind),async()=>{await edit({kind});renderTransport();});setInterval(tick,500);
 
 $('seek-form').onsubmit=e=>{e.preventDefault();task(e.submitter,()=>edit({kind:'seek',seconds:readTime($('seek').value.trim())}));};
@@ -38,3 +38,4 @@ function leave(message){stop();generation++;dock.disable();queueRevision=-1;snap
 $('leave').onclick=()=>leave('You left this device. Your partner can keep the room.');$('end-room').onclick=()=>$('end-dialog').showModal();$('keep-room').onclick=()=>$('end-dialog').close();$('confirm-end').onclick=()=>task($('confirm-end'),async()=>{await client.close(invite);$('end-dialog').close();leave('Room closed for both of you.');});
 
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&invite)refresh().catch(e=>say(e.message,true));});
+$('heart').onclick=()=>task($('heart'),()=>edit({kind:'heart'}));
