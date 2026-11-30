@@ -11,6 +11,34 @@
         margin: 0;
         background: #312737;
       }
+      .local-tools {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 7px 10px;
+        color: #fff9ef;
+        font:
+          13px/1.3 system-ui,
+          sans-serif;
+      }
+      button {
+        min-height: 44px;
+        border: 0;
+        padding: 6px 12px;
+        border-radius: 7px;
+        color: #382530;
+        background: #ffeadc;
+        font:
+          600 14px/1.2 system-ui,
+          sans-serif;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.65;
+      }
+      button:focus-visible {
+        outline: 3px solid #ffd66e;
+      }
       iframe {
         display: block;
         border: 0;
@@ -19,6 +47,10 @@
     </style>
   </head>
   <body>
+    <div class="local-tools">
+      <button id="hear-here" type="button" disabled>Hear on this device</button
+      ><span id="device-hint">Connecting…</span>
+    </div>
     <div id="media"></div>
     <script type="module" src="mixtape_device.mjs"></script>
   </body>

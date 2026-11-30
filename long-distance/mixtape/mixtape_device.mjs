@@ -14,15 +14,26 @@ window.addEventListener('message', (e) => {
     return;
   connected = true;
   const port = e.ports[0];
-  const report = (text, error = false) => port.postMessage({ text, error });
-  const dock = playerDock(document.querySelector('#media'), report);
+  const hear = document.querySelector('#hear-here'),
+    hint = document.querySelector('#device-hint');
+  const dock = playerDock(document.querySelector('#media'), (event) => {
+    hear.disabled = !['blocked', 'muted', 'playing', 'starting'].includes(event.state);
+    hint.textContent =
+      event.state === 'blocked' || event.state === 'muted'
+        ? 'Tap here, or use the provider’s own Play control below.'
+        : event.state === 'ready'
+          ? 'Start with Play together in the room.'
+          : 'Local audio only';
+    port.postMessage(event);
+  });
+  hear.onclick = () => dock.listenHere();
   port.onmessage = ({ data: m }) => {
     try {
       if (m.kind === 'mount') dock.enable(publicSong(m.song));
       else if (m.kind === 'tick' && Number.isFinite(m.now))
         dock.update(publicSong(m.song), publicClock(m.clock), m.now, m.force === true);
     } catch {
-      report('Invalid media device update.', true);
+      port.postMessage({ state: 'error', key: null, text: 'Invalid media device update.' });
     }
   };
   window.addEventListener(

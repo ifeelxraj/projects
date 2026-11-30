@@ -6,12 +6,16 @@ import assert from 'node:assert/strict';
 import { deviceSite } from '../server/between_us_device_site.mjs';
 import { app } from '../server/between_us_app.mjs';
 import { roomApi } from '../server/mixtape_api.mjs';
+import { Rooms } from '../server/mixtape_rooms.mjs';
+import { titleLookup } from '../server/mixtape_titles.mjs';
+import { fictionalMetadata } from './mixtape_providers.fixture.mjs';
 
 const device = createServer(deviceSite);
 device.listen(0, '127.0.0.1');
 await once(device, 'listening');
 const deviceBase = `http://127.0.0.1:${device.address().port}`;
-const server = createServer(app(roomApi(), deviceBase));
+const rooms = new Rooms({ lookupTitle: titleLookup(fictionalMetadata) });
+const server = createServer(app(roomApi(rooms), deviceBase));
 server.listen(0, '127.0.0.1');
 await once(server, 'listening');
 const base = `http://127.0.0.1:${server.address().port}`;
@@ -26,8 +30,8 @@ try {
     .filter((n) => n.endsWith('.scenario.mjs'))) {
     const contexts = [],
       errors = [];
-    async function newContext() {
-      const context = await browser.newContext();
+    async function newContext(options) {
+      const context = await browser.newContext(options);
       contexts.push(context);
       context.on('page', (p) => p.on('pageerror', (e) => errors.push(e.message)));
       context.setDefaultTimeout(process.env.CI ? 15000 : 8000);

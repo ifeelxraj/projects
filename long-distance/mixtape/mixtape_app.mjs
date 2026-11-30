@@ -1,10 +1,11 @@
 import { RoomClient } from './mixtape_client.mjs';
 import { inviteFrom, inviteUrl, pastedInvite } from './mixtape_invites.mjs';
 import { polling } from './mixtape_poll.mjs';
-import { clockOffset, position, timecode, readTime } from './mixtape_timeline.mjs';
+import { clockOffset, readTime } from './mixtape_timeline.mjs';
 import { el, notice } from '../shared/between_us_dom.mjs';
 import { copyText, revealCopy } from '../shared/between_us_share.mjs';
-import { deviceClient } from './mixtape_device_client.mjs';
+import { listeningDeck, providerName } from './mixtape_deck.mjs';
+import { parseTrack } from './mixtape_track.mjs';
 import { download } from '../shared/between_us_files.mjs';
 import { keepsake } from './mixtape_keepsake.mjs';
 
@@ -25,7 +26,7 @@ function render() {
     snap.state.queue.length +
     ' songs';
   renderQueue();
-  renderTransport();
+  deck.render(snap.state);
   $('pinned').textContent = snap.state.dedication;
 }
 function accept(next, sent) {
@@ -112,7 +113,6 @@ async function task(button, fn) {
     }
   } finally {
     button.disabled = false;
-    if (snap && (button.id === 'play' || button.id === 'pause')) renderTransport();
   }
 }
 // These forms issue JSON commands, not navigation. Some preview frames suppress
@@ -192,22 +192,53 @@ async function edit(action) {
     const next = await client.edit(invite, snap.revision, action);
     if (epoch !== generation) return false;
     accept(next, sent);
-    return true;
+    return next;
   } catch (e) {
     if (e.status === 409 && epoch === generation) await refresh();
     throw e;
   }
 }
+function songHint() {
+  const value = $('song-url').value.trim();
+  let text = 'Add a link to look up its title. No player opens until you listen.';
+  if (value) {
+    try {
+      const provider = providerName(parseTrack(value));
+      text = $('song-label').value.trim()
+        ? 'Your custom title will be shared with both listeners.'
+        : `${provider} link ready. Add it to fetch the song title.`;
+    } catch (e) {
+      text = e.message;
+    }
+  }
+  $('song-hint').textContent = text;
+}
+$('song-url').oninput = $('song-label').oninput = songHint;
 roomForm('song-form', (button, form) =>
   task(button, async () => {
-    const added = await edit({
-      kind: 'add',
-      url: $('song-url').value,
-      label: $('song-label').value,
-    });
-    if (!added) return;
-    form.reset();
-    say('Song added for both of you.');
+    const url = $('song-url').value,
+      label = $('song-label').value,
+      my = generation;
+    button.textContent = label.trim() ? 'Adding song…' : 'Finding song title…';
+    $('song-hint').textContent = label.trim()
+      ? 'Saving your title…'
+      : 'Asking the provider for the song name…';
+    form.setAttribute('aria-busy', 'true');
+    try {
+      const updated = await edit({ kind: 'add', url, label });
+      if (!updated) return;
+      if ($('song-url').value === url && $('song-label').value === label) form.reset();
+      const added = updated.state.queue.at(-1);
+      say(
+        added.titleUnavailable
+          ? 'Song added. The provider didn’t return a title.'
+          : `Added “${added.label}” for both of you.`,
+      );
+    } finally {
+      button.textContent = 'Add to our mixtape';
+      form.removeAttribute('aria-busy');
+      if (my === generation) songHint();
+    }
   }),
 );
 
@@ -230,16 +261,21 @@ function renderQueue() {
   }
   for (const [i, s] of snap.state.queue.entries()) {
     const active = s.key === snap.state.current;
+    const title = control(`${i + 1}. ${s.label}`, { kind: 'select', key: s.key }, active);
+    title.className = 'queue-title';
     list.append(
       el(
         'div',
-        { class: 'list-row' },
-        el('strong', {}, `${i + 1}. ${s.label}`),
-        el('p', { class: 'small' }, (active ? 'Now selected · ' : '') + s.provider),
+        { class: 'list-row', 'aria-current': active ? 'true' : null },
+        title,
+        el(
+          'p',
+          { class: 'small' },
+          (active ? 'On the turntable · ' : '') + providerName(s),
+        ),
         el(
           'div',
           { class: 'row' },
-          control('Select', { kind: 'select', key: s.key }, active),
           control('Earlier ↑', { kind: 'move', key: s.key, by: -1 }, i === 0),
           control(
             'Later ↓',
@@ -253,61 +289,25 @@ function renderQueue() {
   }
 }
 
-const dock = deviceClient(
-  $('embed'),
-  (s, e = false) => notice($('player-msg'), s, e),
-  async () => {
-    const r = await fetch('/api/player-host', { cache: 'no-store' });
-    if (!r.ok) throw new Error('Player host unavailable');
-    return (await r.json()).origin || location.origin;
-  },
+const deck = listeningDeck(
+  (button, action) => task(button, () => edit(action)),
+  () => Date.now() + offset,
 );
-$('enable-player').onclick = () => {
-  if (!current()) {
-    say('Add a song first.');
-    return;
-  }
-  dock.enable(current());
-  $('enable-player').hidden = true;
-  $('disable-player').hidden = false;
-  $('resync').hidden = false;
-};
-$('disable-player').onclick = () => {
-  dock.disable();
-  $('enable-player').hidden = false;
-  $('disable-player').hidden = true;
-  $('resync').hidden = true;
-  $('player-msg').textContent = 'Player disconnected.';
-};
-function current() {
-  return snap?.state.queue.find((s) => s.key === snap.state.current);
-}
-function renderTransport() {
-  const song = current();
-  $('current-title').textContent = song?.label || 'No song selected';
-  $('open-song').hidden = !song;
-  if (song) {
-    $('open-song').href = song.url;
-    $('open-song').textContent =
-      'Open on ' + (song.provider === 'spotify' ? 'Spotify' : 'YouTube') + ' ↗';
-  }
-  $('play').disabled = !song || snap.state.timeline.playing;
-  $('pause').disabled = !song || !snap.state.timeline.playing;
-  tick();
-}
 function tick() {
   if (!snap) return;
-  const now = Date.now() + offset;
   $('heartbeat').textContent =
-    snap.state.heartAt && now - snap.state.heartAt < 12000
+    snap.state.heartAt && Date.now() + offset - snap.state.heartAt < 12000
       ? 'A little heart just crossed the miles ♥'
       : '';
-  $('position').textContent = timecode(position(snap.state.timeline, now));
-  dock.update(current(), snap.state.timeline, now);
+  deck.tick();
 }
-for (const kind of ['play', 'pause'])
-  $(kind).onclick = () => task($(kind), () => edit({ kind }));
 setInterval(tick, 500);
+
+roomForm('name-form', (button) =>
+  task(button, () =>
+    edit({ kind: 'rename', key: snap.state.current, label: $('new-title').value }),
+  ),
+);
 
 roomForm('seek-form', (button) =>
   task(button, () => edit({ kind: 'seek', seconds: readTime($('seek').value.trim()) })),
@@ -316,14 +316,11 @@ roomForm('seek-form', (button) =>
 roomForm('dedicate-form', (button) =>
   task(button, () => edit({ kind: 'dedicate', text: $('dedicate').value })),
 );
-$('resync').onclick = () => {
-  if (snap) dock.update(current(), snap.state.timeline, Date.now() + offset, true);
-};
 function leave(message) {
   reconnecting = false;
   stop();
   generation++;
-  dock.disable();
+  deck.reset();
   queueRevision = -1;
   snap = null;
   invite = null;
@@ -337,9 +334,10 @@ function leave(message) {
   $('join-link').value = '';
   $('dedicate').value = '';
   $('manual-invite').hidden = true;
-  $('enable-player').hidden = false;
-  $('disable-player').hidden = true;
-  $('resync').hidden = true;
+  $('name-form').reset();
+  $('song-form').reset();
+  songHint();
+  $('heartbeat').textContent = '';
   say(message);
 }
 $('leave').onclick = () => leave('You left this device. Your partner can keep the room.');

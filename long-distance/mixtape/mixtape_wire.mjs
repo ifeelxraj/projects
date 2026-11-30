@@ -23,3 +23,35 @@ export function publicClock(c) {
     throw new Error('Invalid playhead.');
   return { playing: c.playing, seconds: c.seconds, stamp: c.stamp };
 }
+
+export function mediaDuration(seconds) {
+  return Number.isFinite(seconds) && seconds >= 1 && seconds <= 86400
+    ? Math.floor(seconds)
+    : null;
+}
+// A local status can update the display but never issue an edit to the room.
+const phases = new Set([
+  'idle',
+  'loading',
+  'ready',
+  'starting',
+  'playing',
+  'muted',
+  'blocked',
+  'ended',
+  'error',
+]);
+export function deviceStatus(data) {
+  if (
+    !phases.has(data?.state) ||
+    typeof data.text !== 'string' ||
+    !(data.key === null || (typeof data.key === 'string' && data.key.length <= 80))
+  )
+    return null;
+  return {
+    state: data.state,
+    text: data.text.slice(0, 240),
+    key: data.key,
+    duration: mediaDuration(data.duration),
+  };
+}

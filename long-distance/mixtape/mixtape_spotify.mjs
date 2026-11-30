@@ -1,16 +1,23 @@
 export function spotifyControls(c, now = Date.now) {
   let pos = 0,
     stamp = now(),
-    live = false;
+    live = false,
+    duration = 0,
+    buffering = false;
   c.addListener('playback_update', (event) => {
     const d = event.data;
     pos = Math.max(0, (d.position || 0) / 1000);
     stamp = now();
-    live = !d.isPaused && !d.isBuffering;
+    duration = d.duration / 1000 || 0;
+    buffering = !!d.isBuffering;
+    live = !d.isPaused && !buffering;
   });
   return {
     seconds: () => pos + (live ? (now() - stamp) / 1000 : 0),
     playing: () => live,
+    duration: () => duration,
+    buffering: () => buffering,
+    ended: () => !live && duration > 0 && pos >= duration - 0.5,
     play: () => c.play(),
     pause: () => c.pause(),
     seek: (s) => c.seek(s),
