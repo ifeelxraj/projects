@@ -1,0 +1,9 @@
+import {el} from '../shared/between_us_dom.mjs';import {$,options,attempt,report,command,submit} from '../shared/between_us_forms.mjs';import {localToday,prettyDay} from '../shared/between_us_dates.mjs';import {notebook} from '../shared/between_us_notebook.mjs';import {uniqueId} from '../shared/between_us_records.mjs';import {letters,save,unseal,occasions,eligible,mailbox} from './open_when_letters.mjs';
+const book=notebook('open-when',letters,()=>[]);let writing=null,rows=[];const btn=(text,fn,disabled=false)=>el('button',{type:'button',class:'subtle',disabled,onclick:()=>attempt(fn)},text);
+options($('occasion'),occasions.map(v=>[v,v]));function fill(e){writing=e?.id||null;$('desk-title').textContent=e?'Revise your envelope':'Write an envelope';$('title').value=e?.title||'';$('body-text').value=e?.body||'';$('signature').value=e?.signature||'';$('occasion').value=e?.occasion||'just because';}
+function value(){return {id:writing||uniqueId(),title:$('title').value,body:$('body-text').value,occasion:$('occasion').value,signature:$('signature').value};}
+submit('write',()=>{const v=value();book.update(list=>save(list,v));fill();redraw();report('Envelope saved in this browser.');});command('new',()=>fill());
+function actions(e){return el('div',{class:'row'},e.box==='written'?btn('Revise',()=>{fill(e);$('title').focus();}):null);}
+function selection(){return mailbox(rows);}
+function redraw(){rows=book.read();const list=selection();$('mail').replaceChildren(...(list.length?list.map(e=>el('article',{class:'list-row'},el('span',{class:'eyebrow'},'Open when '+e.occasion),el('h3',{},e.title),el('p',{class:'small'},e.box==='written'?'From your writing desk':'Received from a link'),actions(e))):[el('p',{class:'empty'},'Your letterbox is quiet. Write your first envelope.')]));}
+queueMicrotask(()=>attempt(()=>{fill();redraw();}));
