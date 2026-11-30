@@ -18,3 +18,6 @@ test('an optional estimate ignores future starts and never rolls an old date for
 
 import {checkedSave,removeDay} from '../petal-diary/petal_diary_model.mjs';
 test('an accidental empty save cannot erase a private record',()=>{const list=[entry(day('2026-01-01',{note:'hello'}))];assert.throws(()=>checkedSave(list,day('2026-01-01')));assert.equal(list[0].note,'hello');assert.deepEqual(removeDay(list,'2026-01-01'),[]);});
+
+import {browse} from '../petal-diary/petal_diary_model.mjs';
+test('diary history combines mood, flow and private text search',()=>{const list=diary([day('2026-01-01',{flow:'light',care:['warm drink']}),day('2026-01-03',{note:'Warm socks',mood:'soft'})]);assert.deepEqual(browse(list,{query:'WARM',mood:'soft'}).map(e=>e.date),['2026-01-03']);assert.equal(browse(list,{query:'warm',flow:'light'}).length,1);assert.equal(list[0].date,'2026-01-01');});

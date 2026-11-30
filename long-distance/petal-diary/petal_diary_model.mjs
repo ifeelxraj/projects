@@ -12,3 +12,5 @@ export function starts(items){return items.filter(e=>e.start).map(e=>e.date).sor
 export function meaningful(e){return e.start||e.flow!=='not logged'||e.mood!=='not logged'||e.care.length>0||e.note.length>0;}
 export function removeDay(items,date){dayNumber(date);return items.filter(e=>e.date!==date);}
 export function checkedSave(items,value){const e=entry(value);if(!meaningful(e))throw new Error('Add a note, observation or comfort before saving.');return saveDay(items,e);}
+
+export function browse(items,{query='',flow='',mood=''}={}){const q=query.trim().toLocaleLowerCase();return items.filter(e=>(!flow||e.flow===flow)&&(!mood||e.mood===mood)&&[e.date,e.note,...e.care].join(' ').toLocaleLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));}
