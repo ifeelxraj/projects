@@ -32,3 +32,6 @@ test('client sends room secrets only in authorization header and preserves confl
 
 import {clockOffset,timecode,readTime} from '../mixtape/mixtape_timeline.mjs';
 test('playhead estimates correct for round trip and format minute boundaries',()=>{assert.equal(clockOffset(100,300,1200),1000);assert.equal(timecode(60.8),'1:00');assert.equal(readTime('1:03'),63);assert.throws(()=>readTime('1:60'));});
+
+import {polling} from '../mixtape/mixtape_poll.mjs';
+test('polling backs off on failure and never schedules again after stop',async()=>{let job,ms,tries=0;const stop=polling(async()=>{if(!tries++)throw Error('network');},{delay:10,schedule:(fn,d)=>{job=fn;ms=d;return 1;},cancel:()=>{}});await job();assert.equal(ms,20);await job();assert.equal(ms,10);stop();await job();assert.equal(tries,2);});
