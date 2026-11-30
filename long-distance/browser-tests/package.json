@@ -1,0 +1,7 @@
+{
+  "name": "between-us-browser-checks",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node between_us_browser_runner.mjs" },
+  "devDependencies": { "playwright-core": "1.49.1" }
+}

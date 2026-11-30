@@ -2,3 +2,6 @@
 build/
 __pycache__/
 *.pyc
+
+# Optional browser-test dependencies; the couple apps themselves need no install.
+node_modules/
