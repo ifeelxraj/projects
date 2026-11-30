@@ -17,3 +17,5 @@ import {pack,unpack} from '../date-night/date_night_invite.mjs';
 test('partner invitations swap local perspectives but keep one instant and exclude private notes',()=>{const p=plan({...draft,note:'private',state:'done'}),r=unpack(pack(p),'recipient');assert.equal(r.start,p.start);assert.equal(r.home,p.away);assert.equal(r.note,'');assert.equal(r.state,'planned');});
 import {appointment} from '../date-night/date_night_calendar.mjs';
 test('timed calendar exports end after the real elapsed duration and do not leak date notes',()=>{const ics=appointment(plan({...draft,note:'private'}),0);assert.match(ics,/DTSTART:20261130T120000Z/);assert.match(ics,/DTEND:20261130T123000Z/);assert.ok(!ics.includes('private'));});
+import {suggestions,within} from '../date-night/date_night_overlap.mjs';
+test('overlap finder handles overnight windows, fractional offsets and no availability',()=>{assert.ok(within(1,22,3));assert.ok(!within(3,22,3));const t=Date.UTC(2026,10,30,6,10),s=suggestions(t,'UTC','Asia/Kolkata',[7,8],[12,13]);assert.equal(s[0],Date.UTC(2026,10,30,7));assert.deepEqual(suggestions(t,'UTC','UTC',[0,1],[7,8]),[]);});
