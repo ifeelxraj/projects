@@ -36,3 +36,6 @@ test('backup size is checked before reading contents',async()=>{await assert.rej
 
 import {notebook} from '../shared/between_us_notebook.mjs';
 test('notebook updates use current device data and a failing update cannot erase it',()=>{let raw=null;const storage=()=>({getItem:()=>raw,setItem:(k,v)=>{raw=v;}}),n=notebook('demo',v=>{if(v<0)throw Error('invalid');return v;},()=>0,storage);n.update(v=>v+1);n.update(v=>v+3);assert.throws(()=>n.update(()=>-1));assert.equal(n.read(),4);});
+
+import {records,identity} from '../shared/between_us_records.mjs';
+test('notebook imports reject duplicate keys, over-cap arrays and invalid identities',()=>{const validate=v=>({id:identity(v.id)});assert.throws(()=>records([{id:'x'},{id:'x'}],validate));assert.throws(()=>records([{id:'x'}],validate,0));assert.throws(()=>identity({}));assert.deepEqual(records([{id:'x',extra:true}],validate),[{id:'x'}]);});
