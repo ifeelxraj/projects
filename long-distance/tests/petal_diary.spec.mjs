@@ -24,3 +24,6 @@ test('diary history combines mood, flow and private text search',()=>{const list
 
 import {monthSummary} from '../petal-diary/petal_diary_patterns.mjs';
 test('monthly totals count recorded observations only, keeping spotting separate',()=>{const list=diary([day('2026-01-31',{flow:'heavy',start:true}),day('2026-02-01',{flow:'spotting',note:'tea'}),day('2026-02-02',{flow:'light'})]);assert.deepEqual(monthSummary(list,'2026-02'),{days:2,flowDays:1,notes:1,starts:0});});
+
+import {supportRequest} from '../petal-diary/petal_diary_support.mjs';
+test('a support request is derived only from a selected phrase, never diary contents',()=>{assert.match(supportRequest('a call'),/love a call/);assert.throws(()=>supportRequest('my raw secret'));});

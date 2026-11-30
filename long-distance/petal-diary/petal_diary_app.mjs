@@ -19,3 +19,5 @@ for(const [id,list] of [['filter-flow',flows],['filter-mood',moods]]){options($(
 command('delete-day',()=>{if(!confirm(`Delete your check-in for ${prettyDay(selected)} from this device?`))return;book.update(list=>removeDay(list,selected));pick(selected);report('That day was deleted.');});
 import {backupPanel} from '../shared/between_us_backup_panel.mjs';
 backupPanel($('backup'),{space:'petal-diary',book,validate:diary,refresh:()=>pick(selected),max:12_000_000});
+import {supportRequest} from './petal_diary_support.mjs';import {copyText,revealCopy} from '../shared/between_us_share.mjs';
+options($('request-tag'),comforts.map(v=>[v,v]));command('request-copy',async()=>{const text=supportRequest($('request-tag').value);if(!await copyText(text))revealCopy($('request-text'),text);report('Only the support request is prepared for sharing.');});
