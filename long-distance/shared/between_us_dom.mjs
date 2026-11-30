@@ -9,5 +9,5 @@ export function el(tag,attrs={},...children){
  }
  node.append(...children.filter(v=>v!==undefined&&v!==null));return node;
 }
-export function notice(node,text,isError=false){node.textContent=text;node.dataset.kind=isError?'error':'ok';}
+export function notice(node,text,isError=false){node.textContent=text;node.dataset.kind=isError?'error':'ok';if(node.id==='status'&&text){const dismiss=el('button',{type:'button',class:'notice-dismiss','aria-label':'Dismiss message',onclick:()=>node.replaceChildren()},'×');node.append(dismiss);}}
 export function bounded(value,max,label='Text'){if(typeof value!=='string'||value.trim().length>max)throw new Error(`${label} must fit in ${max} characters.`);return value.trim();}
