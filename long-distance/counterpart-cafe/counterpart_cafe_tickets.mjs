@@ -216,4 +216,10 @@ export const tickets = [
     shift: 'Lunch postcard',
     seals: [9, 10],
   },
+  {
+    id: 'thread-and-thimble-matinee-break',
+    venue: 'thread-and-thimble',
+    shift: 'Matinee break',
+    seals: [8, 5],
+  },
 ];
