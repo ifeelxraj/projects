@@ -106,3 +106,4 @@ NightCards.push({"answer":[0,2,4,5,7,10,11],"goal":2100,"title":"Violet Pavilion
 NightCards.push({"answer":[0,4,6,8,9],"goal":3347,"title":"Sunrise Promenade"});
 NightCards.push({"answer":[0,1,3,4,9,11],"goal":67,"title":"Dusk Station"});
 NightCards.push({"answer":[0,2,4,6,7,9,10,11],"goal":1538,"title":"Indigo Atrium"});
+NightCards.push({"answer":[0,3,8,9,10],"goal":2285,"title":"Evening Pier"});
