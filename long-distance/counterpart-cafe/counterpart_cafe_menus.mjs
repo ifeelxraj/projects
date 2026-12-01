@@ -144,4 +144,28 @@ export const venues = {
       ],
     ],
   },
+  'orchard-platform': {
+    name: 'Orchard Platform',
+    story: 'A tiny platform café packs orchard treats for imaginary trains.',
+    menu: [
+      [
+        ['Apple press', 3, 4],
+        ['Spiced pear juice', 1, 7],
+        ['Cherry cordial', 6, 3],
+        ['Mulberry tea', 5, 1],
+      ],
+      [
+        ['Walnut parcel', 2, 7],
+        ['Apple turnover', 1, 5],
+        ['Quince tart', 7, 4],
+        ['Raisin pinwheel', 5, 1],
+      ],
+      [
+        ['Peel spiral', 7, 4],
+        ['Cinnamon bark', 3, 7],
+        ['Toasted crumb', 4, 1],
+        ['Quince glaze', 2, 3],
+      ],
+    ],
+  },
 };
