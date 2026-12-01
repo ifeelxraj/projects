@@ -384,4 +384,10 @@ export const tickets = [
     shift: 'Last lantern',
     seals: [11, 10],
   },
+  {
+    id: 'seaglass-kiosk-opening-bell',
+    venue: 'seaglass-kiosk',
+    shift: 'Opening bell',
+    seals: [7, 9],
+  },
 ];

@@ -192,4 +192,28 @@ export const venues = {
       ],
     ],
   },
+  'seaglass-kiosk': {
+    name: 'Seaglass Kiosk',
+    story: 'A kiosk made of painted shutters faces a wide imaginary sea.',
+    menu: [
+      [
+        ['Melon soda', 5, 3],
+        ['Lemon iced tea', 2, 2],
+        ['Grapefruit fizz', 3, 5],
+        ['Cucumber cooler', 4, 6],
+      ],
+      [
+        ['Herb cracker', 6, 4],
+        ['Sea salt roll', 2, 7],
+        ['Tomato tart', 4, 5],
+        ['Olive twist', 5, 6],
+      ],
+      [
+        ['Dill feather', 2, 3],
+        ['Salt crystal', 3, 4],
+        ['Citrus wedge', 1, 2],
+        ['Sesame sail', 4, 6],
+      ],
+    ],
+  },
 };
