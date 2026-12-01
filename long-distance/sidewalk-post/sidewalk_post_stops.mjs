@@ -9,4 +9,13 @@ export const stops = [
     inside: 'Use the spine of a book, a sleeve and a mug.',
     reply: 'Trade your names and guess which colour came first.',
   },
+  {
+    id: 'borrowed-blue',
+    trail: 'Colour hunt',
+    title: 'Borrowed blue',
+    outside:
+      'Look for something blue that is not the sky. Describe its blue without using a colour word.',
+    inside: 'Pick a blue item on a shelf or imagine a favourite blue object.',
+    reply: 'Ask your partner to name what your blue reminds them of.',
+  },
 ];
