@@ -172,4 +172,13 @@ export const stops = [
     inside: 'Choose a familiar object you hope to keep.',
     reply: 'Read your lines in future tense as if the year has already passed.',
   },
+  {
+    id: 'yesterday-label',
+    trail: 'Time capsule',
+    title: 'Yesterday label',
+    outside:
+      'Find something that keeps a trace of an earlier day without revealing anyone’s details.',
+    inside: 'Use a crease in a recipe or a scuff on your own shoe.',
+    reply: 'Give each trace a fictional museum date and caption.',
+  },
 ];
