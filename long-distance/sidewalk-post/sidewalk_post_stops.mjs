@@ -320,4 +320,13 @@ export const stops = [
     inside: 'Arrange your fingers or two pens into a letter.',
     reply: 'Trade the letter shapes and make a two-letter imaginary club badge.',
   },
+  {
+    id: 'kind-sign',
+    trail: 'Lettering club',
+    title: 'Kind sign',
+    outside:
+      'Imagine a sign that would make a mundane waiting spot friendlier. Use no more than five words.',
+    inside: 'Invent a sign for the pause while a kettle or lamp warms up.',
+    reply: 'Read the signs aloud and choose where in an imaginary town each goes.',
+  },
 ];
