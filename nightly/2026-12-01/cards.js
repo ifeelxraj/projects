@@ -73,3 +73,4 @@ NightCards.push({"answer":[0,2,4,5,7,8,9],"goal":444,"title":"Starry Lighthouse"
 NightCards.push({"answer":[1,3,4,5,7,8,9,10],"goal":2650,"title":"Golden Pavilion"});
 NightCards.push({"answer":[1,5,7,8],"goal":1458,"title":"Moonrise Harbor"});
 NightCards.push({"answer":[2,3,5,6,7,8,10],"goal":1847,"title":"Breezy Courtyard"});
+NightCards.push({"answer":[0,1,2,4,5,6,7,10,11],"goal":20,"title":"Autumn Garden"});
