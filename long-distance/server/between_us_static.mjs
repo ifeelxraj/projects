@@ -13,6 +13,7 @@ const folders = new Set([
   'pocket-album',
   'open-when',
   'date-night',
+  'common-hours',
   'counterpart-cafe',
   'sidewalk-post',
   'lantern-relay',

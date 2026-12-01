@@ -92,6 +92,17 @@ export const spaces = [
       'You have the counter slip. They have the kitchen slip. Only one order fits both.',
     cta: 'Claim a counter',
   },
+  {
+    slug: 'common-hours',
+    name: 'Common Hours',
+    category: 'Together',
+    tone: 'blue',
+    art: 'common_hours_dials.svg',
+    badge: 'Two clocks',
+    description:
+      'Find a whole call in both weekly routines, across time zones and overnight shifts.',
+    cta: 'Compare our week',
+  },
 ];
 export function byCategory(list, category) {
   return category === 'All spaces' ? list : list.filter((s) => s.category === category);

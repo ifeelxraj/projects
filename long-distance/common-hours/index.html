@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Common Hours · Between Us</title>
+    <link rel="icon" href="../shared/between_us_mark.svg" />
+    <link rel="stylesheet" href="../shared/between_us_base.css" />
+    <link rel="stylesheet" href="../shared/between_us_fieldnotes.css" />
+    <link rel="stylesheet" href="common_hours_week.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="../"
+          ><img alt="" src="../shared/between_us_mark.svg" />Between Us</a
+        >
+        <nav><a href="../#spaces">← All spaces</a></nav>
+      </div>
+    </header>
+    <main class="wrap app fieldnotes" id="main">
+      <div class="app-intro">
+        <div>
+          <div class="eyebrow">Together / A seven-day call finder</div>
+          <h1>Common Hours</h1>
+          <p class="lead">
+            Find a call that fits both lives, including night shifts, weekends and days when
+            the clocks change.
+          </p>
+        </div>
+        <img class="app-art" src="common_hours_dials.svg" alt="" />
+      </div>
+      <noscript
+        ><p class="hint">
+          Enable JavaScript to compare both weeks locally. No calendar is connected.
+        </p></noscript
+      >
+      <form id="week" class="fn-paper">
+        <h2>When can you both stay?</h2>
+        <p>
+          Give each person a recurring local window and its starting weekdays. An end
+          earlier than its start means the following morning. We look for the whole call,
+          not just a matching start time.
+        </p>
+        <datalist id="zones"></datalist>
+        <div id="people" class="hours-people"></div>
+        <div class="row fn-line">
+          <label
+            >Week starts on your local date<input
+              type="date"
+              id="first"
+              min="2000-01-01"
+              max="2099-12-25"
+              required /></label
+          ><label>Call length<select id="minutes"></select></label>
+        </div>
+        <button type="submit" class="action hours-find">Find our full windows</button>
+      </form>
+      <div class="fn-grid">
+        <section id="matches" class="fn-paper" aria-labelledby="result-title">
+          <span class="eyebrow">Two-clock timetable</span>
+          <h2 id="result-title">Your shared windows</h2>
+          <p id="summary" aria-live="polite">
+            Set your hours above to compare the same seven days.
+          </p>
+          <div id="results"></div>
+        </section>
+        <aside class="fn-ink">
+          <span class="eyebrow">Optional · share only your pattern</span>
+          <h2>Ask across the distance.</h2>
+          <p>
+            Send your first panel to your partner. They fill in their own hours on their
+            device. The link reveals your zone, selected weekdays and daily range, not a
+            calendar or appointments. Anyone with it can read your routine.
+          </p>
+          <button class="action" type="button" id="copy">Copy my weekly hours</button
+          ><input
+            id="fallback"
+            aria-label="Weekly hours link to copy"
+            class="fn-share"
+            readonly
+            hidden
+          />
+        </aside>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+    <footer class="wrap foot">
+      A little world for two. <a href="../#spaces">All spaces ↗</a>
+    </footer>
+    <script type="module" src="common_hours_app.mjs"></script>
+  </body>
+</html>
