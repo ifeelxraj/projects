@@ -437,4 +437,13 @@ export const stops = [
     inside: 'Dress a doodle for the weather you imagine outside.',
     reply: 'Swap one accessory between your travellers and tell why it helps.',
   },
+  {
+    id: 'forecast-for-a-plant',
+    trail: 'Weather desk',
+    title: 'Forecast for a plant',
+    outside:
+      'Imagine a friendly forecast read to a potted plant. Include light and one kind wish.',
+    inside: 'Make the forecast for an imaginary seedling on a shelf.',
+    reply: 'Take turns as announcer; let the other partner reply as the plant.',
+  },
 ];
