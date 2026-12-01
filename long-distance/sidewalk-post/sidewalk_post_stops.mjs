@@ -527,4 +527,13 @@ export const stops = [
     inside: 'Use a familiar object within reach or a remembered keepsake.',
     reply: 'Let your partner supply the first line that would lead to that ending.',
   },
+  {
+    id: 'pocket-soundtrack',
+    trail: 'Story exchange',
+    title: 'Pocket soundtrack',
+    outside:
+      'Imagine one instrument scoring a tiny action in your view. Explain your choice.',
+    inside: 'Score the opening of a notebook or the stirring of a drink.',
+    reply: 'Your partner adds a second instrument when the scene changes.',
+  },
 ];
