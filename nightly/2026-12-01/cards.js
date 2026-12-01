@@ -111,3 +111,4 @@ NightCards.push({"answer":[4,5,8,9,10,11],"goal":3768,"title":"Sunrise Ferry"});
 NightCards.push({"answer":[1,2,3,4,6,7,8,9,11],"goal":3289,"title":"Misty Pavilion"});
 NightCards.push({"answer":[0,7,8,9,10],"goal":1057,"title":"Evening Crossing"});
 NightCards.push({"answer":[0,4,5,6,9,10],"goal":2723,"title":"Sunny Lookout"});
+NightCards.push({"answer":[0,1,2,3,4,6,8,10],"goal":1408,"title":"Dusk Lake"});
