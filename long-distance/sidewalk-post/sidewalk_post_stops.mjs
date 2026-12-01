@@ -103,4 +103,12 @@ export const stops = [
     inside: 'Rub a scrap of paper or recall the sound of a drawer closing.',
     reply: 'Let the other walker guess the source, then swap.',
   },
+  {
+    id: 'after-the-pause',
+    trail: 'Sound map',
+    title: 'After the pause',
+    outside: 'Notice what you can hear in the gap after a louder sound stops.',
+    inside: 'Turn off something you control, or imagine the silence after a kettle.',
+    reply: 'Finish the line “In the pause I found…” for one another.',
+  },
 ];
