@@ -342,4 +342,10 @@ export const tickets = [
     shift: 'Opening bell',
     seals: [11, 9],
   },
+  {
+    id: 'snow-globe-pantry-first-delivery',
+    venue: 'snow-globe-pantry',
+    shift: 'First delivery',
+    seals: [9, 14],
+  },
 ];
