@@ -2,9 +2,11 @@
 
 from datetime import date, timedelta
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -72,7 +74,7 @@ class PublicationTests(unittest.TestCase):
         (self.repo / "nightly").mkdir()
         # Fixture stays independent of how many real projects have since been published.
         (self.repo / "nightly/README.md").write_text(
-            "# Test shelf\n\n| UTC edition | Project | Kind |\n| --- | --- | --- |\n"
+            "# Test shelf\n\n| IST edition | Project | Kind |\n| --- | --- | --- |\n"
         )
         self.git("add", "nightly/README.md")
         self.git("commit", "-qm", "Initial shelf")
@@ -130,7 +132,7 @@ class PublicationTests(unittest.TestCase):
         with self.assertRaises(evening.Blocked):
             evening.audit(self.repo, self.base, bad, day, 100)
 
-    def test_unrelated_unmerged_change_blocks_unattended_work(self):
+    def test_unrelated_unmerged_change_holds_then_a_later_timer_can_plan_after_merge(self):
         f = self.repo / "precious.txt"
         f.write_text("do not overwrite\n")
         self.git("add", "precious.txt")
@@ -138,8 +140,39 @@ class PublicationTests(unittest.TestCase):
         self.git(
             "update-ref", "refs/remotes/origin/" + evening.BRANCH, self.git("rev-parse", "HEAD")
         )
-        with self.assertRaises(evening.Blocked):
-            evening.plan(self.repo, evening.REPO, "2030-02-02", lambda *_: True)
+        day = "2030-02-02"
+        with self.assertRaisesRegex(evening.Blocked, "unfinished or unchecked"):
+            evening.plan(self.repo, evening.REPO, day, lambda *_: True)
+        # The hosted failure should leave a useful explanation in the handoff, even
+        # if the operator cannot download the raw Actions logs. No network needed.
+        report = self.space / "outputs"
+        self.git("remote", "add", "origin", "https://github.com/" + evening.REPO)
+        held = subprocess.run(
+            [sys.executable, evening.__file__, "plan"],
+            cwd=self.repo,
+            env={
+                **os.environ,
+                "GITHUB_EVENT_NAME": "schedule",
+                "GITHUB_ACTIONS": "true",
+                "GITHUB_OUTPUT": str(report),
+            },
+            text=True,
+            capture_output=True,
+        )
+        self.assertNotEqual(held.returncode, 0)
+        self.assertIn("::error title=Evening publication held::", held.stdout)
+        self.assertIn("count=0", report.read_text())
+        self.assertIn("state=Assigned head has unfinished or unchecked work", report.read_text())
+        # Model a reviewed PR landing on main while the branch stays put.
+        approved = subprocess.check_output(
+            ["git", "commit-tree", "HEAD^{tree}", "-p", self.base, "-p", "HEAD", "-m", "Merge PR"],
+            cwd=self.repo,
+            text=True,
+        ).strip()
+        self.git("update-ref", "refs/remotes/origin/main", approved)
+        result = evening.plan(self.repo, evening.REPO, day)
+        self.assertEqual(result["count"], evening.choose_size(evening.REPO, day))
+        self.assertEqual(result["base"], self.git("rev-parse", "HEAD"))
 
     def test_dirty_or_wrong_count_cannot_start_authoring(self):
         day = "2030-02-02"

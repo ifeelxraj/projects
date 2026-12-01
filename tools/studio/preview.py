@@ -1,10 +1,11 @@
-"""Print the UTC topic calendar or render sample apps in a NEW directory. Never commit or push."""
+"""Print the Delhi topic calendar or render sample apps in a NEW directory. Never commit or push."""
 
 import argparse
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from html import escape
 
+from .clock import IST
 from .fieldwork.templates import SITE
 
 from . import author, editions
@@ -23,9 +24,7 @@ def main():
     )
     render.add_argument("--cards", type=int, default=3)
     for cmd in (calendar, render):
-        cmd.add_argument(
-            "--start", type=date.fromisoformat, default=datetime.now(timezone.utc).date()
-        )
+        cmd.add_argument("--start", type=date.fromisoformat, default=datetime.now(IST).date())
     args = parser.parse_args()
     if args.action == "calendar":
         if not 1 <= args.days <= 366:
@@ -33,7 +32,7 @@ def main():
         for i in range(args.days):
             day = args.start + timedelta(days=i)
             kind = slot(day)
-            print(f"{day}  20:00 UTC  {kind:16} {LABELS[kind]}")
+            print(f"{day}  20:00 IST (14:30 UTC)  {kind:16} {LABELS[kind]}")
         return
     root = args.destination.resolve()
     if root.exists() or not 1 <= args.cards <= 300:

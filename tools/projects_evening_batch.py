@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plan, author and audit one UTC evening project. Only the Actions publish job can push it."""
+"""Plan, author and audit one Delhi evening project. Only the Actions publish job can push it."""
 
 import argparse
 from datetime import date, datetime, timezone
@@ -13,8 +13,10 @@ import sys
 
 if __package__:
     from .studio import author as studio
+    from .studio.clock import edition_day
 else:
     from studio import author as studio
+    from studio.clock import edition_day
 
 BRANCH = "arena/b0d3de78-projects"
 BASE = "main"
@@ -46,7 +48,7 @@ def ancestor(older, newer, cwd):
 
 def iso(day):
     if date.fromisoformat(day).isoformat() != day:
-        raise Blocked("Expected a canonical UTC calendar date.")
+        raise Blocked("Expected a canonical edition date.")
     return day
 
 
@@ -323,7 +325,18 @@ def cli():
         f"ssh://git@github.com/{REPO}",
     ):
         raise Blocked("The publisher is scoped to " + REPO)
-    output(plan(root, REPO, datetime.now(timezone.utc).date().isoformat()))
+    day = edition_day(
+        datetime.now(timezone.utc), scheduled=os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+    )
+    try:
+        result = plan(root, REPO, day)
+    except Blocked as err:
+        # Surface the safety stop in the handoff/Actions UI, not only the raw job log.
+        output(dict(day=day, count=0, state=str(err)))
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            print(f"::error title=Evening publication held::{err}")
+        raise
+    output(result)
 
 
 if __name__ == "__main__":

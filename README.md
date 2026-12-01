@@ -1,6 +1,6 @@
 # Small projects
 
-## Fieldwork · a different project at 8 PM UTC
+## Fieldwork · a different project at 8 PM India time
 
 Open the [evening project shelf](nightly/) or the [topic calendar and guide](tools/projects-evening-publisher.md#the-topic-rotation). **Ten nights out of eleven** are practical labs: Claude tools and storyboard-to-video, ransomware recovery, phishing response, OSINT source verification, software reliability, accessibility, data engineering, energy and audio. The eleventh keeps a legacy couples project in the mix.
 
@@ -57,4 +57,4 @@ cleans a room-booking table before looking for free time. Its sample produces
 Run `make test` to check the repository or `python3 tools/projects_daily_brief.py` to read the
 latest [work log](logs/). The [contributor guide](CONTRIBUTING.md) covers the workflow.
 
-**Scheduled delivery:** the [20:00 UTC project studio](tools/projects-evening-publisher.md) authors and publishes a random 100, 150, 200, 250 or 300 checked commits on the assigned branch. A [manual Actions rehearsal](https://github.com/ifeelxraj/projects/actions/workflows/evening-commit-push.yml) builds a downloadable project without pushing.
+**Scheduled delivery:** the [8 PM IST project studio](tools/projects-evening-publisher.md) starts at **20:00 Delhi time (14:30 UTC)** and publishes one checked batch of 100, 150, 200, 250 or 300 commits on the assigned branch. Later timers check for a missed batch, not a second batch. A [manual Actions rehearsal](https://github.com/ifeelxraj/projects/actions/workflows/evening-commit-push.yml) builds a downloadable project without pushing.

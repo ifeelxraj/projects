@@ -4,5 +4,5 @@ The [hosted studio](../tools/projects-evening-publisher.md) makes standalone, of
 
 Open an edition's `index.html` in a browser, or serve its directory using any static host. No account, installation, music service or API key is needed. To check an edition, run `node check.cjs` in its folder.
 
-| UTC edition | Project | Kind |
+| IST edition | Project | Kind |
 | --- | --- | --- |

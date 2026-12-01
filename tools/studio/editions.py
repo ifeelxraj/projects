@@ -172,7 +172,7 @@ def generate(day, count, prior, *, family=None):
     if calendar_day.isoformat() != day or not 1 <= count <= 300:
         raise ValueError("Expected an ISO day and 1..300 activities.")
     if any(p["day"] == day for p in prior):
-        raise ValueError("A project for this UTC day already exists.")
+        raise ValueError("A project for this edition day already exists.")
     used = {p["fingerprint"] for p in prior}
     names = {p["name"] for p in prior}
     rng = random.Random("between-us/studio/v1/" + day)

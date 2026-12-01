@@ -2,8 +2,12 @@ name: Evening project studio
 
 on:
   schedule:
-    - cron: '0 20 * * *' # UTC. GitHub may start a scheduled job late.
+    # Actions cron is UTC. Delhi is UTC+05:30, with no daylight-saving change.
+    - cron: '30 14 * * *' # Primary: 20:00 IST every day.
+    - cron: '15 15-18 * * *' # Recovery only: 20:45, 21:45, 22:45 and 23:45 IST.
   workflow_dispatch: {} # Full authoring + verification rehearsal; never a push.
+
+run-name: ${{ github.event_name == 'workflow_dispatch' && 'Evening studio · preview (no push)' || github.event.schedule == '30 14 * * *' && 'Evening studio · 8 PM IST' || 'Evening studio · IST catch-up check' }}
 
 permissions: {}
 concurrency:
@@ -137,10 +141,9 @@ jobs:
         with: { ref: arena/b0d3de78-projects, fetch-depth: 0 }
       - uses: actions/download-artifact@v4
         with: { name: evening-batch, path: '${{ runner.temp }}/evening' }
-      - name: Atomically publish the checked project and consume its UTC day
+      - name: Publish the checked project once for its Delhi evening
         run: |
           set -euo pipefail
-          test "$(date -u +%F)" = "$DAY"
           test "$(git branch --show-current)" = "$BRANCH"
           test "$(git rev-parse HEAD)" = "$OLD"
           test "$(git ls-remote --exit-code origin "refs/heads/$BRANCH" | cut -f1)" = "$OLD"
@@ -153,6 +156,13 @@ jobs:
           git cat-file -e "$NEW:nightly/$DAY/index.html"
           # Do not check out or execute the generated tree with write credentials.
           git -c core.hooksPath=/dev/null update-ref "refs/heads/$BRANCH" "$NEW" "$OLD"
+          # Recheck the due edition immediately before pushing. Subtract 20h on the
+          # IST calendar: crossing midnight is OK; crossing the next 8 PM is not.
+          due=$(TZ=Asia/Kolkata date -d "@$(( $(date +%s) - 20 * 3600 ))" +%F)
+          if [[ "$due" != "$DAY" ]]; then
+            echo '::error::The next Delhi evening is due; refusing to push a stale batch.'
+            exit 1
+          fi
           git -c core.hooksPath=/dev/null push origin "$BRANCH"
           test "$(git ls-remote --exit-code origin "refs/heads/$BRANCH" | cut -f1)" = "$NEW"
 
@@ -207,7 +217,7 @@ jobs:
           number=$(gh pr list --state open --base main --head "$BRANCH" --json number,isCrossRepository,headRefOid \
             --jq "map(select(.isCrossRepository == false and .headRefOid == \"$NEW\")) | .[0].number // empty")
           if [[ -z "$number" ]]; then
-            if ! url=$(gh pr create --base main --head "$BRANCH" --title "Evening studio: $PROJECT ($DAY UTC)" \
+            if ! url=$(gh pr create --base main --head "$BRANCH" --title "Evening studio: $PROJECT ($DAY IST)" \
               --body "Standalone project: nightly/$DAY/. Original bot-authored commits; Project checks passed at $NEW." 2>"$RUNNER_TEMP/pr-error"); then
               cat "$RUNNER_TEMP/pr-error" >&2
               if grep -qi 'not permitted to create or approve pull requests' "$RUNNER_TEMP/pr-error"; then
@@ -241,14 +251,15 @@ jobs:
     permissions: {}
     env:
       RESULTS: ${{ toJSON(needs) }}
+      EDITION_DAY: ${{ needs.plan.outputs.day }}
     steps:
       - name: Report creation, checks, push and merge separately (no PR comments)
         run: |
           set -euo pipefail
-          day=$(date -u +%F); mkdir -p logs
+          day=${EDITION_DAY:-$(TZ=Asia/Kolkata date +%F)}; mkdir -p logs
           {
-            echo "# Evening project studio · $day UTC"
-            echo "Trigger: $GITHUB_EVENT_NAME (attempt $GITHUB_RUN_ATTEMPT). Only a scheduled first attempt can push."
+            echo "# Evening project studio · $day IST"
+            echo "Trigger: $GITHUB_EVENT_NAME (attempt $GITHUB_RUN_ATTEMPT). Only a scheduled first attempt can push. Primary: 20:00 IST; later checks skip a published edition."
             echo "$RESULTS" | jq -r '"Project: \(.author.outputs.name // "none"). Topic: \(.author.outputs.kind // "none"). Plan: \(.plan.outputs.state // "unavailable"). Selected: \(.plan.outputs.count // "unknown")."'
             echo "$RESULTS" | jq -r 'to_entries[] | "- \(.key): \(.value.result)"'
             echo "$RESULTS" | jq -r '"Pushed: \(if .publish.result == "success" then .plan.outputs.count elif .publish.result == "failure" then "unconfirmed; compare the remote head" else "0" end). PR: \(.deliver.outputs.pr // "none")."'

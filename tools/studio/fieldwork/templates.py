@@ -13,11 +13,13 @@ def render(folder, meta, base_css):
         base_css.read_text() + "\n" + (SITE / "fieldwork.css").read_text(), encoding="utf-8"
     )
     helper = {"claude-tools": "tool-desk.js", "claude-video": "film-desk.js"}.get(meta["kind"])
-    js = (
-        (SITE / "play.js")
-        .read_text()
-        .replace("/* FIELDWORK_EXTENSION */", (SITE / helper).read_text() if helper else "")
-    )
+    # Replace the entire indented line. Replacing just the comment left two
+    # trailing spaces on every non-creative night and blocked the first commit.
+    marker = "  /* FIELDWORK_EXTENSION */\n"
+    template = (SITE / "play.js").read_text(encoding="utf-8")
+    if template.count(marker) != 1:
+        raise ValueError("Expected one fieldwork extension line.")
+    js = template.replace(marker, (SITE / helper).read_text(encoding="utf-8") if helper else "")
     (folder / "play.js").write_text(js, encoding="utf-8")
 
 
@@ -46,7 +48,7 @@ Use the actual local path. The one tool validates a catalog input or prepares a 
     )
     return f"""# {meta['name']}
 
-**{meta['label']} · {meta['day']} UTC.** {meta['purpose']}
+**{meta['label']} · {meta['day']} IST.** {meta['purpose']}
 
 1. Open `index.html` directly, or serve this folder with any static host. There are no package installs or API keys.
 2. Read the acceptance criteria. {extra}

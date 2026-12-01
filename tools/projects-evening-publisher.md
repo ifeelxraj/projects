@@ -1,6 +1,8 @@
-# The 8 PM UTC project studio
+# The 8 PM India time project studio
 
-**Nothing has to be staged on a laptop.** At `0 20 * * *` the [Evening project studio](../.github/workflows/evening-commit-push.yml) starts on a GitHub-hosted Ubuntu runner. It authors a standalone field lab or an occasional legacy couples project, exercises it, and pushes its original commits to `arena/b0d3de78-projects`. GitHub can start cron late; the push follows the checks. Closing Arena, turning off a computer, or not leaving a comment does not stop the job.
+**Primary timer: 20:00 IST in Delhi, every day (`30 14 * * *` UTC).** The [Evening project studio](../.github/workflows/evening-commit-push.yml) starts on a GitHub-hosted runner. No laptop, chat prompt or local staging is needed. It authors a standalone project, verifies it, then pushes its original commits to `arena/b0d3de78-projects`. The timer is not a guarantee of a push at 20:00: GitHub can delay a scheduled run and checks take time.
+
+**If nothing appeared at 8:** look at the [Actions run history](https://github.com/ifeelxraj/projects/actions/workflows/evening-commit-push.yml). A failed **plan** means no commits were authored or pushed by that run. For example, if the assigned branch contains an unmerged contributor PR, finish its review and merge normally. Do not force-push or remove the guard. Additional scheduled checks at **20:45, 21:45, 22:45 and 23:45 IST** retry only if the edition is still missing. All share the same concurrency group and Git-history marker; if it is already published there is nothing to build or push. A timer delayed past midnight still targets the most recent 8 PM, never the upcoming evening or an arbitrary backlog. Commits keep their real timestamps.
 
 ## What gets made?
 
@@ -8,7 +10,7 @@ Each project lives in [`nightly/YYYY-MM-DD/`](../nightly/) with setup instructio
 
 ### The topic rotation
 
-**Ten different field labs, then one legacy night.** The first slot is anchored to **2026-11-30 UTC**. The topic is predictable; the daily commit count is still selected separately. This is a reviewed procedural compiler, not an agent authorized to target arbitrary systems or run third-party code.
+**Ten different field labs, then one legacy night.** The first slot is anchored to **the 2026-11-30 edition**. The topic is predictable; the daily commit count is still selected separately. This is a reviewed procedural compiler, not an agent authorized to target arbitrary systems or run third-party code.
 
 | Slot | Topic | What you can do in the app |
 | ---: | --- | --- |
@@ -37,13 +39,13 @@ python3 -m tools.studio.preview render fieldwork build/fieldwork-demo --cards 3
 
 ## Why 100, 150, 200, 250 or 300 commits?
 
-One of those five sizes is selected pseudo-randomly using the repository and UTC date. It does **not** depend on any unpushed commits. The first commit contains a usable, indexed app with its first case. Each following commit adds one whole solver-checked case or legacy activity—not a date-only change. The deck discovers those cards immediately. It is **one project with that many activities**, not a claim to have invented hundreds of separate apps or manually coded features each night. The compiler verifies the complete rendered deck before committing its exact bytes; each addition is checked for whitespace errors as it is staged. No empty commits, backdating, counter-only edits or impersonation. The author is `github-actions[bot]`.
+One of those five sizes is selected pseudo-randomly using the repository and Delhi edition date, so recovery checks choose the same count. It does **not** depend on any unpushed commits. The first commit contains a usable, indexed app with its first case. Each following commit adds one whole solver-checked case or legacy activity—not a date-only change. The deck discovers those cards immediately. It is **one project with that many activities**, not a claim to have invented hundreds of separate apps or manually coded features each night. The compiler verifies the complete rendered deck before committing its exact bytes; each addition is checked for whitespace errors as it is staged. No empty commits, backdating, counter-only edits or impersonation. The author is `github-actions[bot]`.
 
 ## What runs with permission to write?
 
 1. **Plan** on `main` pins the delivery head, `main`, the day and target. **Author** runs in a disposable checkout with read-only repository permission and no stored Git credentials. It exports a Git bundle without pushing.
 2. **Verify** audits the exact linear, nonempty, bot-authored range and its narrow path allowlist, tests the prospective merge with `make verify`, runs the new app’s own checker, and actually solves an activity in Chromium along with the original Between Us browser suite. A broken batch does not ship.
-3. **Publish**, only for the first attempt of a scheduled run, fast-forwards the assigned branch after confirming the tested heads and day are still current. The same atomic push that delivers the app records its UTC day in Git history. A duplicate day, retry, conflict or moved branch cannot silently replace a project. No force pushes or pushes to `main`. The write job does not execute the generated code.
+3. **Publish**, only for the first attempt of a scheduled run, fast-forwards the assigned branch after confirming the tested heads and the most recently due 8 PM edition are still current. The same atomic push that delivers the app records its edition day in Git history. A duplicate day, retry, conflict or moved branch cannot silently replace a project. No force pushes or pushes to `main`. The write job does not execute the generated code.
 4. **Checks** explicitly dispatches Project checks on the pushed SHA (bot pushes need not trigger push CI). **Deliver** opens/reuses a PR and requests a normal unsquashed merge only after green checks. It never approves a review, bypasses protections, or changes repository settings. No nightly PR comments.
 
 A successful **branch push** and a successful **merge to `main`** are different. If repository policy disallows bot PR creation, the verified work is still on the assigned branch and the summary says why there was no PR. Future days can extend unmerged *studio-only* history only after validating every prior batch and confirming successful remote CI at the tip and no failing/pending PR checks. Unfinished human work or failed remote CI stops publication rather than overwriting it.
