@@ -578,4 +578,12 @@ export const stops = [
     inside: 'Study a leaf drawing, your shoelaces or a folded page.',
     reply: 'Decide which exception gives each shape its personality.',
   },
+  {
+    id: 'spiral-trail',
+    trail: 'Shape study',
+    title: 'Spiral trail',
+    outside: 'Find a curl or a shape that could turn into a spiral if continued.',
+    inside: 'Follow a cable, a printed flourish or a doodle with your eyes.',
+    reply: 'Describe where your imagined spirals would meet on a shared page.',
+  },
 ];
