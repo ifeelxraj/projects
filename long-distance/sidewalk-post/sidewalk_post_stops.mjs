@@ -199,4 +199,12 @@ export const stops = [
     inside: 'Compare a new page and a worn cover, or two household items.',
     reply: 'Decide which detail of each find you would like to preserve.',
   },
+  {
+    id: 'one-day-later',
+    trail: 'Time capsule',
+    title: 'One day later',
+    outside: 'Look at something ordinary and predict one small difference tomorrow.',
+    inside: 'Use the angle of light, your bookmark or a cup you will move.',
+    reply: 'Make two gentle predictions and choose one to ask about another day.',
+  },
 ];
