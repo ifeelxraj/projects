@@ -12,4 +12,10 @@ export const tickets = [
     shift: 'First delivery',
     seals: [10, 12],
   },
+  {
+    id: 'apricot-arcade-window-seat',
+    venue: 'apricot-arcade',
+    shift: 'Window seat',
+    seals: [12, 13],
+  },
 ];
