@@ -545,4 +545,12 @@ export const stops = [
     inside: 'Include a chair, a patch of daylight or a moment of quiet.',
     reply: 'Read alternate credits until your imaginary film fades out.',
   },
+  {
+    id: 'circle-census',
+    trail: 'Shape study',
+    title: 'Circle census',
+    outside: 'Count three very different circles without photographing any of them.',
+    inside: 'Use a cup rim, a dot and a button or imagine equivalents.',
+    reply: 'Name two circles and give a clue for the third.',
+  },
 ];
