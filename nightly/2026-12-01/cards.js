@@ -37,3 +37,4 @@ NightCards.push({"answer":[1,4,7,9],"goal":1506,"title":"Morning Lighthouse"});
 NightCards.push({"answer":[0,2,4,7,9,10],"goal":1548,"title":"Moonrise Meadow"});
 NightCards.push({"answer":[0,1,2,3,5,7,9,10],"goal":2386,"title":"Midnight Island"});
 NightCards.push({"answer":[3,5,6,7,9,11],"goal":2738,"title":"Golden Pier"});
+NightCards.push({"answer":[0,2,3,4,5,7,8,9,10,11],"goal":1884,"title":"Ivory Orchard"});
