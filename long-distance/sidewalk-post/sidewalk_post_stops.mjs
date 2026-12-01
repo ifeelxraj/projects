@@ -337,4 +337,13 @@ export const stops = [
     inside: 'Look at the shapes on a shelf or draw a curve in the air.',
     reply: 'Write a sentence about today ending with your partner’s punctuation.',
   },
+  {
+    id: 'pocket-typeface',
+    trail: 'Lettering club',
+    title: 'Pocket typeface',
+    outside:
+      'Choose a texture that could inspire a new alphabet. Describe how its capital A would look.',
+    inside: 'Try the ribs of a sleeve or the grain of a tabletop.',
+    reply: 'Name each other’s typefaces and suggest a word to print in them.',
+  },
 ];
