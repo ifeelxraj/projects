@@ -12,7 +12,7 @@ import {
 } from './counterpart_cafe_orders.mjs';
 import { $, command, options, report, submit } from '../shared/between_us_forms.mjs';
 import { el } from '../shared/between_us_dom.mjs';
-import { copyCard, fieldCode, fieldLink } from '../shared/between_us_fieldnotes.mjs';
+import { copyCard, followPostcards, fieldLink } from '../shared/between_us_fieldnotes.mjs';
 let desk = lookup(tickets[0].id);
 const clear = copyCard(
   $('copy'),
@@ -103,17 +103,16 @@ submit('order', () => {
 $('order').onchange = () => {
   $('score').textContent = '';
 };
-function receive() {
-  try {
-    const code = fieldCode(location.hash, 'slip');
+followPostcards(
+  'slip',
+  (code) => {
     desk = code ? readSlip(code) : lookup(tickets[0].id);
     render();
     if (code) report(`You are working the ${desk.role} desk.`);
-  } catch (e) {
+  },
+  (e) => {
     desk = lookup(tickets[0].id);
     render();
     report(e.message, true);
-  }
-}
-window.addEventListener('hashchange', receive);
-receive();
+  },
+);

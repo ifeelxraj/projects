@@ -48,3 +48,19 @@ export function copyCard(button, field, link, report) {
   };
   return clear;
 }
+
+// Skip links and ordinary page anchors must not replace an in-progress turn or timetable.
+export function followPostcards(key, open, invalid, env = window) {
+  function load(first) {
+    try {
+      const code = fieldCode(env.location.hash, key);
+      if (first || code !== null) open(code);
+    } catch (e) {
+      invalid(e);
+    }
+  }
+  const changed = () => load(false);
+  env.addEventListener('hashchange', changed);
+  load(true);
+  return () => env.removeEventListener('hashchange', changed);
+}

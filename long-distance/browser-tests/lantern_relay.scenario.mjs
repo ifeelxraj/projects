@@ -33,6 +33,11 @@ export async function run({ page, newContext, base, assert }) {
     assert.fail('Seat never finished');
   }
   await solveMyHalf(page, 'Moon');
+  const pressed = await page.locator('#bank [aria-pressed="true"]').count();
+  await page.locator('a.skip').focus();
+  await page.keyboard.press('Enter');
+  assert.ok(page.url().endsWith('#main'));
+  assert.equal(await page.locator('#bank [aria-pressed="true"]').count(), pressed);
   const sent = await copy(page),
     friend = await phone(newContext);
   assert.ok(sent.startsWith(base + '/lantern-relay/#pass='));

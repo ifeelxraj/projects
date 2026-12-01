@@ -12,7 +12,7 @@ import {
 import { localZone, wall } from '../date-night/date_night_zones.mjs';
 import { $, report, options, submit } from '../shared/between_us_forms.mjs';
 import { el } from '../shared/between_us_dom.mjs';
-import { copyCard, fieldCode, fieldLink } from '../shared/between_us_fieldnotes.mjs';
+import { copyCard, followPostcards, fieldLink } from '../shared/between_us_fieldnotes.mjs';
 const local = localZone();
 const defaultAway = local === 'UTC' ? 'Asia/Kolkata' : 'UTC';
 const sampleZones = [
@@ -116,23 +116,23 @@ function invalidate() {
 }
 $('week').addEventListener('input', invalidate);
 $('week').addEventListener('change', invalidate);
-function receive() {
-  invalidate();
-  try {
-    const code = fieldCode(location.hash, 'hours');
+followPostcards(
+  'hours',
+  (code) => {
+    invalidate();
     if (code) {
       theirs.set(unpack(code));
       report(
         'Their weekly hours filled in. Nothing was saved. Set your own panel to compare.',
       );
     } else theirs.set(hours(defaultAway, 127, 48, 76));
-  } catch (e) {
+  },
+  (e) => {
+    invalidate();
     theirs.set(hours(defaultAway, 127, 48, 76));
     report(e.message, true);
-  }
-}
-window.addEventListener('hashchange', receive);
-receive();
+  },
+);
 submit('week', () => {
   invalidate();
   const a = mine.read(),

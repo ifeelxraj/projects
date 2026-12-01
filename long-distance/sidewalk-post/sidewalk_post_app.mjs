@@ -11,7 +11,7 @@ import {
 } from './sidewalk_post_route.mjs';
 import { $, options, command, report } from '../shared/between_us_forms.mjs';
 import { el } from '../shared/between_us_dom.mjs';
-import { copyCard, fieldCode, fieldLink } from '../shared/between_us_fieldnotes.mjs';
+import { copyCard, followPostcards, fieldLink } from '../shared/between_us_fieldnotes.mjs';
 let route = fromStop(stops[0].id),
   at = 0;
 const clear = copyCard(
@@ -100,20 +100,19 @@ command('mark', () => {
   route = mark(route, at);
   render();
 });
-function receive() {
-  try {
-    const code = fieldCode(location.hash, 'walk');
+followPostcards(
+  'walk',
+  (code) => {
     route = code ? unpack(code) : fromStop(stops[0].id);
     const next = route.ids.findIndex((_, i) => !(route[route.seat] & (1 << i)));
     at = Math.max(0, next);
     render();
     if (code) report(`Walk received. You have the ${route.seat} stamp.`);
-  } catch (e) {
+  },
+  (e) => {
     route = fromStop(stops[0].id);
     at = 0;
     render();
     report(e.message, true);
-  }
-}
-window.addEventListener('hashchange', receive);
-receive();
+  },
+);

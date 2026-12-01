@@ -12,7 +12,7 @@ import {
 } from './lantern_relay_table.mjs';
 import { $, options, command, report } from '../shared/between_us_forms.mjs';
 import { el } from '../shared/between_us_dom.mjs';
-import { copyCard, fieldCode, fieldLink } from '../shared/between_us_fieldnotes.mjs';
+import { copyCard, followPostcards, fieldLink } from '../shared/between_us_fieldnotes.mjs';
 let t = table(),
   last = null;
 options(
@@ -130,18 +130,18 @@ command('hint', () => {
           .map((k) => k + 1)
           .join(', ')}.`;
 });
-function receive() {
-  last = null;
-  try {
-    const code = fieldCode(location.hash, 'pass');
+followPostcards(
+  'pass',
+  (code) => {
+    last = null;
     t = code === null ? table() : unstamp(code);
     render();
     if (code) report(`Turn received. You play ${t.seat}.`);
-  } catch (e) {
+  },
+  (e) => {
+    last = null;
     t = table();
     render();
     report(e.message, true);
-  }
-}
-window.addEventListener('hashchange', receive);
-receive();
+  },
+);
