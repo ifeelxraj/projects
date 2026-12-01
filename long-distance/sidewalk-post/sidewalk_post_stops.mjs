@@ -594,4 +594,13 @@ export const stops = [
     inside: 'Frame a little scene with your fingers or an open book.',
     reply: 'Share what you left out as well as what you kept inside.',
   },
+  {
+    id: 'triangle-trade',
+    trail: 'Shape study',
+    title: 'Triangle trade',
+    outside:
+      'Find three points that make an imaginary triangle. No need to walk between them.',
+    inside: 'Pick three corners among nearby objects or marks on paper.',
+    reply: 'Name each triangle for the story its three points suggest.',
+  },
 ];
