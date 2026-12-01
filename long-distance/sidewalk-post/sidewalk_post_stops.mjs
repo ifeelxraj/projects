@@ -232,4 +232,13 @@ export const stops = [
     inside: 'Pair a cooling drink with the cup that holds it.',
     reply: 'Choose which timescale each of you would like to visit for a minute.',
   },
+  {
+    id: 'smallest-exhibit',
+    trail: 'Tiny museum',
+    title: 'Smallest exhibit',
+    outside:
+      'Pick the smallest interesting thing you can notice without taking it. Give it a grand exhibit title.',
+    inside: 'Choose a paperclip, a stitch or a speck in a drawing.',
+    reply: 'Introduce each other’s finds as though opening a museum.',
+  },
 ];
