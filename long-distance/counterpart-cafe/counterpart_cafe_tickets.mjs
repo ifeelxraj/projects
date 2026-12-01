@@ -402,4 +402,10 @@ export const tickets = [
     shift: 'Window seat',
     seals: [9, 17],
   },
+  {
+    id: 'seaglass-kiosk-lunch-postcard',
+    venue: 'seaglass-kiosk',
+    shift: 'Lunch postcard',
+    seals: [13, 10],
+  },
 ];
