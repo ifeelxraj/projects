@@ -137,4 +137,13 @@ export const stops = [
       'Slide your fingers from the edge of a desk toward you and imagine its soundtrack.',
     reply: 'Turn both descriptions into directions for a tiny sound engineer.',
   },
+  {
+    id: 'gentle-jingle',
+    trail: 'Sound map',
+    title: 'Gentle jingle',
+    outside:
+      'Invent a two-note jingle for something ordinary that has just finished its work.',
+    inside: 'Write a two-syllable chime for your cup, pen or bookmark.',
+    reply: 'Perform or type each jingle; have your partner guess the object.',
+  },
 ];
