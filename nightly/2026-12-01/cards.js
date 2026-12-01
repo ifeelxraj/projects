@@ -42,3 +42,4 @@ NightCards.push({"answer":[2,6,7,11],"goal":199,"title":"Morning Arcade"});
 NightCards.push({"answer":[1,3,4,5,6,9,10],"goal":1000,"title":"Morning Meadow"});
 NightCards.push({"answer":[1,3,4,5,8,9,11],"goal":118,"title":"Starry Cottage"});
 NightCards.push({"answer":[1,2,4,7,9],"goal":495,"title":"Rainy Bistro"});
+NightCards.push({"answer":[2,6,8,9,11],"goal":867,"title":"Morning Lookout"});
