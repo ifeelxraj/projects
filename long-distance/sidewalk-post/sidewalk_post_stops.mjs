@@ -404,4 +404,13 @@ export const stops = [
     inside: 'Use the edge of a page after a gentle breath.',
     reply: 'Report the movement without using “wind” or “breeze”.',
   },
+  {
+    id: 'shadow-clock',
+    trail: 'Weather desk',
+    title: 'Shadow clock',
+    outside:
+      'Notice the length and direction of a shadow. Describe it using something familiar for scale.',
+    inside: 'Use a lamp and an object, without looking straight into the light.',
+    reply: 'Compare which shadows would fit on a postcard.',
+  },
 ];
