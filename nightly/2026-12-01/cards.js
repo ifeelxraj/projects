@@ -9,3 +9,4 @@ NightCards.push({"answer":[0,4,5,6,8,10,11],"goal":1419,"title":"Winter Lookout"
 NightCards.push({"answer":[2,3,4,5,9],"goal":2405,"title":"Breezy Workshop"});
 NightCards.push({"answer":[4,5,6,8,10,11],"goal":1198,"title":"Golden Arcade"});
 NightCards.push({"answer":[1,5,6,7,9,10,11],"goal":1148,"title":"Jade Promenade"});
+NightCards.push({"answer":[0,3,6,7,10],"goal":783,"title":"Sunny Loft"});
