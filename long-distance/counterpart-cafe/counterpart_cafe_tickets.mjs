@@ -510,4 +510,10 @@ export const tickets = [
     shift: 'Matinee break',
     seals: [14, 11],
   },
+  {
+    id: 'skylight-terrace-golden-hour',
+    venue: 'skylight-terrace',
+    shift: 'Golden hour',
+    seals: [16, 10],
+  },
 ];
