@@ -26,6 +26,17 @@ Use a second terminal in this folder for `npm test`. `localhost` is for a same-c
 | [Sidewalk Post](sidewalk-post/) | Walk a short trail separately, then combine both sets of stamps. | Public prompts and explicit stamp postcards; no location or photos. |
 | [Lantern Relay](lantern-relay/) | Solve a constellation with complementary switches and mail the next turn. | A snapshot link contains only game state. |
 
+### Choose a first date together
+
+| If you have… | Try this handoff |
+| --- | --- |
+| Different waking hours | Open [Lantern Relay](lantern-relay/), flip a Moon switch and send the partially lit sky. Your partner takes Sun when they wake. |
+| Five minutes in different places | In [Sidewalk Post](sidewalk-post/), choose **Colour hunt → Pocket palette**. The chair version needs only things you can already see. |
+| A call already open | In [Counterpart Café](counterpart-cafe/), try **Apricot Arcade → Opening bell**. Give one person the kitchen slip and compare possible orders. |
+| No idea when to call | Use [Common Hours](common-hours/) to compare the whole duration across both weeks. **Copy one-call invite** shares less than a weekly-hours postcard. |
+
+These four spaces don’t synchronize in the background. A link is the state at the moment it was copied. If both partners change different copies of a walk or game, those copies do not merge. Pass the latest link back and forth. The listening room remains available for live music and chat.
+
 ### Privacy in plain words
 
 A local notebook is not a cloud account or an encrypted vault. Other users of the same browser profile can see it; clearing site data can erase it. Backups are readable files. Only a listening room syncs live; all other transfers are explicit copies. Keep room invitations private, and use the [separate player origin](mixtape/README.md#isolate-third-party-players-in-a-deployment) to isolate provider code from notebook storage. No app requests real health records, credentials or personal photos as sample data.

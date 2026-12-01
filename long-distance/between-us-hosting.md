@@ -14,3 +14,11 @@ GitHub stores the source; static hosting does not run the room service. Run one 
 3. Choose **Play & listen here** on A and **Listen here** on B. Recover a silent phone with the in-player **Hear on this device**. Tap **Sync room players** once; compare the song at both ends and each **Player vs room** estimate. A clock display alone does not prove two speakers are aligned.
 4. Send a message in each direction with **Room chat** open. The track should continue. Return to the queue and seek/skip. B leaves and its seat becomes available. A ends the room; old invitations and seats must not work. Restarting Node also invalidates them.
 5. A fictional diary entry on A should not appear on B. Try a date postcard or album parcel separately; the recipient previews the transfer before importing. Use only disposable data in shared tests.
+
+## Update an existing laptop site and try a postcard
+
+Get the merged version of the project. If downloading it, extract it and open a terminal in the **new** `long-distance/` folder (next to `package.json`). If you maintain a Git checkout, update that checkout through your normal process. Install Node 22+ if needed; no runtime package installation is required. End active listening dates before restarting the host: restarting clears in-memory rooms. Stop the old Node process, then run `npm start` from the updated folder. A tunnel that is still forwarding the same port need not change.
+
+On the **same reachable HTTPS origin** that you will send to your partner, open `/` and look for **What fits tonight?**. Test `/lantern-relay/`, `/sidewalk-post/`, `/counterpart-cafe/` and `/common-hours/` directly. If the hub is new but the routes give 404, check that the host process (not just the browser) restarted with the new server files. Keep the path and everything after `#` in the copied invitation. If clipboard access is blocked, select and copy the fallback field. Opening a `localhost` link on another phone will not reach the laptop.
+
+Try a disposable Lantern pass from A to B and back. B should see Sun’s switches and A’s partial sky; A should not see B’s changes until opening the new pass. The other three spaces likewise work without live room credentials, external providers or access to private notebooks. Use the public-facing site, not the isolated media origin, for all four.
