@@ -44,3 +44,4 @@ NightCards.push({"answer":[1,3,4,5,8,9,11],"goal":118,"title":"Starry Cottage"})
 NightCards.push({"answer":[1,2,4,7,9],"goal":495,"title":"Rainy Bistro"});
 NightCards.push({"answer":[2,6,8,9,11],"goal":867,"title":"Morning Lookout"});
 NightCards.push({"answer":[2,3,4,5,6,10,11],"goal":3483,"title":"Silver Island"});
+NightCards.push({"answer":[0,1,3],"goal":2379,"title":"Spring Balcony"});
