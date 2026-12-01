@@ -24,4 +24,28 @@ export const venues = {
       ],
     ],
   },
+  'pillow-fort-diner': {
+    name: 'Pillow Fort Diner',
+    story: 'The night shift works by reading light inside a blanket fort.',
+    menu: [
+      [
+        ['Vanilla steamer', 4, 2],
+        ['Chamomile cloud', 5, 7],
+        ['Warm oat cup', 2, 6],
+        ['Cocoa float', 7, 3],
+      ],
+      [
+        ['Cinnamon pillow', 6, 1],
+        ['Berry mooncake', 2, 6],
+        ['Honey biscuit', 1, 7],
+        ['Night toast', 7, 4],
+      ],
+      [
+        ['Star sprinkle', 3, 4],
+        ['Marshmallow moon', 4, 3],
+        ['Maple drizzle', 1, 5],
+        ['Nutmeg fleck', 6, 7],
+      ],
+    ],
+  },
 };
