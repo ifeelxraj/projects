@@ -95,4 +95,12 @@ export const stops = [
     inside: 'Invent a rhythm from a ticking clock or a blinking light.',
     reply: 'Tap or type your patterns back; combine them into one little rhythm.',
   },
+  {
+    id: 'sound-without-a-name',
+    trail: 'Sound map',
+    title: 'Sound without a name',
+    outside: 'Describe a sound only by its shape: round, spiky, wavy or something else.',
+    inside: 'Rub a scrap of paper or recall the sound of a drawer closing.',
+    reply: 'Let the other walker guess the source, then swap.',
+  },
 ];
