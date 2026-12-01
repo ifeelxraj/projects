@@ -611,4 +611,12 @@ export const stops = [
     inside: 'Trace the edge of a page or a seam in a cushion.',
     reply: 'Your partner invents what the line becomes beyond its real ending.',
   },
+  {
+    id: 'shape-signature',
+    trail: 'Shape study',
+    title: 'Shape signature',
+    outside: 'Invent a two-shape signature for this moment instead of writing your name.',
+    inside: 'Draw it on paper, trace it in the air or describe it.',
+    reply: 'Combine both signatures into an imaginary stamp for your shared walk.',
+  },
 ];
