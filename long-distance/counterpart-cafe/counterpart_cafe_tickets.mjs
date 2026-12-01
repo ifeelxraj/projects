@@ -444,4 +444,10 @@ export const tickets = [
     shift: 'First delivery',
     seals: [18, 8],
   },
+  {
+    id: 'courtyard-chai-window-seat',
+    venue: 'courtyard-chai',
+    shift: 'Window seat',
+    seals: [10, 16],
+  },
 ];
