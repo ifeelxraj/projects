@@ -1,0 +1,74 @@
+/* An always-visible, script-free index by circumstance; collection filters still work below. */
+.tonight {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.66fr) minmax(0, 2fr);
+  gap: 1.3rem;
+  align-items: center;
+  padding: 1.4rem clamp(1rem, 3vw, 2rem);
+  background: #f2ecdf;
+  border: 1px solid #dbd1c0;
+  border-radius: 14px;
+  margin: 0 0 2rem;
+}
+.tonight h2 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  margin: 0.4rem 0;
+  letter-spacing: -0.045em;
+}
+.tonight-tracks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.tonight-tracks a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 68px;
+  padding: 0.45rem 0.6rem;
+  border-left: 2px solid #bb9a78;
+  text-decoration: none;
+}
+.tonight-tracks small {
+  color: #665b54;
+  font-size: 0.72rem;
+}
+.tonight-tracks strong {
+  font: 600 0.95rem/1.3 var(--serif);
+  margin-top: 0.3rem;
+}
+.tonight-tracks a:hover {
+  background: #fffaee;
+  text-decoration: underline;
+}
+.tonight-tracks a:nth-child(1) {
+  border-color: #456579;
+}
+.tonight-tracks a:nth-child(2) {
+  border-color: #60806d;
+}
+.tonight-tracks a:nth-child(3) {
+  border-color: #a76b52;
+}
+@media (max-width: 1000px) {
+  .tonight {
+    grid-template-columns: 1fr;
+  }
+  .tonight-tracks a {
+    min-height: 54px;
+  }
+}
+@media (max-width: 640px) {
+  .tonight-tracks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tonight {
+    gap: 0.65rem;
+  }
+  .tonight-tracks a {
+    padding: 0.5rem;
+  }
+  .tonight h2 {
+    margin-bottom: 0;
+  }
+}
