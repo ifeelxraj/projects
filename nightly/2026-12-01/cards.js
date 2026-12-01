@@ -75,3 +75,4 @@ NightCards.push({"answer":[1,5,7,8],"goal":1458,"title":"Moonrise Harbor"});
 NightCards.push({"answer":[2,3,5,6,7,8,10],"goal":1847,"title":"Breezy Courtyard"});
 NightCards.push({"answer":[0,1,2,4,5,6,7,10,11],"goal":20,"title":"Autumn Garden"});
 NightCards.push({"answer":[0,1,2,4,6],"goal":3608,"title":"Ivory Harbor"});
+NightCards.push({"answer":[0,1,2,4,8,9],"goal":318,"title":"Jade Market"});
