@@ -6,3 +6,4 @@ Open an edition's `index.html` in a browser, or serve its directory using any st
 
 | IST edition | Project | Kind |
 | --- | --- | --- |
+| [2026-12-01](2026-12-01/) | Lantern Relay | Switchboard game |
