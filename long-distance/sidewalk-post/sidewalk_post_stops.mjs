@@ -603,4 +603,12 @@ export const stops = [
     inside: 'Pick three corners among nearby objects or marks on paper.',
     reply: 'Name each triangle for the story its three points suggest.',
   },
+  {
+    id: 'long-thin-line',
+    trail: 'Shape study',
+    title: 'Long thin line',
+    outside: 'Choose a line in your view and follow it until it seems to end.',
+    inside: 'Trace the edge of a page or a seam in a cushion.',
+    reply: 'Your partner invents what the line becomes beyond its real ending.',
+  },
 ];
