@@ -312,4 +312,12 @@ export const stops = [
     inside: 'Turn the edge of a bookmark or a buttonhole into a souvenir concept.',
     reply: 'Each partner chooses the souvenir they would mail and explains why.',
   },
+  {
+    id: 'found-initial',
+    trail: 'Lettering club',
+    title: 'Found initial',
+    outside: 'Find a shape that looks like a letter without actually being printed text.',
+    inside: 'Arrange your fingers or two pens into a letter.',
+    reply: 'Trade the letter shapes and make a two-letter imaginary club badge.',
+  },
 ];
