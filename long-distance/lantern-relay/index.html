@@ -55,12 +55,19 @@
             Toggle a switch to change several lamps at once. Moon owns the crescent
             switches; Sun owns the sunbursts.
           </p>
+          <details class="relay-wiring">
+            <summary>Which lamps do my switches change?</summary>
+            <ul id="legend"></ul>
+          </details>
           <div id="bank" class="relay-bank" aria-label="Switchboard"></div>
+          <p id="last-flip" class="small" aria-live="polite"></p>
           <p id="solved" class="relay-match" hidden>
             Constellation complete. You made the same sky from two places.
           </p>
           <div class="row fn-line">
-            <button id="hint" class="subtle" type="button">A clue for my seat</button
+            <button id="undo" class="subtle" type="button" disabled>
+              Undo my last switch</button
+            ><button id="hint" class="subtle" type="button">A clue for my seat</button
             ><button id="reset" class="subtle" type="button">Restart chart</button>
           </div>
           <p id="clue" aria-live="polite"></p>

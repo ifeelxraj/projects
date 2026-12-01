@@ -13,7 +13,8 @@ import {
 import { $, options, command, report } from '../shared/between_us_forms.mjs';
 import { el } from '../shared/between_us_dom.mjs';
 import { copyCard, fieldCode, fieldLink } from '../shared/between_us_fieldnotes.mjs';
-let t = table();
+let t = table(),
+  last = null;
 options(
   $('chart'),
   charts.map(([goal, name], i) => [goal, `${String(i + 1).padStart(3, '0')} · ${name}`]),
@@ -50,6 +51,7 @@ const buttons = wiring.map((mask, i) => {
   );
   b.addEventListener('click', () => {
     t = flip(t, i);
+    last = i;
     render();
   });
   return b;
@@ -63,6 +65,26 @@ function render() {
   lamps('goal', t.goal);
   lamps('lights', lights);
   $('seat').textContent = `${t.seat}’s switchboard`;
+  $('undo').disabled = last === null;
+  $('last-flip').textContent =
+    last === null ? '' : `${t.seat} switched ${last + 1}. ${buttons[last].title}.`;
+  $('legend').replaceChildren(
+    ...buttons.flatMap((b, i) =>
+      owner(i) === t.seat
+        ? [
+            el(
+              'li',
+              {},
+              el('strong', {}, `${t.seat} ${i + 1}`),
+              ' → ' +
+                indices(wiring[i])
+                  .map((j) => j + 1)
+                  .join(', '),
+            ),
+          ]
+        : [],
+    ),
+  );
   const correct = 12 - indices(lights ^ t.goal).length;
   $('progress').textContent = correct + ' / 12 lamps match';
   $('solved').hidden = correct !== 12;
@@ -72,17 +94,27 @@ function render() {
     b.setAttribute('aria-label', `${owner(i)} switch ${i + 1}: ${b.title}`);
   }
 }
+command('undo', () => {
+  if (last === null) return;
+  t = flip(t, last);
+  last = null;
+  render();
+  $('last-flip').textContent = 'Your last switch was undone.';
+});
 $('chart').onchange = () => {
+  last = null;
   t = table(Number($('chart').value));
   render();
   report('Fresh chart. Moon has the first turn.');
 };
 command('swap', () => {
+  last = null;
   t = pass(t);
   render();
   report(`Now playing the ${t.seat} seat on this device.`);
 });
 command('reset', () => {
+  last = null;
   t = table(t.goal);
   render();
   report('Chart restarted on this device.');
@@ -99,6 +131,7 @@ command('hint', () => {
           .join(', ')}.`;
 });
 function receive() {
+  last = null;
   try {
     const code = fieldCode(location.hash, 'pass');
     t = code === null ? table() : unstamp(code);

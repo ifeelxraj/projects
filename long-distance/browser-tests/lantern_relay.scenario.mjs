@@ -7,6 +7,13 @@ export async function run({ page, newContext, base, assert }) {
   assert.equal(await page.locator('#bank button:enabled').count(), 6);
   assert.equal(await page.locator('#bank button:disabled').count(), 6);
   const copy = (p) => cardFrom(p, p.locator('#copy'), p.locator('#fallback'));
+  await page.getByText('Which lamps do my switches change?', { exact: true }).click();
+  assert.equal(await page.locator('#legend li').count(), 6);
+  const initial = await page.locator('#lights').innerText();
+  await page.getByRole('button', { name: /^Moon switch 1:/ }).click();
+  assert.notEqual(await page.locator('#lights').innerText(), initial);
+  await page.getByRole('button', { name: 'Undo my last switch' }).click();
+  assert.equal(await page.locator('#lights').innerText(), initial);
   await copy(page);
   async function solveMyHalf(p, seat) {
     for (let n = 0; n <= 6; n++) {
@@ -31,6 +38,7 @@ export async function run({ page, newContext, base, assert }) {
   assert.ok(sent.startsWith(base + '/lantern-relay/#pass='));
   await friend.goto(sent);
   await friend.getByRole('heading', { name: 'Sun’s switchboard' }).waitFor();
+  assert.ok(await friend.locator('#undo').isDisabled());
   await solveMyHalf(friend, 'Sun');
   await friend.locator('#solved').waitFor();
   assert.equal(await friend.locator('#progress').innerText(), '12 / 12 lamps match');

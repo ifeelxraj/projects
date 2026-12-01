@@ -62,3 +62,26 @@
 .relay-sky .eyebrow {
   color: #ecce95;
 }
+
+.relay-wiring {
+  margin: 0.5rem 0 1rem;
+}
+.relay-wiring ul {
+  margin: 0.5rem 0;
+  padding: 0.65rem 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  list-style: none;
+  gap: 0.35rem 1rem;
+  background: #f3ecde;
+  border-radius: 9px;
+}
+.relay-wiring li {
+  font-size: 0.84rem;
+}
+.relay-wiring strong {
+  color: #3e565e;
+}
+#last-flip:not(:empty) {
+  margin: 0.65rem 0;
+}
