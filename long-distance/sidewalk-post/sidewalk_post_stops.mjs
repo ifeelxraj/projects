@@ -413,4 +413,12 @@ export const stops = [
     inside: 'Use a lamp and an object, without looking straight into the light.',
     reply: 'Compare which shadows would fit on a postcard.',
   },
+  {
+    id: 'rain-without-rain',
+    trail: 'Weather desk',
+    title: 'Rain without rain',
+    outside: 'Find a pattern that reminds you of raindrops whether or not it is raining.',
+    inside: 'Try speckles on a counter or dots on a page.',
+    reply: 'Describe an imaginary shower in the style of each pattern.',
+  },
 ];
