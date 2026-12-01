@@ -163,4 +163,13 @@ export const stops = [
     inside: 'Watch the light on a desk or rearrange a small scrap.',
     reply: 'Tell the before and after in exactly two sentences each.',
   },
+  {
+    id: 'future-postcard',
+    trail: 'Time capsule',
+    title: 'Future postcard',
+    outside:
+      'Notice something you hope would still be here in a year. Write a postcard line to that future version.',
+    inside: 'Choose a familiar object you hope to keep.',
+    reply: 'Read your lines in future tense as if the year has already passed.',
+  },
 ];
