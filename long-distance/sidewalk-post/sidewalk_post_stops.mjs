@@ -258,4 +258,13 @@ export const stops = [
     inside: 'Let an eraser, mug or key speak for itself.',
     reply: 'Your partner supplies its second line in the same voice.',
   },
+  {
+    id: 'shadow-plinth',
+    trail: 'Tiny museum',
+    title: 'Shadow plinth',
+    outside:
+      'Frame a small shadow as if it were a sculpture. Name the invisible material it seems made of.',
+    inside: 'Use the shadow beneath a cup or make one with your hand.',
+    reply: 'Be each other’s curator and give the shadows adjoining gallery names.',
+  },
 ];
