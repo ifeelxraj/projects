@@ -20,3 +20,4 @@ NightCards.push({"answer":[2,6,9,10,11],"goal":243,"title":"Spring Station"});
 NightCards.push({"answer":[1,3,4,7,8,10,11],"goal":1122,"title":"Velvet Crossing"});
 NightCards.push({"answer":[5,6,7,10],"goal":3586,"title":"Velvet Island"});
 NightCards.push({"answer":[2,4,5,6,7,8,9],"goal":2271,"title":"Silver Meadow"});
+NightCards.push({"answer":[0,5,7,8,9,10,11],"goal":2121,"title":"Evening Jetty"});
