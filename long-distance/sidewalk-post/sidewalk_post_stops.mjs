@@ -561,4 +561,13 @@ export const stops = [
     inside: 'Look for a folded edge, a fabric pattern or a sketched lightning bolt.',
     reply: 'Draw each other’s zigzags in the air from the spoken instructions.',
   },
+  {
+    id: 'negative-space',
+    trail: 'Shape study',
+    title: 'Negative space',
+    outside:
+      'Notice the shape of a gap rather than the objects around it. Give the gap a name.',
+    inside: 'Look at the gap inside a handle or between two pens.',
+    reply: 'Guess what framed each gap before revealing the objects.',
+  },
 ];
