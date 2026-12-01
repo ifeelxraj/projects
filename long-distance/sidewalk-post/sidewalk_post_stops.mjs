@@ -285,4 +285,13 @@ export const stops = [
     inside: 'Pick an empty bit of shelf or an unmarked patch of wall.',
     reply: 'Describe just the space first; let your partner propose what to show.',
   },
+  {
+    id: 'everyday-trophy',
+    trail: 'Tiny museum',
+    title: 'Everyday trophy',
+    outside:
+      'Choose something useful that rarely gets thanked. Invent an award inscription for it.',
+    inside: 'Nominate a teaspoon, charger or blanket you use often.',
+    reply: 'Deliver each inscription as a two-line award speech.',
+  },
 ];
