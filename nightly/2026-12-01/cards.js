@@ -91,3 +91,4 @@ NightCards.push({"answer":[0,1,2,4,5,7,8],"goal":906,"title":"Rainy Meadow"});
 NightCards.push({"answer":[0,1,2,5,9,10,11],"goal":3542,"title":"Golden Library"});
 NightCards.push({"answer":[0,1,2,4,6,8],"goal":2856,"title":"Rainy Terrace"});
 NightCards.push({"answer":[0,2,3,4,6,8,9,10,11],"goal":4094,"title":"Solstice Balcony"});
+NightCards.push({"answer":[5,7,11],"goal":2220,"title":"Sunrise Workshop"});
