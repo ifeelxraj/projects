@@ -363,4 +363,13 @@ export const stops = [
     inside: 'Choose a familiar object in any language you like.',
     reply: 'Give the rhyme and one clue; let the other walker guess the object.',
   },
+  {
+    id: 'invisible-address',
+    trail: 'Lettering club',
+    title: 'Invisible address',
+    outside:
+      'Invent a mailing address for a fictional visitor using textures instead of street names.',
+    inside: 'Try “second fold, soft blanket” or invent your own room-scale address.',
+    reply: 'Deliver an imaginary letter to each other’s made-up address.',
+  },
 ];
