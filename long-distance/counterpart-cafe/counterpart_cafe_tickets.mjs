@@ -186,4 +186,10 @@ export const tickets = [
     shift: 'Twilight table',
     seals: [11, 13],
   },
+  {
+    id: 'paper-moon-deli-last-lantern',
+    venue: 'paper-moon-deli',
+    shift: 'Last lantern',
+    seals: [13, 9],
+  },
 ];
