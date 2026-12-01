@@ -354,4 +354,13 @@ export const stops = [
     inside: 'Report on a settling cushion or a turning page.',
     reply: 'Expand your partner’s headline into a one-sentence news bulletin.',
   },
+  {
+    id: 'hidden-rhyme',
+    trail: 'Lettering club',
+    title: 'Hidden rhyme',
+    outside:
+      'Notice an object and think of a word that rhymes or nearly rhymes with its name.',
+    inside: 'Choose a familiar object in any language you like.',
+    reply: 'Give the rhyme and one clue; let the other walker guess the object.',
+  },
 ];
