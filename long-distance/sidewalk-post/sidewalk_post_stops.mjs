@@ -396,4 +396,12 @@ export const stops = [
     inside: 'Work from a window, a remembered sky or your imagined forecast.',
     reply: 'Trade ingredients and give each sky-drink a menu name.',
   },
+  {
+    id: 'wind-reporter',
+    trail: 'Weather desk',
+    title: 'Wind reporter',
+    outside: 'Look for one sign of air moving, even a very small one.',
+    inside: 'Use the edge of a page after a gentle breath.',
+    reply: 'Report the movement without using “wind” or “breeze”.',
+  },
 ];
