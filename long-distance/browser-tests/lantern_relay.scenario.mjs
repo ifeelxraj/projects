@@ -1,0 +1,45 @@
+import { manualClipboard, cardFrom, phone } from './between_us_postcards.fixture.mjs';
+export async function run({ page, newContext, base, assert }) {
+  await manualClipboard(page);
+  await page.goto(base);
+  await page.getByRole('link', { name: /Pass a constellation/ }).click();
+  await page.getByRole('heading', { name: 'Moon’s switchboard' }).waitFor();
+  assert.equal(await page.locator('#bank button:enabled').count(), 6);
+  assert.equal(await page.locator('#bank button:disabled').count(), 6);
+  const copy = (p) => cardFrom(p, p.locator('#copy'), p.locator('#fallback'));
+  await copy(page);
+  async function solveMyHalf(p, seat) {
+    for (let n = 0; n <= 6; n++) {
+      await p.getByRole('button', { name: 'A clue for my seat' }).click();
+      const text = await p.locator('#clue').innerText(),
+        m = text.match(new RegExp(`Try ${seat} switch (\\d+)`));
+      if (!m) {
+        assert.match(text, /Your switches are ready|Every lamp matches/);
+        return;
+      }
+      const key = p.getByRole('button', { name: new RegExp(`^${seat} switch ${m[1]}:`) });
+      await key.focus();
+      await key.press('Space');
+      assert.ok(await key.evaluate((e) => document.activeElement === e));
+      assert.ok(await p.locator('#fallback').isHidden());
+    }
+    assert.fail('Seat never finished');
+  }
+  await solveMyHalf(page, 'Moon');
+  const sent = await copy(page),
+    friend = await phone(newContext);
+  assert.ok(sent.startsWith(base + '/lantern-relay/#pass='));
+  await friend.goto(sent);
+  await friend.getByRole('heading', { name: 'Sun’s switchboard' }).waitFor();
+  await solveMyHalf(friend, 'Sun');
+  await friend.locator('#solved').waitFor();
+  assert.equal(await friend.locator('#progress').innerText(), '12 / 12 lamps match');
+  assert.ok(await page.locator('#solved').isHidden());
+  await page.goto(await copy(friend));
+  await page.locator('#solved').waitFor();
+  await page.locator('#reset').click();
+  assert.ok(await page.locator('#solved').isHidden());
+  await page.goto(base + '/lantern-relay/#pass=v8.bad');
+  await page.locator('#status[data-kind="error"]').waitFor();
+  assert.equal(await page.locator('#bank [aria-pressed="true"]').count(), 0);
+}
