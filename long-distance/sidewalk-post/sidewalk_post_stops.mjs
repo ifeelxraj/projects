@@ -464,4 +464,13 @@ export const stops = [
     reply:
       'Each listener suggests one gentle activity that fits the word; passing is fine.',
   },
+  {
+    id: 'opening-shot',
+    trail: 'Story exchange',
+    title: 'Opening shot',
+    outside:
+      'Choose one wide view for the first shot of a quiet film. Describe it without place names.',
+    inside: 'Use a corner of your room as the entire film set.',
+    reply: 'Let your partner decide what tiny detail the camera visits next.',
+  },
 ];
