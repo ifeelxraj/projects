@@ -21,6 +21,7 @@ Use a second terminal in this folder for `npm test`. `localhost` is for a same-c
 | [Pocket Album](pocket-album/) | Create an anniversary album, add a small photo and export that album for your partner. | Resized JPEGs on device; optional private parcel file. |
 | [Open When](open-when/) | Write a letter and send it for a future day, optionally with a separate passphrase. | Local letterbox; explicit plain or encrypted delivery link. |
 | [Date Night Post](date-night/) | Draw an activity and schedule the same instant on two local clocks. | Local datebook; optional note-free invitation or timed `.ics`. |
+| [Lantern Relay](lantern-relay/) | Solve a constellation with complementary switches and mail the next turn. | A snapshot link contains only game state. |
 
 ### Privacy in plain words
 

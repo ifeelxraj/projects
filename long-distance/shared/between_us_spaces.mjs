@@ -59,6 +59,17 @@ export const spaces = [
     description: 'Find a cozy date idea and plan one hello across two time zones.',
     cta: 'Plan a date',
   },
+  {
+    slug: 'lantern-relay',
+    name: 'Lantern Relay',
+    category: 'Play',
+    tone: 'blue',
+    art: 'lantern_relay_sky.svg',
+    badge: 'Turn by turn',
+    description:
+      'Pass a half-lit constellation between Moon and Sun until both skies match.',
+    cta: 'Take the Moon seat',
+  },
 ];
 export function byCategory(list, category) {
   return category === 'All spaces' ? list : list.filter((s) => s.category === category);
