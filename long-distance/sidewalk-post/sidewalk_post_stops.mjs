@@ -509,4 +509,13 @@ export const stops = [
     inside: 'Turn a book spine or a cupboard handle into a gateway.',
     reply: 'Give each other a one-sentence quest with no real travel required.',
   },
+  {
+    id: 'background-extra',
+    trail: 'Story exchange',
+    title: 'Background extra',
+    outside:
+      'Invent a nonhuman background character for your scene. Give it a small, harmless ambition.',
+    inside: 'Let a cushion or a stray leaf audition for the role.',
+    reply: 'Find a way for the two characters’ ambitions to help each other.',
+  },
 ];
