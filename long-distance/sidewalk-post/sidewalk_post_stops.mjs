@@ -146,4 +146,12 @@ export const stops = [
     inside: 'Write a two-syllable chime for your cup, pen or bookmark.',
     reply: 'Perform or type each jingle; have your partner guess the object.',
   },
+  {
+    id: 'evening-credits',
+    trail: 'Sound map',
+    title: 'Evening credits',
+    outside: 'Pick three sounds that could close the credits of an everyday film.',
+    inside: 'List three sounds you remember from the room at the end of yesterday.',
+    reply: 'Alternate your six sounds to make a closing sequence.',
+  },
 ];
