@@ -473,4 +473,13 @@ export const stops = [
     inside: 'Use a corner of your room as the entire film set.',
     reply: 'Let your partner decide what tiny detail the camera visits next.',
   },
+  {
+    id: 'travelling-button',
+    trail: 'Story exchange',
+    title: 'Travelling button',
+    outside:
+      'Imagine a lost button travelling through the scene in front of you. Where does it pause?',
+    inside: 'Roll an imaginary button across the geography of a table.',
+    reply: 'Send the button from your stopping point into your partner’s scene.',
+  },
 ];
