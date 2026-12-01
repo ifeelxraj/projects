@@ -570,4 +570,12 @@ export const stops = [
     inside: 'Look at the gap inside a handle or between two pens.',
     reply: 'Guess what framed each gap before revealing the objects.',
   },
+  {
+    id: 'almost-symmetry',
+    trail: 'Shape study',
+    title: 'Almost symmetry',
+    outside: 'Find something nearly symmetrical and identify the small exception.',
+    inside: 'Study a leaf drawing, your shoelaces or a folded page.',
+    reply: 'Decide which exception gives each shape its personality.',
+  },
 ];
