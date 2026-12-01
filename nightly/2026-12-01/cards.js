@@ -108,3 +108,4 @@ NightCards.push({"answer":[0,1,3,4,9,11],"goal":67,"title":"Dusk Station"});
 NightCards.push({"answer":[0,2,4,6,7,9,10,11],"goal":1538,"title":"Indigo Atrium"});
 NightCards.push({"answer":[0,3,8,9,10],"goal":2285,"title":"Evening Pier"});
 NightCards.push({"answer":[4,5,8,9,10,11],"goal":3768,"title":"Sunrise Ferry"});
+NightCards.push({"answer":[1,2,3,4,6,7,8,9,11],"goal":3289,"title":"Misty Pavilion"});
