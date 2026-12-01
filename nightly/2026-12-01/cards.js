@@ -64,3 +64,4 @@ NightCards.push({"answer":[0,2,3,4,6,8,10],"goal":1510,"title":"Summer Crossing"
 NightCards.push({"answer":[0,1,2,4,5,7,9,10],"goal":586,"title":"Amber Market"});
 NightCards.push({"answer":[1,7,8],"goal":402,"title":"Sunrise Conservatory"});
 NightCards.push({"answer":[1,2,3,4,6,7,8],"goal":1729,"title":"Velvet Courtyard"});
+NightCards.push({"answer":[0,2,5,7,9,10,11],"goal":2420,"title":"Rainy Balcony"});
