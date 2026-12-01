@@ -96,4 +96,10 @@ export const tickets = [
     shift: 'Last lantern',
     seals: [15, 15],
   },
+  {
+    id: 'monsoon-reading-room-opening-bell',
+    venue: 'monsoon-reading-room',
+    shift: 'Opening bell',
+    seals: [11, 12],
+  },
 ];

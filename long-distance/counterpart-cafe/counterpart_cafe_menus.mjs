@@ -48,4 +48,28 @@ export const venues = {
       ],
     ],
   },
+  'monsoon-reading-room': {
+    name: 'Monsoon Reading Room',
+    story: 'Rain taps the bookshop glass while two desks fill one order.',
+    menu: [
+      [
+        ['Cardamom tea', 4, 6],
+        ['Ginger milk', 5, 5],
+        ['Lemon steam', 1, 2],
+        ['Coconut cooler', 3, 7],
+      ],
+      [
+        ['Corn toast', 1, 4],
+        ['Masala puff', 5, 1],
+        ['Lentil roll', 2, 5],
+        ['Tamarind cracker', 4, 3],
+      ],
+      [
+        ['Curry leaf', 5, 6],
+        ['Cumin pinch', 6, 1],
+        ['Lime wedge', 3, 3],
+        ['Sesame shower', 1, 4],
+      ],
+    ],
+  },
 };
