@@ -162,4 +162,10 @@ export const tickets = [
     shift: 'Window seat',
     seals: [14, 9],
   },
+  {
+    id: 'paper-moon-deli-lunch-postcard',
+    venue: 'paper-moon-deli',
+    shift: 'Lunch postcard',
+    seals: [9, 6],
+  },
 ];
