@@ -6,7 +6,7 @@ Open the [evening project shelf](nightly/) or the [topic calendar and guide](too
 
 GitHub builds and tests each standalone app without a laptop, prompt, local staging or paid AI key. `make evening-topics` shows the next 11 slots. To try the topics before they publish, see the guide’s offline demo atlas command.
 
-## Between Us · six projects for long-distance couples
+## Between Us · projects for long-distance couples
 
 [Open the collection guide](long-distance/) for setup, privacy and the two-person walkthrough. Start the web apps with `cd long-distance && npm start` (Node 22+, no API keys). Open `http://localhost:3000/` on the host; to invite someone elsewhere, share a reachable HTTPS deployment, **not** a localhost URL.
 

@@ -1,6 +1,6 @@
 # Between Us · a little world for two
 
-Six runnable long-distance projects, together in one home. This is separate from the [general-purpose projects](../projects/).
+Runnable long-distance projects, together in one home. This is separate from the [general-purpose projects](../projects/).
 
 ## Start here
 

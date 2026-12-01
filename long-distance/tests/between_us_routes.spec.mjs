@@ -30,6 +30,22 @@ test('every discovered space, illustration and transitive first-party browser im
         if (u.origin === base) todo.push(u.pathname);
       }
     }
-    assert.equal(new Set(spaces.map((s) => s.slug)).size, 6);
+    const slugs = new Set(spaces.map((s) => s.slug));
+    assert.equal(slugs.size, spaces.length);
+    const welcome = await (await fetch(base + '/')).text();
+    for (const slug of [
+      'mixtape',
+      'petal-diary',
+      'red-letter-days',
+      'pocket-album',
+      'open-when',
+      'date-night',
+    ])
+      assert.ok(slugs.has(slug));
+    for (const slug of slugs)
+      assert.ok(
+        welcome.includes(`href="${slug}/"`),
+        `No offline navigation link for ${slug}`,
+      );
     assert.ok(done.has('/shared/between_us_calendar.mjs'));
   }));

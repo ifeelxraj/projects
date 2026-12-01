@@ -66,7 +66,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-      - name: Test and demo all six spaces without external accounts
+      - name: Test and demo the Between Us spaces without external accounts
         run: make couples-test couples-demo
 
   couples-browser:
