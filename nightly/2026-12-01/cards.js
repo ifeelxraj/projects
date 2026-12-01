@@ -115,3 +115,4 @@ NightCards.push({"answer":[0,1,2,3,4,6,8,10],"goal":1408,"title":"Dusk Lake"});
 NightCards.push({"answer":[0,5,11],"goal":3405,"title":"Violet Cottage"});
 NightCards.push({"answer":[0,2,3,5,6,7,8],"goal":178,"title":"Dusk Market"});
 NightCards.push({"answer":[0,1,2,3,4,5,9,10],"goal":3718,"title":"Misty Atrium"});
+NightCards.push({"answer":[2,7,9,10],"goal":1081,"title":"Jade Pavilion"});
