@@ -329,4 +329,12 @@ export const stops = [
     inside: 'Invent a sign for the pause while a kettle or lamp warms up.',
     reply: 'Read the signs aloud and choose where in an imaginary town each goes.',
   },
+  {
+    id: 'punctuation-walk',
+    trail: 'Lettering club',
+    title: 'Punctuation walk',
+    outside: 'Find a curve like a question mark or a dot like a full stop.',
+    inside: 'Look at the shapes on a shelf or draw a curve in the air.',
+    reply: 'Write a sentence about today ending with your partner’s punctuation.',
+  },
 ];
