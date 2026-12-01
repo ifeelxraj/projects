@@ -35,3 +35,4 @@ NightCards.push({"answer":[0,2,5,7,9,10],"goal":316,"title":"Autumn Jetty"});
 NightCards.push({"answer":[1,2,3,4,5,6,9,11],"goal":2317,"title":"Morning Crossing"});
 NightCards.push({"answer":[1,4,7,9],"goal":1506,"title":"Morning Lighthouse"});
 NightCards.push({"answer":[0,2,4,7,9,10],"goal":1548,"title":"Moonrise Meadow"});
+NightCards.push({"answer":[0,1,2,3,5,7,9,10],"goal":2386,"title":"Midnight Island"});
