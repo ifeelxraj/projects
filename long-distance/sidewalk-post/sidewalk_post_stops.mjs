@@ -216,4 +216,12 @@ export const stops = [
     inside: 'Look up from your screen and freeze the room in one sentence.',
     reply: 'Share your captions and guess the mood of each paused scene.',
   },
+  {
+    id: 'clockless-noon',
+    trail: 'Time capsule',
+    title: 'Clockless noon',
+    outside: 'Find a clue to the time of day without looking at a watch.',
+    inside: 'Use how a room feels or something about your own routine.',
+    reply: 'Compare clues before revealing your local clock times.',
+  },
 ];
