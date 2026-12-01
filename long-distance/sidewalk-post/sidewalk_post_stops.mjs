@@ -500,4 +500,13 @@ export const stops = [
     inside: 'Use three positions of a pencil or three sketches in the air.',
     reply: 'Describe frames one and three; let your person fill in the middle.',
   },
+  {
+    id: 'tiny-detour',
+    trail: 'Story exchange',
+    title: 'Tiny detour',
+    outside:
+      'Choose an everyday feature that could be an entrance to a fictional side quest.',
+    inside: 'Turn a book spine or a cupboard handle into a gateway.',
+    reply: 'Give each other a one-sentence quest with no real travel required.',
+  },
 ];
