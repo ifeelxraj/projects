@@ -16,3 +16,4 @@ NightCards.push({"answer":[1,4,6,7],"goal":4084,"title":"Jade Cottage"});
 NightCards.push({"answer":[0,1,2,3,4,7],"goal":2706,"title":"Spring Orchard"});
 NightCards.push({"answer":[0,1,2,3,6,9,11],"goal":3864,"title":"Velvet Market"});
 NightCards.push({"answer":[2,6,9,10],"goal":2235,"title":"Indigo Lookout"});
+NightCards.push({"answer":[2,6,9,10,11],"goal":243,"title":"Spring Station"});
