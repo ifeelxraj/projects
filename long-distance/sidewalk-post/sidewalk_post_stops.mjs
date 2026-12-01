@@ -482,4 +482,13 @@ export const stops = [
     inside: 'Roll an imaginary button across the geography of a table.',
     reply: 'Send the button from your stopping point into your partner’s scene.',
   },
+  {
+    id: 'object-dialogue',
+    trail: 'Story exchange',
+    title: 'Object dialogue',
+    outside:
+      'Pick two objects that might have something to say to each other. Write one line for the first.',
+    inside: 'Pair two items on opposite ends of a shelf.',
+    reply: 'Your partner voices the second object, then trade writers.',
+  },
 ];
