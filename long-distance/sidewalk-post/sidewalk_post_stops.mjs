@@ -241,4 +241,13 @@ export const stops = [
     inside: 'Choose a paperclip, a stitch or a speck in a drawing.',
     reply: 'Introduce each other’s finds as though opening a museum.',
   },
+  {
+    id: 'texture-twins',
+    trail: 'Tiny museum',
+    title: 'Texture twins',
+    outside:
+      'Find two different-looking things that you imagine feel alike. No touching needed.',
+    inside: 'Compare two textures on items you own or remember.',
+    reply: 'Guess which surface in your partner’s pair would be the surprise.',
+  },
 ];
