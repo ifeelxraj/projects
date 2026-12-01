@@ -132,4 +132,10 @@ export const tickets = [
     shift: 'Golden hour',
     seals: [13, 9],
   },
+  {
+    id: 'monsoon-reading-room-twilight-table',
+    venue: 'monsoon-reading-room',
+    shift: 'Twilight table',
+    seals: [9, 8],
+  },
 ];
