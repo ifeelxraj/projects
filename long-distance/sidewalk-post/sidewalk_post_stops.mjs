@@ -429,4 +429,12 @@ export const stops = [
     inside: 'Cast a cotton fold, painted patch or crumpled sheet instead.',
     reply: 'Introduce your two characters and decide how they meet.',
   },
+  {
+    id: 'weather-wardrobe',
+    trail: 'Weather desk',
+    title: 'Weather wardrobe',
+    outside: 'Invent a tiny outfit for a fictional traveller in today’s conditions.',
+    inside: 'Dress a doodle for the weather you imagine outside.',
+    reply: 'Swap one accessory between your travellers and tell why it helps.',
+  },
 ];
