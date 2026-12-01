@@ -127,4 +127,14 @@ export const stops = [
     inside: 'Watch a curtain, a hand shadow or the turn of a page.',
     reply: 'Exchange your effects without the sources and guess the actions.',
   },
+  {
+    id: 'distance-dial',
+    trail: 'Sound map',
+    title: 'Distance dial',
+    outside:
+      'Choose a sound that seems to move nearer or farther. Describe the change without recording it.',
+    inside:
+      'Slide your fingers from the edge of a desk toward you and imagine its soundtrack.',
+    reply: 'Turn both descriptions into directions for a tiny sound engineer.',
+  },
 ];
