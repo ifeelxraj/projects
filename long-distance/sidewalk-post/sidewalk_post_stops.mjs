@@ -491,4 +491,13 @@ export const stops = [
     inside: 'Pair two items on opposite ends of a shelf.',
     reply: 'Your partner voices the second object, then trade writers.',
   },
+  {
+    id: 'three-frame-strip',
+    trail: 'Story exchange',
+    title: 'Three frame strip',
+    outside:
+      'Imagine three still frames: something arrives, something changes, something stays.',
+    inside: 'Use three positions of a pencil or three sketches in the air.',
+    reply: 'Describe frames one and three; let your person fill in the middle.',
+  },
 ];
