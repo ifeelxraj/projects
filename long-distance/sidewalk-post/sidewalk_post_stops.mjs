@@ -303,4 +303,13 @@ export const stops = [
     inside: 'Pick three small objects you can see without moving.',
     reply: 'Present the three without the theme; let your partner guess the thread.',
   },
+  {
+    id: 'exit-gift-shop',
+    trail: 'Tiny museum',
+    title: 'Exit gift shop',
+    outside:
+      'After studying one small object, invent a souvenir inspired by its least obvious feature.',
+    inside: 'Turn the edge of a bookmark or a buttonhole into a souvenir concept.',
+    reply: 'Each partner chooses the souvenir they would mail and explains why.',
+  },
 ];
