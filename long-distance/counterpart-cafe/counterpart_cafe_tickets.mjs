@@ -264,4 +264,10 @@ export const tickets = [
     shift: 'Lunch postcard',
     seals: [14, 14],
   },
+  {
+    id: 'blue-hour-bakery-matinee-break',
+    venue: 'blue-hour-bakery',
+    shift: 'Matinee break',
+    seals: [11, 14],
+  },
 ];
