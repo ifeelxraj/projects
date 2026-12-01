@@ -216,4 +216,28 @@ export const venues = {
       ],
     ],
   },
+  'courtyard-chai': {
+    name: 'Courtyard Chai',
+    story: 'In a quiet courtyard a chalkboard hangs between two service windows.',
+    menu: [
+      [
+        ['Masala chai', 6, 1],
+        ['Rose lassi', 7, 7],
+        ['Nimbu soda', 2, 6],
+        ['Saffron milk', 3, 2],
+      ],
+      [
+        ['Cumin biscuit', 3, 7],
+        ['Paneer toast', 4, 1],
+        ['Date sweet', 7, 3],
+        ['Coconut bun', 2, 5],
+      ],
+      [
+        ['Pistachio crumb', 5, 4],
+        ['Mint leaf', 4, 7],
+        ['Rose flake', 7, 1],
+        ['Coconut snow', 3, 2],
+      ],
+    ],
+  },
 };
