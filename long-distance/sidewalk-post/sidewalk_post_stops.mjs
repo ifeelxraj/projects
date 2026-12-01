@@ -181,4 +181,13 @@ export const stops = [
     inside: 'Use a crease in a recipe or a scuff on your own shoe.',
     reply: 'Give each trace a fictional museum date and caption.',
   },
+  {
+    id: 'borrow-a-minute',
+    trail: 'Time capsule',
+    title: 'Borrow a minute',
+    outside:
+      'Choose a lovely moment for a hypothetical sixty-second visit by your partner.',
+    inside: 'Stage a one-minute visit beside your favourite window or chair.',
+    reply: 'Describe what you would do first, in the middle and just before goodbye.',
+  },
 ];
