@@ -50,3 +50,4 @@ NightCards.push({"answer":[0,1,3,5,6,7,9,10],"goal":1305,"title":"Dawn Courtyard
 NightCards.push({"answer":[2,5,6,8,11],"goal":1299,"title":"Sunset Footbridge"});
 NightCards.push({"answer":[1,6,7,8,10,11],"goal":1852,"title":"Misty Workshop"});
 NightCards.push({"answer":[0,1,2,4,8,10,11],"goal":3462,"title":"Ivory Arcade"});
+NightCards.push({"answer":[1,3,8],"goal":3422,"title":"Dawn Jetty"});
