@@ -207,4 +207,13 @@ export const stops = [
     inside: 'Use the angle of light, your bookmark or a cup you will move.',
     reply: 'Make two gentle predictions and choose one to ask about another day.',
   },
+  {
+    id: 'freeze-frame',
+    trail: 'Time capsule',
+    title: 'Freeze frame',
+    outside:
+      'Pick a moment you would pause without taking a photo. Give it a timestamp in words rather than numbers.',
+    inside: 'Look up from your screen and freeze the room in one sentence.',
+    reply: 'Share your captions and guess the mood of each paused scene.',
+  },
 ];
