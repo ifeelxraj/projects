@@ -586,4 +586,12 @@ export const stops = [
     inside: 'Follow a cable, a printed flourish or a doodle with your eyes.',
     reply: 'Describe where your imagined spirals would meet on a shared page.',
   },
+  {
+    id: 'frame-within-frame',
+    trail: 'Shape study',
+    title: 'Frame within frame',
+    outside: 'Locate a shape that naturally frames something smaller. Stay where you are.',
+    inside: 'Frame a little scene with your fingers or an open book.',
+    reply: 'Share what you left out as well as what you kept inside.',
+  },
 ];
