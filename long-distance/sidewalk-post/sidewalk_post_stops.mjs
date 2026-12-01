@@ -224,4 +224,12 @@ export const stops = [
     inside: 'Use how a room feels or something about your own routine.',
     reply: 'Compare clues before revealing your local clock times.',
   },
+  {
+    id: 'ages-apart',
+    trail: 'Time capsule',
+    title: 'Ages apart',
+    outside: 'Notice something that changes quickly next to something that changes slowly.',
+    inside: 'Pair a cooling drink with the cup that holds it.',
+    reply: 'Choose which timescale each of you would like to visit for a minute.',
+  },
 ];
