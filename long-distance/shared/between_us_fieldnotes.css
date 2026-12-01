@@ -1,0 +1,90 @@
+/* Paper panels used by the partner handoff spaces. */
+.fieldnotes {
+  --fn-deep: #173f44;
+  --fn-cream: #faf5e8;
+}
+.fieldnotes .app-intro {
+  padding-block: 2rem 1.35rem;
+}
+.fn-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  align-items: start;
+  gap: 1rem;
+}
+.fn-grid > * {
+  min-width: 0;
+}
+.fn-paper,
+.fn-ink {
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  margin-bottom: 1rem;
+  overflow-wrap: anywhere;
+}
+.fn-ink {
+  background: var(--fn-deep);
+  color: #fff9eb;
+}
+.fn-ink .eyebrow {
+  color: #f3cca3;
+}
+.fn-ink h2,
+.fn-paper h2 {
+  margin: 0.3rem 0 0.6rem;
+}
+.fn-ink p {
+  color: #e2e9e5;
+}
+.fn-paper p {
+  color: var(--muted);
+}
+.fieldnotes .subtle {
+  min-height: 40px;
+}
+.fieldnotes select,
+.fieldnotes input {
+  min-width: 0;
+}
+.fn-line {
+  border-top: 1px solid var(--line);
+  padding-top: 0.85rem;
+  margin-top: 0.85rem;
+}
+.fn-stamp {
+  display: inline-block;
+  padding: 0.18rem 0.65rem;
+  border: 1px solid currentColor;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+.fieldnotes details summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.fn-share {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+.fieldnotes button:disabled {
+  cursor: not-allowed;
+}
+.fieldnotes article,
+.fieldnotes label {
+  min-width: 0;
+}
+@media (max-width: 790px) {
+  .fn-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fieldnotes .app-intro {
+    padding-top: 1.4rem;
+  }
+  .fn-grid .fn-paper,
+  .fn-grid .fn-ink {
+    margin-bottom: 0.4rem;
+  }
+}
