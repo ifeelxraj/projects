@@ -26,4 +26,13 @@ export const stops = [
     inside: 'Compare a lamp-lit patch to a patch of shade.',
     reply: 'Which pair would you choose for the colours of a shared room?',
   },
+  {
+    id: 'one-bright-dot',
+    trail: 'Colour hunt',
+    title: 'One bright dot',
+    outside:
+      'Notice a small accent colour against a dull background. Give it a job in a tiny imaginary town.',
+    inside: 'Use a button, sticker or thread against a plain surface.',
+    reply: 'Let the other walker name the bright dot’s profession.',
+  },
 ];
