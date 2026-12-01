@@ -88,3 +88,4 @@ NightCards.push({"answer":[1,2,3,7,8,10],"goal":2871,"title":"Silver Gallery"});
 NightCards.push({"answer":[0,2,3,4,5,6,7,9],"goal":1218,"title":"Coral Promenade"});
 NightCards.push({"answer":[1,8,10],"goal":1014,"title":"Dawn Atrium"});
 NightCards.push({"answer":[0,1,2,4,5,7,8],"goal":906,"title":"Rainy Meadow"});
+NightCards.push({"answer":[0,1,2,5,9,10,11],"goal":3542,"title":"Golden Library"});
