@@ -30,8 +30,18 @@ window.addEventListener('message', (e) => {
   port.onmessage = ({ data: m }) => {
     try {
       if (m.kind === 'mount') dock.enable(publicSong(m.song));
-      else if (m.kind === 'tick' && Number.isFinite(m.now))
-        dock.update(publicSong(m.song), publicClock(m.clock), m.now, m.force === true);
+      else if (m.kind === 'tick' && Number.isFinite(m.now)) {
+        // Include queued MessagePort time, even if this frame was still loading.
+        const elapsed = Number.isFinite(m.sent)
+          ? Math.max(0, performance.timeOrigin + performance.now() - m.sent)
+          : 0;
+        dock.update(
+          publicSong(m.song),
+          publicClock(m.clock),
+          m.now + elapsed,
+          m.force === true,
+        );
+      }
     } catch {
       port.postMessage({ state: 'error', key: null, text: 'Invalid media device update.' });
     }

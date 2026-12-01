@@ -1,7 +1,11 @@
 import { RoomClient } from './mixtape_client.mjs';
 import { inviteFrom, inviteUrl, pastedInvite } from './mixtape_invites.mjs';
 import { polling } from './mixtape_poll.mjs';
-import { clockOffset, readTime } from './mixtape_timeline.mjs';
+import { roomSocial } from './mixtape_social.mjs';
+import { libraryPanel } from './mixtape_library_ui.mjs';
+import { syncCheck } from './mixtape_sync_check.mjs';
+import { roomClock } from './mixtape_clock.mjs';
+import { readTime } from './mixtape_timeline.mjs';
 import { el, notice } from '../shared/between_us_dom.mjs';
 import { copyText, revealCopy } from '../shared/between_us_share.mjs';
 import { listeningDeck, providerName } from './mixtape_deck.mjs';
@@ -12,33 +16,78 @@ import { keepsake } from './mixtape_keepsake.mjs';
 const $ = (id) => document.getElementById(id),
   client = new RoomClient(),
   say = (s, e = false) => notice($('status'), s, e);
-let invite = null,
+// Only `invitation` may enter the fragment or clipboard. A seat is tab-local.
+const clock = roomClock(),
+  storageKey = 'mixtape.seat.v2';
+let invitation = null,
+  seat = null,
   snap = null,
-  offset = 0,
   stop = () => {},
   generation = 0,
-  reconnecting = false;
-function render() {
-  if (!snap) return;
-  $('presence').textContent =
-    (snap.listeners > 1 ? 'Your person is here too.' : 'Your seat is ready.') +
-    ' · ' +
-    snap.state.queue.length +
-    ' songs';
-  renderQueue();
-  deck.render(snap.state);
-  $('pinned').textContent = snap.state.dedication;
+  reconnecting = false,
+  survey = 0;
+function stored() {
+  try {
+    return JSON.parse(sessionStorage.getItem(storageKey));
+  } catch {
+    return null;
+  }
 }
-function accept(next, sent) {
+function save() {
+  try {
+    if (seat) sessionStorage.setItem(storageKey, JSON.stringify({ invitation, seat }));
+    else sessionStorage.removeItem(storageKey);
+  } catch {
+    /* In blocked storage the current document still works. */
+  }
+}
+function validSeat(invite, ticket) {
+  return (
+    /^[A-Za-z0-9_-]{12}$/.test(invite?.id || '') &&
+    [invite.key, ticket?.key].every(
+      (k) => typeof k === 'string' && /^[A-Za-z0-9_-]{32}$/.test(k),
+    ) &&
+    invite.key !== ticket.key
+  );
+}
+function validate(next) {
+  if (
+    !Number.isSafeInteger(next?.version) ||
+    !Number.isSafeInteger(next.revision) ||
+    !Number.isFinite(next.now) ||
+    !next.self ||
+    !Array.isArray(next.messages) ||
+    !Array.isArray(next.people) ||
+    !next.state?.timeline ||
+    !Array.isArray(next.state.queue)
+  )
+    throw Error(
+      'Incomplete room response. Restart the updated laptop server and reload this page.',
+    );
+}
+function accept(next) {
+  validate(next);
   if (
     snap &&
-    (next.revision < snap.revision ||
-      (next.revision === snap.revision && next.now < snap.now))
+    (next.version < snap.version || (next.version === snap.version && next.now < snap.now))
   )
     return;
-  offset = clockOffset(sent, Date.now(), next.now);
+  const recalibrate =
+    snap &&
+    next.state.timeline.survey &&
+    next.state.timeline.survey !== snap.state.timeline.survey;
   snap = next;
-  render();
+  social.render(snap);
+  renderQueue();
+  deck.render(snap.state);
+  checks.show(snap);
+  $('pinned').textContent = snap.state.dedication;
+  if (recalibrate) {
+    const active = seat;
+    calibrate(2, true).catch((e) => {
+      if (active === seat) connectionError(e);
+    });
+  }
 }
 function address(a) {
   // A sandboxed embed can deny history changes. The live room and Copy invitation
@@ -52,62 +101,89 @@ function address(a) {
   }
 }
 const roomEnded = () =>
-  leave('This room has ended or expired. Create a new one or ask for a fresh invitation.');
+  leave(
+    'This seat is no longer available. The room may have ended or the host may have released your seat. Ask for a fresh invitation.',
+  );
 function connectionError(e) {
-  if (!invite) return;
-  if (e.status === 404) return roomEnded();
+  if (!seat) return;
+  if (e.status === 404 || e.status === 403) return roomEnded();
   reconnecting = true;
   say('Reconnecting to the room… ' + e.message, true);
 }
-async function refresh() {
-  if (document.hidden || !invite) return;
-  const id = generation,
-    sent = Date.now();
-  try {
-    const next = await client.read(invite);
-    if (id !== generation) return;
-    accept(next, sent);
-    if (reconnecting) {
-      reconnecting = false;
-      say('Connected to your room again.');
-    }
-  } catch (e) {
-    // Ignore errors from a poll that finished after leaving or switching rooms.
-    if (id === generation) throw e;
+function connected() {
+  if (reconnecting) {
+    reconnecting = false;
+    say('Connected to your room again.');
   }
 }
-function enter(a, initial, sent) {
-  if (
-    !a.key ||
-    !a.id ||
-    !Number.isSafeInteger(initial?.revision) ||
-    !Number.isFinite(initial.now) ||
-    !Array.isArray(initial.state?.queue) ||
-    !initial.state.timeline
-  )
-    throw new Error(
-      'The room service returned an incomplete room. Reload the live preview and try again.',
-    );
-  address(a);
+async function calibrate(count, fresh = false) {
+  const active = seat,
+    round = fresh ? ++survey : survey,
+    observations = [];
+  for (let i = 0; i < count && active && seat === active && round === survey; i++) {
+    const sent = clock.local(),
+      r = await client.session(active, 'clock');
+    observations.push([sent, clock.local(), r.now]);
+  }
+  if (active !== seat || round !== survey) return;
+  if (fresh) clock.forgetSamples();
+  for (const sample of observations) clock.sample(...sample);
+}
+async function refresh() {
+  const active = seat;
+  if (!active || !snap) return;
+  const next = await client.read(active);
+  if (active === seat) {
+    accept(next);
+    connected();
+  }
+}
+function enter(initial) {
+  validate(initial);
   stop();
   generation++;
+  const epoch = generation,
+    abort = new AbortController();
+  clock.reset(initial.now);
   snap = null;
-  reconnecting = false;
   queueRevision = -1;
-  invite = a;
-  $('lobby').hidden = true;
+  $('lobby').hidden = $('waiting').hidden = true;
   $('room').hidden = false;
-  accept(initial, sent);
-  stop = polling(refresh, { onError: connectionError });
+  accept(initial);
   say('Your listening room is ready.');
+  const stopWatch = polling(
+    async () => {
+      if (epoch !== generation) return;
+      const r = await client.session(seat, 'watch', { since: snap.version }, abort.signal);
+      if (epoch === generation) {
+        accept(r);
+        connected();
+      }
+    },
+    { delay: 80, failureDelay: 700, onError: connectionError },
+  );
+  calibrate(3).catch((e) => {
+    if (epoch === generation) connectionError(e);
+  });
+  const timer = setInterval(() => {
+    if (!document.hidden)
+      calibrate(1).catch((e) => {
+        if (epoch === generation) connectionError(e);
+      });
+  }, 15000);
+  stop = () => {
+    abort.abort();
+    stopWatch();
+    clearInterval(timer);
+  };
 }
 async function task(button, fn) {
-  const active = invite;
+  const active = seat;
   button.disabled = true;
   try {
-    await fn();
+    return await fn();
   } catch (e) {
-    if (active === invite) {
+    if (seat === active) {
       if (active && e.status === 404) roomEnded();
       else say(e.message, true);
     }
@@ -128,20 +204,61 @@ function roomForm(id, run) {
   button.addEventListener('click', activate);
   form.addEventListener('submit', activate);
 }
-async function openRoom(mode) {
-  const creating = mode === 'create';
-  if ($('create').disabled || invite) return;
+function hold(a, ticket) {
+  if (!validSeat(a, ticket))
+    throw Error(
+      'The service did not return a private seat. Restart the updated laptop server and reload.',
+    );
+  invitation = a;
+  seat = { id: a.id, key: ticket.key };
+  address(a);
+  save();
+}
+function waitAtDoor(name) {
+  stop();
+  const active = seat;
+  generation++;
+  $('lobby').hidden = true;
+  $('waiting').hidden = false;
+  $('room').hidden = true;
+  $('waiting-note').textContent = name
+    ? `Requested a seat as ${name}.`
+    : 'Checking your saved seat…';
+  say('');
+  const check = async () => {
+    if (active !== seat) return;
+    const r = await client.session(active, 'admission');
+    if (active !== seat) return;
+    if (r.status === 'declined') return leave('The host declined this request.');
+    if (r.status === 'admitted') {
+      const initial = await client.read(active);
+      if (active === seat) enter(initial);
+    } else connected();
+  };
+  stop = polling(check, { delay: 1000, immediate: true, onError: connectionError });
+}
+async function openRoom(creating) {
+  if ($('create').disabled || seat) return;
   $('create').disabled = $('join').disabled = true;
-  const sent = Date.now();
   try {
     if (creating) {
       say('Creating your listening room…');
-      const { id, key, ...initial } = await client.create();
-      enter({ id, key }, initial, sent);
+      const {
+        id,
+        hostKey: key,
+        inviteKey,
+        ...initial
+      } = await client.create($('host-name').value, +$('guest-limit').value);
+      validate(initial);
+      hold({ id, key: inviteKey }, { key });
+      enter(initial);
     } else {
-      const a = pastedInvite($('join-link').value.trim(), location.href);
-      say('Opening the invitation…');
-      enter(a, await client.read(a), sent);
+      const a = pastedInvite($('join-link').value.trim(), location.href),
+        name = $('guest-name').value;
+      say('Asking for a seat…');
+      const ticket = await client.session(a, 'request', { name });
+      hold(a, ticket);
+      waitAtDoor(name);
     }
   } catch (e) {
     if (!creating && e.status === 404)
@@ -154,15 +271,16 @@ async function openRoom(mode) {
     $('create').disabled = $('join').disabled = false;
   }
 }
-$('create').onclick = () => openRoom('create');
+roomForm('create-form', () => openRoom(true));
 function prefillInvitation() {
   // Opening a different invitation in an existing lobby changes only the hash:
   // this module doesn't reload. Never silently switch an active room.
-  if (invite) return;
+  if (seat) return;
   const incoming = inviteFrom(location.hash);
+  $('lobby').prepend($(incoming ? 'guest-entry' : 'host-entry'));
   if (incoming) {
     $('join-link').value = inviteUrl(location.href, incoming);
-    say('Someone saved you a seat. Choose Join their room.');
+    say('Someone saved you a seat. Enter your name and ask to join.');
   } else if (new URLSearchParams(location.hash.slice(1)).has('room')) {
     $('join-link').value = '';
     say(
@@ -172,12 +290,14 @@ function prefillInvitation() {
   }
 }
 window.addEventListener('hashchange', prefillInvitation);
-prefillInvitation();
-roomForm('join-form', () => openRoom('join'));
+roomForm('join-form', () => openRoom(false));
 
 $('copy-room').onclick = async () => {
-  const link = inviteUrl(location.href, invite);
-  if (await copyText(link)) say('Invitation copied. Send it to your person.');
+  const active = seat,
+    link = inviteUrl(location.href, invitation);
+  const copied = await copyText(link);
+  if (active !== seat) return;
+  if (copied) say('Invitation copied. Send it to your person.');
   else {
     $('manual-invite').hidden = false;
     revealCopy($('room-link'), link);
@@ -185,33 +305,69 @@ $('copy-room').onclick = async () => {
   }
 };
 
-async function edit(action) {
-  const epoch = generation,
-    sent = Date.now();
+async function command(op, fields = {}) {
+  const epoch = generation;
   try {
-    const next = await client.edit(invite, snap.revision, action);
-    if (epoch !== generation) return false;
-    accept(next, sent);
+    const next = await client.session(seat, op, fields);
+    if (epoch !== generation) return null;
+    accept(next);
     return next;
   } catch (e) {
     if (e.status === 409 && epoch === generation) await refresh();
     throw e;
   }
 }
-function songHint() {
-  const value = $('song-url').value.trim();
-  let text = 'Add a link to look up its title. No player opens until you listen.';
-  if (value) {
-    try {
-      const provider = providerName(parseTrack(value));
-      text = $('song-label').value.trim()
-        ? 'Your custom title will be shared with both listeners.'
-        : `${provider} link ready. Add it to fetch the song title.`;
-    } catch (e) {
-      text = e.message;
-    }
+async function edit(action) {
+  const active = seat;
+  if (action.kind === 'align') {
+    say('Measuring the room clock and cueing connected players…');
+    await calibrate(3, true);
+    if (active !== seat) return;
+    await refresh();
+    if (active !== seat) return;
   }
-  $('song-hint').textContent = text;
+  const result = await command('edit', { action, revision: snap.revision });
+  if (result && action.kind === 'align')
+    say('Fresh cue sent. See Last sync check for each listener’s player reading.');
+  return result;
+}
+let titleTimer,
+  hintSeq = 0;
+function songHint() {
+  clearTimeout(titleTimer);
+  const seq = ++hintSeq,
+    value = $('song-url').value.trim(),
+    active = seat;
+  const hint = (s) => {
+    $('song-hint').textContent = s;
+  };
+  if (!value || !active)
+    return hint(
+      'Paste a song link to preview its title. No player opens until you listen.',
+    );
+  let track;
+  try {
+    track = parseTrack(value);
+  } catch (e) {
+    return hint(e.message);
+  }
+  if ($('song-label').value.trim())
+    return hint('Your custom title will be shared with the room.');
+  hint(`${providerName(track)} link ready. Looking up its title…`);
+  titleTimer = setTimeout(async () => {
+    try {
+      const r = await client.session(active, 'title', { url: track.url });
+      if (active === seat && seq === hintSeq)
+        hint(
+          r.title
+            ? `Song title: ${r.title}`
+            : 'Title unavailable. You can still add this song or name it yourself.',
+        );
+    } catch {
+      if (active === seat && seq === hintSeq)
+        hint('Title lookup unavailable. Add will try again.');
+    }
+  }, 250);
 }
 $('song-url').oninput = $('song-label').oninput = songHint;
 roomForm('song-form', (button, form) =>
@@ -232,7 +388,7 @@ roomForm('song-form', (button, form) =>
       say(
         added.titleUnavailable
           ? 'Song added. The provider didn’t return a title.'
-          : `Added “${added.label}” for both of you.`,
+          : `Added “${added.label}” to the room.`,
       );
     } finally {
       button.textContent = 'Add to our mixtape';
@@ -289,19 +445,21 @@ function renderQueue() {
   }
 }
 
-const deck = listeningDeck(
-  (button, action) => task(button, () => edit(action)),
-  () => Date.now() + offset,
-);
+const deck = listeningDeck((button, action) => task(button, () => edit(action)), clock.now);
+const checks = syncCheck({
+  now: clock.now,
+  measure: deck.measurement,
+  send: (fields) => client.session(seat, 'sync-check', fields),
+});
 function tick() {
   if (!snap) return;
   $('heartbeat').textContent =
-    snap.state.heartAt && Date.now() + offset - snap.state.heartAt < 12000
+    snap.state.heartAt && clock.now() - snap.state.heartAt < 12000
       ? 'A little heart just crossed the miles ♥'
       : '';
   deck.tick();
 }
-setInterval(tick, 500);
+setInterval(tick, 200);
 
 roomForm('name-form', (button) =>
   task(button, () =>
@@ -316,15 +474,33 @@ roomForm('seek-form', (button) =>
 roomForm('dedicate-form', (button) =>
   task(button, () => edit({ kind: 'dedicate', text: $('dedicate').value })),
 );
+const social = roomSocial(command, task, roomForm);
+const library = libraryPanel({
+  task,
+  form: roomForm,
+  call: async (fields) => {
+    const active = seat;
+    if (!active) return null;
+    const r = await client.session(active, 'library', fields);
+    return active === seat ? r : null;
+  },
+  commit: (draftId) => command('import', { revision: snap.revision, draftId }),
+});
 function leave(message) {
   reconnecting = false;
   stop();
   generation++;
+  checks.reset();
   deck.reset();
   queueRevision = -1;
   snap = null;
-  invite = null;
+  invitation = seat = null;
+  save();
+  social.reset();
+  library.reset();
+  $('waiting').hidden = true;
   address(null);
+  $('lobby').prepend($('host-entry'));
   if ($('end-dialog').open) $('end-dialog').close();
   $('room').hidden = true;
   $('lobby').hidden = false;
@@ -340,20 +516,45 @@ function leave(message) {
   $('heartbeat').textContent = '';
   say(message);
 }
-$('leave').onclick = () => leave('You left this device. Your partner can keep the room.');
+for (const id of ['leave', 'cancel-request'])
+  $(id).onclick = () =>
+    task($(id), async () => {
+      const active = seat;
+      await client.session(active, 'leave');
+      if (active === seat)
+        leave('You left your seat. The music can keep playing for everyone else.');
+    });
 $('end-room').onclick = () => $('end-dialog').showModal();
 $('keep-room').onclick = () => $('end-dialog').close();
 $('confirm-end').onclick = () =>
   task($('confirm-end'), async () => {
-    const active = invite;
+    const active = seat;
     await client.close(active);
-    if (active === invite) leave('Room closed for both of you.');
+    if (active === seat) leave('Room closed for everyone.');
   });
 
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && invite) refresh().catch(connectionError);
+  if (!document.hidden && snap) {
+    const active = seat;
+    Promise.all([refresh(), calibrate(2)]).catch((e) => {
+      if (active === seat) connectionError(e);
+    });
+  }
 });
 $('heart').onclick = () => task($('heart'), () => edit({ kind: 'heart' }));
 $('save-mix').onclick = () => {
   if (snap) download('our-mixtape.txt', keepsake(snap.state), 'text/plain;charset=utf-8');
 };
+
+prefillInvitation();
+const saved = stored(),
+  incoming = inviteFrom(location.hash);
+if (
+  saved?.seat?.id === saved?.invitation?.id &&
+  validSeat(saved?.invitation, saved?.seat) &&
+  ((!location.hash && !incoming) ||
+    (incoming?.id === saved.invitation.id && incoming?.key === saved.invitation.key))
+) {
+  hold(saved.invitation, saved.seat);
+  waitAtDoor();
+}

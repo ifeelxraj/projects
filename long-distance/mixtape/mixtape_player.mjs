@@ -18,9 +18,19 @@ export function playerDock(host, report, load = providerApi) {
     attempted = null,
     blocked = false,
     failed = false,
-    lastStatus = '';
-  function status(state, text) {
-    const event = { key, state, text, duration: mediaDuration(engine?.duration()) };
+    lastStatus = '',
+    cueTimer,
+    cueStamp,
+    seekAt = -Infinity,
+    cooldown = 1200;
+  function status(state, text, driftMs = null) {
+    const event = {
+      key,
+      state,
+      text,
+      driftMs,
+      duration: mediaDuration(engine?.duration()),
+    };
     const signature = JSON.stringify(event);
     if (signature !== lastStatus) {
       lastStatus = signature;
@@ -29,6 +39,10 @@ export function playerDock(host, report, load = providerApi) {
   }
   function clear() {
     epoch++;
+    clearTimeout(cueTimer);
+    cueStamp = null;
+    seekAt = -Infinity;
+    cooldown = 1200;
     engine?.destroy();
     engine = key = latest = attempted = lastPlaying = null;
     blocked = failed = false;
@@ -95,10 +109,35 @@ export function playerDock(host, report, load = providerApi) {
     const at = performance.now(),
       { clock } = latest,
       wasPlaying = lastPlaying;
-    if (!force && wasPlaying === clock.playing && at - lastSync < 700) return;
+    const now = latest.now + (at - latest.received);
+    // A future cue travels over ordinary long polling (also works through Quick Tunnels).
+    // Pause/seek once to pre-cue, then wake at the shared deadline rather than the next poll.
+    if (clock.playing && now < clock.stamp && !tap) {
+      if (cueStamp !== clock.stamp || force) {
+        clearTimeout(cueTimer);
+        cueStamp = clock.stamp;
+        attempted = null;
+        lastPlaying = null;
+        try {
+          if (engine.playing()) engine.pause();
+          engine.seek(clock.seconds)?.catch?.(() => {});
+        } catch {}
+        cueTimer = setTimeout(
+          () => {
+            cueStamp = null;
+            sync();
+          },
+          Math.max(1, Math.ceil(clock.stamp - now)),
+        );
+        status('starting', 'Cued for the shared start…');
+      }
+      return;
+    }
+    clearTimeout(cueTimer);
+    cueStamp = null;
+    if (!force && wasPlaying === clock.playing && at - lastSync < 160) return;
     lastSync = at;
     lastPlaying = clock.playing;
-    const now = latest.now + (at - latest.received);
     try {
       const actual = { seconds: engine.seconds(), playing: engine.playing() };
       if (tap) {
@@ -138,7 +177,14 @@ export function playerDock(host, report, load = providerApi) {
         }
       }
       if (clock.playing && !actual.playing) status('starting', 'Starting on this device…');
-      for (const [op, arg] of corrections(clock, now, actual, { force })) {
+      const diff = actual.seconds - position(clock, now),
+        fresh = engine.fresh?.() !== false;
+      const commands = corrections(clock, now, actual, {
+        force,
+        canSeek: fresh && at - seekAt >= cooldown,
+      });
+      if (Math.abs(diff) < 0.2) cooldown = 1200;
+      for (const [op, arg] of commands) {
         if (op === 'play') {
           attempted = at;
           const token = epoch;
@@ -149,11 +195,22 @@ export function playerDock(host, report, load = providerApi) {
           // A live or preview-only track may not support seeking. Do not let that
           // swallow the play call made by a real tap on the silent device.
           try {
+            // Let the provider settle before remeasuring; back off on ignored seeks.
+            if (!force && at - seekAt < cooldown + 1500)
+              cooldown = Math.min(8000, cooldown * 2);
+            seekAt = at;
             engine.seek(arg)?.catch?.(() => {});
           } catch {}
         } else engine.pause();
       }
-      if (!clock.playing) status('ready', 'Connected here. The room is paused.');
+      const drift =
+        fresh &&
+        at - seekAt >= 300 &&
+        clock.playing === actual.playing &&
+        !engine.buffering()
+          ? Math.round(diff * 100) * 10
+          : null;
+      if (!clock.playing) status('ready', 'Connected here. The room is paused.', drift);
       else if (actual.playing) {
         const muted = engine.muted?.();
         status(
@@ -161,6 +218,7 @@ export function playerDock(host, report, load = providerApi) {
           muted
             ? 'The local player is muted. Tap Hear on this device.'
             : 'Playing on this device. If silent, check media volume and Bluetooth output.',
+          muted ? null : drift,
         );
       }
     } catch {

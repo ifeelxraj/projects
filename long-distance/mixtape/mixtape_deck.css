@@ -232,3 +232,145 @@
     line-height: 1;
   }
 }
+.seat-fields,
+.studio-layout {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+.seat-fields {
+  grid-template-columns: minmax(0, 2fr) minmax(6rem, 1fr);
+}
+.room-views {
+  margin: 1rem 0;
+}
+.room-views button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--card);
+}
+.side-view {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(14px, 2vw, 24px);
+}
+.side-view h2 {
+  margin-top: 0.4rem;
+}
+.guestbook {
+  border-inline-start: 3px solid var(--rose);
+  padding: 0.25rem 1rem;
+  background: #fbf5ec;
+}
+.guestbook p {
+  margin: 0.3rem 0;
+}
+.guestbook h3 {
+  margin: 0.3rem 0;
+  font-size: 1rem;
+}
+.door-row {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0.45rem 0;
+}
+.door-row strong,
+#people,
+#library-list button {
+  overflow-wrap: anywhere;
+}
+.library {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: #f8f0e6;
+  border-radius: 12px;
+}
+.library summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.library ol {
+  max-height: 14rem;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.library a {
+  font-weight: bold;
+}
+#library-list button {
+  margin: 0.25rem;
+  text-align: start;
+}
+.chat-view {
+  background: #fffbf4;
+}
+.chat-paper {
+  max-height: 24rem;
+  min-height: 7rem;
+  overflow: auto;
+  padding: 0.7rem;
+  border-block: 1px solid var(--line);
+}
+.chat-note {
+  border-radius: 12px 12px 12px 2px;
+  background: #f5ebdf;
+  padding: 0.6rem 0.9rem;
+  margin: 0.5rem 12% 0.5rem 0;
+  overflow-wrap: anywhere;
+}
+.chat-note.mine {
+  margin: 0.5rem 0 0.5rem 12%;
+  background: #eee4e7;
+  border-radius: 12px 12px 2px 12px;
+}
+.chat-note p {
+  margin: 0.2rem 0;
+  white-space: pre-wrap;
+}
+.chat-note small {
+  color: var(--muted);
+}
+#drift {
+  font-variant-numeric: tabular-nums;
+}
+#room-tools {
+  margin-top: 1rem;
+}
+@media (min-width: 850px) {
+  .studio-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  #room {
+    max-width: none;
+  }
+  #main:has(#room:not([hidden])) {
+    max-width: 1180px;
+  }
+}
+
+.library code {
+  overflow-wrap: anywhere;
+}
+.auth-result:not(:target) {
+  display: none;
+}
+.studio-layout #deck {
+  margin: 0;
+}
+.seat-fields label {
+  min-width: 0;
+}
+
+#lobby > div + div {
+  border-top: 1px solid var(--line);
+  padding-top: 1.2rem;
+  margin-top: 1.2rem;
+}
+#guest-entry:first-child #join {
+  background: var(--rose);
+  color: var(--card);
+  min-height: 44px;
+}

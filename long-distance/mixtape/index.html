@@ -30,23 +30,59 @@
         </div>
         <img class="app-art" src="mixtape_cassette.svg" alt="" />
       </div>
-      <section id="lobby" class="panel">
-        <h2>Make a listening room</h2>
-        <p>
-          Share an invitation with your person. Both of you can add songs and control the
-          room clock. Rooms disappear after inactivity or a server restart.
+      <section id="lobby" class="panel" aria-label="Room lobby">
+        <div id="host-entry">
+          <h2>Make a listening room</h2>
+          <p>
+            Save seats for the people you want here. Only guests you admit can see the
+            songs, listen or chat.
+          </p>
+          <form id="create-form">
+            <div class="seat-fields">
+              <label
+                >Your name as host<input
+                  id="host-name"
+                  value="Host"
+                  maxlength="32"
+                  required
+                  autocomplete="nickname" /></label
+              ><label
+                >Guest seats <span class="small">Not counting you</span
+                ><input id="guest-limit" type="number" min="1" max="8" value="1" required
+              /></label>
+            </div>
+            <button type="submit" class="action" id="create">Create our room ♫</button>
+          </form>
+        </div>
+        <div id="guest-entry">
+          <h2>Join as a guest</h2>
+          <form id="join-form">
+            <label
+              >Already have a room link?<input
+                id="join-link"
+                type="url"
+                placeholder="Paste your invitation"
+                required /></label
+            ><label
+              >Your guest name<input
+                id="guest-name"
+                maxlength="32"
+                placeholder="The name your host will see"
+                required
+                autocomplete="nickname" /></label
+            ><button type="submit" class="subtle" id="join">Ask to join</button>
+          </form>
+        </div>
+      </section>
+      <section id="waiting" class="panel" hidden>
+        <div class="eyebrow">AT THE DOOR / GUEST LIST</div>
+        <h2>Waiting for your host</h2>
+        <p id="waiting-note"></p>
+        <p class="small">
+          This tab will enter automatically when you’re admitted. The music and conversation
+          are private until then.
         </p>
-        <button type="button" class="action" id="create">Create our room ♫</button>
-        <hr />
-        <form id="join-form">
-          <label
-            >Already have a room link?<input
-              id="join-link"
-              type="url"
-              placeholder="Paste your invitation"
-              required /></label
-          ><button type="submit" class="subtle" id="join">Join their room</button>
-        </form>
+        <button class="subtle" id="cancel-request">Cancel my request</button>
       </section>
       <section id="room" class="panel" hidden>
         <div class="eyebrow">Your shared space</div>
@@ -59,135 +95,295 @@
           >Copy this private invitation<input id="room-link" readonly
         /></label>
         <p class="small">
-          Use Copy invitation, not the preview’s address bar. Anyone with that link can
-          control the room; send it privately.
+          Share this invitation privately. It lets someone knock, not enter.
         </p>
-        <section class="player-box" id="deck" aria-label="Shared listening deck">
-          <div class="deck-face">
-            <div class="deck-mast">
-              <span class="eyebrow">SIDE A &nbsp;/&nbsp; MIXTAPE FOR TWO</span
-              ><span id="room-state">Room idle</span>
-            </div>
-            <div class="now-card">
-              <div class="record" aria-hidden="true"><i></i></div>
-              <div class="track-type">
-                <span class="eyebrow">On the turntable</span>
-                <h2 id="current-title">No song selected</h2>
-                <span id="track-info">Add your first song below.</span>
-              </div>
-            </div>
-            <div class="transport">
-              <button type="button" class="subtle" id="previous" aria-label="Previous song">
-                <span aria-hidden="true">‹</span><span class="step-text"> Prev</span>
-              </button>
-              <button type="button" class="action" id="play">Play &amp; listen here</button
-              ><button type="button" class="action" id="pause" hidden>Pause both</button>
-              <button type="button" class="subtle" id="next" aria-label="Next song">
-                <span class="step-text">Next </span><span aria-hidden="true">›</span>
-              </button>
-            </div>
-            <div class="timeline">
-              <label id="scrub-wrap" hidden
-                ><span class="small">Seek for both</span
-                ><input id="scrub" type="range" min="0" max="1" step="1" value="0"
-              /></label>
-              <span class="deck-time"
-                ><span id="position">0:00</span><span id="length"></span
-              ></span>
-            </div>
-            <form id="seek-form" class="row">
-              <label>Jump to minutes:seconds<input id="seek" value="0:00" required /></label
-              ><button class="subtle">Seek together</button>
-            </form>
+        <div class="guestbook">
+          <div class="eyebrow">THE GUEST LIST</div>
+          <p id="people"></p>
+          <div id="host-tools" hidden>
+            <h3 id="door-title">At the door</h3>
+            <div id="requests"></div>
+            <div id="seat-tools"></div>
           </div>
-          <form id="name-form" class="row" hidden>
-            <label
-              >The provider didn’t return a title. Name this song<input
-                id="new-title"
-                maxlength="80"
-                required /></label
-            ><button class="subtle">Save song name</button>
-          </form>
-          <div id="player-tools">
-            <div class="device-line">
-              <span class="eyebrow">THIS DEVICE</span
-              ><strong id="local-state">Sound not connected</strong>
-            </div>
-            <p id="player-msg" class="small" role="status">
-              Choose Listen here to hear the room on this phone.
-            </p>
-            <div id="embed"></div>
-            <div class="row">
-              <button id="enable-player" class="action" type="button">Listen here</button
-              ><button id="resync" class="subtle" type="button" hidden>
-                Sync to room now</button
-              ><button id="disable-player" class="subtle" type="button" hidden>
-                Disconnect
-              </button>
-            </div>
-            <p class="small device-privacy">
-              Play &amp; listen or Listen here connects this device to the music provider.
-              Your partner chooses separately.
-              <a id="open-song" href="#" rel="noopener noreferrer" target="_blank" hidden
-                >Open on provider ↗</a
-              >
-            </p>
-            <details class="small">
-              <summary>Playback &amp; privacy</summary>
-              <p>
-                Use a trusted profile or a separate player host for private notebooks. Ads,
-                previews and regional restrictions can differ on each phone.
-              </p>
-            </details>
-          </div>
-        </section>
-        <form id="song-form">
-          <div class="eyebrow">SIDE B &nbsp;/&nbsp; OUR QUEUE</div>
-          <h2>Add a little soundtrack</h2>
-          <label
-            >Song link<input
-              id="song-url"
-              type="url"
-              required
-              placeholder="Paste a YouTube or Spotify track link"
-              aria-describedby="song-hint"
-          /></label>
-          <p class="small" id="song-hint" role="status">
-            Add a link to look up its title. No player opens until you listen.
-          </p>
-          <label
-            >Custom title <span class="muted">Optional · skips the lookup</span
-            ><input
-              id="song-label"
-              maxlength="80"
-              placeholder="Or give this song a name of your own"
-          /></label>
-          <button class="action" id="add-song">Add to our mixtape</button>
-        </form>
-        <div class="row">
-          <h2>Our queue</h2>
-          <button id="save-mix" class="subtle">Save track list</button>
         </div>
-        <p class="small">Tap a song title to put it on the turntable for both of you.</p>
-        <div id="queue"></div>
-        <form id="dedicate-form">
-          <label
-            >A dedication for the room<input
-              id="dedicate"
-              maxlength="160"
-              placeholder="For every mile between us…" /></label
-          ><button class="subtle">Pin dedication</button>
-        </form>
-        <blockquote id="pinned"></blockquote>
+        <nav class="room-views row" aria-label="Room views">
+          <button
+            type="button"
+            id="view-mix"
+            class="subtle"
+            aria-controls="mix-view"
+            aria-pressed="true"
+          >
+            Queue &amp; library</button
+          ><button
+            type="button"
+            id="view-chat"
+            class="subtle"
+            aria-controls="chat-view"
+            aria-pressed="false"
+          >
+            Room chat <span id="unread"></span>
+          </button>
+        </nav>
+        <div class="studio-layout">
+          <section class="player-box" id="deck" aria-label="Shared listening deck">
+            <div class="deck-face">
+              <div class="deck-mast">
+                <span class="eyebrow">SIDE A &nbsp;/&nbsp; MIXTAPE FOR TWO</span
+                ><span id="room-state">Room idle</span>
+              </div>
+              <div class="now-card">
+                <div class="record" aria-hidden="true"><i></i></div>
+                <div class="track-type">
+                  <span class="eyebrow">On the turntable</span>
+                  <h2 id="current-title">No song selected</h2>
+                  <span id="track-info">Add your first song below.</span>
+                </div>
+              </div>
+              <div class="transport">
+                <button
+                  type="button"
+                  class="subtle"
+                  id="previous"
+                  aria-label="Previous song"
+                >
+                  <span aria-hidden="true">‹</span><span class="step-text"> Prev</span>
+                </button>
+                <button type="button" class="action" id="play">
+                  Play &amp; listen here</button
+                ><button type="button" class="action" id="pause" hidden>
+                  Pause together
+                </button>
+                <button type="button" class="subtle" id="next" aria-label="Next song">
+                  <span class="step-text">Next </span><span aria-hidden="true">›</span>
+                </button>
+              </div>
+              <div class="timeline">
+                <label id="scrub-wrap" hidden
+                  ><span class="small">Seek together</span
+                  ><input id="scrub" type="range" min="0" max="1" step="1" value="0"
+                /></label>
+                <span class="deck-time"
+                  ><span id="position">0:00</span><span id="length"></span
+                ></span>
+              </div>
+              <form id="seek-form" class="row">
+                <label
+                  >Jump to minutes:seconds<input id="seek" value="0:00" required /></label
+                ><button class="subtle">Seek together</button>
+              </form>
+            </div>
+            <form id="name-form" class="row" hidden>
+              <label
+                >The provider didn’t return a title. Name this song<input
+                  id="new-title"
+                  maxlength="80"
+                  required /></label
+              ><button class="subtle">Save song name</button>
+            </form>
+            <div id="player-tools">
+              <div class="device-line">
+                <span class="eyebrow">THIS DEVICE</span
+                ><strong id="local-state">Sound not connected</strong>
+              </div>
+              <p id="player-msg" class="small" role="status">
+                Choose Listen here to hear the room on this phone.
+              </p>
+              <div id="embed"></div>
+              <div class="row">
+                <button id="enable-player" class="action" type="button">Listen here</button
+                ><button id="resync" class="subtle" type="button" hidden>
+                  Sync room players</button
+                ><button id="disable-player" class="subtle" type="button" hidden>
+                  Disconnect
+                </button>
+              </div>
+              <p class="small" id="drift"></p>
+              <p class="hint small" id="sync-check" role="status" hidden></p>
+              <p class="small device-privacy">
+                Play &amp; listen or Listen here connects this device to the music provider.
+                Your partner chooses separately. Sync shares a one-time player timing check
+                with admitted listeners.
+                <a id="open-song" href="#" rel="noopener noreferrer" target="_blank" hidden
+                  >Open on provider ↗</a
+                >
+              </p>
+              <details class="small">
+                <summary>Playback &amp; privacy</summary>
+                <p>
+                  Use a trusted profile or a separate player host for private notebooks.
+                  Ads, previews and regional restrictions can differ on each phone.
+                </p>
+              </details>
+            </div>
+          </section>
+          <section id="mix-view" class="side-view" aria-label="Queue and library">
+            <form id="song-form">
+              <div class="eyebrow">SIDE B &nbsp;/&nbsp; OUR QUEUE</div>
+              <h2>Add a little soundtrack</h2>
+              <label
+                >Song link<input
+                  id="song-url"
+                  type="url"
+                  required
+                  placeholder="Paste a YouTube or Spotify track link"
+                  aria-describedby="song-hint"
+              /></label>
+              <p class="small" id="song-hint" role="status">
+                Paste a song link to preview its title. No player opens until you listen.
+              </p>
+              <label
+                >Custom title <span class="muted">Optional · overrides provider title</span
+                ><input
+                  id="song-label"
+                  maxlength="80"
+                  placeholder="Or give this song a name of your own"
+              /></label>
+              <button class="action" id="add-song">Add to our mixtape</button>
+            </form>
+            <details id="library" class="library">
+              <summary>Import a playlist</summary>
+              <h3>The songs that sound like us</h3>
+              <p>
+                Bring a playlist you chose. Preview it privately; only the songs you add
+                appear in the room.
+              </p>
+              <p class="small" id="library-config"></p>
+              <details class="small">
+                <summary>Set up playlist links on the laptop</summary>
+                <p>
+                  For Spotify, register this exact redirect URI in your Spotify Developer
+                  Dashboard:
+                </p>
+                <code id="redirect-hint"></code>
+                <p>
+                  In the PowerShell window that runs Node, set
+                  <code>$env:SPOTIFY_CLIENT_ID</code> and
+                  <code>$env:SPOTIFY_REDIRECT_URI</code> before running
+                  <code>npm start</code>. No client secret is needed. If the tunnel address
+                  changes, update the URI in both places. Open the room at that same
+                  address.
+                </p>
+                <p>
+                  For YouTube playlist links, enable YouTube Data API v3 and set
+                  <code>$env:YOUTUBE_API_KEY</code> on the laptop. Never paste keys into a
+                  room. See <strong>mixtape/README.md</strong> in your download for the
+                  commands.
+                </p>
+              </details>
+              <div class="row">
+                <button id="connect-spotify" class="subtle">Connect Spotify</button
+                ><button id="list-playlists" class="subtle" hidden>Show my playlists</button
+                ><button id="disconnect-spotify" class="subtle" hidden>
+                  Disconnect Spotify
+                </button>
+              </div>
+              <a id="authorize" target="_blank" rel="noopener noreferrer" hidden
+                >Continue on Spotify ↗</a
+              >
+              <p class="small" id="library-note" role="status"></p>
+              <div id="library-list"></div>
+              <button id="library-more" class="subtle" hidden>More playlists</button>
+              <form id="playlist-form">
+                <label
+                  >Playlist link<input
+                    id="playlist-url"
+                    type="url"
+                    placeholder="Your YouTube or Spotify playlist URL"
+                    required /></label
+                ><button class="subtle" id="preview-list">Preview playlist</button>
+              </form>
+              <details>
+                <summary>No provider setup? Use an export or song links</summary>
+                <label
+                  >Personal playlist export
+                  <span class="small"
+                    >YouTube Takeout playlist CSV or Spotify account-data Playlist JSON ·
+                    stays on this device</span
+                  ><input type="file" id="playlist-file" accept=".csv,.json" /></label
+                ><label id="file-choices" hidden
+                  >Choose a playlist<select id="file-group"></select></label
+                ><button type="button" class="subtle" id="preview-file" hidden>
+                  Preview songs from file
+                </button>
+                <form id="links-form">
+                  <label
+                    >One YouTube or Spotify track link per line<textarea
+                      rows="3"
+                      id="song-links"
+                      maxlength="7000"
+                      required
+                    ></textarea></label
+                  ><button class="subtle">Preview song links</button>
+                </form>
+              </details>
+              <section id="draft" hidden>
+                <h3>Your import preview</h3>
+                <p class="small" id="draft-summary"></p>
+                <ol id="draft-songs"></ol>
+                <button class="action" id="import-songs">
+                  Add these songs to our queue
+                </button>
+              </section>
+            </details>
+            <div class="row">
+              <h2>Our queue</h2>
+              <button id="save-mix" class="subtle">Save track list</button>
+            </div>
+            <p class="small">Tap a song title to put it on the turntable for the room.</p>
+            <div id="queue"></div>
+            <form id="dedicate-form">
+              <label
+                >A dedication for the room<input
+                  id="dedicate"
+                  maxlength="160"
+                  placeholder="For every mile between us…" /></label
+              ><button class="subtle">Pin dedication</button>
+            </form>
+            <blockquote id="pinned"></blockquote>
+          </section>
+          <section id="chat-view" class="side-view chat-view" hidden aria-label="Room chat">
+            <div class="eyebrow">LINER NOTES / LIVE CHAT</div>
+            <h2>Between the songs</h2>
+            <p class="small">
+              Only the people admitted to this room can read or write here. The player stays
+              on.
+            </p>
+            <div class="chat-paper">
+              <p id="empty-chat">
+                The first note is yours. What does this song remind you of?
+              </p>
+              <div
+                id="messages"
+                role="log"
+                aria-label="Room messages"
+                aria-live="polite"
+                aria-relevant="additions"
+              ></div>
+            </div>
+            <form id="chat-form">
+              <label
+                >Message<textarea
+                  id="chat-text"
+                  maxlength="500"
+                  rows="2"
+                  placeholder="This part makes me think of you…"
+                  required
+                ></textarea></label
+              ><button class="action" id="send-chat">Send message</button>
+            </form>
+            <p class="small">Last 100 messages · erased when the room ends</p>
+          </section>
+        </div>
         <div id="room-tools" class="row">
           <button id="heart" class="subtle">Send a little ♥</button
           ><span id="heartbeat" aria-live="polite" class="small"></span
           ><button id="leave" class="subtle">Leave this device</button
-          ><button id="end-room" class="subtle danger">End room for both</button>
+          ><button id="end-room" class="subtle danger">End room for everyone</button>
         </div>
         <dialog id="end-dialog">
           <h2>End this listening date?</h2>
-          <p>The queue and invitation will disappear for both of you.</p>
+          <p>Everyone will lose access. The queue, chat and invitation will disappear.</p>
           <div class="row">
             <button id="keep-room" class="subtle">Keep listening</button
             ><button id="confirm-end" class="action">End room</button>

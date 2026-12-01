@@ -75,6 +75,7 @@ export function deviceClient(host, report, getOrigin = async () => location.orig
         song: publicSong(song),
         clock: publicClock(clock),
         now,
+        sent: performance.timeOrigin + performance.now(),
         force,
       };
       port?.postMessage(latest);

@@ -13,7 +13,7 @@ try {
     post = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' };
   const created = await fetch(base + '/api/rooms', post);
   assert.equal(created.status, 201);
-  const { id, key } = await created.json(),
+  const { id, hostKey: key, inviteKey } = await created.json(),
     room = base + '/api/rooms/' + id,
     headers = { ...post.headers, Authorization: 'Bearer ' + key };
   const edit = await fetch(room, {
@@ -25,7 +25,17 @@ try {
     }),
   });
   assert.equal(edit.status, 200);
-  const heard = await (await fetch(room, { headers })).json();
+  const command = async (key, op, data = {}) =>
+    (
+      await fetch(room + '/session', {
+        ...post,
+        body: JSON.stringify({ key, op, ...data }),
+      })
+    ).json();
+  const guest = await command(inviteKey, 'request', { name: 'June' }),
+    { waiting } = await command(key, 'read');
+  await command(key, 'admit', { target: waiting[0].id });
+  const heard = await command(guest.key, 'read');
   assert.equal(heard.state.queue[0].label, 'Demo song');
   console.log('Mixtape: second reader sees Demo song (no provider contacted)');
   assert.equal((await fetch(room, { method: 'DELETE', headers })).status, 200);

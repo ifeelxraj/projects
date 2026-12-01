@@ -14,7 +14,7 @@ test('two HTTP clients can create, read, edit and close the same private mix', (
       body: '{}',
     });
     assert.equal(created.status, 201);
-    const { id, key } = await created.json(),
+    const { id, hostKey: key } = await created.json(),
       u = base + '/api/rooms/' + id,
       h = { ...headers, Authorization: 'Bearer ' + key };
     assert.equal((await fetch(u)).status, 404);
@@ -46,7 +46,7 @@ test('malformed commands and stale writes leave the room intact over HTTP', () =
         await fetch(base + '/api/rooms', { method: 'POST', headers, body: '{}' })
       ).json(),
       u = base + '/api/rooms/' + a.id,
-      h = { ...headers, Authorization: 'Bearer ' + a.key };
+      h = { ...headers, Authorization: 'Bearer ' + a.hostKey };
     for (const [data, status] of [
       [{ revision: 0, action: { kind: 'add', url: 'not a URL' } }, 422],
       [{ revision: 7, action: { kind: 'pause' } }, 409],
@@ -73,7 +73,7 @@ test('missing or malformed actions receive a stable validation message, not a ru
         await fetch(base + '/api/rooms', { method: 'POST', headers, body: '{}' })
       ).json(),
       u = base + '/api/rooms/' + a.id,
-      h = { ...headers, Authorization: 'Bearer ' + a.key };
+      h = { ...headers, Authorization: 'Bearer ' + a.hostKey };
     for (const action of [null, [], {}, false]) {
       const r = await fetch(u, {
         method: 'POST',
@@ -90,7 +90,7 @@ test('two simultaneous writes at the same revision have exactly one winner', () 
         await fetch(base + '/api/rooms', { method: 'POST', headers, body: '{}' })
       ).json(),
       u = base + '/api/rooms/' + a.id,
-      h = { ...headers, Authorization: 'Bearer ' + a.key };
+      h = { ...headers, Authorization: 'Bearer ' + a.hostKey };
     const edits = await Promise.all(
       ['one', 'two'].map((text) =>
         fetch(u, {
