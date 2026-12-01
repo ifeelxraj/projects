@@ -454,4 +454,14 @@ export const stops = [
     inside: 'Try a fabric, memory, book cover or colour at home.',
     reply: 'Give each other a weather bulletin from the borrowed season.',
   },
+  {
+    id: 'personal-barometer',
+    trail: 'Weather desk',
+    title: 'Personal barometer',
+    outside:
+      'Pick a weather word for the pace of your day, without explaining more than you want to.',
+    inside: 'Choose a word while sitting quietly or invent a playful forecast.',
+    reply:
+      'Each listener suggests one gentle activity that fits the word; passing is fine.',
+  },
 ];
