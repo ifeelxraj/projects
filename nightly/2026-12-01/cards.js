@@ -24,3 +24,4 @@ NightCards.push({"answer":[0,5,7,8,9,10,11],"goal":2121,"title":"Evening Jetty"}
 NightCards.push({"answer":[5,8,9,11],"goal":2824,"title":"Spring Lake"});
 NightCards.push({"answer":[1,6,7,10,11],"goal":524,"title":"Golden Workshop"});
 NightCards.push({"answer":[0,5,6,7,8,10,11],"goal":607,"title":"Violet Pier"});
+NightCards.push({"answer":[1,3,5],"goal":3150,"title":"Sunrise Station"});
