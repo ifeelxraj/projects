@@ -35,4 +35,13 @@ export const stops = [
     inside: 'Use a button, sticker or thread against a plain surface.',
     reply: 'Let the other walker name the bright dot’s profession.',
   },
+  {
+    id: 'fading-stripe',
+    trail: 'Colour hunt',
+    title: 'Fading stripe',
+    outside:
+      'Look for a surface where a colour fades from strong to faint. Trace the change in words.',
+    inside: 'Study a pencil stroke or the light across a folded sheet.',
+    reply: 'Read both gradients from darkest to lightest like short poems.',
+  },
 ];
