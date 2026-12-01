@@ -1,0 +1,87 @@
+.relay-sky {
+  background: #1b3442;
+  color: #ffedc5;
+  border: 1px solid #69808a;
+  border-radius: 12px;
+  padding: 1rem;
+}
+.relay-sky h3 {
+  font: 600 0.82rem var(--sans);
+  letter-spacing: 0.07em;
+}
+.relay-lamps,
+.relay-bank {
+  display: grid;
+  gap: 0.45rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.relay-lamps {
+  list-style: none;
+  padding: 0;
+  margin: 0.6rem 0;
+}
+.relay-lamps li {
+  border-radius: 8px;
+  border: 1px solid #57717b;
+  padding: 0.3rem;
+  text-align: center;
+  color: #d8e2de;
+  font: 600 0.9rem/1.5 var(--sans);
+}
+.relay-lamps .lit {
+  color: #292d35;
+  background: #ffd891;
+  border-color: #ffe7b4;
+}
+.relay-bank button {
+  min-height: 54px;
+  color: #2d4448;
+  border-radius: 9px;
+  background: #f6f1de;
+  border: 1px solid #b5aba2;
+  font-weight: 700;
+}
+.relay-bank button[aria-pressed='true'] {
+  background: #274651;
+  color: #fff5d4;
+}
+.relay-bank button:disabled {
+  opacity: 0.6;
+  background: #e2dfda;
+  color: #545356;
+}
+.relay-sky .row {
+  justify-content: space-between;
+}
+.relay-match {
+  background: #d7eadf;
+  color: #1a4935;
+  border-radius: 8px;
+  padding: 0.7rem;
+}
+.relay-sky .eyebrow {
+  color: #ecce95;
+}
+
+.relay-wiring {
+  margin: 0.5rem 0 1rem;
+}
+.relay-wiring ul {
+  margin: 0.5rem 0;
+  padding: 0.65rem 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  list-style: none;
+  gap: 0.35rem 1rem;
+  background: #f3ecde;
+  border-radius: 9px;
+}
+.relay-wiring li {
+  font-size: 0.84rem;
+}
+.relay-wiring strong {
+  color: #3e565e;
+}
+#last-flip:not(:empty) {
+  margin: 0.65rem 0;
+}

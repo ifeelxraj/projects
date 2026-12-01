@@ -12,6 +12,14 @@ import { PlaylistLibrary } from '../server/mixtape_library.mjs';
 import { libraryProvider } from './mixtape_library.fixture.mjs';
 import { fictionalMetadata } from './mixtape_providers.fixture.mjs';
 
+// A named run uses the same offline two-origin harness as the full CI suite.
+const files = (await readdir(new URL('./', import.meta.url)))
+    .filter((n) => n.endsWith('.scenario.mjs'))
+    .sort(),
+  requested = process.argv.slice(2);
+for (const n of requested)
+  if (!files.includes(n)) throw Error(`Unknown browser scenario: ${n}`);
+const selected = requested.length ? [...new Set(requested)] : files;
 const device = createServer(deviceSite);
 device.listen(0, '127.0.0.1');
 await once(device, 'listening');
@@ -34,9 +42,7 @@ try {
     executablePath: process.env.CHROME_PATH || undefined,
     args: ['--disable-gpu', '--disable-dev-shm-usage'],
   });
-  for (const file of (await readdir(new URL('./', import.meta.url)))
-    .sort()
-    .filter((n) => n.endsWith('.scenario.mjs'))) {
+  for (const file of selected) {
     const contexts = [],
       errors = [];
     async function newContext(options) {

@@ -1,0 +1,71 @@
+.fieldnotes {
+  --fn-deep: #663f39;
+}
+.cafe-ticket {
+  background: #ffefd2;
+  border: 1px solid #cfb393;
+  border-left: 6px solid #a65b4c;
+  padding: 1rem 1.4rem;
+  border-radius: 4px 14px 14px 4px;
+}
+.cafe-ticket h3 {
+  margin: 0.35rem 0;
+  font: 500 1.8rem var(--serif);
+}
+.cafe-ticket strong {
+  color: #813f35;
+}
+.cafe-menu {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 1rem 0;
+}
+.cafe-course {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 0.6rem;
+  background: #fbf6ec;
+}
+.cafe-course h3 {
+  font: 700 0.83rem var(--sans);
+  margin: 0.2rem 0 0.6rem;
+  color: #864e42;
+}
+.cafe-course ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.cafe-course li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem;
+  border-top: 1px dotted #d6c2a9;
+  padding: 0.38rem 0;
+  font-size: 0.85rem;
+}
+.cafe-course b {
+  font-variant-numeric: tabular-nums;
+  color: #704136;
+}
+.cafe-score {
+  margin-top: 1rem;
+  font-weight: 650;
+}
+.cafe-possibles {
+  padding-left: 1.4rem;
+}
+.cafe-possibles li + li {
+  margin-top: 0.35rem;
+}
+@media (max-width: 540px) {
+  .cafe-menu {
+    grid-template-columns: 1fr;
+  }
+  .cafe-course li {
+    font-size: 0.94rem;
+    padding: 0.2rem 0;
+  }
+}

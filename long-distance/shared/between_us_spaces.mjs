@@ -59,6 +59,50 @@ export const spaces = [
     description: 'Find a cozy date idea and plan one hello across two time zones.',
     cta: 'Plan a date',
   },
+  {
+    slug: 'lantern-relay',
+    name: 'Lantern Relay',
+    category: 'Play',
+    tone: 'blue',
+    art: 'lantern_relay_sky.svg',
+    badge: 'Turn by turn',
+    description:
+      'Pass a half-lit constellation between Moon and Sun until both skies match.',
+    cta: 'Take the Moon seat',
+  },
+  {
+    slug: 'sidewalk-post',
+    name: 'Sidewalk Post',
+    category: 'Together',
+    tone: 'sage',
+    art: 'sidewalk_post_map.svg',
+    badge: 'Postcard walk',
+    description:
+      'Follow the same three prompts in two different places. A chair by the window counts.',
+    cta: 'Pick a trail',
+  },
+  {
+    slug: 'counterpart-cafe',
+    name: 'Counterpart Café',
+    category: 'Play',
+    tone: 'sand',
+    art: 'counterpart_cafe_slips.svg',
+    badge: 'Two clues',
+    description:
+      'You have the counter slip. They have the kitchen slip. Only one order fits both.',
+    cta: 'Claim a counter',
+  },
+  {
+    slug: 'common-hours',
+    name: 'Common Hours',
+    category: 'Together',
+    tone: 'blue',
+    art: 'common_hours_dials.svg',
+    badge: 'Two clocks',
+    description:
+      'Find a whole call in both weekly routines, across time zones and overnight shifts.',
+    cta: 'Compare our week',
+  },
 ];
 export function byCategory(list, category) {
   return category === 'All spaces' ? list : list.filter((s) => s.category === category);

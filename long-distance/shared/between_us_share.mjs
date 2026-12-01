@@ -1,11 +1,12 @@
 export async function copyText(text) {
-  if (navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {}
+  try {
+    const clipboard = navigator.clipboard;
+    if (typeof clipboard?.writeText !== 'function') return false;
+    await clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
   }
-  return false;
 }
 export function revealCopy(field, text) {
   field.hidden = false;

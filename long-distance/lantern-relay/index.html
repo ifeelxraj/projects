@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Lantern Relay · Between Us</title>
+    <link rel="icon" href="../shared/between_us_mark.svg" />
+    <link rel="stylesheet" href="../shared/between_us_base.css" />
+    <link rel="stylesheet" href="../shared/between_us_fieldnotes.css" />
+    <link rel="stylesheet" href="lantern_relay_room.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="../"
+          ><img alt="" src="../shared/between_us_mark.svg" />Between Us</a
+        >
+        <nav><a href="../#spaces">← All spaces</a></nav>
+      </div>
+    </header>
+    <main class="wrap app fieldnotes" id="main">
+      <div class="app-intro">
+        <div>
+          <div class="eyebrow">Play / 01 · A two-seat switchboard</div>
+          <h1>Lantern Relay</h1>
+          <p class="lead">
+            Two switchboards. One night sky. Light a constellation together, even if your
+            turns are hours apart.
+          </p>
+        </div>
+        <img class="app-art" src="lantern_relay_sky.svg" alt="" />
+      </div>
+      <noscript
+        ><p class="hint">
+          Enable JavaScript to play the two switchboards. Nothing is sent to a server.
+        </p></noscript
+      >
+      <div class="fn-grid">
+        <section class="fn-paper">
+          <label>Star chart<select id="chart"></select></label>
+          <div class="relay-sky">
+            <div class="row">
+              <span class="eyebrow">Star atlas</span
+              ><span id="progress" class="fn-stamp" aria-live="polite"></span>
+            </div>
+            <h3>Target sky</h3>
+            <ol class="relay-lamps" id="goal" aria-label="Target lamps"></ol>
+            <h3>Your sky</h3>
+            <ol class="relay-lamps" id="lights" aria-label="Current lamps"></ol>
+          </div>
+          <h2 id="seat" class="fn-line"></h2>
+          <p id="wiring">
+            Toggle a switch to change several lamps at once. Moon owns the crescent
+            switches; Sun owns the sunbursts.
+          </p>
+          <details class="relay-wiring">
+            <summary>Which lamps do my switches change?</summary>
+            <ul id="legend"></ul>
+          </details>
+          <div id="bank" class="relay-bank" aria-label="Switchboard"></div>
+          <p id="last-flip" class="small" aria-live="polite"></p>
+          <p id="solved" class="relay-match" hidden>
+            Constellation complete. You made the same sky from two places.
+          </p>
+          <div class="row fn-line">
+            <button id="undo" class="subtle" type="button" disabled>
+              Undo my last switch</button
+            ><button id="hint" class="subtle" type="button">A clue for my seat</button
+            ><button id="reset" class="subtle" type="button">Restart chart</button>
+          </div>
+          <p id="clue" aria-live="polite"></p>
+        </section>
+        <aside>
+          <section class="fn-ink">
+            <span class="eyebrow">Post the sky · not a live room</span>
+            <h2>Your turn, my turn.</h2>
+            <p>
+              When you’re ready, send this sky to the opposite seat. They pick up where you
+              stopped and send a new pass back.
+            </p>
+            <button type="button" class="action" id="copy">
+              Copy the other seat’s turn</button
+            ><input
+              class="fn-share"
+              id="fallback"
+              aria-label="Turn link to copy"
+              readonly
+              hidden
+            />
+          </section>
+          <section class="fn-paper">
+            <h2>On a call?</h2>
+            <p>
+              One person can drive the board while the other calls out switch numbers. Use
+              the seat change between turns.
+            </p>
+            <button id="swap" class="subtle" type="button">Change seat here</button>
+            <details class="fn-line">
+              <summary>What travels in a pass?</summary>
+              <p>
+                Just the chart, switched keys and next seat. No names, chat, clock or
+                account. A link is a snapshot, not a shared save; send the newest one.
+              </p>
+            </details>
+          </section>
+        </aside>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+    <footer class="wrap foot">
+      A little world for two. <a href="../#spaces">All spaces ↗</a>
+    </footer>
+    <script type="module" src="lantern_relay_app.mjs"></script>
+  </body>
+</html>

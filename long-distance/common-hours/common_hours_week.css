@@ -1,0 +1,85 @@
+.hours-people {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.hours-person {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f7f4e9;
+  padding: 1rem;
+  min-width: 0;
+}
+.hours-person legend {
+  padding: 0 0.35rem;
+  font: 600 1.05rem var(--serif);
+}
+.hours-days {
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.hours-days legend {
+  font: 600 0.8rem var(--sans);
+  padding: 0;
+}
+.hours-checks {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  margin: 0.4rem 0 1rem;
+}
+.hours-checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border: 1px solid #bbc6bc;
+  background: #f9faf3;
+  border-radius: 6px;
+  padding: 0.3rem;
+  margin: 0;
+}
+.hours-checks input {
+  width: 1rem;
+  height: 1rem;
+}
+.hours-window {
+  border-top: 1px dashed #b3bfb5;
+  padding: 0.85rem 0;
+  overflow-wrap: anywhere;
+}
+.hours-window h3 {
+  font: 600 1.13rem var(--serif);
+  margin-bottom: 0.4rem;
+}
+.hours-window p {
+  margin: 0.25rem 0;
+}
+.hours-find {
+  margin: 1rem 0;
+}
+.hours-issue {
+  font-variant-numeric: tabular-nums;
+}
+.hours-panel {
+  margin-top: 1rem;
+}
+@media (max-width: 720px) {
+  .hours-people {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hours-place {
+  margin-top: 0.9rem;
+}
+.hours-offer {
+  border-left: 3px solid #578b7e;
+  padding: 0.3rem 0.75rem;
+  background: #eff4eb;
+}
+.hours-window details {
+  margin: 0.45rem 0;
+  color: #516458;
+  font-size: 0.9rem;
+}

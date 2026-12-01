@@ -51,7 +51,7 @@ Give each project README a short “where to start reading” section.
 
 ## Adding a couples space
 
-Use the collection's shared design and date/storage helpers. Include a short setup/usage and privacy guide next to the code, register the real page in `long-distance/shared/between_us_spaces.mjs`, and explicitly allow its public folder in `long-distance/server/between_us_static.mjs`. Keep private tools and fixtures off the public routes. Add the app to both guide tables. Update the hub's no-script fallback and six-space expectations when the collection size changes.
+Use the collection's shared design and date/storage helpers. Include a short setup/usage and privacy guide next to the code, register the real page in `long-distance/shared/between_us_spaces.mjs`, and explicitly allow its public folder in `long-distance/server/between_us_static.mjs`. Keep private tools and fixtures off the public routes. Add the app to both guide tables. Update the hub's no-script fallback. Mobile and route checks walk the registry; a new public surface should also have its own focused browser handoff.
 
 Put model and HTTP regressions in `long-distance/tests/*.spec.mjs`; the no-install Node suite discovers them. Add realistic, synthetic browser flows in the [separate UI suite](long-distance/browser-tests/). Avoid actual photos, health notes, live room tokens, provider accounts or external streams in CI.
 

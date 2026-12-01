@@ -6,7 +6,7 @@ Open the [evening project shelf](nightly/) or the [topic calendar and guide](too
 
 GitHub builds and tests each standalone app without a laptop, prompt, local staging or paid AI key. `make evening-topics` shows the next 11 slots. To try the topics before they publish, see the guide’s offline demo atlas command.
 
-## Between Us · six projects for long-distance couples
+## Between Us · projects for long-distance couples
 
 [Open the collection guide](long-distance/) for setup, privacy and the two-person walkthrough. Start the web apps with `cd long-distance && npm start` (Node 22+, no API keys). Open `http://localhost:3000/` on the host; to invite someone elsewhere, share a reachable HTTPS deployment, **not** a localhost URL.
 
@@ -18,6 +18,10 @@ GitHub builds and tests each standalone app without a laptop, prompt, local stag
 | [Pocket Album](long-distance/pocket-album/) | Keep anniversary photo albums and exchange a selected album as a file. | [Photo and album rules](long-distance/pocket-album/pocket_album_model.mjs) | Runnable · local + parcels |
 | [Open When](long-distance/open-when/) | Write a love letter to open later; optionally seal its link with a passphrase. | [Letterbox rules](long-distance/open-when/open_when_letters.mjs) | Runnable · local + links |
 | [Date Night Post](long-distance/date-night/) | Draw a date idea and plan a call across two time zones. | [Two-clock scheduling](long-distance/date-night/date_night_zones.mjs) | Runnable · local + invites |
+| [Common Hours](long-distance/common-hours/) | Compare seven days of recurring windows in two local time zones. | [Weekly overlap](long-distance/common-hours/common_hours_windows.mjs) | Runnable · Two clocks |
+| [Counterpart Café](long-distance/counterpart-cafe/) | Deduce a unique café order from two different service slips. | [Order rules](long-distance/counterpart-cafe/counterpart_cafe_orders.mjs) | Runnable · Two clues |
+| [Sidewalk Post](long-distance/sidewalk-post/) | Walk a short trail separately, then combine both sets of stamps. | [Walk & stamp rules](long-distance/sidewalk-post/sidewalk_post_route.mjs) | Runnable · Postcard walk |
+| [Lantern Relay](long-distance/lantern-relay/) | Solve a constellation with complementary switches and mail the next turn. | [Switches & passes](long-distance/lantern-relay/lantern_relay_table.mjs) | Runnable · Turn by turn |
 
 ## General-purpose projects
 

@@ -1,0 +1,69 @@
+.walk-sheet {
+  position: relative;
+  background: #f8f3df;
+  border: 1px solid #c9c0a2;
+  border-radius: 4px 18px 18px 4px;
+  padding: clamp(1rem, 4vw, 2.2rem);
+  border-left: 6px solid #59877b;
+}
+.walk-sheet h2 {
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  margin: 0.45rem 0 0.6rem;
+}
+.walk-sheet .lead {
+  color: var(--ink);
+  max-width: 48ch;
+}
+.walk-sheet .eyebrow {
+  color: #536a54;
+}
+.walk-inside,
+.walk-reply {
+  border-top: 1px dashed #bdb79d;
+  padding: 0.75rem 0;
+}
+.walk-sheet h3 {
+  font: 700 0.76rem var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 0.25rem;
+}
+.walk-sheet p {
+  margin-bottom: 0.5rem;
+}
+.walk-stamps {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 0.8rem 0;
+}
+.walk-stamps [data-marked='true'] {
+  background: #315c55;
+  color: #fff;
+}
+.walk-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0;
+  margin: 0.65rem 0 1rem;
+}
+.walk-tabs button {
+  flex: 1;
+  border: 1px solid #c2baae;
+  border-radius: 8px;
+  background: #fffcf5;
+  min-height: 42px;
+}
+.walk-tabs button[aria-pressed='true'] {
+  background: #244e47;
+  color: white;
+}
+.walk-total {
+  margin-top: 1rem;
+  color: #405b4e;
+  font-weight: 650;
+}
+.fieldnotes .walk-compose {
+  margin-top: 1rem;
+}

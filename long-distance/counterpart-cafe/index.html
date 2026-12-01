@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Counterpart Café · Between Us</title>
+    <link rel="icon" href="../shared/between_us_mark.svg" />
+    <link rel="stylesheet" href="../shared/between_us_base.css" />
+    <link rel="stylesheet" href="../shared/between_us_fieldnotes.css" />
+    <link rel="stylesheet" href="counterpart_cafe_service.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="../"
+          ><img alt="" src="../shared/between_us_mark.svg" />Between Us</a
+        >
+        <nav><a href="../#spaces">← All spaces</a></nav>
+      </div>
+    </header>
+    <main class="wrap app fieldnotes" id="main">
+      <div class="app-intro">
+        <div>
+          <div class="eyebrow">Play / 02 · A deduction game for two</div>
+          <h1>Counterpart Café</h1>
+          <p class="lead">
+            One of you has the counter slip. One has the kitchen slip. Work out what your
+            long-distance café is serving.
+          </p>
+        </div>
+        <img class="app-art" src="counterpart_cafe_slips.svg" alt="" />
+      </div>
+      <noscript
+        ><p class="hint">
+          Enable JavaScript to open service slips. This game is for a call or a chat on your
+          own devices.
+        </p></noscript
+      >
+      <div class="fn-grid">
+        <section class="fn-paper">
+          <div class="row">
+            <label>Café<select id="cafe"></select></label
+            ><label>Service ticket<select id="ticket"></select></label>
+          </div>
+          <p id="story"></p>
+          <div class="cafe-ticket">
+            <span class="eyebrow" id="shift"></span>
+            <h3 id="slip-title"></h3>
+            <p id="clue"></p>
+          </div>
+          <div class="cafe-menu" id="menu" aria-label="Stamp values on your slip"></div>
+          <details>
+            <summary id="possibles-title">Pencil in my possible orders</summary>
+            <ol class="cafe-possibles" id="possibles"></ol>
+          </details>
+          <form id="order" class="fn-line">
+            <h2>Ring up your guess</h2>
+            <p>
+              Compare the two slips. What single cup, plate and finish fits both totals?
+            </p>
+            <div id="courses"></div>
+            <button type="submit" class="action">Ring up order</button>
+          </form>
+          <p id="score" class="cafe-score" role="status"></p>
+        </section>
+        <aside>
+          <section class="fn-ink">
+            <span class="eyebrow">Two halves of one ticket</span>
+            <h2>Staff the other desk.</h2>
+            <p>
+              Share the opposite slip. Each menu has different stamp values: neither of you
+              can deduce the full order alone. Read your choices aloud or compare shortlists
+              by text.
+            </p>
+            <button id="copy" class="action" type="button">Copy partner’s slip</button
+            ><input
+              id="fallback"
+              class="fn-share"
+              aria-label="Service link to copy"
+              readonly
+              hidden
+            />
+          </section>
+          <section class="fn-paper">
+            <h2>At one screen?</h2>
+            <p>
+              You can switch desks here to compare slips yourself. There is no timer and
+              guesses cost nothing.
+            </p>
+            <button class="subtle" id="swap" type="button">Switch desk here</button>
+            <details class="fn-line">
+              <summary>What’s in the link?</summary>
+              <p>
+                Only the ticket identifier and partner’s role. Neither guesses nor messages
+                are sent or stored. Slips are a game, not secret information.
+              </p>
+            </details>
+          </section>
+        </aside>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+    <footer class="wrap foot">
+      A little world for two. <a href="../#spaces">All spaces ↗</a>
+    </footer>
+    <script type="module" src="counterpart_cafe_app.mjs"></script>
+  </body>
+</html>

@@ -13,6 +13,10 @@ const folders = new Set([
   'pocket-album',
   'open-when',
   'date-night',
+  'common-hours',
+  'counterpart-cafe',
+  'sidewalk-post',
+  'lantern-relay',
 ]);
 export function asset(raw) {
   const path = raw.split('?')[0];
