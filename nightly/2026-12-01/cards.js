@@ -58,3 +58,4 @@ NightCards.push({"answer":[1,3,4,7,9,10],"goal":2890,"title":"Autumn Courtyard"}
 NightCards.push({"answer":[0,2,4,5,6,8,9,11],"goal":1398,"title":"Violet Orchard"});
 NightCards.push({"answer":[1,3,6,7,8],"goal":476,"title":"Evening Gallery"});
 NightCards.push({"answer":[0,2,3,4,5,8,10],"goal":2432,"title":"Summer Gallery"});
+NightCards.push({"answer":[1,2,3,4,5,7,11],"goal":2015,"title":"Jade Meadow"});
