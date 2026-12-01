@@ -96,4 +96,28 @@ export const venues = {
       ],
     ],
   },
+  'thread-and-thimble': {
+    name: 'Thread and Thimble',
+    story: 'A tailor’s café serves the afternoon break on embroidered cloth.',
+    menu: [
+      [
+        ['Rose tea', 6, 2],
+        ['Chicory cup', 2, 4],
+        ['Plum cooler', 7, 5],
+        ['Caramel milk', 1, 1],
+      ],
+      [
+        ['Button biscuit', 2, 4],
+        ['Lattice tart', 5, 6],
+        ['Braided bun', 4, 1],
+        ['Patchwork cake', 3, 3],
+      ],
+      [
+        ['Lemon thread', 4, 1],
+        ['Candied petal', 5, 6],
+        ['Honey bead', 7, 2],
+        ['Chocolate stitch', 6, 3],
+      ],
+    ],
+  },
 };
