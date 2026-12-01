@@ -111,4 +111,12 @@ export const stops = [
     inside: 'Turn off something you control, or imagine the silence after a kettle.',
     reply: 'Finish the line “In the pause I found…” for one another.',
   },
+  {
+    id: 'soft-percussion',
+    trail: 'Sound map',
+    title: 'Soft percussion',
+    outside: 'Make a tiny beat with two ordinary objects you own; avoid disturbing anyone.',
+    inside: 'Try a fingertip on cloth and then on a book cover.',
+    reply: 'Agree which beat opens and which beat closes your imaginary song.',
+  },
 ];
