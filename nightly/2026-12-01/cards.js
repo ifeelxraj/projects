@@ -81,3 +81,4 @@ NightCards.push({"answer":[0,4,6,9,10],"goal":3715,"title":"Sunny Harbor"});
 NightCards.push({"answer":[3,4,5,7,8,11],"goal":1668,"title":"Jade Lake"});
 NightCards.push({"answer":[0,2,3,6,7,8,9,10],"goal":98,"title":"Moonrise Jetty"});
 NightCards.push({"answer":[1,5,9,11],"goal":3678,"title":"Evening Arcade"});
+NightCards.push({"answer":[0,3,4,5,7,11],"goal":657,"title":"Velvet Garden"});
