@@ -6,6 +6,10 @@ Light the same constellation from two places. Split the switchboard between you:
 
 For a two-person call, each partner opens the same edition and numbered activity. The `#card-N` fragment selects a card on a hosted copy; it contains no private answers. Discuss moves aloud. There is no account, live synchronization, analytics or saved personal data. Reloading resets the board.
 
+## Take turns across devices
+
+The [Between Us version](../../long-distance/lantern-relay/) uses the same 120 numbered charts. On the website, `/lantern-relay/` splits the switches by seat and can mail a partially lit board to the other player. This standalone folder works without a server; on a call, announce the moves so both copies stay aligned. Chart numbers match across both versions, but a standalone `#card-N` link does not carry moves.
+
 ## Where to start reading
 
 - `edition.json` is this project's rulebook; `rules.js` is the executable implementation compiled for it.
