@@ -346,4 +346,12 @@ export const stops = [
     inside: 'Try the ribs of a sleeve or the grain of a tabletop.',
     reply: 'Name each other’s typefaces and suggest a word to print in them.',
   },
+  {
+    id: 'two-word-headline',
+    trail: 'Lettering club',
+    title: 'Two word headline',
+    outside: 'Turn a harmless tiny event into a playful headline with only two words.',
+    inside: 'Report on a settling cushion or a turning page.',
+    reply: 'Expand your partner’s headline into a one-sentence news bulletin.',
+  },
 ];
