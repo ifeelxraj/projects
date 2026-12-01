@@ -78,3 +78,4 @@ NightCards.push({"answer":[0,1,2,4,6],"goal":3608,"title":"Ivory Harbor"});
 NightCards.push({"answer":[0,1,2,4,8,9],"goal":318,"title":"Jade Market"});
 NightCards.push({"answer":[0,3,4,6,7,8,11],"goal":3015,"title":"Dawn Crossing"});
 NightCards.push({"answer":[0,4,6,9,10],"goal":3715,"title":"Sunny Harbor"});
+NightCards.push({"answer":[3,4,5,7,8,11],"goal":1668,"title":"Jade Lake"});
