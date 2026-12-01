@@ -98,3 +98,4 @@ NightCards.push({"answer":[3,4,5,6,9],"goal":1326,"title":"Autumn Lookout"});
 NightCards.push({"answer":[0,1,5,6,8,9],"goal":2629,"title":"Ivory Workshop"});
 NightCards.push({"answer":[0,3,4,6,8,9,11],"goal":3411,"title":"Midnight Footbridge"});
 NightCards.push({"answer":[1,4,6,7,9],"goal":3492,"title":"Opal Pavilion"});
+NightCards.push({"answer":[0,2,5,6,8,10],"goal":2782,"title":"Sunny Ferry"});
