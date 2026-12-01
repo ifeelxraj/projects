@@ -536,4 +536,13 @@ export const stops = [
     inside: 'Score the opening of a notebook or the stirring of a drink.',
     reply: 'Your partner adds a second instrument when the scene changes.',
   },
+  {
+    id: 'credits-roll',
+    trail: 'Story exchange',
+    title: 'Credits roll',
+    outside:
+      'Thank three ordinary things that made your short outing or quiet pause possible.',
+    inside: 'Include a chair, a patch of daylight or a moment of quiet.',
+    reply: 'Read alternate credits until your imaginary film fades out.',
+  },
 ];
