@@ -72,4 +72,28 @@ export const venues = {
       ],
     ],
   },
+  'paper-moon-deli': {
+    name: 'Paper Moon Deli',
+    story: 'A cut-paper moon hangs over a counter of folded menus.',
+    menu: [
+      [
+        ['Ruby lemonade', 1, 3],
+        ['Moon milk', 3, 6],
+        ['Orange soda', 7, 4],
+        ['Blackcurrant tea', 2, 5],
+      ],
+      [
+        ['Folded crepe', 4, 1],
+        ['Poppy roll', 1, 5],
+        ['Fig sandwich', 7, 2],
+        ['Rosemary slice', 2, 3],
+      ],
+      [
+        ['Silver pear', 5, 3],
+        ['Basil ribbon', 6, 2],
+        ['Orange wheel', 1, 1],
+        ['Poppy pinch', 3, 4],
+      ],
+    ],
+  },
 };
