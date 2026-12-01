@@ -267,4 +267,13 @@ export const stops = [
     inside: 'Use the shadow beneath a cup or make one with your hand.',
     reply: 'Be each other’s curator and give the shadows adjoining gallery names.',
   },
+  {
+    id: 'pair-of-opposites',
+    trail: 'Tiny museum',
+    title: 'Pair of opposites',
+    outside:
+      'Find an object that feels sturdy and one that feels delicate. Imagine them on the same plinth.',
+    inside: 'Pair two belongings without lifting or balancing anything.',
+    reply: 'Explain how your two exhibits might look after each other.',
+  },
 ];
