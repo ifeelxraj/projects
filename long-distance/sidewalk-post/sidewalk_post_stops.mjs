@@ -553,4 +553,12 @@ export const stops = [
     inside: 'Use a cup rim, a dot and a button or imagine equivalents.',
     reply: 'Name two circles and give a clue for the third.',
   },
+  {
+    id: 'unexpected-zigzag',
+    trail: 'Shape study',
+    title: 'Unexpected zigzag',
+    outside: 'Trace a zigzag in your view with your eyes. Describe its sharpest turn.',
+    inside: 'Look for a folded edge, a fabric pattern or a sketched lightning bolt.',
+    reply: 'Draw each other’s zigzags in the air from the spoken instructions.',
+  },
 ];
