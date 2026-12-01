@@ -46,3 +46,4 @@ NightCards.push({"answer":[2,6,8,9,11],"goal":867,"title":"Morning Lookout"});
 NightCards.push({"answer":[2,3,4,5,6,10,11],"goal":3483,"title":"Silver Island"});
 NightCards.push({"answer":[0,1,3],"goal":2379,"title":"Spring Balcony"});
 NightCards.push({"answer":[0,1,4,6,7,11],"goal":1689,"title":"Equinox Terrace"});
+NightCards.push({"answer":[0,1,3,5,6,7,9,10],"goal":1305,"title":"Dawn Courtyard"});
