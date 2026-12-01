@@ -16,14 +16,16 @@ export function fieldLink(base, slug, key, code) {
   return fragmentLink(u, key, code);
 }
 export function fieldCode(hash, key) {
+  if (typeof hash !== 'string' || hash.length > 300)
+    throw Error('This postcard is too large. Ask for a new link.');
   const p = new URLSearchParams(hash.replace(/^#/, ''));
   if (!p.has(key)) return null;
-  if (hash.length > 300 || [...p].length !== 1 || !p.get(key) || p.get(key).length > 160)
+  if ([...p].length !== 1 || !p.get(key) || p.get(key).length > 160)
     throw Error('This postcard is incomplete. Ask for a new link.');
   return p.get(key);
 }
 // Invalidate a stale clipboard fallback whenever the selection or seat changes.
-export function copyCard(button, field, link, report) {
+export function copyCard(button, field, link, report, write = copyText) {
   let generation = 0;
   const clear = () => {
     generation++;
@@ -35,15 +37,15 @@ export function copyCard(button, field, link, report) {
     const active = generation;
     try {
       const url = link();
-      const ok = await copyText(url);
-      if (active !== generation) return;
+      const ok = await write(url);
+      if (active !== generation || !button.isConnected) return;
       if (ok) report('Link copied. Send it privately to your person.');
       else {
         revealCopy(field, url);
         report('Select and copy the link below the button.');
       }
     } catch (e) {
-      if (active === generation) report(e.message, true);
+      if (active === generation && button.isConnected) report(e.message, true);
     }
   };
   return clear;

@@ -2,13 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { manualClipboard, cardFrom, phone } from './between_us_postcards.fixture.mjs';
 export async function run({ page, newContext, base, assert }) {
   await manualClipboard(page);
-  const ctx = await newContext({
-      viewport: { width: 390, height: 844 },
-      isMobile: true,
-      hasTouch: true,
-    }),
-    partner = await ctx.newPage();
-  await manualClipboard(partner);
+  const partner = await phone(newContext);
   for (const p of [page, partner])
     await p.clock.setFixedTime(new Date('2030-01-06T12:00:00Z'));
   await page.goto(base + '/common-hours/');

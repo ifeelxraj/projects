@@ -1,7 +1,11 @@
 // Force the same manual-copy escape hatch that an embedded preview may require.
 export async function manualClipboard(page) {
   await page.addInitScript(() =>
-    Object.defineProperty(navigator, 'clipboard', { value: undefined }),
+    Object.defineProperty(navigator, 'clipboard', {
+      get() {
+        throw new DOMException('Clipboard is blocked in this preview', 'SecurityError');
+      },
+    }),
   );
 }
 export async function cardFrom(page, button, field) {

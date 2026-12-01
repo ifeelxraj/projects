@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fieldLink, fieldCode, followPostcards } from '../shared/between_us_fieldnotes.mjs';
+import {
+  fieldLink,
+  fieldCode,
+  followPostcards,
+  copyCard,
+} from '../shared/between_us_fieldnotes.mjs';
 test('public activity postcards keep the current host but discard credentials, query and previous fragments', () => {
   const link = fieldLink(
     'https://a:b@example.org:8443/mixtape/?another=tab#room=private',
@@ -43,4 +48,40 @@ test('new passes on the same page load, but skip links, unrelated fragments and 
   go('#pass=ignored');
   assert.deepEqual(seen, [null, 'one', 'two']);
   assert.equal(errors.length, 1);
+});
+
+test('a delayed clipboard failure never reopens an old fallback after an edit or after a timetable is removed', async () => {
+  for (const stale of ['edited', 'removed', 'current']) {
+    const button = { isConnected: true },
+      notes = [],
+      field = {
+        value: '',
+        hidden: true,
+        focus() {
+          this.focused = true;
+        },
+        select() {
+          this.selected = true;
+        },
+      };
+    let finish;
+    const clear = copyCard(
+      button,
+      field,
+      () => 'https://site.invalid/example/#pass=x',
+      (s) => notes.push(s),
+      () => new Promise((r) => (finish = r)),
+    );
+    const pending = button.onclick();
+    if (stale === 'edited') clear();
+    if (stale === 'removed') button.isConnected = false;
+    finish(false);
+    await pending;
+    assert.equal(field.hidden, stale !== 'current');
+    assert.equal(notes.length, stale === 'current' ? 1 : 0);
+    if (stale === 'current') {
+      assert.equal(field.selected, true);
+      assert.equal(field.focused, true);
+    } else assert.equal(field.value, '');
+  }
 });
