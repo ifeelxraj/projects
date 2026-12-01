@@ -388,4 +388,12 @@ export const stops = [
     inside: 'Choose a seam or small mark on an item you own.',
     reply: 'Trade footnotes and write an opening line for each other’s scene.',
   },
+  {
+    id: 'sky-in-a-cup',
+    trail: 'Weather desk',
+    title: 'Sky in a cup',
+    outside: 'Describe the sky as a drink, real or invented. No weather app needed.',
+    inside: 'Work from a window, a remembered sky or your imagined forecast.',
+    reply: 'Trade ingredients and give each sky-drink a menu name.',
+  },
 ];
