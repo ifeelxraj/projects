@@ -29,3 +29,4 @@ NightCards.push({"answer":[2,4,7,10,11],"goal":3377,"title":"Ruby Balcony"});
 NightCards.push({"answer":[0,2,4,6,8,10,11],"goal":1446,"title":"Moonrise Station"});
 NightCards.push({"answer":[2,4,8,9,10],"goal":1757,"title":"Indigo Lighthouse"});
 NightCards.push({"answer":[1,4,5,6,8,11],"goal":616,"title":"Equinox Garden"});
+NightCards.push({"answer":[0,1,2,3,4,6,7,8,11],"goal":4012,"title":"Sunrise Garden"});
