@@ -318,4 +318,10 @@ export const tickets = [
     shift: 'Matinee break',
     seals: [9, 12],
   },
+  {
+    id: 'orchard-platform-golden-hour',
+    venue: 'orchard-platform',
+    shift: 'Golden hour',
+    seals: [8, 9],
+  },
 ];
