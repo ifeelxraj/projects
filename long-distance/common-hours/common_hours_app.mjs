@@ -1,3 +1,4 @@
+import { offerCard } from './common_hours_offers.mjs';
 import {
   DAYS,
   lengths,
@@ -5,7 +6,6 @@ import {
   quarter,
   hours,
   windows,
-  face,
   pack,
   unpack,
 } from './common_hours_windows.mjs';
@@ -142,15 +142,6 @@ submit('week', () => {
   $('summary').textContent = ranges.length
     ? `${ranges.length} shared window${ranges.length === 1 ? '' : 's'}. Each fits the full ${minutes} minutes.`
     : 'No full call fits this week. Try different starting weekdays, a wider window or a shorter call.';
-  for (const [i, r] of ranges.entries()) {
-    $('results').append(
-      el(
-        'article',
-        { class: 'hours-window' },
-        el('h3', {}, `Window ${i + 1} · ${(r.end - r.start) / 60000} minutes together`),
-        el('p', {}, 'You: ' + face(r.start, a.zone) + ' → ' + face(r.end, a.zone)),
-        el('p', {}, 'Them: ' + face(r.start, b.zone) + ' → ' + face(r.end, b.zone)),
-      ),
-    );
-  }
+  for (const [i, r] of ranges.entries())
+    $('results').append(offerCard(i, r, minutes, a, b));
 });

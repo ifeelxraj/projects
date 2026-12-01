@@ -69,3 +69,17 @@
     grid-template-columns: 1fr;
   }
 }
+
+.hours-place {
+  margin-top: 0.9rem;
+}
+.hours-offer {
+  border-left: 3px solid #578b7e;
+  padding: 0.3rem 0.75rem;
+  background: #eff4eb;
+}
+.hours-window details {
+  margin: 0.45rem 0;
+  color: #516458;
+  font-size: 0.9rem;
+}
