@@ -54,4 +54,10 @@ export const tickets = [
     shift: 'Opening bell',
     seals: [12, 15],
   },
+  {
+    id: 'pillow-fort-diner-first-delivery',
+    venue: 'pillow-fort-diner',
+    shift: 'First delivery',
+    seals: [16, 14],
+  },
 ];
