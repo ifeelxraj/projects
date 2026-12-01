@@ -518,4 +518,13 @@ export const stops = [
     inside: 'Let a cushion or a stray leaf audition for the role.',
     reply: 'Find a way for the two characters’ ambitions to help each other.',
   },
+  {
+    id: 'last-line-first',
+    trail: 'Story exchange',
+    title: 'Last line first',
+    outside:
+      'Pick an object and write the last line of a happy story about it before inventing the plot.',
+    inside: 'Use a familiar object within reach or a remembered keepsake.',
+    reply: 'Let your partner supply the first line that would lead to that ending.',
+  },
 ];
