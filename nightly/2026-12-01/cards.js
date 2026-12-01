@@ -33,3 +33,4 @@ NightCards.push({"answer":[0,1,2,3,4,6,7,8,11],"goal":4012,"title":"Sunrise Gard
 NightCards.push({"answer":[1,3,7,8],"goal":2458,"title":"Ruby Station"});
 NightCards.push({"answer":[0,2,5,7,9,10],"goal":316,"title":"Autumn Jetty"});
 NightCards.push({"answer":[1,2,3,4,5,6,9,11],"goal":2317,"title":"Morning Crossing"});
+NightCards.push({"answer":[1,4,7,9],"goal":1506,"title":"Morning Lighthouse"});
