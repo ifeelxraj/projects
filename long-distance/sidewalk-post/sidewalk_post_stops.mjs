@@ -421,4 +421,12 @@ export const stops = [
     inside: 'Try speckles on a counter or dots on a page.',
     reply: 'Describe an imaginary shower in the style of each pattern.',
   },
+  {
+    id: 'cloud-casting',
+    trail: 'Weather desk',
+    title: 'Cloud casting',
+    outside: 'Choose a cloud or patch of light and cast it as a character in a story.',
+    inside: 'Cast a cotton fold, painted patch or crumpled sheet instead.',
+    reply: 'Introduce your two characters and decide how they meet.',
+  },
 ];
