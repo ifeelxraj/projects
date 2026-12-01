@@ -87,4 +87,12 @@ export const stops = [
     inside: 'Listen from a chair or describe a remembered soundscape.',
     reply: 'Compare your quiet layers before naming the loudest ones.',
   },
+  {
+    id: 'three-beat-loop',
+    trail: 'Sound map',
+    title: 'Three beat loop',
+    outside: 'Pick a harmless repeating sound. Tap its rhythm gently with one finger.',
+    inside: 'Invent a rhythm from a ticking clock or a blinking light.',
+    reply: 'Tap or type your patterns back; combine them into one little rhythm.',
+  },
 ];
