@@ -119,3 +119,4 @@ NightCards.push({"answer":[2,7,9,10],"goal":1081,"title":"Jade Pavilion"});
 NightCards.push({"answer":[2,3,4,5,7,8,9],"goal":2193,"title":"Opal Pier"});
 NightCards.push({"answer":[1,3,5,7,8,9,10],"goal":2378,"title":"Summer Footbridge"});
 NightCards.push({"answer":[1,2,9,11],"goal":3699,"title":"Dusk Courtyard"});
+NightCards.push({"answer":[0,1,2,3,4,5,7],"goal":3762,"title":"Morning Gallery"});
