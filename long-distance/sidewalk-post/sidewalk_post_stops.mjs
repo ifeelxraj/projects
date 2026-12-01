@@ -69,4 +69,13 @@ export const stops = [
     inside: 'Follow a repeating colour from one end of your room to the other.',
     reply: 'Compare how far your colour travelled without naming a location.',
   },
+  {
+    id: 'last-brushstroke',
+    trail: 'Colour hunt',
+    title: 'Last brushstroke',
+    outside:
+      'Imagine your view painted with only two colours. Decide what tiny part deserves a third.',
+    inside: 'Try it with a familiar corner or the cover of a book.',
+    reply: 'Each partner supplies the third colour for the other picture.',
+  },
 ];
