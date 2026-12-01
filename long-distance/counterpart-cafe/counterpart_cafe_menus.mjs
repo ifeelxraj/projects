@@ -120,4 +120,28 @@ export const venues = {
       ],
     ],
   },
+  'blue-hour-bakery': {
+    name: 'Blue Hour Bakery',
+    story: 'Two lamps light the first trays before the sunrise crowd arrives.',
+    menu: [
+      [
+        ['Blueberry shrub', 7, 3],
+        ['Roasted barley tea', 5, 5],
+        ['Flat white', 2, 1],
+        ['Pear nectar', 6, 4],
+      ],
+      [
+        ['Sunrise loaf', 2, 5],
+        ['Rye knot', 5, 3],
+        ['Berry scone', 4, 4],
+        ['Seeded baton', 1, 1],
+      ],
+      [
+        ['Jam streak', 4, 7],
+        ['Oat crumble', 3, 5],
+        ['Butter curl', 5, 6],
+        ['Lemon sugar', 2, 1],
+      ],
+    ],
+  },
 };
