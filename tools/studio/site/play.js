@@ -24,7 +24,7 @@
   const fmt = (n) => new Intl.NumberFormat('en', { maximumFractionDigits: 3 }).format(n);
   document.title = `${meta.name} · Night School for Two`;
   $('name').textContent = meta.name;
-  $('edition').textContent = meta.day + ' / UTC';
+  $('edition').textContent = meta.day + ' / IST';
   $('purpose').textContent = meta.purpose;
   $('kind').textContent = planner
     ? 'Planning desk + challenges'

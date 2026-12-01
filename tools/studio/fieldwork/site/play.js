@@ -45,7 +45,7 @@
   document.title = meta.name + ' · Fieldwork';
   document.body.dataset.topic = meta.kind;
   $('name').textContent = meta.name;
-  $('edition').textContent = meta.day + ' / UTC';
+  $('edition').textContent = meta.day + ' / IST';
   $('topic').textContent = meta.label.toUpperCase();
   $('purpose').textContent = meta.purpose;
   $('count').textContent = `${cards.length} case files`;

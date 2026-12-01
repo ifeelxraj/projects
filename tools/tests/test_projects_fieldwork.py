@@ -8,6 +8,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
+from tools.projects_evening_batch import BRANCH
 from tools.studio import author, editions
 from tools.studio.fieldwork.catalog import EPOCH, LEGACY, TOPICS, slot
 
@@ -40,7 +41,7 @@ class FieldworkTests(unittest.TestCase):
             shelf = root / "nightly"
             shelf.mkdir()
             (shelf / "README.md").write_text(
-                "| UTC edition | Project | Kind |\n| --- | --- | --- |\n"
+                "| IST edition | Project | Kind |\n| --- | --- | --- |\n"
             )
             prior = []
             for day, kind in [("2026-11-29", "lantern"), ("2026-11-30", "claude-video")]:
@@ -58,6 +59,14 @@ class FieldworkTests(unittest.TestCase):
             for kind in TOPICS:
                 m, c = editions.generate("2030-01-01", 3, [], family=kind)
                 author.render(root / kind, m, c)
+            # A valid app must also be committable: the publisher's first commit
+            # runs this gate on the rendered tree, not on the compiler templates.
+            for args in (
+                ["init", "-q", "-b", BRANCH],
+                ["add", "."],
+                ["diff", "--cached", "--check"],
+            ):
+                subprocess.run(["git", *args], cwd=root, check=True)
             subprocess.run(
                 ["node", str(Path(__file__).with_name("fieldwork_reference.cjs")), str(root)],
                 check=True,

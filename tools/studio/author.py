@@ -84,7 +84,7 @@ def render(folder, meta, cards):
 
 {meta['purpose']}
 
-**{KINDS[meta['kind']]} · {meta['day']} UTC.** Open `index.html` directly in a browser. You can also serve this folder on any static HTTPS host. {rules}
+**{KINDS[meta['kind']]} · {meta['day']} IST.** Open `index.html` directly in a browser. You can also serve this folder on any static HTTPS host. {rules}
 
 For a two-person call, each partner opens the same edition and numbered activity. The `#card-N` fragment selects a card on a hosted copy; it contains no private answers. Discuss moves aloud. There is no account, live synchronization, analytics or saved personal data. Reloading resets the board.
 
