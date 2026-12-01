@@ -61,4 +61,12 @@ export const stops = [
     inside: 'Pick something from your desk that feels like another month.',
     reply: 'Name a month for each find and tell each other why.',
   },
+  {
+    id: 'colour-echo',
+    trail: 'Colour hunt',
+    title: 'Colour echo',
+    outside: 'Choose a colour near you, then notice where it repeats farther away.',
+    inside: 'Follow a repeating colour from one end of your room to the other.',
+    reply: 'Compare how far your colour travelled without naming a location.',
+  },
 ];
