@@ -119,4 +119,12 @@ export const stops = [
     inside: 'Try a fingertip on cloth and then on a book cover.',
     reply: 'Agree which beat opens and which beat closes your imaginary song.',
   },
+  {
+    id: 'silent-subtitle',
+    trail: 'Sound map',
+    title: 'Silent subtitle',
+    outside: 'Look for a movement with no audible sound. Give it a one-word sound effect.',
+    inside: 'Watch a curtain, a hand shadow or the turn of a page.',
+    reply: 'Exchange your effects without the sources and guess the actions.',
+  },
 ];
