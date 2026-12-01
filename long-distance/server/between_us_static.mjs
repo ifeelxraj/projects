@@ -13,6 +13,7 @@ const folders = new Set([
   'pocket-album',
   'open-when',
   'date-night',
+  'sidewalk-post',
   'lantern-relay',
 ]);
 export function asset(raw) {

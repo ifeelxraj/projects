@@ -70,6 +70,17 @@ export const spaces = [
       'Pass a half-lit constellation between Moon and Sun until both skies match.',
     cta: 'Take the Moon seat',
   },
+  {
+    slug: 'sidewalk-post',
+    name: 'Sidewalk Post',
+    category: 'Together',
+    tone: 'sage',
+    art: 'sidewalk_post_map.svg',
+    badge: 'Postcard walk',
+    description:
+      'Follow the same three prompts in two different places. A chair by the window counts.',
+    cta: 'Pick a trail',
+  },
 ];
 export function byCategory(list, category) {
   return category === 'All spaces' ? list : list.filter((s) => s.category === category);

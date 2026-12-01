@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Sidewalk Post · Between Us</title>
+    <link rel="icon" href="../shared/between_us_mark.svg" />
+    <link rel="stylesheet" href="../shared/between_us_base.css" />
+    <link rel="stylesheet" href="../shared/between_us_fieldnotes.css" />
+    <link rel="stylesheet" href="sidewalk_post_walk.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="../"
+          ><img alt="" src="../shared/between_us_mark.svg" />Between Us</a
+        >
+        <nav><a href="../#spaces">← All spaces</a></nav>
+      </div>
+    </header>
+    <main class="wrap app fieldnotes" id="main">
+      <div class="app-intro">
+        <div>
+          <div class="eyebrow">Together / Field notes from two places</div>
+          <h1>Sidewalk Post</h1>
+          <p class="lead">
+            Take the same tiny walk through entirely different places. A window, a chair and
+            a few minutes count.
+          </p>
+        </div>
+        <img class="app-art" src="sidewalk_post_map.svg" alt="" />
+      </div>
+      <noscript
+        ><p class="hint">
+          Enable JavaScript to choose a route and trade stamps. You can also try this aloud:
+          name the smallest detail in each view.
+        </p></noscript
+      >
+      <div class="fn-grid">
+        <section aria-label="Walk postcard">
+          <div id="tabs" class="walk-tabs" aria-label="Stops on this walk"></div>
+          <article class="walk-sheet" aria-labelledby="stop-title">
+            <span id="issue" class="eyebrow"></span>
+            <h2 id="stop-title"></h2>
+            <p id="outside" class="lead"></p>
+            <div class="walk-inside">
+              <h3>From a chair</h3>
+              <p id="inside"></p>
+            </div>
+            <div class="walk-reply">
+              <h3>When you compare notes</h3>
+              <p id="reply"></p>
+            </div>
+            <div class="walk-stamps" id="stamps"></div>
+            <button type="button" id="mark" class="action"></button>
+          </article>
+          <p id="total" class="walk-total" aria-live="polite"></p>
+        </section>
+        <aside>
+          <div class="fn-ink">
+            <span class="eyebrow">Mail bag · no GPS</span>
+            <h2>Post your walk.</h2>
+            <p>
+              Stamp the stops you’ve tried. Send your partner the newest route to add their
+              stamps. Swap your answers in your own chat, not in the link.
+            </p>
+            <button id="copy" class="action" type="button">Copy partner’s walk</button
+            ><input
+              id="fallback"
+              aria-label="Walk link to copy"
+              class="fn-share"
+              readonly
+              hidden
+            />
+          </div>
+          <section class="fn-paper walk-compose">
+            <h2>Start a different walk</h2>
+            <p>
+              Choose a trail and a first stop. This starts a fresh route here; earlier
+              postcards won’t change.
+            </p>
+            <label>Trail<select id="trail"></select></label
+            ><label>First stop<select id="first"></select></label>
+            <p id="preview" class="small"></p>
+            <button id="start" class="subtle" type="button">Start this route</button>
+            <details class="fn-line">
+              <summary>Prefer staying in?</summary>
+              <p>
+                Every stop has a seated version. Skip anything uncomfortable. No map,
+                photos, microphone, purchases or travel required. Don’t share addresses or
+                bystanders’ details.
+              </p>
+            </details>
+          </section>
+        </aside>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+    <footer class="wrap foot">
+      A little world for two. <a href="../#spaces">All spaces ↗</a>
+    </footer>
+    <script type="module" src="sidewalk_post_app.mjs"></script>
+  </body>
+</html>
