@@ -300,4 +300,10 @@ export const tickets = [
     shift: 'First delivery',
     seals: [9, 15],
   },
+  {
+    id: 'orchard-platform-window-seat',
+    venue: 'orchard-platform',
+    shift: 'Window seat',
+    seals: [6, 12],
+  },
 ];
