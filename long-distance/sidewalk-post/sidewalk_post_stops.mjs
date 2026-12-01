@@ -294,4 +294,13 @@ export const stops = [
     inside: 'Nominate a teaspoon, charger or blanket you use often.',
     reply: 'Deliver each inscription as a two-line award speech.',
   },
+  {
+    id: 'curators-thread',
+    trail: 'Tiny museum',
+    title: 'Curator’s thread',
+    outside:
+      'Select three ordinary details that might share a gallery even if they look unrelated.',
+    inside: 'Pick three small objects you can see without moving.',
+    reply: 'Present the three without the theme; let your partner guess the thread.',
+  },
 ];
