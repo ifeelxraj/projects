@@ -78,4 +78,13 @@ export const stops = [
     inside: 'Try it with a familiar corner or the cover of a book.',
     reply: 'Each partner supplies the third colour for the other picture.',
   },
+  {
+    id: 'quietest-layer',
+    trail: 'Sound map',
+    title: 'Quietest layer',
+    outside:
+      'Pause somewhere comfortable and sort the sounds into near and far. Find the quietest layer.',
+    inside: 'Listen from a chair or describe a remembered soundscape.',
+    reply: 'Compare your quiet layers before naming the loudest ones.',
+  },
 ];
