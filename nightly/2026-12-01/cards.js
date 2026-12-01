@@ -55,3 +55,4 @@ NightCards.push({"answer":[0,4,6,7,8,10],"goal":3367,"title":"Dawn Pier"});
 NightCards.push({"answer":[0,2,3,5,6,7,8,11],"goal":2298,"title":"Ruby Lake"});
 NightCards.push({"answer":[1,2,3,6],"goal":1061,"title":"Silver Jetty"});
 NightCards.push({"answer":[1,3,4,7,9,10],"goal":2890,"title":"Autumn Courtyard"});
+NightCards.push({"answer":[0,2,4,5,6,8,9,11],"goal":1398,"title":"Violet Orchard"});
