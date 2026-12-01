@@ -44,4 +44,13 @@ export const stops = [
     inside: 'Study a pencil stroke or the light across a folded sheet.',
     reply: 'Read both gradients from darkest to lightest like short poems.',
   },
+  {
+    id: 'almost-twins',
+    trail: 'Colour hunt',
+    title: 'Almost twins',
+    outside: 'Find two things you might call the same colour until you look again.',
+    inside: 'Compare two pieces of paper or two shades in a drawing.',
+    reply:
+      'Describe the difference; see if your partner can sketch a matching pair in words.',
+  },
 ];
