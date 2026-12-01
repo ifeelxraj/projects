@@ -380,4 +380,12 @@ export const stops = [
     inside: 'Try a lamp, a bookmark or a coaster.',
     reply: 'Swap mottos and guess the objects before revealing them.',
   },
+  {
+    id: 'friendly-footnote',
+    trail: 'Lettering club',
+    title: 'Friendly footnote',
+    outside: 'Find a detail someone could easily overlook. Compose a tiny footnote for it.',
+    inside: 'Choose a seam or small mark on an item you own.',
+    reply: 'Trade footnotes and write an opening line for each other’s scene.',
+  },
 ];
