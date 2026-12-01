@@ -446,4 +446,12 @@ export const stops = [
     inside: 'Make the forecast for an imaginary seedling on a shelf.',
     reply: 'Take turns as announcer; let the other partner reply as the plant.',
   },
+  {
+    id: 'borrowed-season',
+    trail: 'Weather desk',
+    title: 'Borrowed season',
+    outside: 'Find a detail that makes the air feel like a different season.',
+    inside: 'Try a fabric, memory, book cover or colour at home.',
+    reply: 'Give each other a weather bulletin from the borrowed season.',
+  },
 ];
