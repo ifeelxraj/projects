@@ -312,4 +312,10 @@ export const tickets = [
     shift: 'Lunch postcard',
     seals: [15, 12],
   },
+  {
+    id: 'orchard-platform-matinee-break',
+    venue: 'orchard-platform',
+    shift: 'Matinee break',
+    seals: [9, 12],
+  },
 ];
