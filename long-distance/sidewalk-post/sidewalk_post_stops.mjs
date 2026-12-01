@@ -372,4 +372,12 @@ export const stops = [
     inside: 'Try “second fold, soft blanket” or invent your own room-scale address.',
     reply: 'Deliver an imaginary letter to each other’s made-up address.',
   },
+  {
+    id: 'quiet-motto',
+    trail: 'Lettering club',
+    title: 'Quiet motto',
+    outside: 'Give one unremarkable object a three-word motto that fits what it does.',
+    inside: 'Try a lamp, a bookmark or a coaster.',
+    reply: 'Swap mottos and guess the objects before revealing them.',
+  },
 ];
