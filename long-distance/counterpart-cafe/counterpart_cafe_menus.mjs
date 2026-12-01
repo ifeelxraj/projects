@@ -168,4 +168,28 @@ export const venues = {
       ],
     ],
   },
+  'snow-globe-pantry': {
+    name: 'Snow Globe Pantry',
+    story: 'Warm windows glow inside a miniature winter village.',
+    menu: [
+      [
+        ['Ginger cocoa', 1, 7],
+        ['Cranberry steam', 7, 5],
+        ['Peppermint milk', 2, 2],
+        ['Toasted chai', 3, 3],
+      ],
+      [
+        ['Snowcap muffin', 4, 1],
+        ['Spice wafer', 2, 3],
+        ['Chestnut bun', 6, 7],
+        ['Cranberry biscuit', 5, 2],
+      ],
+      [
+        ['Vanilla snow', 1, 3],
+        ['Chocolate chip', 5, 6],
+        ['Cinnamon star', 3, 5],
+        ['Orange zest', 7, 7],
+      ],
+    ],
+  },
 };
