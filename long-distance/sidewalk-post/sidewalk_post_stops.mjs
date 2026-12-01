@@ -250,4 +250,12 @@ export const stops = [
     inside: 'Compare two textures on items you own or remember.',
     reply: 'Guess which surface in your partner’s pair would be the surprise.',
   },
+  {
+    id: 'object-biography',
+    trail: 'Tiny museum',
+    title: 'Object biography',
+    outside: 'Choose an ordinary object and invent the first line of its autobiography.',
+    inside: 'Let an eraser, mug or key speak for itself.',
+    reply: 'Your partner supplies its second line in the same voice.',
+  },
 ];
