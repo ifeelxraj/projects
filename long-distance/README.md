@@ -30,7 +30,7 @@ Use a second terminal in this folder for `npm test`. `localhost` is for a same-c
 
 A local notebook is not a cloud account or an encrypted vault. Other users of the same browser profile can see it; clearing site data can erase it. Backups are readable files. Only a listening room syncs live; all other transfers are explicit copies. Keep room invitations private, and use the [separate player origin](mixtape/README.md#isolate-third-party-players-in-a-deployment) to isolate provider code from notebook storage. No app requests real health records, credentials or personal photos as sample data.
 
-For a non-interactive walkthrough, run `npm run demo` here. It starts a temporary loopback-only room, admits a second client and checks it can read the track, closes it, then exercises the five private spaces with fictional data. No provider streams, real photos or saved notebooks are used.
+For a non-interactive walkthrough, run `npm run demo` here. It starts a temporary loopback-only room, admits a second client and checks it can read the track, closes it, then exercises the five private notebooks and all four partner-postcard spaces with fictional data. It proves both seats can finish a chart, stamp a shared walk, deduce a café order and fit a whole call. No provider streams, real photos or saved notebooks are used.
 
 For actual UI coverage (including phones, partner invitations, uploads and playback commands), see the [optional browser verification guide](browser-tests/). A real two-device, provider-permitted playback check is still appropriate before deploying for others.
 
