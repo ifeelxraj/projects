@@ -480,4 +480,10 @@ export const tickets = [
     shift: 'Last lantern',
     seals: [16, 12],
   },
+  {
+    id: 'skylight-terrace-opening-bell',
+    venue: 'skylight-terrace',
+    shift: 'Opening bell',
+    seals: [10, 15],
+  },
 ];

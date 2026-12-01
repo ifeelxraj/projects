@@ -240,4 +240,28 @@ export const venues = {
       ],
     ],
   },
+  'skylight-terrace': {
+    name: 'Skylight Terrace',
+    story: 'Through a rooftop skylight, paper stars hang above the last shift.',
+    menu: [
+      [
+        ['Starfruit soda', 6, 6],
+        ['Hibiscus cup', 7, 4],
+        ['Honey latte', 3, 5],
+        ['Lavender tea', 2, 7],
+      ],
+      [
+        ['Herb focaccia', 4, 2],
+        ['Lemon square', 3, 4],
+        ['Pecan slice', 7, 5],
+        ['Polenta cake', 2, 3],
+      ],
+      [
+        ['Herb blossom', 1, 3],
+        ['Pear fan', 6, 6],
+        ['Honey drop', 2, 1],
+        ['Cocoa nib', 7, 4],
+      ],
+    ],
+  },
 };
