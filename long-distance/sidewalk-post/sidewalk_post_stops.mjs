@@ -154,4 +154,13 @@ export const stops = [
     inside: 'List three sounds you remember from the room at the end of yesterday.',
     reply: 'Alternate your six sounds to make a closing sequence.',
   },
+  {
+    id: 'minute-museum',
+    trail: 'Time capsule',
+    title: 'Minute museum',
+    outside:
+      'Pick a tiny detail likely to change in a minute: a shadow edge, a ripple, a fold.',
+    inside: 'Watch the light on a desk or rearrange a small scrap.',
+    reply: 'Tell the before and after in exactly two sentences each.',
+  },
 ];
