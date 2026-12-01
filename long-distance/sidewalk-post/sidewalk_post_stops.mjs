@@ -53,4 +53,12 @@ export const stops = [
     reply:
       'Describe the difference; see if your partner can sketch a matching pair in words.',
   },
+  {
+    id: 'wrong-season',
+    trail: 'Colour hunt',
+    title: 'Wrong season',
+    outside: 'Spot a colour that seems to belong to a different season.',
+    inside: 'Pick something from your desk that feels like another month.',
+    reply: 'Name a month for each find and tell each other why.',
+  },
 ];
