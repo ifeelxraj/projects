@@ -1,6 +1,7 @@
 import { TICK, lengths, face } from './common_hours_windows.mjs';
 import { el } from '../shared/between_us_dom.mjs';
 import { options } from '../shared/between_us_forms.mjs';
+import { oneCall, delivery } from './common_hours_delivery.mjs';
 export function starts(range, minutes) {
   const span = range.end - range.start,
     duration = minutes * 60000;
@@ -31,7 +32,11 @@ export function offerCard(i, range, minutes, a, b) {
   );
   const home = el('p'),
     away = el('p');
+  const send = delivery(() =>
+    oneCall(Number(select.value), minutes, a.zone, b.zone, 'call-preview'),
+  );
   const draw = () => {
+    send.refresh();
     const start = Number(select.value),
       end = start + minutes * 60000;
     home.textContent = `You: ${face(start, a.zone)} → ${face(end, a.zone)}`;
@@ -52,5 +57,6 @@ export function offerCard(i, range, minutes, a, b) {
     ),
     el('label', { class: 'hours-place' }, `Place a ${minutes}-minute call`, select),
     el('div', { class: 'hours-offer', 'aria-live': 'polite' }, home, away),
+    send.view,
   );
 }
