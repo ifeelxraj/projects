@@ -190,4 +190,13 @@ export const stops = [
     inside: 'Stage a one-minute visit beside your favourite window or chair.',
     reply: 'Describe what you would do first, in the middle and just before goodbye.',
   },
+  {
+    id: 'old-and-new',
+    trail: 'Time capsule',
+    title: 'Old and new',
+    outside:
+      'Pair one thing that seems recently made with one that has been used for a long time.',
+    inside: 'Compare a new page and a worn cover, or two household items.',
+    reply: 'Decide which detail of each find you would like to preserve.',
+  },
 ];
