@@ -276,4 +276,13 @@ export const stops = [
     inside: 'Pair two belongings without lifting or balancing anything.',
     reply: 'Explain how your two exhibits might look after each other.',
   },
+  {
+    id: 'missing-exhibit',
+    trail: 'Tiny museum',
+    title: 'Missing exhibit',
+    outside:
+      'Notice an empty space that looks as though something belongs there. Invent the missing exhibit.',
+    inside: 'Pick an empty bit of shelf or an unmarked patch of wall.',
+    reply: 'Describe just the space first; let your partner propose what to show.',
+  },
 ];
