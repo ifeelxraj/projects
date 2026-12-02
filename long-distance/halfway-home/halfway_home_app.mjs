@@ -1,4 +1,5 @@
 import { routes, chapters, lookup } from './halfway_home_atlas.mjs';
+import { turnLog } from './halfway_home_log.mjs';
 import { cue } from './halfway_home_guide.mjs';
 import { districts } from './halfway_home_places.mjs';
 import { find, menu, pace, paces } from './halfway_home_finder.mjs';
@@ -16,6 +17,7 @@ const clearCopy = copyCard(
   () => fieldLink(location.href, 'halfway-home', 'journey', ticket(route, pair, 1 - seat)),
   report,
 );
+const log = turnLog();
 const arrows = ['↑', '→', '↓', '←'];
 options(
   $('line'),
@@ -33,6 +35,14 @@ $('signals').replaceChildren(...buttons);
 function draw() {
   clearCopy();
   $('cue-text').textContent = '';
+  $('undo').disabled = !log.recent().length;
+  $('recent').textContent = log.recent().length
+    ? 'Latest local signals: ' +
+      log
+        .recent()
+        .map((d) => bearings[d])
+        .join(' → ')
+    : 'No signals from this seat yet.';
   const at = cell(pair, seat),
     goal = cell(route.goal, seat);
   $('map-title').textContent = `${seats[seat]} map · ${route.landmarks[seat]}`;
@@ -72,6 +82,7 @@ function draw() {
   for (const b of buttons) b.disabled = won;
 }
 function choose(next, who = 0, position = next.start) {
+  log.clear();
   route = next;
   pair = position;
   seat = who;
@@ -93,6 +104,7 @@ function move(d) {
   if (pair === route.goal) return;
   const before = pair;
   pair = signal(route, pair, d);
+  log.record(before, pair, d);
   draw();
   $('dispatch').textContent =
     pair === before
@@ -116,8 +128,16 @@ submit('find-route', () => {
   report('Route opened: ' + next.id);
 });
 $('route').onchange = () => choose(lookup($('route').value));
+command('undo', () => {
+  const prev = log.undo();
+  if (prev === null) return;
+  pair = prev;
+  draw();
+  $('dispatch').textContent = 'Undid one local signal for both couriers.';
+});
 command('swap', () => {
   seat = 1 - seat;
+  log.clear();
   draw();
   $('dispatch').textContent = `Now reading ${seats[seat]}.`;
 });
