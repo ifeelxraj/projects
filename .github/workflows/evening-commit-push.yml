@@ -275,9 +275,9 @@ jobs:
             echo "Trigger: $GITHUB_EVENT_NAME (attempt $GITHUB_RUN_ATTEMPT). Only a first scheduled or authenticated recovery attempt can push. Gate: 20:00 IST. A published evening is skipped."
             echo "$RESULTS" | jq -r '"Project: \(.author.outputs.name // "none"). Topic: \(.author.outputs.kind // "none"). Plan: \(.plan.outputs.state // "unavailable"). Selected: \(.plan.outputs.count // "unknown")."'
             echo "$RESULTS" | jq -r 'to_entries[] | "- \(.key): \(.value.result)"'
-            echo "$RESULTS" | jq -r '"Pushed: \(if .publish.result == "success" then .plan.outputs.count elif .publish.result == "failure" then "unconfirmed; compare the remote head" else "0" end). PR: \(.deliver.outputs.pr // "none")."'
+            echo "$RESULTS" | jq -r '"Pushed: \(if .publish.result == "success" then .plan.outputs.count elif .publish.result == "failure" then "unconfirmed; compare the remote head" else "0" end). PR: \(if (.deliver.outputs.pr // "") == "" then "none" else .deliver.outputs.pr end)."'
             if [[ $(jq -r '.publish.result' <<< "$RESULTS") == success ]]; then
-              jq -r '"Git author: @\(.author.outputs.author_login). Generated and committed by github-actions[bot]. Main merge: \(.deliver.outputs.main_merge // "not confirmed")."' <<< "$RESULTS"
+              jq -r '"Git author: @\(.author.outputs.author_login). Generated and committed by github-actions[bot]. Main merge: \(if (.deliver.outputs.main_merge // "") == "" then "not confirmed" else .deliver.outputs.main_merge end)."' <<< "$RESULTS"
               if [[ -z $(jq -r '.deliver.outputs.main_merge // empty' <<< "$RESULTS") ]]; then
                 echo "Default-branch landing not confirmed. Review [the branch comparison]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$BRANCH?expand=1) and merge the checked PR without squashing. Do not republish the activities."
               fi
