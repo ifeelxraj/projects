@@ -13,9 +13,11 @@ import sys
 
 if __package__:
     from .studio import author as studio
+    from .studio.attribution import BOT_NAME, BOT_EMAIL, author_for, note_for
     from .studio.clock import edition_day, upcoming
 else:
     from studio import author as studio
+    from studio.attribution import BOT_NAME, BOT_EMAIL, author_for, note_for
     from studio.clock import edition_day, upcoming
 
 BRANCH = "arena/b0d3de78-projects"
@@ -23,7 +25,6 @@ BASE = "main"
 REPO = "ifeelxraj/projects"
 SIZES = (100, 150, 200, 250, 300)
 REF = "refs/evening/local-candidate"
-BOT_EMAIL = "41898282+github-actions[bot]@users.noreply.github.com"
 OID = re.compile(r"[0-9a-f]{40}")
 
 
@@ -82,7 +83,7 @@ def audit(root, base, head, day, count):
         "log",
         "--reverse",
         "--first-parent",
-        "--format=%x1e%H %P%x1f%ae%x1f%s",
+        "--format=%x1e%H %P%x1f%an%x1f%ae%x1f%cn%x1f%ce%x1f%s%x1f%b%x1d",
         "--numstat",
         "--no-renames",
         f"{base}..{head}",
@@ -92,8 +93,11 @@ def audit(root, base, head, day, count):
         raise Blocked("Commit count does not match the selected size.")
     parent = base
     for n, row in enumerate(rows):
-        fields, *files = row.strip().splitlines()
-        chain, email, subject = fields.split("\x1f")
+        fields, end, changes = row.partition("\x1d")
+        if not end:
+            raise Blocked("Missing commit header terminator.")
+        chain, name, email, committer, committer_email, subject, body = fields.split("\x1f")
+        files = changes.splitlines()
         sha, *parents = chain.split(" ")
         stats = [line.split("\t", 2) for line in files if line]
         paths = {path for added, removed, path in stats}
@@ -102,11 +106,15 @@ def audit(root, base, head, day, count):
         allowed = audited_files(day) if n == 0 else {f"nightly/{day}/cards.js"}
         if (
             parents != [parent]
-            or email != BOT_EMAIL
+            or (name, email) != author_for(day)
+            or (committer, committer_email) != (BOT_NAME, BOT_EMAIL)
+            or body.removesuffix("\n") != note_for(day)
             or not subject.startswith("feat(")
             or paths != allowed
         ):
-            raise Blocked("Unexpected author, parent, subject or project paths in proposed batch.")
+            raise Blocked(
+                "Unexpected attribution, parent, subject or project paths in proposed batch."
+            )
         parent = sha
     if parent != head:
         raise Blocked("Range head mismatch.")
@@ -268,7 +276,7 @@ def build(root, batch_dir, result):
     if git("log", "-1", "--format=%H", "--", f"nightly/{day}", cwd=root):
         raise Blocked("Already authored. No new history.")
     # Set only the disposable clone's identity. Never set either Git date.
-    git("config", "--local", "user.name", "github-actions[bot]", cwd=root)
+    git("config", "--local", "user.name", BOT_NAME, cwd=root)
     git("config", "--local", "user.email", BOT_EMAIL, cwd=root)
     meta = studio.author(root, day, count, git)
     head = git("rev-parse", "HEAD", cwd=root)

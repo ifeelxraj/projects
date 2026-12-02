@@ -101,6 +101,16 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(made["count"], 100)
         self.assertEqual(evening.git("rev-parse", evening.BRANCH, cwd=remote), self.base)
         head = made["head"]
+        metadata = self.git(
+            "log",
+            "--format=%an|%ae|%cn|%ce|%(trailers:key=Co-authored-by,valueonly)",
+            f"{self.base}..{head}",
+        )
+        name, email = evening.author_for(day)
+        self.assertEqual(
+            set(metadata.splitlines()), {f"{name}|{email}|{evening.BOT_NAME}|{evening.BOT_EMAIL}|"}
+        )
+        self.assertEqual(self.git("show", "-s", "--format=%b", head), evening.note_for(day))
 
         def pub(*args):
             return evening.git(*args, cwd=verified)
