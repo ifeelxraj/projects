@@ -18,6 +18,16 @@ A cooperative map puzzle for couples in different places. Two fictional towns sh
 
 **Pocket passport:** after both couriers arrive, explicitly choose **Stamp this arrival** to keep just the route ID in this browser. Receiving a ticket never automatically writes a stamp. Progress counters are per-device and per-line, not a shared leaderboard. **Erase passport** asks before deleting the local collection. If storage is blocked the puzzle and ticket desk still work.
 
+### Try one dispatch before your first date
+
+Open **Orchard 1** (Cider Steps ↔ Quince Gate). Indigo starts at D1 and needs D4; Amber starts at C4 and needs D2. Send **South**. Indigo can now report D2, but Amber is still at C4. This is not a connection error: the southern edge stopped only Amber. Copy the ticket; the recipient should see the Amber map at C4. Continue together, or reveal the sample itinerary below.
+
+<details><summary>Orchard 1 dispatch sheet (spoiler)</summary>
+
+South → West → South → South → East → North → North. After East, Indigo is on D4 but Amber is not home yet. The blocked north street on Indigo’s map is useful now: Amber can move north twice without taking Indigo off the platform. The [executable first dispatch](../examples/halfway_home_dispatch_demo.mjs) replays the same handoffs in `npm run demo`.
+
+</details>
+
 ## Where to start reading
 
 [Signal rules](halfway_home_signals.mjs) move the two pieces. [The atlas](halfway_home_atlas.mjs) gives each [route](halfway_home_routes.mjs) a stable code. An independent search in the parent `npm test` confirms each route has a unique shortest itinerary, requires one-sided moves in **both** directions of cooperation, and is recoverable after detours. All places and maps are fictional.

@@ -3,7 +3,13 @@ import assert from 'node:assert/strict';
 import { serving } from './between_us_http_fixture.mjs';
 import { site } from '../server/between_us_site.mjs';
 import { deviceSite } from '../server/between_us_device_site.mjs';
-const spaces = ['lantern-relay', 'sidewalk-post', 'counterpart-cafe', 'common-hours'];
+const spaces = [
+  'lantern-relay',
+  'sidewalk-post',
+  'counterpart-cafe',
+  'common-hours',
+  'halfway-home',
+];
 test('bookmarked postcard paths reach real pages, but cannot open connections, submit forms or embed players', () =>
   serving(site, async (base) => {
     for (const slug of spaces) {
