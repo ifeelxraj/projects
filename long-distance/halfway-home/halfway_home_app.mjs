@@ -3,9 +3,17 @@ import { districts } from './halfway_home_places.mjs';
 import { cell, address, signal, bearings, seats, where } from './halfway_home_signals.mjs';
 import { $, command, options, report } from '../shared/between_us_forms.mjs';
 import { el } from '../shared/between_us_dom.mjs';
+import { copyCard, fieldLink, followPostcards } from '../shared/between_us_fieldnotes.mjs';
+import { ticket, openTicket } from './halfway_home_mail.mjs';
 let route = routes[0],
   pair = route.start,
   seat = 0;
+const clearCopy = copyCard(
+  $('copy-turn'),
+  $('turn-link'),
+  () => fieldLink(location.href, 'halfway-home', 'journey', ticket(route, pair, 1 - seat)),
+  report,
+);
 const arrows = ['↑', '→', '↓', '←'];
 options(
   $('line'),
@@ -20,6 +28,7 @@ const buttons = bearings.map((text, i) =>
 );
 $('signals').replaceChildren(...buttons);
 function draw() {
+  clearCopy();
   const at = cell(pair, seat),
     goal = cell(route.goal, seat);
   $('map-title').textContent = `${seats[seat]} map · ${route.landmarks[seat]}`;
@@ -99,3 +108,13 @@ command('reset', () => {
   report('Both couriers are back at the start on this device.');
 });
 choose(route);
+followPostcards(
+  'journey',
+  (value) => {
+    if (!value) return;
+    const turn = openTicket(value);
+    choose(turn.route, turn.seat, turn.pair);
+    report(`Ticket received. You read ${seats[seat]}.`);
+  },
+  (e) => report(e.message, true),
+);
