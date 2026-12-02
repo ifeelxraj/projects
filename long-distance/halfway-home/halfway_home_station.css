@@ -115,3 +115,45 @@
 .fieldnotes .hh-side p {
   max-width: 48ch;
 }
+
+.hh-plan:focus-visible {
+  outline: 3px solid #395e77;
+  outline-offset: 3px;
+}
+.hh-plan #key-help {
+  font-size: 0.8rem;
+  margin: 0.25rem 0;
+}
+.hh-side .action {
+  background: #f9eac9;
+  color: #2c4c58;
+  border: 1px solid #d1bd96;
+}
+.fieldnotes #map-card .hh-tile small {
+  line-height: 1.3;
+}
+.hh-controls button:disabled {
+  opacity: 0.58;
+}
+@media (max-width: 420px) {
+  .fieldnotes .fn-paper > .row:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hh-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (forced-colors: active) {
+  .hh-tile.wall {
+    border: 2px dotted CanvasText;
+  }
+  .hh-tile.here {
+    border: 3px double Highlight;
+  }
+  .hh-tile.home {
+    outline: 1px dashed CanvasText;
+    outline-offset: -5px;
+  }
+}

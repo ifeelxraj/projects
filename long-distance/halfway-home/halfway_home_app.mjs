@@ -1,4 +1,5 @@
 import { routes, chapters, lookup } from './halfway_home_atlas.mjs';
+import { compassKey } from './halfway_home_keys.mjs';
 import { passport } from './halfway_home_passport.mjs';
 import { turnLog } from './halfway_home_log.mjs';
 import { cue } from './halfway_home_guide.mjs';
@@ -59,6 +60,13 @@ const buttons = bearings.map((text, i) =>
   ),
 );
 $('signals').replaceChildren(...buttons);
+// Scope arrows to the map, never the route selector, typing or normal page scrolling.
+$('map-card').addEventListener('keydown', (event) => {
+  const d = compassKey(event);
+  if (d === null || pair === route.goal) return;
+  event.preventDefault();
+  move(d);
+});
 function draw() {
   clearCopy();
   $('cue-text').textContent = '';
@@ -135,9 +143,11 @@ function move(d) {
   log.record(before, pair, d);
   draw();
   $('dispatch').textContent =
-    pair === before
-      ? 'Both couriers stayed put. Try another direction.'
-      : `${bearings[d]} sent. ${where(route, pair, seat)}. ${cell(pair, 1 - seat) === cell(route.goal, 1 - seat) ? 'Other courier on platform.' : 'Other courier en route.'}`;
+    pair === route.goal
+      ? 'Both platforms reached. You can stamp this arrival or start another route.'
+      : pair === before
+        ? 'Both couriers stayed put. Try another direction.'
+        : `${bearings[d]} sent. ${where(route, pair, seat)}. ${cell(pair, 1 - seat) === cell(route.goal, 1 - seat) ? 'Other courier on platform.' : 'Other courier en route.'}`;
 }
 $('line').onchange = () => choose(menu($('line').value, $('pace').value)[0]);
 $('pace').onchange = () => {

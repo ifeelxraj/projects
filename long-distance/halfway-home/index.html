@@ -63,9 +63,20 @@
             ><span class="fn-stamp" id="par"></span>
           </div>
           <h2 class="hh-heading" id="line-title"></h2>
-          <div class="hh-plan" id="map-card">
+          <div
+            class="hh-plan"
+            id="map-card"
+            tabindex="0"
+            role="group"
+            aria-labelledby="map-title"
+            aria-describedby="key-help"
+          >
+            <p id="key-help" class="small">
+              Focus this map to use arrow keys, or use the four signal buttons below.
+            </p>
             <h3 id="map-title"></h3>
             <ol
+              role="list"
               id="grid"
               class="hh-grid"
               aria-label="Your four-by-four map, row by row"

@@ -6,6 +6,8 @@ A cooperative map puzzle for couples in different places. Two fictional towns sh
 2. Agree on a direction. On both devices send the same signal. A blocked courier stays still while their partner may move; the north edge is always at the top. Report coordinates rather than real locations.
 3. Reach both platforms **at the same time**. Landing on just one is not a permanent docking action. The shortest-signal count is an optional challenge, not a timer or move limit.
 
+**Keyboard:** tab to the map and press an arrow once to send one signal. Arrows elsewhere still select options or scroll normally. The direction buttons also work with Tab and Enter. Coordinates, symbols, borders and the live dispatch report distinguish positions without relying on colour.
+
 **Undo** restores both squares from before the last local signal, even if only one courier moved. Up to 32 local moves can be undone; the last eight are displayed. Swapping seats, starting a route or receiving a ticket clears that history.
 
 **Stuck?** Ask for one signal. The dispatcher finds a shortest route from your *current* pair of squares, including after a detour; it does not reset or move a courier.
