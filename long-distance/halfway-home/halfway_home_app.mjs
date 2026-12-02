@@ -1,7 +1,8 @@
 import { routes, chapters, lookup } from './halfway_home_atlas.mjs';
 import { districts } from './halfway_home_places.mjs';
+import { find, menu, pace, paces } from './halfway_home_finder.mjs';
 import { cell, address, signal, bearings, seats, where } from './halfway_home_signals.mjs';
-import { $, command, options, report } from '../shared/between_us_forms.mjs';
+import { $, command, options, report, submit } from '../shared/between_us_forms.mjs';
 import { el } from '../shared/between_us_dom.mjs';
 import { copyCard, fieldLink, followPostcards } from '../shared/between_us_fieldnotes.mjs';
 import { ticket, openTicket } from './halfway_home_mail.mjs';
@@ -19,6 +20,7 @@ options(
   $('line'),
   chapters.map((k) => [k, districts[k].title]),
 );
+options($('pace'), paces);
 const buttons = bearings.map((text, i) =>
   el(
     'button',
@@ -72,11 +74,10 @@ function choose(next, who = 0, position = next.start) {
   pair = position;
   seat = who;
   $('line').value = route.key;
+  if ($('pace').value !== 'all' && pace(route) !== $('pace').value) $('pace').value = 'all';
   options(
     $('route'),
-    routes
-      .filter((r) => r.key === route.key)
-      .map((r) => [r.id, `${r.serial} · ${r.label}`]),
+    menu(route.key, $('pace').value).map((r) => [r.id, `${r.serial} · ${r.label}`]),
   );
   $('route').value = route.id;
   $('story').textContent = route.district.story;
@@ -96,7 +97,22 @@ function move(d) {
       ? 'Both couriers stayed put. Try another direction.'
       : `${bearings[d]} sent. ${where(route, pair, seat)}. ${cell(pair, 1 - seat) === cell(route.goal, 1 - seat) ? 'Other courier on platform.' : 'Other courier en route.'}`;
 }
-$('line').onchange = () => choose(routes.find((r) => r.key === $('line').value));
+$('line').onchange = () => choose(menu($('line').value, $('pace').value)[0]);
+$('pace').onchange = () => {
+  const available = menu(route.key, $('pace').value);
+  if (available.includes(route)) {
+    options(
+      $('route'),
+      available.map((r) => [r.id, `${r.serial} · ${r.label}`]),
+    );
+    $('route').value = route.id;
+  } else choose(available[0]);
+};
+submit('find-route', () => {
+  const next = find($('route-code').value);
+  choose(next);
+  report('Route opened: ' + next.id);
+});
 $('route').onchange = () => choose(lookup($('route').value));
 command('swap', () => {
   seat = 1 - seat;

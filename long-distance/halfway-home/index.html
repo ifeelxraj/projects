@@ -44,6 +44,19 @@
             <label>Line<select id="line"></select></label
             ><label>Route<select id="route"></select></label>
           </div>
+          <label>Signal budget<select id="pace"></select></label>
+          <details>
+            <summary>Know the route code?</summary>
+            <form class="row" id="find-route">
+              <label
+                >Spoken route code<input
+                  id="route-code"
+                  maxlength="32"
+                  placeholder="orchard-01"
+                  required /></label
+              ><button type="submit" class="subtle">Open code</button>
+            </form>
+          </details>
           <p id="story" class="hh-pair"></p>
           <div class="hh-intro">
             <span class="eyebrow" id="call-sign"></span
