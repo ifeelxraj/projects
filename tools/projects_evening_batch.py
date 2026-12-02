@@ -13,10 +13,10 @@ import sys
 
 if __package__:
     from .studio import author as studio
-    from .studio.clock import edition_day
+    from .studio.clock import edition_day, upcoming
 else:
     from studio import author as studio
-    from studio.clock import edition_day
+    from studio.clock import edition_day, upcoming
 
 BRANCH = "arena/b0d3de78-projects"
 BASE = "main"
@@ -220,13 +220,31 @@ def pending_studio_only(root, repo, main, base):
     return common == base
 
 
+def recorded(root, day, *refs):
+    return bool(git("rev-list", "-1", *refs, "--", f"nightly/{iso(day)}", cwd=root))
+
+
+def target_day(root, instant, event):
+    # A recovery wake-up is *only* for the most recently due evening. An ordinary
+    # UI dispatch stays a preview. In the warm window any timer can do useful work
+    # (even yesterday's very late timer), but never skip a still-missing due day.
+    due = edition_day(instant, scheduled=event in ("schedule", "repository_dispatch"))
+    if event == "schedule":
+        next_day = upcoming(instant)
+        if next_day and recorded(
+            root, due, "refs/remotes/origin/" + BRANCH, "refs/remotes/origin/main"
+        ):
+            return next_day
+    return due
+
+
 def plan(root, repo, day, checked_head=prior_is_checked):
     iso(day)
     base, main = [git("rev-parse", "refs/remotes/origin/" + r, cwd=root) for r in (BRANCH, BASE)]
     result = dict(
         day=day, base=base, main=main, count=0, state="already published; no second batch"
     )
-    if git("rev-list", "-1", base, main, "--", f"nightly/{day}", cwd=root):
+    if recorded(root, day, base, main):
         return result
     if not ancestor(base, main, root):
         # No ordinary unmerged work is an input. If PR policy left earlier editions on
@@ -325,9 +343,7 @@ def cli():
         f"ssh://git@github.com/{REPO}",
     ):
         raise Blocked("The publisher is scoped to " + REPO)
-    day = edition_day(
-        datetime.now(timezone.utc), scheduled=os.environ.get("GITHUB_EVENT_NAME") == "schedule"
-    )
+    day = target_day(root, datetime.now(timezone.utc), os.environ.get("GITHUB_EVENT_NAME"))
     try:
         result = plan(root, REPO, day)
     except Blocked as err:

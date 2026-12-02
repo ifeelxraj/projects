@@ -1,11 +1,18 @@
 """Regression tests for the Actions cron and the edition it is allowed to publish."""
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import re
 import unittest
 
-from tools.studio.clock import IST, edition_day
+from tools.studio.clock import (
+    IST,
+    edition_day,
+    opens,
+    upcoming,
+    require_due,
+    wait_until_due,
+)
 from tools.projects_evening_batch import REPO, SIZES, choose_size
 
 WORKFLOW = Path(__file__).resolve().parents[2] / ".github/workflows/evening-commit-push.yml"
@@ -23,8 +30,16 @@ class EveningClockTests(unittest.TestCase):
             for hour in range(bounds[0], bounds[-1] + 1):
                 instant = datetime(2030, 6, 1, hour, int(minute), tzinfo=timezone.utc)
                 slots.append(instant.astimezone(IST).strftime("%H:%M"))
-                self.assertEqual(edition_day(instant, scheduled=True), "2030-06-01")
-        self.assertEqual(slots, ["20:00", "20:45", "21:45", "22:45", "23:45"])
+                if slots[-1] < "20:00":
+                    self.assertEqual(upcoming(instant), "2030-06-01")
+                    self.assertEqual(edition_day(instant, scheduled=True), "2030-05-31")
+                else:
+                    self.assertIsNone(upcoming(instant))
+                    self.assertEqual(edition_day(instant, scheduled=True), "2030-06-01")
+        self.assertEqual(
+            slots,
+            ["19:17", "19:43", "20:00", "20:08", "20:45", "21:45", "22:45", "23:45"],
+        )
 
     def test_new_year_midnight_and_late_timers_keep_the_last_due_edition(self):
         for stamp, expected, preview in [
@@ -50,3 +65,35 @@ class EveningClockTests(unittest.TestCase):
         }
         self.assertEqual(len(counts), 1)
         self.assertTrue(counts.issubset(SIZES))
+
+    def test_preparation_is_not_permission_to_publish(self):
+        day = "2030-01-01"
+        zero = opens(day)
+        for seconds, expected in [
+            (-2701, None),
+            (-2700, day),
+            (-1, day),
+            (0, None),
+            (1, None),
+        ]:
+            with self.subTest(seconds=seconds):
+                now = zero + timedelta(seconds=seconds)
+                self.assertEqual(upcoming(now), expected)
+                if seconds < 0:
+                    with self.assertRaisesRegex(ValueError, "not the currently due"):
+                        require_due(day, now)
+        # A short wake-up doesn't open the gate early. A stale one cannot push tomorrow.
+        times = iter([zero - timedelta(seconds=1800), zero - timedelta(seconds=1), zero])
+        waits = []
+        wait_until_due(day, lambda: next(times), waits.append)
+        self.assertEqual(waits, [1800, 1])
+        for offset in [timedelta(hours=-1), timedelta(days=1)]:
+            with self.assertRaises(ValueError):
+                wait_until_due(day, lambda: zero + offset, lambda _: self.fail("should not sleep"))
+        wait_until_due(
+            day,
+            lambda: zero + timedelta(hours=5),
+            lambda _: self.fail("late run must not wait"),
+        )
+        with self.assertRaises(ValueError):
+            opens("20300101")

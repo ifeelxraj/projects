@@ -1,8 +1,22 @@
 # The 8 PM India time project studio
 
-**Primary timer: 20:00 IST in Delhi, every day (`30 14 * * *` UTC).** The [Evening project studio](../.github/workflows/evening-commit-push.yml) starts on a GitHub-hosted runner. No laptop, chat prompt or local staging is needed. It authors a standalone project, verifies it, then pushes its original commits to `arena/b0d3de78-projects`. The timer is not a guarantee of a push at 20:00: GitHub can delay a scheduled run and checks take time.
+**The target is a checked branch push at 20:00 IST (14:30 UTC), not starting the build at 20:00.** The [hosted workflow](../.github/workflows/evening-commit-push.yml) asks GitHub for preparation runs at **19:17 and 19:43 IST**. It authors and tests the full project first. If verification finishes early, the publisher holds the same runner until 20:00 and then checks both remote heads again. It can wait up to 45 minutes; it cannot publish tonight’s edition early. PR checks and merging happen **after** the branch push.
 
-**If nothing appeared at 8:** look at the [Actions run history](https://github.com/ifeelxraj/projects/actions/workflows/evening-commit-push.yml). A failed **plan** means no commits were authored or pushed by that run. For example, if the assigned branch contains an unmerged contributor PR, finish its review and merge normally. Do not force-push or remove the guard. Additional scheduled checks at **20:45, 21:45, 22:45 and 23:45 IST** retry only if the edition is still missing. All share the same concurrency group and Git-history marker; if it is already published there is nothing to build or push. A timer delayed past midnight still targets the most recent 8 PM, never the upcoming evening or an arbitrary backlog. Commits keep their real timestamps.
+There is still a **20:00** timer, an **20:08** catch-up, and retries at **20:45, 21:45, 22:45 and 23:45 IST**. All publishing attempts use one concurrency group and the same Git-history marker. During 19:15–20:00 IST, even a delayed timer can prepare tonight if the previously due edition is already recorded. Otherwise it handles the most recently due 8 PM first, including after midnight. A completed day is never built a second time. Commit dates are real authoring times, not a simulated push time.
+
+**This is best effort, not an exact-minute SLA.** GitHub can delay or drop [scheduled events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule), runner availability and tests vary, and the network push takes time. No laptop or outside service is required. No independent timer is installed by this project.
+
+### If nothing appeared at 8
+
+1. Look at the [studio run history](https://github.com/ifeelxraj/projects/actions/workflows/evening-commit-push.yml) and the [assigned branch](https://github.com/ifeelxraj/projects/tree/arena/b0d3de78-projects/nightly). A successful **handoff** can mean **zero** pushes. If **author**, **verify** or **publish** is still running for tonight, let it finish. If planning held an unmerged contributor change, finish its normal review first; do not bypass the guard.
+2. If the due edition is missing and no delivery is in progress, a maintainer with repository write access can send **one** recovery wake-up using their already authenticated GitHub CLI:
+
+   ```sh
+   gh api --method POST repos/ifeelxraj/projects/dispatches -f event_type=evening-studio-recover
+   ```
+
+   This queues the real workflow on `main`; acceptance is **not** proof of a push. It accepts no date, branch, SHA, size or project overrides. The runner computes the currently due evening, checks the Git marker, authors, verifies and pushes through exactly the same gates as a timer. A late timer racing the wake-up can publish at most one edition. An independent trusted scheduler could use the same authenticated call after 20:00 if one is available; do not put tokens in this repository or a public URL. The ordinary **Run workflow** button is still a read-only preview and has a separate concurrency group, so it cannot queue ahead of publication.
+3. Confirm **publish** succeeded and its reported head is on the assigned branch. Check the PR or `main` separately; an API wake-up, a green preview, and a merge are not the same thing.
 
 ## What gets made?
 
@@ -45,7 +59,7 @@ One of those five sizes is selected pseudo-randomly using the repository and Del
 
 1. **Plan** on `main` pins the delivery head, `main`, the day and target. **Author** runs in a disposable checkout with read-only repository permission and no stored Git credentials. It exports a Git bundle without pushing.
 2. **Verify** audits the exact linear, nonempty, bot-authored range and its narrow path allowlist, tests the prospective merge with `make verify`, runs the new app’s own checker, and actually solves an activity in Chromium along with the original Between Us browser suite. A broken batch does not ship.
-3. **Publish**, only for the first attempt of a scheduled run, fast-forwards the assigned branch after confirming the tested heads and the most recently due 8 PM edition are still current. The same atomic push that delivers the app records its edition day in Git history. A duplicate day, retry, conflict or moved branch cannot silently replace a project. No force pushes or pushes to `main`. The write job does not execute the generated code.
+3. **Publish**, only on a first scheduled attempt or specifically named authenticated recovery event, runs the publisher from the pinned, reviewed `main` (never the candidate). It checks the bundle, waits if prepared early, reads both remote heads again, rechecks the due day and pushes the tested SHA to the assigned branch without force. The same atomic push that delivers the app records its edition day in Git history. A duplicate day, retry, conflict or moved branch cannot silently replace a project. No force pushes or pushes to `main`. The write job does not execute the generated code.
 4. **Checks** explicitly dispatches Project checks on the pushed SHA (bot pushes need not trigger push CI). **Deliver** opens/reuses a PR and requests a normal unsquashed merge only after green checks. It never approves a review, bypasses protections, or changes repository settings. No nightly PR comments.
 
 A successful **branch push** and a successful **merge to `main`** are different. If repository policy disallows bot PR creation, the verified work is still on the assigned branch and the summary says why there was no PR. Future days can extend unmerged *studio-only* history only after validating every prior batch and confirming successful remote CI at the tip and no failing/pending PR checks. Unfinished human work or failed remote CI stops publication rather than overwriting it.

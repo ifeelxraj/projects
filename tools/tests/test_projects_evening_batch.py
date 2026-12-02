@@ -1,6 +1,6 @@
 """Offline regressions, including an actual authored bundle and a disposable bare remote."""
 
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 import json
 import os
 from pathlib import Path
@@ -173,6 +173,31 @@ class PublicationTests(unittest.TestCase):
         result = evening.plan(self.repo, evening.REPO, day)
         self.assertEqual(result["count"], evening.choose_size(evening.REPO, day))
         self.assertEqual(result["base"], self.git("rev-parse", "HEAD"))
+
+    def test_delayed_timer_can_prepare_tonight_only_after_the_previous_day_is_covered(
+        self,
+    ):
+        at = datetime.fromisoformat("2026-12-02T13:53:54+00:00")  # actual 19:23 IST incident
+
+        def target(event):
+            return evening.target_day(self.repo, at, event)
+
+        self.assertEqual(target("schedule"), "2026-12-01")
+        path = self.repo / "nightly/2026-12-01/README.md"
+        path.parent.mkdir()
+        path.write_text("a prior edition")
+        self.git("add", "nightly")
+        self.git("commit", "-qm", "publish yesterday")
+        self.git("update-ref", "refs/remotes/origin/main", self.git("rev-parse", "HEAD"))
+        self.assertEqual(target("schedule"), "2026-12-02")
+        self.assertEqual(target("workflow_dispatch"), "2026-12-02")
+        self.assertEqual(target("repository_dispatch"), "2026-12-01")
+        at = datetime.fromisoformat("2026-12-02T14:30:00+00:00")
+        self.assertEqual(target("repository_dispatch"), "2026-12-02")
+        at = datetime.fromisoformat("2026-12-03T01:00:00+05:30")
+        self.assertEqual(target("schedule"), "2026-12-02")
+        self.assertEqual(target("repository_dispatch"), "2026-12-02")
+        self.assertEqual(target("workflow_dispatch"), "2026-12-03")
 
     def test_dirty_or_wrong_count_cannot_start_authoring(self):
         day = "2030-02-02"
