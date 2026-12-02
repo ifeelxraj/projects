@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "day": "2026-12-02",
+  "kind": "release",
+  "name": "Moss Release Observatory",
+  "purpose": "Review synthetic canary measurements, error rate, latency and spare capacity before recommending a release for review.",
+  "question": "Which measurement window meets the published release-review budget?",
+  "label": "Software reliability",
+  "rules": {
+    "minRequests": 5800,
+    "maxErrorBps": 54,
+    "p95Ms": 111,
+    "sparePct": 15
+  },
+  "fingerprint": "08175a8bf6429c349a07e4b54b9ba03863b807a74521d4963933369249965d60"
+}
