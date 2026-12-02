@@ -294,6 +294,7 @@ def build(root, batch_dir, result):
         "name": meta["name"],
         "kind": meta["kind"],
         "state": "authored and unit-checked",
+        "author_login": author_for(day)[0],
     }
 
 

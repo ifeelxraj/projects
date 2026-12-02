@@ -99,6 +99,7 @@ class PublicationTests(unittest.TestCase):
         batch = self.space / "bundle"
         made = evening.build(self.repo, batch, result)
         self.assertEqual(made["count"], 100)
+        self.assertEqual(made["author_login"], "ifeelxraj")
         self.assertEqual(evening.git("rev-parse", evening.BRANCH, cwd=remote), self.base)
         head = made["head"]
         metadata = self.git(
