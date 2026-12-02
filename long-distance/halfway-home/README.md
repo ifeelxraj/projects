@@ -14,6 +14,8 @@ A cooperative map puzzle for couples in different places. Two fictional towns sh
 
 **Hours apart?** Choose **Copy partner’s ticket** after your turn. It includes only the public route ID, two courier positions and the receiving seat. The link is a snapshot, not a room: open the newest ticket, play and send a new one back. It contains no real location, name, move history or private notes. Refreshing an incoming ticket restores its original turn. You can read both maps intentionally; seats are not an access control.
 
+**Pocket passport:** after both couriers arrive, explicitly choose **Stamp this arrival** to keep just the route ID in this browser. Receiving a ticket never automatically writes a stamp. Progress counters are per-device and per-line, not a shared leaderboard. **Erase passport** asks before deleting the local collection. If storage is blocked the puzzle and ticket desk still work.
+
 ## Where to start reading
 
 [Signal rules](halfway_home_signals.mjs) move the two pieces. [The atlas](halfway_home_atlas.mjs) gives each [route](halfway_home_routes.mjs) a stable code. An independent search in the parent `npm test` confirms each route has a unique shortest itinerary, requires one-sided moves in **both** directions of cooperation, and is recoverable after detours. All places and maps are fictional.

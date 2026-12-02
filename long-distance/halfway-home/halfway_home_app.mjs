@@ -1,4 +1,5 @@
 import { routes, chapters, lookup } from './halfway_home_atlas.mjs';
+import { passport } from './halfway_home_passport.mjs';
 import { turnLog } from './halfway_home_log.mjs';
 import { cue } from './halfway_home_guide.mjs';
 import { districts } from './halfway_home_places.mjs';
@@ -17,7 +18,33 @@ const clearCopy = copyCard(
   () => fieldLink(location.href, 'halfway-home', 'journey', ticket(route, pair, 1 - seat)),
   report,
 );
-const log = turnLog();
+const log = turnLog(),
+  book = passport();
+function stamps() {
+  try {
+    const ids = book.read();
+    $('stamps').textContent = ids.length
+      ? `${ids.length} of ${routes.length} routes stamped. On this line: ${ids.filter((id) => id.split('-')[0] === route.key).length} of ${menu(route.key).length}.`
+      : 'No routes stamped on this device.';
+    $('stamp').disabled = pair !== route.goal || ids.includes(route.id);
+    $('erase').disabled = !ids.length;
+  } catch (e) {
+    $('stamps').textContent = 'Passport unavailable. You can still play or pass a ticket.';
+    $('stamp').disabled = true;
+    $('erase').disabled = false;
+  }
+}
+command('stamp', () => {
+  book.stamp(route, pair);
+  stamps();
+  report('Arrival stamped on this device only.');
+});
+command('erase', () => {
+  if (!confirm('Erase all Halfway Home arrival stamps from this device?')) return;
+  book.erase();
+  stamps();
+  report('Device passport cleared.');
+});
 const arrows = ['↑', '→', '↓', '←'];
 options(
   $('line'),
@@ -80,6 +107,7 @@ function draw() {
   const won = pair === route.goal;
   $('arrival').hidden = !won;
   for (const b of buttons) b.disabled = won;
+  stamps();
 }
 function choose(next, who = 0, position = next.start) {
   log.clear();
