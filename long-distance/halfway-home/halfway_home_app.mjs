@@ -1,0 +1,101 @@
+import { routes, chapters, lookup } from './halfway_home_atlas.mjs';
+import { districts } from './halfway_home_places.mjs';
+import { cell, address, signal, bearings, seats, where } from './halfway_home_signals.mjs';
+import { $, command, options, report } from '../shared/between_us_forms.mjs';
+import { el } from '../shared/between_us_dom.mjs';
+let route = routes[0],
+  pair = route.start,
+  seat = 0;
+const arrows = ['↑', '→', '↓', '←'];
+options(
+  $('line'),
+  chapters.map((k) => [k, districts[k].title]),
+);
+const buttons = bearings.map((text, i) =>
+  el(
+    'button',
+    { type: 'button', 'aria-label': `Send ${text}`, onclick: () => move(i) },
+    `${arrows[i]} ${text}`,
+  ),
+);
+$('signals').replaceChildren(...buttons);
+function draw() {
+  const at = cell(pair, seat),
+    goal = cell(route.goal, seat);
+  $('map-title').textContent = `${seats[seat]} map · ${route.landmarks[seat]}`;
+  $('map-card').dataset.seat = seats[seat].toLowerCase();
+  $('grid').replaceChildren(
+    ...Array.from({ length: 16 }, (_, i) => {
+      const wall = Boolean((route.walls[seat] >> i) & 1),
+        home = i === goal,
+        here = i === at,
+        desc =
+          [here ? seats[seat] + ' courier' : '', home ? 'platform' : '', wall ? 'wall' : '']
+            .filter(Boolean)
+            .join(', ') || 'open street';
+      return el(
+        'li',
+        {
+          class: [
+            'hh-tile',
+            wall ? 'wall' : '',
+            home ? 'home' : '',
+            here ? 'here' : '',
+          ].join(' '),
+          'aria-label': address(i) + ': ' + desc,
+        },
+        el('small', { 'aria-hidden': 'true' }, address(i)),
+        el(
+          'span',
+          { 'aria-hidden': 'true' },
+          (here ? (seat ? '◆' : '●') : '') + (home ? '⚑' : wall ? '×' : ''),
+        ),
+      );
+    }),
+  );
+  $('location').textContent = where(route, pair, seat);
+  const won = pair === route.goal;
+  $('arrival').hidden = !won;
+  for (const b of buttons) b.disabled = won;
+}
+function choose(next, who = 0, position = next.start) {
+  route = next;
+  pair = position;
+  seat = who;
+  $('line').value = route.key;
+  options(
+    $('route'),
+    routes
+      .filter((r) => r.key === route.key)
+      .map((r) => [r.id, `${r.serial} · ${r.label}`]),
+  );
+  $('route').value = route.id;
+  $('story').textContent = route.district.story;
+  $('call-sign').textContent = 'Route ' + route.id;
+  $('par').textContent = `Shortest: ${route.par} signals`;
+  $('line-title').textContent = route.label;
+  $('dispatch').textContent = '';
+  draw();
+}
+function move(d) {
+  if (pair === route.goal) return;
+  const before = pair;
+  pair = signal(route, pair, d);
+  draw();
+  $('dispatch').textContent =
+    pair === before
+      ? 'Both couriers stayed put. Try another direction.'
+      : `${bearings[d]} sent. ${where(route, pair, seat)}. ${cell(pair, 1 - seat) === cell(route.goal, 1 - seat) ? 'Other courier on platform.' : 'Other courier en route.'}`;
+}
+$('line').onchange = () => choose(routes.find((r) => r.key === $('line').value));
+$('route').onchange = () => choose(lookup($('route').value));
+command('swap', () => {
+  seat = 1 - seat;
+  draw();
+  $('dispatch').textContent = `Now reading ${seats[seat]}.`;
+});
+command('reset', () => {
+  choose(route, seat);
+  report('Both couriers are back at the start on this device.');
+});
+choose(route);

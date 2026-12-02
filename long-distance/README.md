@@ -21,6 +21,7 @@ Use a second terminal in this folder for `npm test`. `localhost` is for a same-c
 | [Pocket Album](pocket-album/) | Create an anniversary album, add a small photo and export that album for your partner. | Resized JPEGs on device; optional private parcel file. |
 | [Open When](open-when/) | Write a letter and send it for a future day, optionally with a separate passphrase. | Local letterbox; explicit plain or encrypted delivery link. |
 | [Date Night Post](date-night/) | Draw an activity and schedule the same instant on two local clocks. | Local datebook; optional note-free invitation or timed `.ics`. |
+| [Halfway Home](halfway-home/) | Coordinate two different street maps using one set of compass signals. | Fictional maps on-device; no GPS or synchronized location. |
 | [Common Hours](common-hours/) | Compare seven days of recurring windows in two local time zones. | Optional readable weekly-hours postcard; no calendar connection. |
 | [Counterpart Café](counterpart-cafe/) | Deduce a unique café order from two different service slips. | Public slip IDs only; no live room or saved guesses. |
 | [Sidewalk Post](sidewalk-post/) | Walk a short trail separately, then combine both sets of stamps. | Public prompts and explicit stamp postcards; no location or photos. |

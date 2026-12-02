@@ -1,0 +1,2 @@
+// Route ID, two 16-bit wall masks, packed start and goal cell-pairs, shortest joint signals.
+export const rows = [['orchard-01', 2596, 12304, 62, 247, 7]];
