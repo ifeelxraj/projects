@@ -103,6 +103,17 @@ export const spaces = [
       'Find a whole call in both weekly routines, across time zones and overnight shifts.',
     cta: 'Compare our week',
   },
+  {
+    slug: 'halfway-home',
+    name: 'Halfway Home',
+    category: 'Play',
+    tone: 'sage',
+    art: 'halfway_home_atlas.svg',
+    badge: 'Twin maps',
+    description:
+      'Two couriers in different towns share a compass. Steer them home on the same signal.',
+    cta: 'Take a map',
+  },
 ];
 export function byCategory(list, category) {
   return category === 'All spaces' ? list : list.filter((s) => s.category === category);

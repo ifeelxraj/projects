@@ -15,6 +15,14 @@ from tools.studio import author, editions
 
 
 class EditionTests(unittest.TestCase):
+    def test_reviewed_byline_cutover_does_not_relabel_bot_only_editions(self):
+        bot = ("github-actions[bot]", "41898282+github-actions[bot]@users.noreply.github.com")
+        owner = ("ifeelxraj", "219891579+ifeelxraj@users.noreply.github.com")
+        self.assertEqual(evening.author_for("2026-12-02"), bot)
+        self.assertEqual(evening.note_for("2026-12-02"), "")
+        self.assertEqual(evening.author_for("2026-12-03"), owner)
+        self.assertIn("automatically", evening.note_for("2026-12-03"))
+
     def test_day_selects_from_all_five_targets_without_any_backlog(self):
         sizes = set()
         for i in range(365):
@@ -99,8 +107,19 @@ class PublicationTests(unittest.TestCase):
         batch = self.space / "bundle"
         made = evening.build(self.repo, batch, result)
         self.assertEqual(made["count"], 100)
+        self.assertEqual(made["author_login"], "ifeelxraj")
         self.assertEqual(evening.git("rev-parse", evening.BRANCH, cwd=remote), self.base)
         head = made["head"]
+        metadata = self.git(
+            "log",
+            "--format=%an|%ae|%cn|%ce|%(trailers:key=Co-authored-by,valueonly)",
+            f"{self.base}..{head}",
+        )
+        name, email = evening.author_for(day)
+        self.assertEqual(
+            set(metadata.splitlines()), {f"{name}|{email}|{evening.BOT_NAME}|{evening.BOT_EMAIL}|"}
+        )
+        self.assertEqual(self.git("show", "-s", "--format=%b", head), evening.note_for(day))
 
         def pub(*args):
             return evening.git(*args, cwd=verified)
@@ -122,6 +141,50 @@ class PublicationTests(unittest.TestCase):
             evening.plan(self.repo, evening.REPO, "2030-02-02", lambda *_: True)["count"],
             evening.SIZES,
         )
+        # Same parent, bytes and subject. Only change who receives credit or whether
+        # automation is disclosed: all these substitutions must fail independently.
+        msg = self.git("show", "-s", "--format=%s", head)
+        provenance = evening.note_for(day)
+        for author_name, committer_name, email_a, email_c, body in [
+            (evening.BOT_NAME, evening.BOT_NAME, evening.BOT_EMAIL, evening.BOT_EMAIL, provenance),
+            (name, name, email, email, provenance),
+            (name, evening.BOT_NAME, "unlinked@example.invalid", evening.BOT_EMAIL, provenance),
+            (name, evening.BOT_NAME, email, evening.BOT_EMAIL, ""),
+            (
+                name,
+                evening.BOT_NAME,
+                email,
+                evening.BOT_EMAIL,
+                provenance + "\n\nUnreviewed byline",
+            ),
+        ]:
+            with self.subTest(
+                author=author_name, committer=committer_name, email=email_a, note=body
+            ):
+                alternate = subprocess.check_output(
+                    [
+                        "git",
+                        "commit-tree",
+                        head + "^{tree}",
+                        "-p",
+                        head + "^",
+                        "-m",
+                        msg,
+                        "-m",
+                        body,
+                    ],
+                    cwd=self.repo,
+                    env={
+                        **os.environ,
+                        "GIT_AUTHOR_NAME": author_name,
+                        "GIT_AUTHOR_EMAIL": email_a,
+                        "GIT_COMMITTER_NAME": committer_name,
+                        "GIT_COMMITTER_EMAIL": email_c,
+                    },
+                    text=True,
+                ).strip()
+                with self.assertRaisesRegex(evening.Blocked, "attribution"):
+                    evening.audit(self.repo, self.base, alternate, day, 100)
         # The audit also catches a substitution of the last real activity with an empty commit.
         parent = self.git("rev-parse", "HEAD^")
         bad = subprocess.check_output(

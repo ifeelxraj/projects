@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import tempfile
 
+from .attribution import commit_options
 from .editions import HERE, compact, compile_js, generate, identity
 from .fieldwork import templates as field_templates
 from .fieldwork.catalog import LABELS as KINDS, TOPICS
@@ -149,7 +150,15 @@ def author(root, day, count, git):
                 paths = (str(SHELF / day / "cards.js"),)
             git("add", "--", *paths, cwd=root)
             git("diff", "--cached", "--check", cwd=root)
-            git("commit", "--quiet", "--no-gpg-sign", "-m", subject(meta, card, i == 0), cwd=root)
+            git(
+                "commit",
+                "--quiet",
+                "--no-gpg-sign",
+                "-m",
+                subject(meta, card, i == 0),
+                *commit_options(day),
+                cwd=root,
+            )
         if any((folder / f.name).read_bytes() != f.read_bytes() for f in proof.iterdir()):
             raise ValueError("Authored tree differs from the tested standalone app.")
     return meta

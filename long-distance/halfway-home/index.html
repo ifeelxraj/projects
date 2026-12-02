@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Halfway Home · Between Us</title>
+    <link rel="icon" href="../shared/between_us_mark.svg" />
+    <link rel="stylesheet" href="../shared/between_us_base.css" />
+    <link rel="stylesheet" href="../shared/between_us_fieldnotes.css" />
+    <link rel="stylesheet" href="halfway_home_station.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="../"
+          ><img alt="" src="../shared/between_us_mark.svg" />Between Us</a
+        >
+        <nav><a href="../#spaces">← All spaces</a></nav>
+      </div>
+    </header>
+    <main class="wrap app fieldnotes" id="main">
+      <div class="app-intro">
+        <div>
+          <div class="eyebrow">Play / A two-map dispatch game</div>
+          <h1>Halfway Home</h1>
+          <p class="lead">
+            Two maps of different towns. One compass between you. Give the same signals
+            until both couriers reach home.
+          </p>
+        </div>
+        <img class="app-art" src="halfway_home_atlas.svg" alt="" />
+      </div>
+      <noscript
+        ><p class="hint">
+          Enable JavaScript to play. You can still choose a direction together on paper: one
+          map may stop at a wall while the other moves.
+        </p></noscript
+      >
+      <div class="fn-grid">
+        <section class="fn-paper" aria-labelledby="line-title">
+          <div class="row">
+            <label>Line<select id="line"></select></label
+            ><label>Route<select id="route"></select></label>
+          </div>
+          <label>Signal budget<select id="pace"></select></label>
+          <details>
+            <summary>Know the route code?</summary>
+            <form class="row" id="find-route">
+              <label
+                >Spoken route code<input
+                  id="route-code"
+                  maxlength="32"
+                  placeholder="orchard-01"
+                  required /></label
+              ><button type="submit" class="subtle">Open code</button>
+            </form>
+          </details>
+          <p id="story" class="hh-pair"></p>
+          <div class="hh-intro">
+            <span class="eyebrow" id="call-sign"></span
+            ><span class="fn-stamp" id="par"></span>
+          </div>
+          <h2 class="hh-heading" id="line-title"></h2>
+          <div
+            class="hh-plan"
+            id="map-card"
+            tabindex="0"
+            role="group"
+            aria-labelledby="map-title"
+            aria-describedby="key-help"
+          >
+            <p id="key-help" class="small">
+              Focus this map to use arrow keys, or use the four signal buttons below.
+            </p>
+            <h3 id="map-title"></h3>
+            <ol
+              role="list"
+              id="grid"
+              class="hh-grid"
+              aria-label="Your four-by-four map, row by row"
+            ></ol>
+            <p class="hh-key">● / ◆ courier · ⚑ platform · × wall · blank street</p>
+            <p id="location"></p>
+          </div>
+          <div
+            class="hh-controls"
+            id="signals"
+            role="group"
+            aria-label="Send one compass signal to both maps"
+          ></div>
+          <button type="button" id="cue" class="subtle">Ask for one signal</button>
+          <p id="cue-text" aria-live="polite"></p>
+          <div class="row">
+            <button id="undo" type="button" class="subtle" disabled>
+              Undo local signal</button
+            ><span id="recent" class="small"></span>
+          </div>
+          <p id="dispatch" class="hh-report" role="status"></p>
+          <p class="hh-done" id="arrival" hidden>
+            Both couriers are home. You reached the two platforms on the same signal.
+          </p>
+          <div class="row">
+            <button id="swap" class="subtle" type="button">Read the other map</button
+            ><button id="reset" class="subtle" type="button">Restart route</button>
+          </div>
+        </section>
+        <aside class="hh-side">
+          <section class="fn-ink">
+            <span class="eyebrow">Dispatch desk · one signal, two towns</span>
+            <h2>Pass a turn.</h2>
+            <p>
+              Not on the same call? Send your current position to the opposite map. Take
+              turns using the newest ticket instead of entering the moves twice.
+            </p>
+            <button type="button" class="action" id="copy-turn">
+              Copy partner’s ticket</button
+            ><input
+              id="turn-link"
+              class="fn-share"
+              aria-label="Turn ticket to copy"
+              readonly
+              hidden
+            />
+            <h3 class="fn-line">Playing aloud?</h3>
+            <p>
+              Open the same line and route. One of you reads Indigo; the other reads Amber.
+              Agree on North, East, South or West and enter it on both screens.
+            </p>
+            <p>
+              Each courier moves one square unless a wall or the edge holds them still. You
+              win when both stand on their own platform at once. A courier can walk off a
+              platform.
+            </p>
+          </section>
+          <section class="fn-paper">
+            <h2>Pocket passport</h2>
+            <p id="stamps"></p>
+            <p class="small">
+              Optional: after arriving, keep the route code on this browser. Nothing is
+              saved automatically or put in the ticket.
+            </p>
+            <div class="row">
+              <button type="button" class="subtle" id="stamp" disabled>
+                Stamp this arrival</button
+              ><button type="button" class="subtle" id="erase" disabled>
+                Erase passport
+              </button>
+            </div>
+          </section>
+          <section class="fn-paper">
+            <h2>Paper-map rules</h2>
+            <p>
+              Coordinates run A–D across and 1–4 down. Compare the features you can see. If
+              Indigo is blocked to the west but Amber is not, a single West moves only
+              Amber.
+            </p>
+            <p class="small">
+              These are fictional places. No GPS, microphone, account, timer or live
+              connection between boards.
+            </p>
+          </section>
+        </aside>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+    <footer class="wrap foot">
+      A little world for two. <a href="../#spaces">All spaces ↗</a>
+    </footer>
+    <script type="module" src="halfway_home_app.mjs"></script>
+  </body>
+</html>
