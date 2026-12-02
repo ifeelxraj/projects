@@ -1,4 +1,5 @@
 import { routes, chapters, lookup } from './halfway_home_atlas.mjs';
+import { cue } from './halfway_home_guide.mjs';
 import { districts } from './halfway_home_places.mjs';
 import { find, menu, pace, paces } from './halfway_home_finder.mjs';
 import { cell, address, signal, bearings, seats, where } from './halfway_home_signals.mjs';
@@ -31,6 +32,7 @@ const buttons = bearings.map((text, i) =>
 $('signals').replaceChildren(...buttons);
 function draw() {
   clearCopy();
+  $('cue-text').textContent = '';
   const at = cell(pair, seat),
     goal = cell(route.goal, seat);
   $('map-title').textContent = `${seats[seat]} map · ${route.landmarks[seat]}`;
@@ -118,6 +120,16 @@ command('swap', () => {
   seat = 1 - seat;
   draw();
   $('dispatch').textContent = `Now reading ${seats[seat]}.`;
+});
+command('cue', () => {
+  const { steps, next } = cue(route, pair);
+  if (next === null) {
+    $('cue-text').textContent = 'Both platforms reached.';
+    return;
+  }
+  const moved = signal(route, pair, next);
+  $('cue-text').textContent =
+    `${steps} signals from here. Try ${bearings[next]}. On your map, ${seats[seat]} ${cell(moved, seat) === cell(pair, seat) ? 'waits at the wall or edge' : 'moves to ' + address(cell(moved, seat))}.`;
 });
 command('reset', () => {
   choose(route, seat);
