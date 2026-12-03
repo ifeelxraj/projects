@@ -9,11 +9,13 @@ on:
     - cron: '38 14 * * *' # Early recovery: 20:08 IST.
     - cron: '15 15-18 * * *' # Recovery only: 20:45, 21:45, 22:45 and 23:45 IST.
   repository_dispatch:
-    types: [evening-studio-recover] # Authenticated wake-up only; no payload parameters.
+    # A maintainer recovery targets the latest due edition. An independent clock may also prewarm.
+    types: [evening-studio-recover, evening-studio-clock] # Neither accepts payload parameters.
   workflow_dispatch: {} # Full authoring + verification rehearsal; never a push.
 
 run-name: >-
   ${{ github.event_name == 'workflow_dispatch' && 'Evening studio · preview (no push)' ||
+      github.event_name == 'repository_dispatch' && github.event.action == 'evening-studio-clock' && 'Evening studio · independent clock' ||
       github.event_name == 'repository_dispatch' && 'Evening studio · recover due edition' ||
       (github.event.schedule == '47 13 * * *' || github.event.schedule == '13 14 * * *') && 'Evening studio · prepare for 8 PM IST' ||
       github.event.schedule == '30 14 * * *' && 'Evening studio · 8 PM IST' || 'Evening studio · IST catch-up check' }}
@@ -44,7 +46,9 @@ jobs:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0, persist-credentials: false }
       - id: plan
-        env: { GH_TOKEN: '${{ github.token }}' }
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STUDIO_DISPATCH_ACTION: ${{ github.event.action }}
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
@@ -138,7 +142,8 @@ jobs:
     needs: [plan, author, verify]
     if: >-
       github.run_attempt == '1' && needs.plan.outputs.count != '0' &&
-      (github.event_name == 'schedule' || (github.event_name == 'repository_dispatch' && github.event.action == 'evening-studio-recover'))
+      (github.event_name == 'schedule' || (github.event_name == 'repository_dispatch' &&
+      (github.event.action == 'evening-studio-recover' || github.event.action == 'evening-studio-clock')))
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     permissions: { contents: write }
@@ -272,7 +277,7 @@ jobs:
           day=${EDITION_DAY:-$(TZ=Asia/Kolkata date +%F)}; mkdir -p logs
           {
             echo "# Evening project studio · $day IST"
-            echo "Trigger: $GITHUB_EVENT_NAME (attempt $GITHUB_RUN_ATTEMPT). Only a first scheduled or authenticated recovery attempt can push. Gate: 20:00 IST. A published evening is skipped."
+            echo "Trigger: $GITHUB_EVENT_NAME (attempt $GITHUB_RUN_ATTEMPT). Only a first timer or named, authenticated clock/recovery attempt can push. Gate: 20:00 IST. A published evening is skipped."
             echo "$RESULTS" | jq -r '"Project: \(.author.outputs.name // "none"). Topic: \(.author.outputs.kind // "none"). Plan: \(.plan.outputs.state // "unavailable"). Selected: \(.plan.outputs.count // "unknown")."'
             echo "$RESULTS" | jq -r 'to_entries[] | "- \(.key): \(.value.result)"'
             echo "$RESULTS" | jq -r '"Pushed: \(if .publish.result == "success" then .plan.outputs.count elif .publish.result == "failure" then "unconfirmed; compare the remote head" else "0" end). PR: \(if (.deliver.outputs.pr // "") == "" then "none" else .deliver.outputs.pr end)."'
