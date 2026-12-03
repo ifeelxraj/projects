@@ -4,7 +4,7 @@
 
 There is still a **20:00** timer, an **20:08** catch-up, and retries at **20:45, 21:45, 22:45 and 23:45 IST**. All publishing attempts use one concurrency group and the same Git-history marker. During 19:15–20:00 IST, even a delayed timer can prepare tonight if the previously due edition is already recorded. Otherwise it handles the most recently due 8 PM first, including after midnight. A completed day is never built a second time. Commit dates are real authoring times, not a simulated push time.
 
-**This is best effort, not an exact-minute SLA.** GitHub can delay or drop [scheduled events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule), runner availability and tests vary, and the network push takes time. Native scheduling needs no laptop or outside service. If the native clock repeatedly produces **no run**, an [optional independent clock](ops/) can wake the same checked workflow *before* 20:00 from an always-on trusted host. It is not installed or running just because these files are merged.
+**This is best effort, not an exact-minute SLA.** GitHub can delay or drop [scheduled events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule), runner availability and tests vary, and the network push takes time. Native scheduling needs no laptop or outside service. If the native clock repeatedly produces **no run**, an [optional managed cloud clock](ops/managed-clock.md) can wake the same checked workflow *before* 20:00 without a laptop or VPS. A [systemd timer](ops/) is available for an existing host. It is not installed or running just because these files are merged.
 
 ### If nothing appeared at 8
 

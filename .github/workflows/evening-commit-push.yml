@@ -223,6 +223,7 @@ jobs:
               if grep -qi 'not permitted to create or approve pull requests' "$RUNNER_TEMP/pr-error"; then
                 echo '::warning::Project published and checked on the assigned branch. Repository policy forbids bot PR creation; main was not changed.'
                 echo "Maintainer handoff: [open the checked branch PR]($GITHUB_SERVER_URL/$GH_REPO/compare/main...$BRANCH?expand=1). Head: $NEW. After checks, use **Create a merge commit**; branch-only commits are not default-branch contributions." >> "$GITHUB_STEP_SUMMARY"
+                echo "For unattended PRs, a repository admin can review [Actions settings]($GITHUB_SERVER_URL/$GH_REPO/settings/actions) → **Allow GitHub Actions to create and approve pull requests**. The studio never auto-approves reviews or overrides protections." >> "$GITHUB_STEP_SUMMARY"
                 exit 0
               fi
               exit 1

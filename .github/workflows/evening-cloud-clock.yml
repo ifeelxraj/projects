@@ -1,0 +1,31 @@
+name: Evening studio cloud wake-up
+
+# A managed clock may dispatch this workflow with repository Actions:write.
+# No date, topic, count, branch-to-push, or other inputs. The studio's own
+# Run workflow button remains a preview; this button requests a REAL due check.
+on:
+  workflow_dispatch: {}
+
+permissions: {}
+concurrency:
+  group: evening-cloud-clock-relay
+  cancel-in-progress: false
+
+jobs:
+  wake:
+    if: github.repository == 'ifeelxraj/projects' && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    # Only the short-lived job token needs Contents:write for repository_dispatch.
+    # No checkout, user input, external action, private clock secret or Git push here.
+    permissions: { contents: write }
+    steps:
+      - name: Wake the existing publisher, not a second compiler
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_PROMPT_DISABLED: '1'
+        run: |
+          set -euo pipefail
+          gh api --hostname github.com --method POST repos/ifeelxraj/projects/dispatches -f event_type=evening-studio-clock
+          echo 'Wake-up accepted, **not a confirmed push**. Follow **Evening studio · independent clock** in [studio runs](https://github.com/ifeelxraj/projects/actions/workflows/evening-commit-push.yml) for selection, checks, push and main landing.' >> "$GITHUB_STEP_SUMMARY"
