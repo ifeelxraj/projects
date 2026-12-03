@@ -6,5 +6,6 @@ Open an edition's `index.html` in a browser, or serve its directory using any st
 
 | IST edition | Project | Kind |
 | --- | --- | --- |
+| [2026-12-03](2026-12-03/) | Moss Report Handoff Desk | Phishing response |
 | [2026-12-02](2026-12-02/) | Moss Release Observatory | Software reliability |
 | [2026-12-01](2026-12-01/) | Lantern Relay | Switchboard game |

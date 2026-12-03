@@ -1,0 +1,3 @@
+'use strict';
+globalThis.NightCards = [];
+NightCards.push({"answer":2,"records":[{"ack_minute":568,"assigned_desk":"device support","effect":"a file was opened","evidence_recorded":true,"handoff_minute":631,"next_update_hours":1,"reported_minute":551,"separate_channel":true},{"ack_minute":568,"assigned_desk":"device support","effect":"a file was opened","evidence_recorded":true,"handoff_minute":593,"next_update_hours":22,"reported_minute":551,"separate_channel":true},{"ack_minute":568,"assigned_desk":"device support","effect":"a file was opened","evidence_recorded":true,"handoff_minute":593,"next_update_hours":1,"reported_minute":551,"separate_channel":true}],"title":"Cobalt Junction","witness":["handoff","update",null]});
