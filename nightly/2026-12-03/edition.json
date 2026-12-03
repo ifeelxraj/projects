@@ -1,0 +1,15 @@
+{
+  "format": 2,
+  "day": "2026-12-03",
+  "kind": "phishing",
+  "name": "Moss Report Handoff Desk",
+  "purpose": "Practice handling an already-reported suspicious message using incident metadata, an independently verified contact and the right support team. No message bodies or addresses.",
+  "question": "Which report has enough documented follow-up for a handoff?",
+  "label": "Phishing response",
+  "rules": {
+    "ackMinutes": 33,
+    "handoffMinutes": 44,
+    "updateHours": 21
+  },
+  "fingerprint": "4696107a1caee86c4f17001c17519fd57fbdfb17c93d6e64d69a1ae6581f8eae"
+}
