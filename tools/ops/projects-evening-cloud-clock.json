@@ -1,0 +1,50 @@
+{
+  "name": "Projects · wake the 20:00 India time studio",
+  "active": false,
+  "settings": { "timezone": "Asia/Kolkata", "executionOrder": "v1" },
+  "nodes": [
+    {
+      "id": "5826c505-f0f4-4bce-b8b9-2240354f7c32",
+      "name": "Delhi clock",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0],
+      "parameters": {
+        "rule": {
+          "interval": [
+            { "field": "cronExpression", "expression": "0 25 19 * * *" },
+            { "field": "cronExpression", "expression": "0 5 20 * * *" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bcf95e81-99c4-4f73-a085-71b596d108a4",
+      "name": "Wake the GitHub studio",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [280, 0],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.github.com/repos/ifeelxraj/projects/actions/workflows/evening-cloud-clock.yml/dispatches",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Accept", "value": "application/vnd.github+json" },
+            { "name": "User-Agent", "value": "projects-evening-cloud-clock" }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "{\"ref\":\"main\"}",
+        "options": { "redirect": { "redirect": { "followRedirects": false } }, "timeout": 15000 }
+      }
+    }
+  ],
+  "connections": {
+    "Delhi clock": { "main": [[{ "node": "Wake the GitHub studio", "type": "main", "index": 0 }]] }
+  }
+}

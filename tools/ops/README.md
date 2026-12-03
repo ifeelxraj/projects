@@ -1,6 +1,6 @@
 # Optional second clock for the 8 PM studio
 
-Use this if [GitHub's native timers](../projects-evening-publisher.md) repeatedly fail to start a run. It needs an **independent, always-on machine or scheduler**. Merging these files does **not** install a timer, and a temporary development session is not a reliable clock.
+**No laptop or VPS?** The [managed cloud setup](managed-clock.md) has a browser-only scheduler and an importable clock. The native GitHub publisher already runs remotely. Use an independent clock if [GitHub's timers](../projects-evening-publisher.md) repeatedly start late. Below is the alternative for people who **already have** an always-on Linux host. Merging these files does not activate an external schedule.
 
 The clock makes one fixed, authenticated GitHub API request. At **19:25 Asia/Kolkata (13:55 UTC)** it asks the reviewed workflow on `main` to prepare tonight's edition. At **20:05 (14:35 UTC)** it wakes the same planner as a fallback. The host does not clone the repository to compile a project, set a date, sign a commit, push a Git ref or merge a PR. A response accepting the request is **not** a delivered batch.
 
