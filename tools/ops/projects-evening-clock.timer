@@ -1,0 +1,12 @@
+[Unit]
+Description=Independent wake-up for the 20:00 India time project studio
+
+[Timer]
+# Start the tested build before 20:00. If GitHub already woke it, its own guards still apply.
+OnCalendar=*-*-* 19:25:00 Asia/Kolkata
+OnCalendar=*-*-* 20:05:00 Asia/Kolkata
+AccuracySec=5s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

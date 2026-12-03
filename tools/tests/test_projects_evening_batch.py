@@ -12,6 +12,7 @@ import unittest
 
 from tools import projects_evening_batch as evening
 from tools.studio import author, editions
+from tools.studio.clock import require_due
 
 
 class EditionTests(unittest.TestCase):
@@ -261,6 +262,35 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(target("schedule"), "2026-12-02")
         self.assertEqual(target("repository_dispatch"), "2026-12-02")
         self.assertEqual(target("workflow_dispatch"), "2026-12-03")
+
+    def test_independent_clock_can_prepare_but_cannot_override_the_edition_or_the_gate(self):
+        at = datetime.fromisoformat("2026-12-04T19:25:00+05:30")
+
+        def target(instant, event="repository_dispatch", action="evening-studio-clock"):
+            return evening.target_day(self.repo, instant, event, action)
+
+        self.assertEqual(target(at), "2026-12-03")  # do not skip missing Thursday
+        marker = self.repo / "nightly/2026-12-03/README.md"
+        marker.parent.mkdir()
+        marker.write_text("test delivery\n")
+        self.git("add", "nightly")
+        self.git("commit", "-qm", "covered Thursday")
+        self.git(
+            "update-ref", "refs/remotes/origin/" + evening.BRANCH, self.git("rev-parse", "HEAD")
+        )
+        self.assertEqual(target(at), "2026-12-04")
+        self.assertEqual(target(at), target(at, "schedule"))
+        with self.assertRaisesRegex(ValueError, "not the currently due"):
+            require_due(target(at), at)
+        for action in [None, "evening-studio-recover", "something-else"]:
+            self.assertEqual(target(at, action=action), "2026-12-03")
+        self.assertEqual(target(at.replace(hour=18)), "2026-12-03")
+        fallback = at.replace(hour=20, minute=5)
+        self.assertEqual(target(fallback), "2026-12-04")
+        require_due(target(fallback), fallback)
+        after_midnight = at.replace(day=5, hour=1)
+        self.assertEqual(target(after_midnight), "2026-12-04")
+        self.assertEqual(target(after_midnight, "workflow_dispatch"), "2026-12-05")
 
     def test_dirty_or_wrong_count_cannot_start_authoring(self):
         day = "2030-02-02"

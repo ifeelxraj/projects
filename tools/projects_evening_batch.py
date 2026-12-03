@@ -232,12 +232,16 @@ def recorded(root, day, *refs):
     return bool(git("rev-list", "-1", *refs, "--", f"nightly/{iso(day)}", cwd=root))
 
 
-def target_day(root, instant, event):
+def target_day(root, instant, event, dispatch_action=None):
     # A recovery wake-up is *only* for the most recently due evening. An ordinary
     # UI dispatch stays a preview. In the warm window any timer can do useful work
     # (even yesterday's very late timer), but never skip a still-missing due day.
     due = edition_day(instant, scheduled=event in ("schedule", "repository_dispatch"))
-    if event == "schedule":
+    # The independent clock has exactly the native timer semantics. The old recovery
+    # event still cannot prebuild; neither event supplies the day, count or a Git ref.
+    if event == "schedule" or (
+        event == "repository_dispatch" and dispatch_action == "evening-studio-clock"
+    ):
         next_day = upcoming(instant)
         if next_day and recorded(
             root, due, "refs/remotes/origin/" + BRANCH, "refs/remotes/origin/main"
@@ -352,7 +356,12 @@ def cli():
         f"ssh://git@github.com/{REPO}",
     ):
         raise Blocked("The publisher is scoped to " + REPO)
-    day = target_day(root, datetime.now(timezone.utc), os.environ.get("GITHUB_EVENT_NAME"))
+    day = target_day(
+        root,
+        datetime.now(timezone.utc),
+        os.environ.get("GITHUB_EVENT_NAME"),
+        os.environ.get("STUDIO_DISPATCH_ACTION"),
+    )
     try:
         result = plan(root, REPO, day)
     except Blocked as err:

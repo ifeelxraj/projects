@@ -1,0 +1,10 @@
+[Unit]
+Description=Wake the checked projects publisher (no checkout or local Git push)
+
+[Service]
+Type=oneshot
+Environment=GH_PROMPT_DISABLED=1
+ExecStart=/usr/bin/gh api --hostname github.com --method POST repos/ifeelxraj/projects/dispatches -f event_type=evening-studio-clock
+TimeoutStartSec=60
+NoNewPrivileges=yes
+UMask=0077
