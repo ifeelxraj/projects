@@ -11,3 +11,17 @@ test('auditioning art keeps authored copy but replaces untouched sample copy', (
   assert.equal(audition(custom, next).body, sceneFrom(next).body);
   assert.equal(before.score, scores[0].id);
 });
+
+test('reaudition preserves all local poses; a different score keeps user pacing, not foreign keys', () => {
+  const s = {
+    ...sceneFrom(scores[0]),
+    edits: [[1, 1, -77, 10, 0, 80, 90]],
+    ms: 4550,
+    power: 30,
+  };
+  assert.deepEqual(audition(s, scores[0]), s);
+  const next = audition(s, scores.at(-1));
+  assert.equal(next.ms, 4550);
+  assert.equal(next.power, 30);
+  assert.deepEqual(next.edits, []);
+});

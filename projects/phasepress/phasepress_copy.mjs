@@ -1,9 +1,19 @@
 import { score } from './phasepress_library.mjs';
 import { sceneFrom } from './phasepress_project.mjs';
 export function audition(old, next) {
+  if (old.score === next.id) return old; // Reselecting is not a destructive reset.
   const previous = sceneFrom(score(old.score)),
     defaults = sceneFrom(next);
-  for (const key of ['title', 'body', 'eyebrow', 'paper', 'layout', 'trigger'])
+  for (const key of [
+    'title',
+    'body',
+    'eyebrow',
+    'paper',
+    'layout',
+    'trigger',
+    'power',
+    'ms',
+  ])
     if (old[key] !== previous[key]) defaults[key] = old[key];
   return defaults;
 }
