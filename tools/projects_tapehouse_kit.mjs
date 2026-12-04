@@ -1,3 +1,10 @@
+import {
+  BOOKS,
+  PER_BOOK,
+  PER_SHARD,
+  codeAt,
+  locate,
+} from '../projects/trading-terminal/public/shared/tapehouse_books.mjs';
 // Build only from a reviewed manifest; never copy a live desk database, keys, node_modules or arbitrary files.
 import { mkdir, copyFile, writeFile, readFile } from 'node:fs/promises';
 import { dirname, resolve, join } from 'node:path';
@@ -60,6 +67,30 @@ const manifests = {
     'public/shared/tapehouse_base.css',
   ],
 };
+const additions = {
+  finance: ['finance_reserve_lab', 'finance_reserve_cases'],
+  'stock-market': ['stock_market_window', 'stock_market_window_cases'],
+  'free-demo-account': ['demo_account_lot_lab', 'demo_account_lot_cases'],
+  'trading-terminal': [
+    'trading_terminal_ladder_lab',
+    'trading_terminal_ladder_cases',
+    'trading_terminal_fieldbook_lesson',
+  ],
+};
+for (const b of BOOKS) {
+  for (const n of additions[b.slug]) manifests[b.slug].push(n + '.mjs', n + '.test.mjs');
+  for (let n = 1; n <= PER_BOOK; n += PER_SHARD)
+    manifests[b.slug].push(
+      locate(codeAt(b, n)).path.slice(('projects/' + b.slug + '/').length),
+    );
+}
+manifests['trading-terminal'].push(
+  'trading_terminal_books.test.mjs',
+  'trading_terminal_fieldbook_store.mjs',
+  'trading_terminal_fieldbook_http.test.mjs',
+  'public/shared/tapehouse_books.mjs',
+  'public/shared/tapehouse_answers.mjs',
+);
 for (const [name, items] of Object.entries(manifests))
   for (const item of ['README.md', 'Makefile', 'public/index.html', ...items]) {
     const rel = 'projects/' + name + '/' + item,
