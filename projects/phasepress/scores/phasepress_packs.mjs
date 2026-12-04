@@ -6,6 +6,7 @@ import {rows as prism} from './phasepress_prism.mjs';
 import {rows as halo} from './phasepress_halo.mjs';
 import {rows as frond} from './phasepress_frond.mjs';
 import {rows as knot} from './phasepress_knot.mjs';
+import {rows as arch} from './phasepress_arch.mjs';
 export const packs = [
   ['orbit', orbit],
   ['pleat', pleat],
@@ -14,4 +15,5 @@ export const packs = [
   ['halo', halo],
   ['frond', frond],
   ['knot', knot],
+  ['arch', arch],
 ];
