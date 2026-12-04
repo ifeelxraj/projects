@@ -642,3 +642,39 @@ dialog textarea {
   padding: 3px 8px;
   background: var(--soft);
 }
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.section-head h2 {
+  margin: 4px 0;
+}
+.filmstrip {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.filmstrip button {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.filmstrip button[aria-pressed='true'] {
+  background: #e6ecdb;
+  border-color: #889377;
+}
+.trim button {
+  font-size: 12px;
+  min-height: 31px;
+}
+.assembly #site-name {
+  max-width: 360px;
+}
+.assembly label {
+  color: var(--muted);
+}
