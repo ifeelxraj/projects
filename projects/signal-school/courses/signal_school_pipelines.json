@@ -1,0 +1,200 @@
+{
+  "id": "pipelines",
+  "title": "Data quality",
+  "group": "Engineering",
+  "purpose": "Review the measurements needed for a reliable, repeatable table import.",
+  "scope": "Invented batch summaries, never production records or database writes.",
+  "rules": [
+    {
+      "id": "duplicate",
+      "label": "Duplicate key rows",
+      "op": "net",
+      "side": "max",
+      "unit": "rows",
+      "cap": 1000,
+      "step": 2,
+      "fields": [
+        "Rows inspected",
+        "Distinct primary keys"
+      ],
+      "why": "Duplicate identifiers can silently collapse separate records.",
+      "repair": "Resolve the duplicate keys before the import."
+    },
+    {
+      "id": "missing",
+      "label": "Missing values per thousand",
+      "op": "permille",
+      "side": "max",
+      "unit": "‰",
+      "cap": 1000,
+      "step": 2,
+      "fields": [
+        "Missing required values",
+        "Values inspected"
+      ],
+      "why": "An overall count without a denominator hides sparse failures.",
+      "repair": "Repair required values or document missingness."
+    },
+    {
+      "id": "units",
+      "label": "Unrecognised units",
+      "op": "sum",
+      "side": "max",
+      "unit": "rows",
+      "cap": 600,
+      "step": 1,
+      "fields": [
+        "Unexpected unit codes",
+        "Empty unit codes"
+      ],
+      "why": "Mixed or absent units corrupt cross-batch comparisons.",
+      "repair": "Normalise units with an explicit mapping."
+    },
+    {
+      "id": "gap",
+      "label": "Largest sampling gap",
+      "op": "max",
+      "side": "max",
+      "unit": "min",
+      "cap": 720,
+      "step": 3,
+      "fields": [
+        "First partition gap (min)",
+        "Second partition gap (min)"
+      ],
+      "why": "The worst gap can hide a short outage.",
+      "repair": "Backfill or flag the missing interval."
+    },
+    {
+      "id": "valid",
+      "label": "Rows within physical bounds",
+      "op": "pct",
+      "side": "min",
+      "unit": "%",
+      "cap": 100,
+      "step": 3,
+      "fields": [
+        "Values within declared bounds",
+        "Measured values"
+      ],
+      "why": "A plausible mean may conceal impossible individual readings.",
+      "repair": "Quarantine or correct values outside the bounds."
+    },
+    {
+      "id": "late",
+      "label": "Oldest arrival delay",
+      "op": "max",
+      "side": "max",
+      "unit": "min",
+      "cap": 1440,
+      "step": 8,
+      "fields": [
+        "First stream delay (min)",
+        "Second stream delay (min)"
+      ],
+      "why": "Late records affect the completeness of the reporting window.",
+      "repair": "Hold the window or correct the lagging feed."
+    },
+    {
+      "id": "trace",
+      "label": "Rows with source version",
+      "op": "pct",
+      "side": "min",
+      "unit": "%",
+      "cap": 100,
+      "step": 3,
+      "fields": [
+        "Rows with source revision",
+        "Rows checked"
+      ],
+      "why": "Unversioned inputs cannot be reproduced later.",
+      "repair": "Attach the source revision to the missing rows."
+    }
+  ],
+  "missions": [
+    {
+      "id": "meter",
+      "name": "Meter readings",
+      "brief": "Audit a synthetic stream before computing daily usage.",
+      "limits": [
+        0,
+        4,
+        0,
+        15,
+        98,
+        45,
+        100
+      ]
+    },
+    {
+      "id": "weather",
+      "name": "Weather notebook",
+      "brief": "Assess an hourly station table and its gaps in coverage.",
+      "limits": [
+        0,
+        8,
+        0,
+        90,
+        96,
+        120,
+        98
+      ]
+    },
+    {
+      "id": "sales",
+      "name": "Bookshop batch",
+      "brief": "Require distinct receipt keys and a fully reproducible import.",
+      "limits": [
+        0,
+        0,
+        0,
+        60,
+        99,
+        90,
+        100
+      ]
+    },
+    {
+      "id": "sensor",
+      "name": "Gallery sensors",
+      "brief": "Keep the exhibit's short capture intervals visible through import.",
+      "limits": [
+        1,
+        6,
+        0,
+        8,
+        97,
+        24,
+        99
+      ]
+    },
+    {
+      "id": "stock",
+      "name": "Stock count",
+      "brief": "Check the dated reconciliation window and unit normalization.",
+      "limits": [
+        0,
+        2,
+        0,
+        180,
+        100,
+        240,
+        100
+      ]
+    },
+    {
+      "id": "lab",
+      "name": "Lab measurement table",
+      "brief": "Validate a fictional instrument log with strict traceability.",
+      "limits": [
+        0,
+        1,
+        0,
+        12,
+        99,
+        30,
+        100
+      ]
+    }
+  ]
+}

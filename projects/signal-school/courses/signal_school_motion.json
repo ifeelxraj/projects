@@ -1,0 +1,200 @@
+{
+  "id": "motion",
+  "title": "Motion websites",
+  "group": "Creative",
+  "purpose": "Proof a Phasepress-style editorial page across timelines, layouts and still modes.",
+  "scope": "Synthetic measurements from design proofs; reduced-motion and paper-contrast checks are explicit.",
+  "rules": [
+    {
+      "id": "settle",
+      "label": "Longest entrance",
+      "op": "max",
+      "side": "max",
+      "unit": "ms",
+      "cap": 9000,
+      "step": 100,
+      "fields": [
+        "Opening section (ms)",
+        "Closing section (ms)"
+      ],
+      "why": "The slower entrance controls when the page feels settled.",
+      "repair": "Shorten the longer entrance without hiding content."
+    },
+    {
+      "id": "contrast",
+      "label": "Ink/paper contrast × 100",
+      "op": "contrast",
+      "side": "min",
+      "unit": "×100",
+      "cap": 1000,
+      "step": 18,
+      "fields": [
+        "Paper luminance (0–1000)",
+        "Ink luminance (0–1000)"
+      ],
+      "why": "Ink must remain readable on the chosen stock.",
+      "repair": "Choose ink and paper with a higher luminance ratio."
+    },
+    {
+      "id": "reflow",
+      "label": "Worst text overflow",
+      "op": "max",
+      "side": "max",
+      "unit": "px",
+      "cap": 600,
+      "step": 6,
+      "fields": [
+        "Phone overflow (px)",
+        "Tablet overflow (px)"
+      ],
+      "why": "A balanced desktop proof can still lose letters on a phone.",
+      "repair": "Reflow the type block at the narrower width."
+    },
+    {
+      "id": "keys",
+      "label": "Total animated material keys",
+      "op": "sum",
+      "side": "max",
+      "unit": "keys",
+      "cap": 300,
+      "step": 3,
+      "fields": [
+        "Primary plate keys",
+        "Supporting plate keys"
+      ],
+      "why": "Excessively dense tracks complicate timing review.",
+      "repair": "Remove redundant keys while preserving the intended pose."
+    },
+    {
+      "id": "still",
+      "label": "Outstanding still-mode motion",
+      "op": "max",
+      "side": "max",
+      "unit": "layers",
+      "cap": 24,
+      "step": 1,
+      "fields": [
+        "Phone moving layers",
+        "Desktop moving layers"
+      ],
+      "why": "Static viewing should remove nonessential motion on both proofs.",
+      "repair": "Disable the layers still moving in the static proof."
+    },
+    {
+      "id": "copy",
+      "label": "Authored section copy",
+      "op": "pct",
+      "side": "min",
+      "unit": "%",
+      "cap": 100,
+      "step": 4,
+      "fields": [
+        "Sections with original copy",
+        "Sections in proof"
+      ],
+      "why": "Placeholder copy can survive a visually polished export.",
+      "repair": "Replace the remaining sample copy and proof again."
+    },
+    {
+      "id": "weight",
+      "label": "Offline page budget",
+      "op": "sum",
+      "side": "max",
+      "unit": "KiB",
+      "cap": 4000,
+      "step": 12,
+      "fields": [
+        "Markup and SVG (KiB)",
+        "Styles and embedded data (KiB)"
+      ],
+      "why": "Inline media and styling both count in a one-file export.",
+      "repair": "Simplify heavy drawings or remove unused embedded data."
+    }
+  ],
+  "missions": [
+    {
+      "id": "press",
+      "name": "Printmaker portfolio",
+      "brief": "Review an ink-on-paper portfolio designed for offline exhibition.",
+      "limits": [
+        3500,
+        450,
+        0,
+        64,
+        0,
+        100,
+        360
+      ]
+    },
+    {
+      "id": "journal",
+      "name": "Field journal",
+      "brief": "Proof a longer reading page with a calm entrance and strong type.",
+      "limits": [
+        2600,
+        600,
+        0,
+        48,
+        0,
+        100,
+        420
+      ]
+    },
+    {
+      "id": "film",
+      "name": "Screening announcement",
+      "brief": "Allow a theatrical entrance without overflow or still-mode motion.",
+      "limits": [
+        4800,
+        450,
+        0,
+        84,
+        0,
+        98,
+        500
+      ]
+    },
+    {
+      "id": "solo",
+      "name": "Solo site",
+      "brief": "Review a tiny one-page creative introduction with a small file budget.",
+      "limits": [
+        2200,
+        450,
+        0,
+        36,
+        0,
+        100,
+        180
+      ]
+    },
+    {
+      "id": "museum",
+      "name": "Gallery programme",
+      "brief": "Check a gallery landing page across phone and projection layouts.",
+      "limits": [
+        3800,
+        500,
+        0,
+        72,
+        0,
+        100,
+        620
+      ]
+    },
+    {
+      "id": "poster",
+      "name": "Motion poster",
+      "brief": "Proof a large-title announcement with a legible static edition.",
+      "limits": [
+        4200,
+        300,
+        0,
+        54,
+        0,
+        96,
+        300
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#152e25" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="signal_school_mark.svg" />
+    <link rel="stylesheet" href="signal_school_desk.css" />
+    <title>Signal School — Evidence desk</title>
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to evidence</a>
+    <header class="top">
+      <a class="brand" href="#desk"
+        ><img src="signal_school_mark.svg" alt="" width="38" height="38" /><strong
+          >Signal School</strong
+        ></a
+      ><span class="divider"></span><span class="top-note">Applied field studies</span
+      ><span class="local"><i></i> Local edition</span>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="kicker">
+            <span class="rule"></span> FIELD MANUAL &nbsp;/&nbsp; NO. 01
+          </div>
+          <h1>The evidence <em>desk.</em></h1>
+          <p>
+            Study a brief. Read the measurements. Decide what needs attention before a
+            project moves forward.
+          </p>
+        </div>
+        <div class="hero-instrument" aria-hidden="true">
+          <svg viewBox="0 0 260 108" fill="none">
+            <g stroke="#b0c2a4" opacity=".52">
+              <path
+                d="M0 26h260M0 54h260M0 82h260M38 0v108M88 0v108M138 0v108M188 0v108M238 0v108"
+                stroke-dasharray="2 4"
+              />
+            </g>
+            <path
+              d="M0 82C23 84 29 58 43 55S61 36 69 42 88 69 96 65 116 30 121 36 142 73 150 64 169 16 179 21 201 42 208 39 226 18 234 22 250 32 260 29"
+              stroke="#497558"
+              stroke-width="2.5"
+            />
+            <path
+              d="M0 91C18 90 31 65 45 69S65 45 74 50 96 77 103 74 123 43 133 48 149 73 154 70 174 25 185 31 211 62 219 56 241 33 249 39 256 47 260 47"
+              stroke="#b35436"
+              stroke-width="1.6"
+            />
+            <circle cx="179" cy="21" r="4" fill="#497558" /></svg
+          ><span>FIG. 01 &nbsp; / &nbsp; FIELD SIGNALS</span>
+        </div>
+      </section>
+      <noscript
+        >Enable JavaScript for the interactive desk, or use the Node command-line
+        checker.</noscript
+      >
+      <div id="alert" role="alert" hidden></div>
+      <div class="bench">
+        <aside id="courses" class="rail">
+          <div class="rail-head">
+            <div class="kicker">01 / CURRICULUM</div>
+            <h2>Courses</h2>
+            <p id="course-count"></p>
+          </div>
+          <div id="course-filter"></div>
+          <div id="course-list" aria-label="Select course"></div>
+        </aside>
+        <div class="work" id="desk" tabindex="-1">
+          <section class="case-head">
+            <div class="head-meta">
+              <span id="course-tag"></span><span id="case-no"></span>
+            </div>
+            <h2 id="mission-name">Opening the desk…</h2>
+            <p id="brief"></p>
+            <details class="scope-note">
+              <summary>Scope of this exercise</summary>
+              <span id="case-scope"></span>
+            </details>
+            <div class="controls">
+              <label>Project brief<select id="mission"></select></label
+              ><label>Case<select id="case"></select></label>
+              <div class="steppers">
+                <button id="prev" aria-label="Previous case">←</button
+                ><button id="next" aria-label="Next case">→</button>
+              </div>
+            </div>
+          </section>
+          <section class="review panel">
+            <div class="line-head">
+              <div>
+                <div class="kicker">02 / REVIEW SHEET</div>
+                <h2>Identify the holds</h2>
+              </div>
+              <span class="label">7 gates</span>
+            </div>
+            <p>
+              Mark every gate that does <strong>not</strong> meet the brief. Leave all clear
+              if the evidence passes.
+            </p>
+            <div id="gates"></div>
+            <div class="actions">
+              <button id="grade" class="primary">
+                Check my review <span aria-hidden="true">↗</span></button
+              ><button id="clear">Clear marks</button>
+            </div>
+            <div id="result" role="status" aria-live="polite"></div>
+          </section>
+          <div id="modules"></div>
+        </div>
+      </div>
+      <p id="notice" role="status" aria-live="polite"></p>
+      <footer>
+        <b>Signal School</b
+        ><span>ORIGINAL SYNTHETIC EVIDENCE &nbsp; / &nbsp; LOCAL WORKSPACE</span>
+      </footer>
+    </main>
+    <script type="module" src="signal_school_desk.mjs"></script>
+  </body>
+</html>

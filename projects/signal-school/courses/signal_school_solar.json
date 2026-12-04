@@ -1,0 +1,200 @@
+{
+  "id": "solar",
+  "title": "Solar energy budgets",
+  "group": "Sustainability",
+  "purpose": "Compare an exhibit’s measured demand, reserve and usable generation.",
+  "scope": "Fictional daily bookkeeping in watt-hours; not wiring or installation guidance.",
+  "rules": [
+    {
+      "id": "harvest",
+      "label": "Usable daily harvest",
+      "op": "net",
+      "side": "min",
+      "unit": "Wh",
+      "cap": 8000,
+      "step": 30,
+      "fields": [
+        "Measured generation (Wh)",
+        "Conversion losses (Wh)"
+      ],
+      "why": "Gross generation is not usable energy.",
+      "repair": "Recalculate losses or allow more measured generation."
+    },
+    {
+      "id": "day",
+      "label": "Daytime demand",
+      "op": "sum",
+      "side": "max",
+      "unit": "Wh",
+      "cap": 6000,
+      "step": 24,
+      "fields": [
+        "Display load (Wh)",
+        "Other daytime loads (Wh)"
+      ],
+      "why": "Auxiliary loads still draw from the daily budget.",
+      "repair": "Reduce daytime demand or shorten the duty cycle."
+    },
+    {
+      "id": "night",
+      "label": "Overnight demand",
+      "op": "sum",
+      "side": "max",
+      "unit": "Wh",
+      "cap": 4000,
+      "step": 16,
+      "fields": [
+        "Standby draw (Wh)",
+        "Scheduled overnight work (Wh)"
+      ],
+      "why": "A small continuous load accumulates overnight.",
+      "repair": "Reduce standby energy or reschedule the work."
+    },
+    {
+      "id": "reserve",
+      "label": "Available stored energy",
+      "op": "net",
+      "side": "min",
+      "unit": "Wh",
+      "cap": 9000,
+      "step": 40,
+      "fields": [
+        "Stored energy (Wh)",
+        "Protected reserve (Wh)"
+      ],
+      "why": "A protected reserve is not available for normal operation.",
+      "repair": "Set an explicit usable-storage budget."
+    },
+    {
+      "id": "shade",
+      "label": "Worst covered interval",
+      "op": "max",
+      "side": "max",
+      "unit": "min",
+      "cap": 720,
+      "step": 8,
+      "fields": [
+        "Morning shade (min)",
+        "Afternoon shade (min)"
+      ],
+      "why": "The longer covered interval constrains the harvest window.",
+      "repair": "Adjust duty scheduling to the measured light interval."
+    },
+    {
+      "id": "forecast",
+      "label": "Days with measurements",
+      "op": "pct",
+      "side": "min",
+      "unit": "%",
+      "cap": 100,
+      "step": 4,
+      "fields": [
+        "Days with complete records",
+        "Days in study"
+      ],
+      "why": "A short sunny run may not represent the exhibit period.",
+      "repair": "Measure the missing days before extrapolating."
+    },
+    {
+      "id": "margin",
+      "label": "Smallest daily surplus",
+      "op": "min",
+      "side": "min",
+      "unit": "Wh",
+      "cap": 3000,
+      "step": 15,
+      "fields": [
+        "Day-one surplus (Wh)",
+        "Day-two surplus (Wh)"
+      ],
+      "why": "A good average does not cover the weakest observed day.",
+      "repair": "Leave enough demand margin on the lower day."
+    }
+  ],
+  "missions": [
+    {
+      "id": "poster",
+      "name": "Daylit poster",
+      "brief": "Review a small static exhibit with a low standby requirement.",
+      "limits": [
+        620,
+        440,
+        120,
+        220,
+        70,
+        92,
+        55
+      ]
+    },
+    {
+      "id": "kiosk",
+      "name": "Visitor kiosk",
+      "brief": "Allow for a wider daytime duty cycle and a protected reserve.",
+      "limits": [
+        1200,
+        920,
+        180,
+        380,
+        80,
+        96,
+        95
+      ]
+    },
+    {
+      "id": "sound",
+      "name": "Small sound exhibit",
+      "brief": "Budget playback energy separately from overnight monitoring.",
+      "limits": [
+        980,
+        680,
+        210,
+        320,
+        65,
+        95,
+        80
+      ]
+    },
+    {
+      "id": "field",
+      "name": "Field logger",
+      "brief": "Prioritise adequate overnight energy through a long capture cycle.",
+      "limits": [
+        480,
+        220,
+        195,
+        280,
+        120,
+        98,
+        40
+      ]
+    },
+    {
+      "id": "shelf",
+      "name": "Library display",
+      "brief": "Check the two lowest daylight samples in a mixed indoor exhibit.",
+      "limits": [
+        820,
+        560,
+        165,
+        260,
+        105,
+        94,
+        65
+      ]
+    },
+    {
+      "id": "map",
+      "name": "Wayfinding panel",
+      "brief": "Review a bright daytime display with minimal after-hours load.",
+      "limits": [
+        1050,
+        800,
+        125,
+        310,
+        60,
+        97,
+        90
+      ]
+    }
+  ]
+}
