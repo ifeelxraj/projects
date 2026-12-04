@@ -13,6 +13,7 @@ import {rows as dune} from './phasepress_dune.mjs';
 import {rows as reel} from './phasepress_reel.mjs';
 import {rows as aperture} from './phasepress_aperture.mjs';
 import {rows as ripple} from './phasepress_ripple.mjs';
+import {rows as helix} from './phasepress_helix.mjs';
 export const packs = [
   ['orbit', orbit],
   ['pleat', pleat],
@@ -28,4 +29,5 @@ export const packs = [
   ['reel', reel],
   ['aperture', aperture],
   ['ripple', ripple],
+  ['helix', helix],
 ];
