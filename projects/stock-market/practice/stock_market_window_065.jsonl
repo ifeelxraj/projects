@@ -35,3 +35,4 @@
 {"id":"M-5155","window":{"symbol":"MORI","scene":"range","start":325,"minutes":15,"direction":"above","offset":56},"expected":{"target":119250,"through":340,"first":334,"price":119350,"wick":332,"end":119470,"state":"held"}}
 {"id":"M-5156","window":{"symbol":"MORI","scene":"range","start":325,"minutes":15,"direction":"below","offset":1},"expected":{"target":118965,"through":340,"first":326,"price":118915,"wick":326,"end":119470,"state":"reversed"}}
 {"id":"M-5157","window":{"symbol":"MORI","scene":"range","start":325,"minutes":15,"direction":"below","offset":6},"expected":{"target":118940,"through":340,"first":326,"price":118915,"wick":326,"end":119470,"state":"reversed"}}
+{"id":"M-5158","window":{"symbol":"MORI","scene":"range","start":325,"minutes":15,"direction":"below","offset":14},"expected":{"target":118900,"through":340,"first":null,"price":null,"wick":327,"end":119470,"state":"wick-only"}}
