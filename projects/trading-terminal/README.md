@@ -2,6 +2,31 @@
 
 A cash-only simulated INR exchange. Start reading in [the matcher and ledger](trading_terminal_exchange.mjs). `make test demo` exercises the engine with Node 22.13+. All companies, quotations, liquidity and news are invented. No live market feed, broker execution, leverage, shorting or real funds. This is practice software, not investment advice.
 
+## Start the four desks
+
+From the **repository root**, with Node.js **22.13+** (built-in SQLite), run:
+
+```sh
+node projects/trading-terminal/trading_terminal_server.mjs
+```
+
+Open **http://127.0.0.1:4310/** on this computer, or use your deployment’s HTTPS address. No `npm install` at runtime. `make serve` in any of the four sibling projects starts the same server. The portable **Tapehouse-paper-exchange** kit has a local-only `node start-tapehouse.mjs` launcher plus two reproducible example CSVs.
+
+| Destination | Try it |
+| --- | --- |
+| `/trading-terminal/` | View 1/5/15-minute candles, a keyboard-inspectable chart, VWAP and five finite price levels. Review a ticket before it enters the blotter. |
+| [`/stock-market/`](../stock-market/) | Filter by sector, compare to the Paper 8 basket, star symbols or arm an alert on a future replay close. |
+| [`/free-demo-account/`](../free-demo-account/) | Start with ₹10,00,000 paper cash. See holdings, P&L, costs, practice receipts and a downloadable fill journal. |
+| [`/finance/`](../finance/) | Compare cash-flow paths with reserves, a savings goal and a one-off shock. Copy **available** paper cash into a plan without transferring money. |
+
+**First trade in two minutes:** Create a free desk in *Sector rotation*. On VYRA at 10:49 IST, buy 10 at market; choose **5 min → Step +** once; sell all 10. The first fill costs ₹1,335.45 per share, the sale earns ₹1,335.00 per share and the fees total ₹2. Your account now has **₹9,99,993.50** and no position. The debrief explains the **₹6.50 loss**. To explore without an account, use **Guest replay settings** to change the scenario or rewind. On a funded desk the clock only advances, unless you explicitly reset the session.
+
+## Storage and hosting
+
+`PORT` defaults to 4310. Source serves `0.0.0.0` for sandbox previews; set `TAPEHOUSE_HOST=127.0.0.1` for a local-only listener. `TAPEHOUSE_DB` can point to a private SQLite file (default: this folder’s ignored `build/tapehouse.sqlite`). Stop with Ctrl+C. For a shared deployment use HTTPS, restrict file access and mount persistent storage. A public static-file host alone cannot run the account service. Anyone with a valid demo key can manage that simulated desk. No bank credentials, recovery emails, broker APIs or real funds are involved. The app makes requests only to its own origin.
+
+## Execution rules
+
 Orders execute against five finite displayed levels. Market orders cancel any unfilled remainder; DAY limits can fill, rest, be cancelled or expire. Each next minute replenishes the ladder, then working orders match by price and time. Fills use executable prices, not candle highs or lows. A buy limit reserves its maximum cost plus a fictional ₹0.10 fee per share; a sell reserves shares. Cash is integer paise, purchase fees are included in cost basis, and a final sale releases any rounding remainder. The book is a synthetic liquidity source, not a market between different users.
 
 `make audit` drives 100 reproducible order-flow sessions across all three scenarios. An independent BigInt ledger verifies every accepted fill, per-price/minute finite depth, cash, paid fees, realised/unrealised P&L and reserved buying power or shares. Rejected operations must leave the **whole** session unchanged. These are simulated test actions, not commits, market observations or user accounts.

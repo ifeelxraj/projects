@@ -1,5 +1,9 @@
 # Small projects
 
+## Tapehouse · trade a fictional day, then explain the result
+
+[Open the trading terminal guide](projects/trading-terminal/). Buy ten shares, advance five simulated minutes, sell, and reconcile every paisa in the journal. [Stock market](projects/stock-market/) has a sector screener and price alerts; [free demo account](projects/free-demo-account/) starts with ₹10 lakh in virtual cash; [finance](projects/finance/) compares monthly spending scenarios without moving funds. **All quotes and companies are fictional.** Start all four with Node 22.13+ and `node projects/trading-terminal/trading_terminal_server.mjs`, then open `http://127.0.0.1:4310/` locally. No paid provider, sign-up email or npm runtime dependency.
+
 ## Second Line · a backup call for two
 
 [Open the field guide](long-distance/second-line/). Make a plan on two clocks, exchange a plan and reply, then practice responding to an unexpected account change. An optional fictional coaching brief works with your own Claude Pro chat in English, Hindi or Hinglish; the app sends nothing. For the standalone version, unzip **Second-Line-offline-field-guide** from [Project checks](https://github.com/ifeelxraj/projects/actions/workflows/project-checks.yml) and open `Second-Line.html`.
@@ -45,10 +49,10 @@ that program works.
 
 | Project | What it's for | A good first code file | Status |
 | --- | --- | --- | --- |
-| [Tapehouse · stock market](projects/stock-market/) | Explore a fictional intraday equity tape. | [Replay and quotes](projects/stock-market/stock_market_tape.mjs) | Runnable · market model |
-| [Tapehouse · finance planner](projects/finance/) | Compare monthly cash flow, reserves and one-off expenses. | [Cash-flow projection](projects/finance/finance_runway.mjs) | Runnable · scenario model |
-| [Tapehouse · free demo account](projects/free-demo-account/) | Open and reconnect a private virtual-money desk. | [Transactional desk store](projects/free-demo-account/demo_account_store.mjs) | Runnable · SQLite |
-| [Tapehouse · trading terminal](projects/trading-terminal/) | Place and settle virtual market and limit orders. | [Paper exchange engine](projects/trading-terminal/trading_terminal_exchange.mjs) | Runnable · order matching |
+| [Tapehouse · stock market](projects/stock-market/) | Explore a fictional intraday equity tape. | [Replay and quotes](projects/stock-market/stock_market_tape.mjs) | Runnable · screener + alerts |
+| [Tapehouse · finance planner](projects/finance/) | Compare monthly cash flow, reserves and one-off expenses. | [Cash-flow projection](projects/finance/finance_runway.mjs) | Runnable · cash-flow planner |
+| [Tapehouse · free demo account](projects/free-demo-account/) | Open and reconnect a private virtual-money desk. | [Transactional desk store](projects/free-demo-account/demo_account_store.mjs) | Runnable · funded paper desk |
+| [Tapehouse · trading terminal](projects/trading-terminal/) | Place and settle virtual market and limit orders. | [Paper exchange engine](projects/trading-terminal/trading_terminal_exchange.mjs) | Runnable · interactive terminal |
 | [Signal School](projects/signal-school/) | Diagnose a project from synthetic evidence and verify the proposed repairs. | [Decision scorer](projects/signal-school/signal_school_engine.mjs) | Runnable · evidence lab |
 | [Phasepress](projects/phasepress/) | Compose and export an animated editorial website in the browser. | [HTML publisher](projects/phasepress/phasepress_render.mjs) | Runnable · kinetic site studio |
 | [ATM simulator](projects/atm-simulator/) | Use a pretend ATM: deposit money, withdraw it, and see the new balance. No real banking. | [The ATM menu and prompts](projects/atm-simulator/src/atm_simulator_session.cpp) | Complete |

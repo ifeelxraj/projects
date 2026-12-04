@@ -144,24 +144,35 @@ export function handler(store) {
     }
   };
 }
-if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+export async function serve({ host = process.env.TAPEHOUSE_HOST || '0.0.0.0' } = {}) {
+  if (!['127.0.0.1', '0.0.0.0'].includes(host))
+    throw Error('TAPEHOUSE_HOST must be 127.0.0.1 or 0.0.0.0.');
   const port = Number(process.env.PORT || 4310),
     file = resolve(process.env.TAPEHOUSE_DB || join(dir, 'build', 'tapehouse.sqlite'));
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw Error('Invalid PORT');
-  await mkdir(dirname(file), { recursive: true });
   process.umask(0o077);
+  await mkdir(dirname(file), { recursive: true });
   const store = new DeskStore(file);
   await chmod(file, 0o600);
   const server = createServer(handler(store));
   server.requestTimeout = 12000;
-  server.listen(port, '0.0.0.0', () =>
-    console.log(`Tapehouse paper exchange listening on port ${port}`),
-  );
-  for (const sig of ['SIGTERM', 'SIGINT'])
-    process.once(sig, () => {
-      server.close(() => {
-        store.close();
-      });
-      server.closeIdleConnections();
+  try {
+    await new Promise((ok, fail) => {
+      server.once('error', fail);
+      server.listen(port, host, ok);
     });
+  } catch (e) {
+    store.close();
+    throw e;
+  }
+  console.log(`Tapehouse paper exchange listening on ${host}:${port}`);
+  server.once('close', () => store.close());
+  const stop = () => {
+    server.close();
+    server.closeIdleConnections();
+  };
+  for (const sig of ['SIGTERM', 'SIGINT']) process.once(sig, stop);
+  return server;
 }
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url)
+  await serve();

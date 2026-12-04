@@ -1,0 +1,103 @@
+// Build only from a reviewed manifest; never copy a live desk database, keys, node_modules or arbitrary files.
+import { mkdir, copyFile, writeFile, readFile } from 'node:fs/promises';
+import { dirname, resolve, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+import {
+  fresh,
+  place,
+  advance,
+  fillsCSV,
+} from '../projects/trading-terminal/trading_terminal_exchange.mjs';
+import { sample, csvPlan } from '../projects/finance/finance_runway.mjs';
+const root = fileURLToPath(new URL('../', import.meta.url));
+if (!process.argv[2])
+  throw Error('Usage: node tools/projects_tapehouse_kit.mjs NEW_OUTPUT_DIRECTORY');
+const out = resolve(process.argv[2]);
+await mkdir(dirname(out), { recursive: true });
+await mkdir(out);
+const files = [];
+const manifests = {
+  finance: [
+    'finance_runway.mjs',
+    'finance_runway.test.mjs',
+    'public/finance.css',
+    'public/finance_desk.mjs',
+  ],
+  'stock-market': [
+    'stock_market_tape.mjs',
+    'stock_market_tape.test.mjs',
+    'stock_market_alerts.mjs',
+    'stock_market_alerts.test.mjs',
+    'public/stock_market_candles.mjs',
+    'public/market.css',
+    'public/market_desk.mjs',
+  ],
+  'free-demo-account': [
+    'demo_account_store.mjs',
+    'demo_account_store.test.mjs',
+    'demo_account_debrief.mjs',
+    'demo_account_debrief.test.mjs',
+    'public/account.css',
+    'public/account_desk.mjs',
+  ],
+  'trading-terminal': [
+    'trading_terminal_exchange.mjs',
+    'trading_terminal_exchange.test.mjs',
+    'trading_terminal_http.test.mjs',
+    'trading_terminal_server.mjs',
+    'trading_terminal_desk.mjs',
+    'trading_terminal_audit.mjs',
+    'browser/package-lock.json',
+    'browser/package.json',
+    'browser/trading_terminal_journey.mjs',
+    'public/terminal.css',
+    'public/terminal_desk.mjs',
+    'public/terminal_chart.mjs',
+    'public/shared/tapehouse_shell.mjs',
+    'public/shared/tapehouse_plot.mjs',
+    'public/shared/tapehouse_mark.svg',
+    'public/shared/tapehouse_base.css',
+  ],
+};
+for (const [name, items] of Object.entries(manifests))
+  for (const item of ['README.md', 'Makefile', 'public/index.html', ...items]) {
+    const rel = 'projects/' + name + '/' + item,
+      dst = join(out, rel);
+    await mkdir(dirname(dst), { recursive: true });
+    await copyFile(join(root, rel), dst);
+    files.push(rel);
+  }
+async function emit(name, text) {
+  await mkdir(dirname(join(out, name)), { recursive: true });
+  await writeFile(join(out, name), text, { flag: 'wx' });
+  files.push(name);
+}
+await emit(
+  'start-tapehouse.mjs',
+  `// Local-only portable launcher. No package install or credentials.\nimport {serve} from './projects/trading-terminal/trading_terminal_server.mjs';\nawait serve({host:'127.0.0.1'});\nconsole.log('On this computer, open http://127.0.0.1:'+(process.env.PORT||4310)+'/ in your browser. Press Ctrl+C to stop.');\n`,
+);
+const s = fresh('rotation'),
+  ticket = { symbol: 'VYRA', side: 'buy', kind: 'market', qty: 10, limit: null };
+place(s, ticket);
+advance(s, 5);
+place(s, { ...ticket, side: 'sell' });
+await emit('examples/round-trip-fills.csv', fillsCSV(s));
+await emit('examples/cash-flow.csv', csvPlan(sample));
+await emit(
+  'START-HERE.txt',
+  `TAPEHOUSE / PAPER EXCHANGE\n==========================\nFour separate projects. One local fictional market. No email, deposit, API key or broker.\n\n1. Extract the whole archive into a writable folder. Keep the four projects together.\n2. With Node.js 22.13 or newer installed, open a terminal in the extracted folder.\n3. Run:  node start-tapehouse.mjs\n4. Open the address it prints (normally http://127.0.0.1:4310/) on the SAME machine.\n   Do not double-click individual HTML files: the account requires the local SQLite server.\n   Windows, macOS and Linux use the same Node command. No npm install needed to use it.\n\nFIRST REPLAY · compare your own CSV to examples/round-trip-fills.csv\n- Account: create a free desk with an invented alias and Sector rotation. It opens at 10:49 IST.\n- Market: compare VYRA with Paper 8; you can star it or arm a below-1334.50 alert.\n- Terminal: buy 10 VYRA at market; review and confirm. Choose 5 min, press Step once, sell all 10.\n- Account: see the two fills. Market movement -1.50 INR, crossing cost 3.00, fees 2.00: net -6.50.\n  Export the actual journal; the market alert stamps the first eligible 10:51 close, not the 10:54 endpoint.\n- Finance: the sample base ends at 379000 INR; cutting flexible spending by 6000 per month ends at 451000.\n  Export your monthly ledger and compare it with examples/cash-flow.csv. Saving a plan never spends cash.\n\nIn the account tab, deliberately reveal and save your DEMO key before signing out if you want to return.\nKeys only work with the same database. All data is fictional; do not enter real financial details.\nStop with Ctrl+C. Restarting uses projects/trading-terminal/build/tapehouse.sqlite by default.\nKeep that database private, along with any SQLite sidecar files; don't share a used copy of the kit.\nThe archive starts clean and contains no accounts, paid services, real credentials or live prices.\n`,
+);
+const hashes = [];
+for (const rel of files.sort())
+  hashes.push(
+    createHash('sha256')
+      .update(await readFile(join(out, rel)))
+      .digest('hex') +
+      '  ' +
+      rel,
+  );
+await writeFile(join(out, 'SHA256SUMS.txt'), hashes.join('\n') + '\n', { flag: 'wx' });
+console.log(
+  `Built Tapehouse: ${files.length} manifest-checked source, guide and example files (no private database).`,
+);
