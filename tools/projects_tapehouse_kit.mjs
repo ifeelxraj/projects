@@ -87,6 +87,7 @@ for (const b of BOOKS) {
     );
 }
 manifests['trading-terminal'].push(
+  'trading_terminal_fieldbooks.md',
   'trading_terminal_books.test.mjs',
   'trading_terminal_practice_cli.mjs',
   'trading_terminal_practice_cli.test.mjs',

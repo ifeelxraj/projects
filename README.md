@@ -4,6 +4,8 @@
 
 [Open the trading terminal guide](projects/trading-terminal/). Buy ten shares, advance five simulated minutes, sell, and reconcile every paisa in the journal. [Stock market](projects/stock-market/) has a sector screener and price alerts; [free demo account](projects/free-demo-account/) starts with ₹10 lakh in virtual cash; [finance](projects/finance/) compares monthly spending scenarios without moving funds. **All quotes and companies are fictional.** Start all four with Node 22.13+ and `node projects/trading-terminal/trading_terminal_server.mjs`, then open `http://127.0.0.1:4310/` locally. No paid provider, sign-up email or npm runtime dependency.
 
+**Find the finance commit series:** [Decision fieldbooks and history verification](projects/trading-terminal/trading_terminal_fieldbooks.md). Each of the four folders has 6,240 distinct checked practice cases. Open `/practice/` in the server, or open `Open-Fieldbooks.html` in the portable kit to study without Node or an account.
+
 ## Second Line · a backup call for two
 
 [Open the field guide](long-distance/second-line/). Make a plan on two clocks, exchange a plan and reply, then practice responding to an unexpected account change. An optional fictional coaching brief works with your own Claude Pro chat in English, Hindi or Hinglish; the app sends nothing. For the standalone version, unzip **Second-Line-offline-field-guide** from [Project checks](https://github.com/ifeelxraj/projects/actions/workflows/project-checks.yml) and open `Second-Line.html`.

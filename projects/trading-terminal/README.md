@@ -34,3 +34,7 @@ Orders execute against five finite displayed levels. Market orders cancel any un
 ## Verify or package
 
 From the repository root, `make tapehouse-test tapehouse-demo tapehouse-audit` checks all four projects. To create a clean distributable directory, run `node tools/projects_tapehouse_kit.mjs build/Tapehouse` against a **new** output directory. The builder copies only its manifest: no live databases, secrets or browser dependency caches. In a source checkout, the optional UI test uses `npm ci --prefix projects/trading-terminal/browser --ignore-scripts` and `CHROME_PATH=/path/to/chrome node projects/trading-terminal/browser/trading_terminal_journey.mjs build/Tapehouse`. That test creates and removes its own temporary database, not a user’s account.
+
+## Decision fieldbook
+
+Open `/practice/?case=T-0005` for a worked problem, or browse the [6,240 synthetic case records](practice/) in this project. The [four-book guide](../trading-terminal/trading_terminal_fieldbooks.md) explains the coverage, independent validation, CLI, print packets and no-install offline editions.
