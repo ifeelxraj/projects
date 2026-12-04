@@ -1,0 +1,200 @@
+{
+  "id": "inclusive",
+  "title": "Accessible interfaces",
+  "group": "Design",
+  "purpose": "Review a constrained design sample for readability, focus and input access.",
+  "scope": "A limited design contract, not certification of a whole site. Luminance uses linear relative values.",
+  "rules": [
+    {
+      "id": "contrast",
+      "label": "Text contrast × 100",
+      "op": "contrast",
+      "side": "min",
+      "unit": "×100",
+      "cap": 1000,
+      "step": 18,
+      "fields": [
+        "Lighter luminance (0–1000)",
+        "Darker luminance (0–1000)"
+      ],
+      "why": "Contrast is the ratio of two offset linear luminances.",
+      "repair": "Change the ink or paper and measure again."
+    },
+    {
+      "id": "target",
+      "label": "Smallest target side",
+      "op": "min",
+      "side": "min",
+      "unit": "CSS px",
+      "cap": 140,
+      "step": 3,
+      "fields": [
+        "Target width (px)",
+        "Target height (px)"
+      ],
+      "why": "Wide but shallow controls are still hard to hit.",
+      "repair": "Increase the shorter dimension."
+    },
+    {
+      "id": "focus",
+      "label": "Visible focus stroke",
+      "op": "min",
+      "side": "min",
+      "unit": "px",
+      "cap": 12,
+      "step": 1,
+      "fields": [
+        "Light-surface stroke (px)",
+        "Dark-surface stroke (px)"
+      ],
+      "why": "Focus must survive both proof surfaces.",
+      "repair": "Use a visible stroke on the weaker surface."
+    },
+    {
+      "id": "labels",
+      "label": "Named interactive controls",
+      "op": "pct",
+      "side": "min",
+      "unit": "%",
+      "cap": 100,
+      "step": 3,
+      "fields": [
+        "Controls with useful name",
+        "Interactive controls"
+      ],
+      "why": "An unnamed action is ambiguous without sight.",
+      "repair": "Provide names for the remaining controls."
+    },
+    {
+      "id": "keyboard",
+      "label": "Keyboard-reachable actions",
+      "op": "pct",
+      "side": "min",
+      "unit": "%",
+      "cap": 100,
+      "step": 3,
+      "fields": [
+        "Reachable actions",
+        "Required actions"
+      ],
+      "why": "Pointer access does not establish keyboard access.",
+      "repair": "Provide an equivalent keyboard path."
+    },
+    {
+      "id": "motion",
+      "label": "Unrequested moving regions",
+      "op": "max",
+      "side": "max",
+      "unit": "regions",
+      "cap": 18,
+      "step": 1,
+      "fields": [
+        "Reduced-motion desktop",
+        "Reduced-motion phone"
+      ],
+      "why": "The preference should apply on both layouts.",
+      "repair": "Stop the remaining nonessential motion by default."
+    },
+    {
+      "id": "reflow",
+      "label": "Horizontal overflow",
+      "op": "max",
+      "side": "max",
+      "unit": "px",
+      "cap": 600,
+      "step": 6,
+      "fields": [
+        "Phone overflow (px)",
+        "Zoomed overflow (px)"
+      ],
+      "why": "The worse viewport determines whether content is clipped.",
+      "repair": "Reflow the widest component and retest."
+    }
+  ],
+  "missions": [
+    {
+      "id": "form",
+      "name": "Application form",
+      "brief": "Check access to the critical path at both normal and zoomed widths.",
+      "limits": [
+        450,
+        32,
+        2,
+        100,
+        100,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "poster",
+      "name": "Exhibition poster",
+      "brief": "Measure title contrast and movement on a static-first arts page.",
+      "limits": [
+        300,
+        28,
+        2,
+        98,
+        98,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "library",
+      "name": "Library search",
+      "brief": "Review a dense search interface used with keyboard and zoom.",
+      "limits": [
+        450,
+        32,
+        3,
+        100,
+        100,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "kiosk",
+      "name": "Information kiosk",
+      "brief": "Proof a touch-first display with enlarged controls.",
+      "limits": [
+        450,
+        48,
+        3,
+        100,
+        98,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "mobile",
+      "name": "Mobile checkout",
+      "brief": "Protect a narrow checkout flow from clipped fields and small actions.",
+      "limits": [
+        450,
+        44,
+        2,
+        100,
+        100,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "reading",
+      "name": "High-contrast reading",
+      "brief": "Require stronger luminance contrast for this reading-mode profile.",
+      "limits": [
+        700,
+        36,
+        3,
+        100,
+        100,
+        0,
+        0
+      ]
+    }
+  ]
+}
