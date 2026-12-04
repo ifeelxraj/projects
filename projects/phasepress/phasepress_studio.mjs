@@ -1,3 +1,4 @@
+import { journal } from './phasepress_history.mjs';
 import { tracksFor } from './phasepress_keys.mjs';
 import { install } from './phasepress_tools.mjs';
 import { audition } from './phasepress_copy.mjs';
@@ -19,6 +20,7 @@ let doc = fresh(),
 const scene = () => doc.scenes[active],
   chosen = () => score(scene().score),
   hooks = { draw: [], change: [] };
+const history = journal();
 let timer;
 function note(msg) {
   clearTimeout(timer);
@@ -35,8 +37,9 @@ function download(name, data, type) {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(u), 2500);
 }
-function set(docNext, idx = active) {
+function set(docNext, idx = active, record = true) {
   const safe = project(docNext);
+  if (record) history.edit(doc, active, safe);
   stop();
   doc = safe;
   active = Math.max(0, Math.min(idx, doc.scenes.length - 1));
@@ -143,6 +146,9 @@ function toggle() {
 function draw() {
   const s = chosen(),
     g = gestures[s.move];
+  const [canUndo, canRedo] = history.available();
+  $('undo').disabled = !canUndo;
+  $('redo').disabled = !canRedo;
   sheet.textContent =
     sceneCSS(scene()) +
     (scene().trigger === 'still' ? '.stage .mat{animation:none!important}' : '');
@@ -175,6 +181,32 @@ function draw() {
   library();
   for (const f of hooks.draw) f();
 }
+function travel(forward) {
+  const change = forward ? history.redo(doc, active) : history.undo(doc, active);
+  if (change) {
+    set(...change, false);
+    note(forward ? 'Edit restored.' : 'Edit undone.');
+  }
+}
+listen('undo', 'click', () => travel(false));
+listen('redo', 'click', () => travel(true));
+document.addEventListener('keydown', (e) => {
+  if (
+    e.defaultPrevented ||
+    e.altKey ||
+    e.repeat ||
+    !(e.ctrlKey || e.metaKey) ||
+    e.key.toLowerCase() !== 'z' ||
+    e.target?.closest?.('input,textarea,select,[contenteditable="true"],dialog') ||
+    document.querySelector('dialog[open]')
+  )
+    return;
+  const forward = e.shiftKey;
+  if (history.available()[forward ? 1 : 0]) {
+    e.preventDefault();
+    travel(forward);
+  }
+});
 listen('collection', 'change', () => {
   page = 0;
   library();
