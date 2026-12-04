@@ -12,7 +12,7 @@ import {
 } from './second_line_plan.mjs';
 const $ = (id) => document.getElementById(id);
 const options = (s, rows, value) => {
-  s.replaceChildren(...rows.map(([k, t]) => el('option', { value: k }, t)));
+  s.replaceChildren(...Array.from(rows, ([k, t]) => el('option', { value: k }, t)));
   s.value = value;
 };
 const system = localZone(),

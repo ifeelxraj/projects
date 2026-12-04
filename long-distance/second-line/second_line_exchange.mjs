@@ -1,4 +1,5 @@
-import { el, copyText, revealCopy } from '../shared/between_us_dom.mjs';
+import { el } from '../shared/between_us_dom.mjs';
+import { copyText, revealCopy } from '../shared/between_us_share.mjs';
 import { download } from '../shared/between_us_files.mjs';
 import { face } from '../common-hours/common_hours_windows.mjs';
 import { windows, channels } from './second_line_plan.mjs';
@@ -37,6 +38,7 @@ export function exchangeDesk({ $, get, restore, options }) {
   const stringify = (v) => JSON.stringify(v, null, 2);
   function proof() {
     clear();
+    $('mail-state').textContent = 'No reply matched in this check.';
     try {
       const c = decode($('mail-raw').value);
       if (c.format === 'second-line/reply-1') {
