@@ -1,3 +1,4 @@
+import { reportDesk } from './signal_school_report.mjs';
 import { transferDesk } from './signal_school_transfer.mjs';
 import { coverageDesk } from './signal_school_coverage.mjs';
 import { claudeDesk } from './signal_school_claude.mjs';
@@ -10,6 +11,7 @@ import { benchDesk } from './signal_school_bench.mjs';
 import { finderDesk } from './signal_school_finder.mjs';
 import { addressDesk } from './signal_school_address.mjs';
 export function install(desk) {
+  reportDesk(desk);
   transferDesk(desk);
   coverageDesk(desk);
   claudeDesk(desk);
