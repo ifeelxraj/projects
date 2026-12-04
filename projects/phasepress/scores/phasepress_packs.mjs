@@ -18,6 +18,7 @@ import {rows as vault} from './phasepress_vault.mjs';
 import {rows as coil} from './phasepress_coil.mjs';
 import {rows as sail} from './phasepress_sail.mjs';
 import {rows as petal} from './phasepress_petal.mjs';
+import {rows as facet} from './phasepress_facet.mjs';
 export const packs = [
   ['orbit', orbit],
   ['pleat', pleat],
@@ -38,4 +39,5 @@ export const packs = [
   ['coil', coil],
   ['sail', sail],
   ['petal', petal],
+  ['facet', facet],
 ];
