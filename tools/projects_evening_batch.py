@@ -14,11 +14,11 @@ import sys
 if __package__:
     from .studio import author as studio
     from .studio.attribution import BOT_NAME, BOT_EMAIL, author_for, note_for
-    from .studio.clock import edition_day, upcoming
+    from .studio.clock import edition_day, observation, upcoming
 else:
     from studio import author as studio
     from studio.attribution import BOT_NAME, BOT_EMAIL, author_for, note_for
-    from studio.clock import edition_day, upcoming
+    from studio.clock import edition_day, observation, upcoming
 
 BRANCH = "arena/b0d3de78-projects"
 BASE = "main"
@@ -356,9 +356,11 @@ def cli():
         f"ssh://git@github.com/{REPO}",
     ):
         raise Blocked("The publisher is scoped to " + REPO)
+    instant = datetime.now(timezone.utc)
+    receipt = observation(instant)
     day = target_day(
         root,
-        datetime.now(timezone.utc),
+        instant,
         os.environ.get("GITHUB_EVENT_NAME"),
         os.environ.get("STUDIO_DISPATCH_ACTION"),
     )
@@ -366,11 +368,11 @@ def cli():
         result = plan(root, REPO, day)
     except Blocked as err:
         # Surface the safety stop in the handoff/Actions UI, not only the raw job log.
-        output(dict(day=day, count=0, state=str(err)))
+        output(dict(**receipt, day=day, count=0, state=str(err)))
         if os.environ.get("GITHUB_ACTIONS") == "true":
             print(f"::error title=Evening publication held::{err}")
         raise
-    output(result)
+    output({**result, **receipt})
 
 
 if __name__ == "__main__":

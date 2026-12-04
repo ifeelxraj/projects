@@ -2,6 +2,8 @@
 
 **Already live:** GitHub-hosted runners select a topic from the [reviewed rotation](../projects-evening-publisher.md#the-topic-rotation), build the app, test it and push the checked commits to the delivery branch. No local process, open chat, daily prompt or model key is required. **20:00 IST is the target, not a guarantee.** On December 3 the [native 8 PM event](https://github.com/ifeelxraj/projects/actions/runs/47154103111) finally started at **22:14 IST**. It correctly skipped the edition already published by the [earlier hosted recovery](https://github.com/ifeelxraj/projects/actions/runs/47149850716).
 
+On December 4, the four native runs visible by 21:12 IST were all **before** the preparation window; their green status was not a push. One [hosted recovery](https://github.com/ifeelxraj/projects/actions/runs/47367891123) published the checked branch. The [native clock](../projects-evening-publisher.md) now names Delhi explicitly, adds a UTC coverage check every four hours and records the actual planner time. This improves recovery opportunities without an external account; it doesn't make GitHub timers independent or change bot PR policy.
+
 ## One-time setup for an independent managed clock
 
 Choose **one** of the following in a cloud account you control. Both work with your devices switched off. No VPS or shell commands. The external schedule isn't active until **you authorize and publish it in that account**. Check the provider's plan and limits before enabling it.

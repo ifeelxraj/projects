@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f2ec" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Phasepress — Kinetic site studio</title>
+    <link rel="icon" href="phasepress_mark.svg" />
+    <link rel="stylesheet" href="phasepress_studio.css" />
+  </head>
+  <body>
+    <a class="skip" href="#work">Skip to canvas</a>
+    <header class="bar">
+      <div class="brand">
+        <img src="phasepress_mark.svg" alt="" width="35" height="35" /><strong
+          >Phasepress</strong
+        ><span class="bar-divider"></span><span class="desk-tag">Design tools</span>
+      </div>
+      <div class="bar-end">
+        <span class="on"><i></i>Local workspace</span
+        ><button class="solid" id="export" type="button">
+          Export HTML <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </header>
+    <main class="workspace">
+      <div class="masthead">
+        <div>
+          <div class="overline orange">CREATIVE TOOLS &nbsp;/&nbsp; STUDIO 01</div>
+          <h1>Motion workspace<span>.</span></h1>
+          <p>Compose a kinetic website from type, colour and moving forms.</p>
+        </div>
+        <div class="edition">
+          <span class="cross">✳</span> THE MOTION<br />DESK &nbsp; / &nbsp; V.01
+        </div>
+      </div>
+      <noscript
+        >Enable JavaScript to use the studio. Exported sites work without it.</noscript
+      >
+      <nav class="jumps" aria-label="Workbench areas">
+        <a href="#work">Canvas</a><a href="#archive">Library</a
+        ><a href="#inspector">Inspector</a><a href="#below">Site assembly ↓</a>
+      </nav>
+      <div class="bench">
+        <aside id="archive" tabindex="-1" class="library panel" aria-labelledby="lib-title">
+          <div class="paneltop">
+            <span class="overline">01 &nbsp;/&nbsp; ARCHIVE</span
+            ><span class="statusdot"></span>
+          </div>
+          <h2 id="lib-title">Score library</h2>
+          <label for="find-score">Find a score</label
+          ><input
+            id="find-score"
+            type="search"
+            maxlength="64"
+            placeholder="Try ‘orbit’ or ‘tension’"
+          />
+          <label for="collection">Collection</label
+          ><select id="collection"></select>
+          <div class="listbar"><span id="count"></span><span>PLATES</span></div>
+          <div class="scorelist" id="score-list" aria-label="Motion scores"></div>
+          <p id="empty-library" class="tip" hidden>
+            No match. Clear the search or try another collection.
+          </p>
+          <div class="pages">
+            <button id="prev" type="button" aria-label="Previous scores">←</button
+            ><span id="page-number"></span
+            ><button id="next" type="button" aria-label="Next scores">→</button>
+          </div>
+        </aside>
+        <section class="work" id="work" tabindex="-1" aria-label="Canvas and timeline">
+          <div class="canvas-wrap">
+            <div class="canvas-bar">
+              <div class="edit-actions">
+                <button
+                  id="undo"
+                  type="button"
+                  aria-label="Undo last edit"
+                  title="Undo last edit"
+                  disabled
+                >
+                  ↶</button
+                ><button
+                  id="redo"
+                  type="button"
+                  aria-label="Redo edit"
+                  title="Redo edit"
+                  disabled
+                >
+                  ↷
+                </button>
+              </div>
+              <span><i class="lights"></i><b>Live canvas</b></span
+              ><span class="mono" id="canvas-meta">SECTION 01</span>
+            </div>
+            <div class="matboard"><div class="stage" id="stage"></div></div>
+            <div class="caption">
+              <span class="mono">FIG. <b id="plate-number">001</b></span
+              ><span id="score-note"></span>
+            </div>
+          </div>
+          <section class="transport panel">
+            <div class="paneltop">
+              <h2>Timeline</h2>
+              <span class="mono" id="clock">0.00s</span>
+            </div>
+            <p id="motion-hint" class="tip" hidden></p>
+            <div class="transport-row">
+              <button type="button" id="play" class="play">▶ Play</button
+              ><label class="sr" for="seek">Timeline progress</label
+              ><input id="seek" type="range" min="0" max="1000" value="0" step="1" /><span
+                class="mono"
+                id="end-time"
+              ></span>
+            </div>
+            <div
+              class="tracks"
+              id="tracks"
+              aria-label="Illustrated keyframe positions"
+            ></div>
+          </section>
+        </section>
+        <aside
+          id="inspector"
+          tabindex="-1"
+          class="inspector panel"
+          aria-labelledby="inspect-title"
+        >
+          <div class="paneltop">
+            <span class="overline">02 &nbsp;/&nbsp; CONTROLS</span
+            ><span aria-hidden="true">☷</span>
+          </div>
+          <h2 id="inspect-title">Inspector</h2>
+          <div class="inspect-section">
+            <span class="tag">CURRENT SCORE</span><strong id="motion-name"></strong>
+            <p id="motion-note"></p>
+          </div>
+          <div class="bookmark">
+            <button id="share-score" type="button">Copy score bookmark</button
+            ><input id="share-url" aria-label="Public score bookmark" readonly hidden />
+          </div>
+          <div id="fields"></div>
+        </aside>
+      </div>
+      <div class="below" id="below" tabindex="-1"></div>
+      <p class="notice" role="status" id="notice"></p>
+      <footer>
+        <span>Phasepress <b>✳</b> independent motion tools</span
+        ><span>BUILT IN YOUR BROWSER</span>
+      </footer>
+    </main>
+    <script type="module" src="phasepress_studio.mjs"></script>
+  </body>
+</html>

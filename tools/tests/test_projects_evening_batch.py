@@ -292,6 +292,32 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(target(after_midnight), "2026-12-04")
         self.assertEqual(target(after_midnight, "workflow_dispatch"), "2026-12-05")
 
+    def test_early_green_and_all_day_retry_share_the_history_marker(self):
+        # Mirror the December 4 incident with a local history, not a simulated push time.
+        def mark(day):
+            path = self.repo / f"nightly/{day}/README.md"
+            path.parent.mkdir(parents=True)
+            path.write_text("Recorded edition")
+            self.git("add", "nightly")
+            self.git("commit", "-qm", "Record test edition")
+            for ref in ["main", evening.BRANCH]:
+                self.git("update-ref", "refs/remotes/origin/" + ref, self.git("rev-parse", "HEAD"))
+
+        def candidate(stamp):
+            instant = datetime.fromisoformat(stamp)
+            day = evening.target_day(self.repo, instant, "schedule")
+            return evening.plan(self.repo, evening.REPO, day)
+
+        mark("2026-12-03")
+        for stamp in ["08:24:45", "08:34:53", "08:41:38", "09:41:28"]:
+            result = candidate("2026-12-04T" + stamp + "+00:00")
+            self.assertEqual((result["day"], result["count"]), ("2026-12-03", 0))
+        due = "2026-12-04T14:53:00+00:00"  # The new 20:23 IST coverage slot
+        self.assertEqual(candidate(due)["count"], 250)
+        mark("2026-12-04")
+        for t in [due, "2026-12-05T00:23:00+05:30", "2026-12-05T12:23:00+05:30"]:
+            self.assertEqual((candidate(t)["day"], candidate(t)["count"]), ("2026-12-04", 0))
+
     def test_dirty_or_wrong_count_cannot_start_authoring(self):
         day = "2030-02-02"
         result = evening.plan(self.repo, evening.REPO, day)
