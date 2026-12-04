@@ -2,12 +2,21 @@ name: Evening project studio
 
 on:
   schedule:
-    # Actions cron is UTC. Delhi is UTC+05:30, with no daylight-saving change.
-    - cron: '47 13 * * *' # Prepare at 19:17 IST. A checked batch waits until 20:00.
-    - cron: '13 14 * * *' # Second opportunity to prepare, at 19:43 IST.
-    - cron: '30 14 * * *' # The 20:00 IST timer remains a fallback for a cold start.
-    - cron: '38 14 * * *' # Early recovery: 20:08 IST.
-    - cron: '15 15-18 * * *' # Recovery only: 20:45, 21:45, 22:45 and 23:45 IST.
+    # Use Delhi wall-clock rules, not preconverted hours in an implicit zone.
+    - cron: '17 19 * * *'
+      timezone: 'Asia/Kolkata'
+    - cron: '43 19 * * *'
+      timezone: 'Asia/Kolkata'
+    - cron: '0 20 * * *'
+      timezone: 'Asia/Kolkata'
+    - cron: '8 20 * * *'
+      timezone: 'Asia/Kolkata'
+    - cron: '45 20-23 * * *'
+      timezone: 'Asia/Kolkata'
+    # Six cheap due checks, including 20:23 and 00:23 IST. Same publisher and
+    # marker. This is still GitHub's scheduler, not an independent clock or SLA.
+    - cron: '53 2,6,10,14,18,22 * * *'
+      timezone: 'Etc/UTC'
   repository_dispatch:
     # A maintainer recovery targets the latest due edition. An independent clock may also prewarm.
     types: [evening-studio-recover, evening-studio-clock] # Neither accepts payload parameters.
@@ -17,8 +26,9 @@ run-name: >-
   ${{ github.event_name == 'workflow_dispatch' && 'Evening studio · preview (no push)' ||
       github.event_name == 'repository_dispatch' && github.event.action == 'evening-studio-clock' && 'Evening studio · independent clock' ||
       github.event_name == 'repository_dispatch' && 'Evening studio · recover due edition' ||
-      (github.event.schedule == '47 13 * * *' || github.event.schedule == '13 14 * * *') && 'Evening studio · prepare for 8 PM IST' ||
-      github.event.schedule == '30 14 * * *' && 'Evening studio · 8 PM IST' || 'Evening studio · IST catch-up check' }}
+      (github.event.schedule == '17 19 * * *' || github.event.schedule == '43 19 * * *') && 'Evening studio · prepare for 8 PM IST' ||
+      github.event.schedule == '53 2,6,10,14,18,22 * * *' && 'Evening studio · coverage check' ||
+      github.event.schedule == '0 20 * * *' && 'Evening studio · 8 PM IST' || 'Evening studio · IST catch-up check' }}
 
 permissions: {}
 concurrency:
@@ -42,6 +52,9 @@ jobs:
       main: ${{ steps.plan.outputs.main }}
       count: ${{ steps.plan.outputs.count }}
       state: ${{ steps.plan.outputs.state }}
+      observed: ${{ steps.plan.outputs.observed }}
+      due: ${{ steps.plan.outputs.due }}
+      preparing: ${{ steps.plan.outputs.preparing }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0, persist-credentials: false }
@@ -122,6 +135,7 @@ jobs:
           npm ci --prefix long-distance/browser-tests --ignore-scripts --no-audit --no-fund
           export CHROME_PATH="$(command -v google-chrome)"
           STUDIO_MEDIA_DIR="$RUNNER_TEMP/studio-media" node long-distance/browser-tests/studio_edition_smoke.mjs "nightly/$DAY"
+          node long-distance/browser-tests/phasepress_smoke.mjs
           npm --prefix long-distance/browser-tests test
       - uses: actions/upload-artifact@v4
         with:
@@ -271,6 +285,7 @@ jobs:
     env:
       RESULTS: ${{ toJSON(needs) }}
       EDITION_DAY: ${{ needs.plan.outputs.day }}
+      SCHEDULE_RULE: ${{ github.event.schedule }}
     steps:
       - name: Report creation, checks, push and merge separately (no PR comments)
         run: |
@@ -279,6 +294,8 @@ jobs:
           {
             echo "# Evening project studio · $day IST"
             echo "Trigger: $GITHUB_EVENT_NAME (attempt $GITHUB_RUN_ATTEMPT). Only a first timer or named, authenticated clock/recovery attempt can push. Gate: 20:00 IST. A published evening is skipped."
+            echo "Clock rule: ${SCHEDULE_RULE:-not a native schedule}. The observation below is the real planning time, not the nominal trigger."
+            jq -r '"Planner clock: \(.plan.outputs.observed // "unavailable") IST. Latest due edition: \(.plan.outputs.due // "unknown"). Eligible preparation day: \(.plan.outputs.preparing // "unknown")."' <<< "$RESULTS"
             echo "$RESULTS" | jq -r '"Project: \(.author.outputs.name // "none"). Topic: \(.author.outputs.kind // "none"). Plan: \(.plan.outputs.state // "unavailable"). Selected: \(.plan.outputs.count // "unknown")."'
             echo "$RESULTS" | jq -r 'to_entries[] | "- \(.key): \(.value.result)"'
             echo "$RESULTS" | jq -r '"Pushed: \(if .publish.result == "success" then .plan.outputs.count elif .publish.result == "failure" then "unconfirmed; compare the remote head" else "0" end). PR: \(if (.deliver.outputs.pr // "") == "" then "none" else .deliver.outputs.pr end)."'

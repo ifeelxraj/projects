@@ -32,6 +32,16 @@ def upcoming(instant):
     return day if timedelta(0) < opens(day) - instant <= PREP_LEAD else None
 
 
+def observation(instant):
+    """Read-only incident receipt. Never use the cron label as a publication clock."""
+    due = edition_day(instant, scheduled=True)  # Also rejects a naive clock.
+    return {
+        "observed": instant.astimezone(IST).isoformat(timespec="seconds"),
+        "due": due,
+        "preparing": upcoming(instant) or "none",
+    }
+
+
 def require_due(day, instant):
     if day != edition_day(instant, scheduled=True):
         raise ValueError("Publication held: this is not the currently due Delhi evening.")
