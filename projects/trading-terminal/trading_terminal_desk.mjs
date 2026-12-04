@@ -1,3 +1,4 @@
+import { debrief } from '../free-demo-account/demo_account_debrief.mjs';
 import { emptyAlerts, arm, sweep, disarm } from '../stock-market/stock_market_alerts.mjs';
 import {
   START,
@@ -129,7 +130,13 @@ export function view(d, symbol, guestScene = 'rotation', guestMinute = START) {
     alerts: d?.sheet.alerts?.entries ?? [],
     plan: d?.sheet.plan ?? null,
     account: x
-      ? { ...balances(x), orders: x.orders, fills: x.fills, trail: x.trail }
+      ? {
+          ...balances(x),
+          debrief: debrief(x, CAPITAL),
+          orders: x.orders,
+          fills: x.fills,
+          trail: x.trail,
+        }
       : null,
   };
 }

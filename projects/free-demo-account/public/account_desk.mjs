@@ -20,7 +20,43 @@ function render(s) {
     ? 'Connected · ' + s.scenarios[s.scene]
     : 'Guest preview';
   if (!s.account) return;
-  const a = s.account;
+  const a = s.account,
+    d = a.debrief;
+  const component = (label, n) =>
+    `<div class="alloc-row"><span>${label}</span><b class="${tone(n)}">${money(n)}</b></div>`;
+  $('debrief').innerHTML =
+    component('Market movement at minute closes', d.markMove) +
+    component('Paid crossing the simulated book', -d.spreadPaid) +
+    component('Simulated fees', -d.fees) +
+    component('Net paper P&L', d.net) +
+    `<p class="small">Largest marked peak-to-trough fall: <b>${money(d.drawdown.loss)}</b> (${clock(d.drawdown.from)}–${clock(d.drawdown.to)} IST). Measured from opening capital and the last account mark at each replay minute.</p>`;
+  const { walked, roundTrip, released } = d.checks,
+    drills = [
+      [
+        'Walk the ladder',
+        'Trade enough shares in one order to fill at two visible prices.',
+        walked && `Order #${walked.order}, ${walked.symbol} at ${clock(walked.t)}`,
+      ],
+      [
+        'Release a reservation',
+        'Rest a DAY limit away from the market, then cancel its remainder.',
+        released &&
+          `Order #${released.order}, ${released.shares} ${released.symbol} released`,
+      ],
+      [
+        'Complete a round trip',
+        'Buy a position and sell it back to zero. Inspect the cost of execution.',
+        roundTrip &&
+          `Flat after fill #${roundTrip.fill}, ${roundTrip.symbol} at ${clock(roundTrip.t)}`,
+      ],
+    ];
+  $('drill-count').textContent = drills.filter((r) => r[2]).length + ' / 3 evidenced';
+  $('drills').innerHTML = drills
+    .map(
+      ([title, how, proof], i) =>
+        `<div class="drill"><i class="${proof ? 'done' : ''}">${proof ? '✓' : '0' + (i + 1)}</i><div><b>${title}</b><p>${proof || how}</p></div></div>`,
+    )
+    .join('');
   const metric = (name, value, label) =>
     `<div class="stat"><span class="eyebrow">${name}</span><strong>${value}</strong><small>${label}</small></div>`;
   $('metrics').innerHTML =

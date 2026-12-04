@@ -158,3 +158,41 @@
     gap: 8px 14px;
   }
 }
+.drill {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--faint);
+}
+.drill:last-child {
+  border-bottom: 0;
+}
+.drill i {
+  display: grid;
+  place-items: center;
+  min-width: 29px;
+  height: 29px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font: 12px var(--mono);
+  color: var(--dim);
+}
+.drill i.done {
+  color: var(--accent);
+  background: #233426;
+}
+.drill b {
+  font-size: 13px;
+}
+.drill p {
+  font-size: 12px;
+  color: var(--muted);
+}
+#debrief .alloc-row:nth-child(4) {
+  border-top: 1px solid var(--line);
+  padding-top: 7px;
+}
+#debrief p {
+  margin-top: 9px;
+}
