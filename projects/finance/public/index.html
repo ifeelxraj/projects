@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cash-flow planner · Tapehouse</title>
+    <link rel="icon" href="/shared/tapehouse_mark.svg" />
+    <link rel="stylesheet" href="/shared/tapehouse_base.css" />
+    <link rel="stylesheet" href="finance.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to planner</a>
+    <header id="mast"></header>
+    <main id="main" class="frame">
+      <div class="heading">
+        <div>
+          <span class="eyebrow"
+            ><em>Workspace 03</em> &nbsp;/&nbsp; Personal finance lab</span
+          >
+          <h1>Cash-flow planner</h1>
+          <p>
+            Can a savings goal survive a one-off expense? Compare two paths without moving
+            any money.
+          </p>
+        </div>
+        <span class="chip">INR · No assumed yield</span>
+      </div>
+      <noscript>Enable JavaScript for the interactive projection.</noscript>
+      <div class="finance-grid">
+        <section class="panel inputs">
+          <div class="panel-head">
+            <h2>Plan assumptions</h2>
+            <span class="chip">Fictional example</span>
+          </div>
+          <div class="pad">
+            <div class="pair">
+              <label>Opening balance ₹<input id="opening" inputmode="decimal" /></label
+              ><label>Monthly income ₹<input id="income" inputmode="decimal" /></label>
+            </div>
+            <div class="pair">
+              <label>Monthly essentials ₹<input id="essential" inputmode="decimal" /></label
+              ><label>Flexible spending ₹<input id="flex" inputmode="decimal" /></label>
+            </div>
+            <div class="pair">
+              <label>Protected reserve ₹<input id="reserve" inputmode="decimal" /></label
+              ><label>Goal above reserve ₹<input id="goal" inputmode="decimal" /></label>
+            </div>
+            <div class="pair">
+              <label>One-off expense ₹<input id="oneOff" inputmode="decimal" /></label
+              ><label
+                >Expense month<input id="oneOffMonth" type="number" min="1" max="36"
+              /></label>
+            </div>
+            <label
+              >Horizon<select id="months">
+                <option value="12">12 months</option>
+                <option value="24">24 months</option>
+                <option value="36">36 months</option>
+              </select></label
+            >
+            <div class="whatif">
+              <span class="eyebrow">What if / variable spending</span
+              ><label>Cut per month ₹<input id="cut" inputmode="decimal" /></label
+              ><input
+                id="slider"
+                type="range"
+                min="0"
+                max="100"
+                step="1"
+                aria-label="Percentage cut in flexible spending"
+              />
+              <p class="small" id="cut-label"></p>
+            </div>
+            <p class="form-error" role="alert" id="plan-error"></p>
+            <div class="buttons plan-actions">
+              <button id="save" class="primary">Save plan to desk</button
+              ><button id="load">Load saved</button
+              ><button id="seed">Use available demo cash</button
+              ><button id="example">Restore example</button>
+            </div>
+            <p class="small" id="saved-note">
+              Only an explicit save writes assumptions to a demo account.
+            </p>
+          </div>
+        </section>
+        <div class="projection">
+          <div class="stats" id="metrics"></div>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Balance paths</h2>
+              <span class="chip" id="horizon">—</span>
+            </div>
+            <div class="legend">
+              <span>Adjusted</span><span>Baseline</span><span>Reserve</span>
+            </div>
+            <div
+              id="path"
+              class="plot"
+              tabindex="0"
+              aria-label="Monthly balance paths; use arrow keys to inspect"
+            ></div>
+            <div id="readout" class="plot-reading"></div>
+          </section>
+          <div id="goal-summary" class="summary"></div>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Monthly ledger</h2>
+              <button id="csv">Download CSV ↓</button>
+            </div>
+            <div class="table-wrap" id="ledger"></div>
+          </section>
+        </div>
+      </div>
+      <footer>
+        <b>Tapehouse / Finance</b
+        ><span>Scenario arithmetic only · No financial advice or transfer of funds</span>
+      </footer>
+    </main>
+    <script type="module" src="finance_desk.mjs"></script>
+  </body>
+</html>
