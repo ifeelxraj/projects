@@ -1,3 +1,4 @@
+import { exchangeDesk } from './second_line_exchange.mjs';
 import { el } from '../shared/between_us_dom.mjs';
 import { localZone, wall } from '../date-night/date_night_zones.mjs';
 import {
@@ -49,7 +50,25 @@ options(
 options($('channel'), channels, 'saved-call');
 $('local-time').value = wall(Date.now() + 86400000, system).slice(0, 10) + 'T19:30';
 let current = null;
+const sync = exchangeDesk({
+  $,
+  options,
+  get: () => current,
+  restore: (card) => {
+    current = card;
+    const z = $('home-zone').value;
+    $('local-time').value = wall(card.start, z);
+    folds();
+    if (!$('fold-wrap').hidden) $('fold').value = String(card.start);
+    $('length').value = String(card.minutes);
+    $('gap').value = String(card.gap);
+    $('channel').value = card.channel;
+    $('plan-error').textContent = '';
+    draw();
+  },
+});
 function draw() {
+  sync();
   const sheet = $('sheet');
   sheet.replaceChildren();
   $('plan-badge').textContent = current ? 'Prepared' : 'Not prepared';

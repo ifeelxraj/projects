@@ -374,3 +374,54 @@ footer span {
     background: white;
   }
 }
+dialog {
+  width: min(550px, 94vw);
+  max-height: 86vh;
+  overflow: auto;
+  border: 1px solid #bfcabf;
+  border-radius: 11px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 20px;
+}
+dialog::backdrop {
+  background: #11272fba;
+}
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dialog-head h2 {
+  margin: 0;
+  font:
+    500 27px/1.2 Georgia,
+    serif;
+}
+.received-window {
+  display: block;
+  font-size: 12px;
+  margin: 5px 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+dialog textarea,
+#copy-fallback {
+  font: 12px/1.5 var(--mono);
+  resize: vertical;
+}
+#copy-fallback {
+  margin-top: 8px;
+}
+dialog .message:not(:empty),
+.panel .message:not(:empty) {
+  background: #eef2e5;
+  color: #314f49;
+  border-left: 3px solid #819773;
+  padding: 8px 11px;
+  font-size: 13px;
+}
+.exchange .hint {
+  margin-bottom: 0;
+}
