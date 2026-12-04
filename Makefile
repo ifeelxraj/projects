@@ -5,6 +5,7 @@ test: catalog couples-test
 	$(MAKE) -C projects/csv-cleaner test
 	$(MAKE) -C projects/slot-finder test
 	$(MAKE) -C projects/phasepress test
+	$(MAKE) -C projects/signal-school test full
 
 catalog:
 	python3 tools/projects_catalog_check.py
@@ -17,6 +18,7 @@ demo: couples-demo
 	$(MAKE) -C projects/csv-cleaner demo
 	$(MAKE) -C projects/slot-finder demo
 	$(MAKE) -C projects/phasepress demo
+	$(MAKE) -C projects/signal-school demo
 	python3 examples/availability/csv_cleaner_to_slot_finder.py
 
 .PHONY: verify

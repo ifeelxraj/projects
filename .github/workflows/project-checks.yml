@@ -119,3 +119,31 @@ jobs:
           path: ${{ runner.temp }}/Phasepress/
           if-no-files-found: error
           retention-days: 14
+
+  signal-school:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      matrix: { node: ['22', '24'] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ matrix.node }}' }
+      - name: Verify raw evidence, repair witnesses, counterfactuals and byte-for-byte regeneration
+        run: make -C projects/signal-school test full demo
+      - name: Package and open every course in Chrome with networking off
+        if: matrix.node == '22'
+        run: |
+          npm ci --prefix tools/phasepress-pack --include=optional --ignore-scripts --no-audit --no-fund
+          npm ci --prefix long-distance/browser-tests --ignore-scripts --no-audit --no-fund
+          node tools/phasepress-pack/signal_school_package.mjs "$RUNNER_TEMP/Signal-School"
+          CHROME_PATH="$(command -v google-chrome)" node long-distance/browser-tests/signal_school_smoke.mjs "$RUNNER_TEMP/Signal-School/Signal-School.html"
+      - name: Keep the browser-verified portable classroom and example teaching site
+        if: matrix.node == '22'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Signal-School-offline-classroom
+          path: ${{ runner.temp }}/Signal-School/
+          if-no-files-found: error
+          retention-days: 14
