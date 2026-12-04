@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "day": "2026-12-04",
+  "kind": "accessibility",
+  "name": "Flint Interface Proof",
+  "purpose": "Check real sRGB text contrast, target dimensions, focus visibility and reduced motion. Meeting this limited profile is not a full accessibility certification.",
+  "question": "Which interface sample meets all the checks in this design brief?",
+  "label": "Interface accessibility",
+  "rules": {
+    "contrast100": 450,
+    "targetPx": 30,
+    "textPx": 20,
+    "motionMs": 82
+  },
+  "fingerprint": "ab37805ddb0e690bbf8f1088c8d73f16f375ce81033cd0e1215a45dd5a826ece"
+}
