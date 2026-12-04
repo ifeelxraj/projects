@@ -11,7 +11,8 @@ import { sheetCSS, sceneCSS, sceneHTML, site } from './phasepress_render.mjs';
 import { fmtTime } from './phasepress_motion.mjs';
 const $ = (id) => document.getElementById(id),
   el = (tag, txt) => Object.assign(document.createElement(tag), { textContent: txt ?? '' });
-let doc = fresh(),
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let doc = project(fresh()),
   active = 0,
   progress = 0,
   playing = false,
@@ -83,6 +84,7 @@ function visible() {
   return find($('collection').value, $('find-score').value);
 }
 function library() {
+  const focused = document.activeElement?.dataset.score;
   const all = visible(),
     pages = Math.max(1, Math.ceil(all.length / size));
   page = Math.max(0, Math.min(pages - 1, page));
@@ -118,6 +120,10 @@ function library() {
       return b;
     }),
   );
+  if (focused)
+    $('score-list')
+      .querySelector(`[data-score="${focused}"]`)
+      ?.focus({ preventScroll: true });
 }
 function paint() {
   const seek = -Math.round(scene().ms * progress);
@@ -155,11 +161,18 @@ function draw() {
   $('undo').disabled = !canUndo;
   $('redo').disabled = !canRedo;
   sheet.textContent =
-    sceneCSS(scene()) +
+    sceneCSS(scene(), active) +
     (scene().trigger === 'still' ? '.stage .mat{animation:none!important}' : '');
-  $('play').disabled = scene().trigger === 'still';
-  $('seek').disabled = scene().trigger === 'still';
-  $('stage').innerHTML = sceneHTML(scene());
+  const still = reducedMotion.matches || scene().trigger === 'still';
+  for (const id of ['play', 'seek', 'earlier', 'later']) $(id).disabled = still;
+  $('motion-hint').hidden = !still;
+  $('motion-hint').textContent = still
+    ? reducedMotion.matches
+      ? 'Still proof: your device requests reduced motion.'
+      : 'Still proof: this section is set to Still plate.'
+    : '';
+  $('stage').classList.toggle('static-proof', still);
+  $('stage').innerHTML = sceneHTML(scene(), active);
   $('canvas-meta').textContent = 'SECTION ' + String(active + 1).padStart(2, '0');
   $('plate-number').textContent = String(scores.indexOf(s) + 1).padStart(3, '0');
   $('score-note').textContent = s.name;
@@ -266,6 +279,14 @@ const desk = {
   onChange: (fn) => hooks.change.push(fn),
 };
 install(desk);
+reducedMotion.addEventListener('change', () => {
+  stop();
+  progress = 0;
+  draw();
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stop();
+});
 draw();
 function fromHash() {
   try {

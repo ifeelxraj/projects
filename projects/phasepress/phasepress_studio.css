@@ -826,3 +826,102 @@ dialog [role='status'] {
   white-space: nowrap;
   overflow: hidden;
 }
+
+.jumps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: -9px 0 13px;
+}
+.jumps a {
+  font: 600 11px/1.3 var(--sans);
+  text-decoration: none;
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  color: var(--ink);
+  padding: 6px 11px;
+}
+.jumps a:hover {
+  background: #e7e9dc;
+}
+.jumps a:last-child {
+  margin-left: auto;
+}
+.stage.static-proof .mat {
+  animation: none !important;
+}
+#motion-hint:not([hidden]) {
+  margin-top: 8px;
+}
+#work,
+#archive,
+#inspector,
+#below {
+  scroll-margin-block: 12px;
+}
+.sheet-copy small {
+  overflow-wrap: anywhere;
+}
+.sheet-inner {
+  height: auto;
+  min-height: max(19rem, 58cqw);
+  aspect-ratio: auto;
+}
+.sheet-main {
+  flex: 1;
+}
+.below {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+}
+.below .assembly {
+  grid-column: 1/-1;
+}
+.module {
+  min-width: 0;
+}
+.module h2 {
+  margin-bottom: 7px;
+}
+.module .row {
+  flex-wrap: wrap;
+}
+.module p {
+  overflow-wrap: anywhere;
+}
+.papers button {
+  min-height: 26px;
+  width: 26px;
+}
+#motion-note {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1061px) {
+  .inspector {
+    max-height: clamp(590px, 78vh, 860px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+@media (min-width: 681px) and (max-width: 1060px) {
+  #fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 22px;
+  }
+}
+@media (max-width: 680px) {
+  .jumps {
+    margin: 0 0 10px;
+  }
+  .jumps a {
+    padding: 7px 10px;
+  }
+  .sheet-inner {
+    min-height: 19rem;
+  }
+  .papers button {
+    min-height: 32px;
+    width: 32px;
+  }
+}

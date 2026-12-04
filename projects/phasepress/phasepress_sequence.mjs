@@ -55,6 +55,7 @@ export function sequenceDesk(d) {
     const doc = d.get(),
       n = doc.scenes.length;
     d.$('site-name').value = doc.name;
+    const keyboard = d.$('filmstrip').contains(document.activeElement);
     d.$('filmstrip').replaceChildren(
       ...doc.scenes.map((s, i) => {
         const b = d.el('button', `${String(i + 1).padStart(2, '0')} · ${s.title}`);
@@ -64,6 +65,7 @@ export function sequenceDesk(d) {
         return b;
       }),
     );
+    if (keyboard) d.$('filmstrip').children[d.index()]?.focus({ preventScroll: true });
     for (const [id, disabled] of [
       ['up', d.index() === 0],
       ['down', d.index() === n - 1],

@@ -38,8 +38,12 @@
       <noscript
         >Enable JavaScript to use the studio. Exported sites work without it.</noscript
       >
+      <nav class="jumps" aria-label="Workbench areas">
+        <a href="#work">Canvas</a><a href="#archive">Library</a
+        ><a href="#inspector">Inspector</a><a href="#below">Site assembly ↓</a>
+      </nav>
       <div class="bench">
-        <aside class="library panel" aria-labelledby="lib-title">
+        <aside id="archive" tabindex="-1" class="library panel" aria-labelledby="lib-title">
           <div class="paneltop">
             <span class="overline">01 &nbsp;/&nbsp; ARCHIVE</span
             ><span class="statusdot"></span>
@@ -65,7 +69,7 @@
             ><button id="next" type="button" aria-label="Next scores">→</button>
           </div>
         </aside>
-        <section class="work" id="work" aria-label="Canvas and timeline">
+        <section class="work" id="work" tabindex="-1" aria-label="Canvas and timeline">
           <div class="canvas-wrap">
             <div class="canvas-bar">
               <div class="edit-actions">
@@ -101,6 +105,7 @@
               <h2>Timeline</h2>
               <span class="mono" id="clock">0.00s</span>
             </div>
+            <p id="motion-hint" class="tip" hidden></p>
             <div class="transport-row">
               <button type="button" id="play" class="play">▶ Play</button
               ><label class="sr" for="seek">Timeline progress</label
@@ -116,7 +121,12 @@
             ></div>
           </section>
         </section>
-        <aside class="inspector panel" aria-labelledby="inspect-title">
+        <aside
+          id="inspector"
+          tabindex="-1"
+          class="inspector panel"
+          aria-labelledby="inspect-title"
+        >
           <div class="paneltop">
             <span class="overline">02 &nbsp;/&nbsp; CONTROLS</span
             ><span aria-hidden="true">☷</span>
@@ -133,7 +143,7 @@
           <div id="fields"></div>
         </aside>
       </div>
-      <div class="below" id="below"></div>
+      <div class="below" id="below" tabindex="-1"></div>
       <p class="notice" role="status" id="notice"></p>
       <footer>
         <span>Phasepress <b>✳</b> independent motion tools</span
