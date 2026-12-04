@@ -70,3 +70,4 @@
 {"id":"M-0310","window":{"symbol":"VYRA","scene":"range","start":138,"minutes":15,"direction":"below","offset":56},"expected":{"target":128970,"through":153,"first":null,"price":null,"wick":null,"end":129645,"state":"untouched"}}
 {"id":"M-0311","window":{"symbol":"VYRA","scene":"range","start":149,"minutes":15,"direction":"above","offset":1},"expected":{"target":129650,"through":164,"first":150,"price":129685,"wick":150,"end":129510,"state":"reversed"}}
 {"id":"M-0312","window":{"symbol":"VYRA","scene":"range","start":149,"minutes":15,"direction":"above","offset":6},"expected":{"target":129675,"through":164,"first":150,"price":129685,"wick":150,"end":129510,"state":"reversed"}}
+{"id":"M-0313","window":{"symbol":"VYRA","scene":"range","start":149,"minutes":15,"direction":"above","offset":14},"expected":{"target":129715,"through":164,"first":null,"price":null,"wick":150,"end":129510,"state":"wick-only"}}
