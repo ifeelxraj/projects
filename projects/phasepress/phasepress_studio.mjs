@@ -1,3 +1,4 @@
+import { tracksFor } from './phasepress_keys.mjs';
 import { install } from './phasepress_tools.mjs';
 import { audition } from './phasepress_copy.mjs';
 import { scores, collections, score } from './phasepress_library.mjs';
@@ -155,7 +156,7 @@ function draw() {
   $('motion-note').textContent = g.note;
   $('end-time').textContent = fmtTime(scene().ms);
   $('tracks').replaceChildren(
-    ...s.tracks.map((t, i) => {
+    ...tracksFor(scene()).map((t, i) => {
       const line = el('div'),
         rail = el('span');
       line.className = 'track';

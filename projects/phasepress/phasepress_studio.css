@@ -755,3 +755,35 @@ dialog [role='status'] {
 .module > button {
   margin-top: 9px;
 }
+
+.key-editor {
+  margin: 10px 0;
+  padding: 7px 0;
+  border-top: 1px solid var(--edge);
+}
+.key-editor summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 650;
+}
+.key-editor[open] summary {
+  margin-bottom: 7px;
+}
+.key-pickers,
+.key-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+.key-values {
+  grid-template-columns: repeat(auto-fit, minmax(52px, 1fr));
+  margin-bottom: 9px;
+}
+.key-values label,
+.key-pickers label {
+  font-size: 10px;
+}
+.key-editor button {
+  font-size: 11px;
+  min-height: 29px;
+}

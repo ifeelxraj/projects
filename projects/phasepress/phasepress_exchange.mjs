@@ -10,6 +10,7 @@ export const sceneFields = [
   'power',
   'layout',
   'trigger',
+  'edits',
 ];
 function shape(v, allowed, label) {
   if (

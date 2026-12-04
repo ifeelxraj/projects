@@ -1,4 +1,5 @@
 import { papers, project } from './phasepress_project.mjs';
+import { tracksFor } from './phasepress_keys.mjs';
 import { frames } from './phasepress_motion.mjs';
 import { score } from './phasepress_library.mjs';
 import { plate } from './phasepress_plates.mjs';
@@ -15,8 +16,8 @@ export function sceneHTML(scene, i = 0) {
   return `<section id="scene-${i + 1}" data-play="${scene.trigger ?? 'load'}" class="sheet sheet-${i} layout-${scene.layout ?? 'split'}" style="--paper:${paper};--ink:${ink};--ms:${scene.ms}ms" aria-labelledby="title-${i}"><div class="sheet-inner"><div class="sheet-top"><span>Motion folio</span><span>Specimen ${num}</span></div><div class="sheet-main"><div class="sheet-copy"><small>${text(scene.eyebrow)}</small><h2 id="title-${i}">${text(scene.title)}</h2><p>${text(scene.body)}</p></div><div class="sheet-art">${plate(s.key)}</div></div><div class="sheet-bottom"><span>${text(s.name)}</span><span>Plate ${num} ↗</span></div></div></section>`;
 }
 export function sceneCSS(scene, i = 0) {
-  return score(scene.score)
-    .tracks.map((track, l) => {
+  return tracksFor(scene)
+    .map((track, l) => {
       const id = `pp-${i}-${l}`;
       return `@keyframes ${id}{${frames(track, scene.power)}}.sheet-${i} .mat-${l}{animation-name:${id}}`;
     })

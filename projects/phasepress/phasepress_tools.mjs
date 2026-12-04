@@ -1,3 +1,4 @@
+import { keyDesk } from './phasepress_key_desk.mjs';
 import { triggerDesk } from './phasepress_triggers.mjs';
 import { layoutDesk } from './phasepress_layout.mjs';
 import { proofDesk } from './phasepress_proof.mjs';
@@ -8,6 +9,7 @@ import { transportDesk } from './phasepress_transport.mjs';
 import { paperDesk } from './phasepress_papers.mjs';
 import { copyDesk } from './phasepress_copy.mjs';
 export function install(desk) {
+  keyDesk(desk);
   triggerDesk(desk);
   layoutDesk(desk);
   proofDesk(desk);

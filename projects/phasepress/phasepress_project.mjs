@@ -1,3 +1,4 @@
+import { keys } from './phasepress_keys.mjs';
 import { score, scores } from './phasepress_library.mjs';
 import { forms } from './phasepress_catalog.mjs';
 export const papers = {
@@ -20,6 +21,7 @@ export const sceneFrom = (s) => ({
   power: 100,
   layout: 'split',
   trigger: 'load',
+  edits: [],
 });
 export const fresh = () => ({
   version: 1,
@@ -43,7 +45,7 @@ export function project(input) {
     throw Error('Use a v1 project with a name and 1–8 sections.');
   const scenes = input.scenes.map((s) => {
     if (!s || typeof s !== 'object') throw Error('Missing section.');
-    score(s.score);
+    const edits = keys(score(s.score), s.edits);
     const trigger = s.trigger === undefined ? 'load' : s.trigger;
     if (!['load', 'scroll', 'still'].includes(trigger))
       throw Error('Unknown playback trigger.');
@@ -67,6 +69,7 @@ export function project(input) {
       score: s.score,
       layout,
       trigger,
+      edits,
       eyebrow: s.eyebrow,
       title: s.title,
       body: s.body,
