@@ -643,3 +643,13 @@ dialog h2 {
 .module .dialog-field {
   max-width: 42rem;
 }
+
+#repair-list label {
+  display: block;
+  font-size: 13px;
+  border-bottom: 1px solid var(--edge);
+  padding: 8px 0;
+}
+#repair-apply {
+  margin-top: 8px;
+}
