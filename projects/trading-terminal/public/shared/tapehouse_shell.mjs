@@ -71,6 +71,25 @@ export class Workspace {
       'beforeend',
       `<div id="flash" class="flash" role="status" hidden></div><dialog id="access-dialog" aria-labelledby="access-title"><div class="dialog-bar"><span class="eyebrow">Desk access / Paper only</span><button type="button" id="access-close" aria-label="Close account dialog">×</button></div><h2 id="access-title">Your practice account</h2><p class="muted">No email, broker login or deposit. Start with ₹10,00,000 of virtual cash.</p><div class="switch"><button id="mode-create" type="button">New desk</button><button id="mode-connect" type="button">Reconnect</button></div><form id="access-form"><div id="create-fields"><label>Desk alias<input id="alias" maxlength="24" value="Paper pilot" autocomplete="off"></label><label>Market scenario<select id="scenario"><option value="rotation">Sector rotation</option><option value="range">Range day</option><option value="rebound">Late recovery</option></select></label></div><label id="connect-fields" hidden>Demo access key<input type="password" id="reconnect-key" autocomplete="off" spellcheck="false" placeholder="Your Tapehouse key only"></label><label class="check-line"><input type="checkbox" id="remember"> Remember on this browser</label><p class="small">Otherwise access lasts for this tab. Copy your private key on the Account page if you want to reconnect later.</p><button type="submit" id="access-submit" class="primary wide">Create free demo</button><p role="alert" id="access-error" class="form-error"></p></form></dialog>`,
     );
+    $('mast').insertAdjacentHTML(
+      'afterend',
+      '<div id="load-error" class="service-error" role="alert" hidden><span id="load-message"></span> <button id="retry-load">Retry connection</button></div>',
+    );
+    $('retry-load').onclick = () => this.refresh();
+    document.body.insertAdjacentHTML(
+      'beforeend',
+      `<dialog id="key-fallback" aria-labelledby="fallback-title"><div class="eyebrow">Browser storage unavailable</div><h2 id="fallback-title">Keep this demo key</h2><p>Access is available in memory on this page only. Save the key before navigating, then reconnect to the same server. Do not share it.</p><label>Private paper key<input id="fallback-key" type="password" readonly autocomplete="off"></label><div class="buttons"><button id="fallback-reveal">Show and select key</button><button class="primary" id="fallback-close">Continue</button></div></dialog>`,
+    );
+    $('fallback-reveal').onclick = () => {
+      $('fallback-key').type = 'text';
+      $('fallback-key').focus();
+      $('fallback-key').select();
+    };
+    $('fallback-close').onclick = () => $('key-fallback').close();
+    $('key-fallback').addEventListener('close', () => {
+      $('fallback-key').value = '';
+      $('fallback-key').type = 'password';
+    });
     this.mode = 'create';
     $('mode-create').onclick = () => this.authMode('create');
     $('mode-connect').onclick = () => this.authMode('connect');
@@ -167,6 +186,10 @@ export class Workspace {
       const stored = storage(place, 'getItem', access) === key;
       $('access-dialog').close();
       this.apply(state);
+      if (!stored) {
+        $('fallback-key').value = key;
+        $('key-fallback').showModal();
+      }
       this.note(
         stored
           ? 'Desk connected. Virtual funds only.'
@@ -184,6 +207,7 @@ export class Workspace {
     this.listeners.push(fn);
   }
   apply(v) {
+    $('load-error').hidden = true;
     this.state = v;
     this.symbol = v.symbol;
     $('desk-link').textContent = v.desk ? '◉ ' + v.desk.alias : 'Open free account';
@@ -196,11 +220,30 @@ export class Workspace {
     try {
       this.apply(await this.api('/api/view' + this.query()));
     } catch (e) {
-      if (e.status === 401) {
-        this.forget();
-        this.apply(await this.api('/api/view' + this.query()));
-      }
-      this.note(e.message, true);
+      this.pause();
+      try {
+        if (e.status === 401) {
+          this.forget();
+          this.apply(await this.api('/api/view' + this.query()));
+          this.note(
+            'Saved demo key was not recognised on this server. Showing guest view.',
+            true,
+          );
+          return;
+        }
+        if (e.status === 400) {
+          this.symbol = 'VYRA';
+          this.guestScene = 'rotation';
+          this.guestMinute = 94;
+          this.apply(await this.api('/api/view' + this.query()));
+          this.note('Invalid replay link. Opened the default instrument instead.', true);
+          return;
+        }
+      } catch {}
+      $('load-message').textContent = this.state
+        ? 'Connection interrupted. Values shown are from the last confirmed update.'
+        : 'The paper desk could not load. Check the server connection.';
+      $('load-error').hidden = false;
     } finally {
       this.busy = false;
     }
@@ -226,12 +269,17 @@ export class Workspace {
       return true;
     } catch (e) {
       this.pause();
-      if (e.status === 409) {
+      if (e.status === 409 || !e.status) {
         try {
           this.apply(await this.api('/api/view' + this.query()));
         } catch {}
       }
-      this.note(e.message, true);
+      this.note(
+        e.status
+          ? e.message
+          : 'No confirmation received. Check the blotter and refresh before retrying.',
+        true,
+      );
       return false;
     } finally {
       this.busy = false;
@@ -256,7 +304,27 @@ export class Workspace {
   controls() {
     const n = $('replay-controls');
     if (!n) return;
-    n.innerHTML = `<span class="sim-clock"><i></i><b id="sim-clock">—</b> IST</span><select id="jump" aria-label="Minutes per step"><option value="1">1 min</option><option value="5">5 min</option><option value="15">15 min</option></select><button id="step" type="button" title="Advance the simulated clock">Step +</button><button id="play" type="button" class="play">▶ Play</button>`;
+    n.innerHTML = `<button id="guest-settings" type="button" aria-label="Guest replay settings" title="Guest replay settings">↺</button><span class="sim-clock"><i></i><b id="sim-clock">—</b> IST</span><select id="jump" aria-label="Minutes per step"><option value="1">1 min</option><option value="5">5 min</option><option value="15">15 min</option></select><button id="step" type="button" title="Advance the simulated clock">Step +</button><button id="play" type="button" class="play">▶ Play</button>`;
+    document.body.insertAdjacentHTML(
+      'beforeend',
+      `<dialog id="guest-dialog" aria-labelledby="guest-title"><div class="eyebrow">Guest replay settings</div><h2 id="guest-title">Explore a session</h2><p class="small">Guest rewinds never change an account, an order or a fill.</p><label>Scenario<select id="guest-scene"><option value="rotation">Sector rotation</option><option value="range">Range day</option><option value="rebound">Late recovery</option></select></label><label>Start at · IST<select id="guest-start"><option value="0">09:15 · opening print</option><option value="94" selected>10:49 · mid-morning</option><option value="240">13:15 · afternoon</option><option value="373">15:28 · before close</option></select></label><div class="buttons"><button id="guest-go" class="primary">Load guest replay</button><button id="guest-close">Cancel</button></div></dialog>`,
+    );
+    $('guest-settings').onclick = () => {
+      if (this.key) return;
+      this.pause();
+      $('guest-scene').value = this.guestScene;
+      $('guest-dialog').showModal();
+    };
+    $('guest-close').onclick = () => $('guest-dialog').close();
+    $('guest-go').onclick = async () => {
+      if (this.key || this.busy) return;
+      this.guestScene = $('guest-scene').value;
+      this.guestMinute = Number($('guest-start').value);
+      storage('sessionStorage', 'setItem', 'th.minute', String(this.guestMinute));
+      storage('sessionStorage', 'setItem', 'th.scene', this.guestScene);
+      $('guest-dialog').close();
+      await this.refresh();
+    };
     $('step').onclick = () => this.step();
     $('play').onclick = () => {
       if (this.timer) this.pause();
@@ -289,6 +357,7 @@ export class Workspace {
   }
   syncClock() {
     if (!$('sim-clock') || !this.state) return;
+    $('guest-settings').hidden = !!this.state.desk;
     $('sim-clock').textContent = this.state.clock;
     const end = this.state.t >= this.state.last;
     if (end) {

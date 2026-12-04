@@ -90,3 +90,20 @@ test('reset needs confirmation, clears brokerage positions but keeps a saved pla
     ])
       assert.equal((await call(path))[0], 404);
   }));
+
+test('guest scrubbing and settings are separate from a funded desk; invalid scene types are rejected', () =>
+  service(async (call) => {
+    for (const scene of [[], ['range'], null, false, {}, 'unknown'])
+      assert.equal((await call('/api/accounts', { alias: 'Desk test', scene }))[0], 400);
+    const [, a] = await call('/api/accounts', { alias: 'Fixed desk', scene: 'range' });
+    const [, g] = await call('/api/view?minute=0&scene=rebound&symbol=NILA');
+    assert.equal(g.scene, 'rebound');
+    assert.equal(g.bars.length, 1);
+    assert.equal(g.account, null);
+    const [, d] = await call('/api/view?minute=0&scene=rebound&symbol=NILA', null, a.key);
+    assert.equal(d.scene, 'range');
+    assert.equal(d.t, d.start);
+    assert.ok(d.bars.length > 1);
+    for (const query of ['symbol=NOPE', 'minute=-1', 'minute=375', 'scene=missing'])
+      assert.equal((await call('/api/view?' + query))[0], 400);
+  }));

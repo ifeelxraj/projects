@@ -113,7 +113,8 @@ const grid = (x) => Math.max(100, Math.round(x / TICK) * TICK),
   cache = new Map();
 function tape(symbol, scene) {
   const a = instrument(symbol);
-  if (!Object.hasOwn(scenarios, scene)) throw RangeError('Unknown replay scenario.');
+  if (typeof scene !== 'string' || !Object.hasOwn(scenarios, scene))
+    throw RangeError('Unknown replay scenario.');
   const k = symbol + ':' + scene;
   if (cache.has(k)) return cache.get(k);
   const mode = Object.keys(scenarios).indexOf(scene),

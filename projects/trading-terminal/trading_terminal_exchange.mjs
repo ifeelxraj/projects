@@ -13,7 +13,8 @@ export const CAPITAL = 100_000_000,
 export const working = (o) =>
   o.remaining > 0 && (o.status === 'Working' || o.status === 'Partial');
 export function fresh(scene = 'rotation') {
-  if (!Object.hasOwn(scenarios, scene)) throw Error('Choose a listed scenario.');
+  if (typeof scene !== 'string' || !Object.hasOwn(scenarios, scene))
+    throw Error('Choose a listed scenario.');
   return {
     scene,
     t: START,

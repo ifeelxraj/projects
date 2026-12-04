@@ -100,7 +100,8 @@ export function view(d, symbol, guestScene = 'rotation', guestMinute = START) {
   const x = d?.sheet.exchange,
     scene = x?.scene ?? guestScene,
     t = x?.t ?? guestMinute;
-  if (!Object.hasOwn(scenarios, scene)) throw Error('Choose a listed scenario.');
+  if (typeof scene !== 'string' || !Object.hasOwn(scenarios, scene))
+    throw Error('Choose a listed scenario.');
   const bars = history(symbol, scene, t),
     rows = overview(scene, t),
     basket = bars.map(({ t: i }) =>

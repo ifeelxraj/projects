@@ -765,3 +765,23 @@ footer b {
     display: none;
   }
 }
+.service-error {
+  margin: 8px auto;
+  padding: 8px 12px;
+  border: 1px solid #86584e;
+  background: #402b28;
+  color: #ffd0bd;
+  width: min(920px, 96vw);
+  border-radius: 5px;
+}
+.service-error button {
+  font-size: 12px;
+}
+.replay {
+  flex-wrap: wrap;
+}
+#guest-settings {
+  font: 16px/1 var(--sans);
+  padding: 4px 8px;
+  color: var(--muted);
+}
