@@ -678,3 +678,26 @@ dialog textarea {
 .assembly label {
   color: var(--muted);
 }
+
+.files .row {
+  margin-top: 12px;
+}
+.files h2 {
+  margin: 4px 0;
+}
+.module p {
+  max-width: 68ch;
+}
+dialog label {
+  display: block;
+  font-weight: 650;
+  font-size: 12px;
+  margin: 10px 0 4px;
+}
+dialog p {
+  font-size: 13px;
+}
+dialog [role='status'] {
+  min-height: 1.45em;
+  color: #435337;
+}
