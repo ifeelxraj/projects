@@ -675,3 +675,118 @@ dialog h2 {
 .tool-open {
   margin-top: 10px;
 }
+.desk-nav {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid var(--edge);
+  background: #e9ede1;
+  border-radius: 9px;
+}
+.desk-nav button {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 4px;
+  background: none;
+  border-color: transparent;
+  color: #536452;
+  font-size: 13px;
+}
+.desk-nav [aria-selected='true'] {
+  color: var(--ink);
+  border-color: #c9d3bf;
+  background: var(--paper);
+  box-shadow: 0 1px 3px #172a1810;
+}
+.desk-view {
+  min-width: 0;
+}
+.desk-view > .panel + .panel {
+  margin-top: 12px;
+}
+.calculation {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.calculation summary {
+  width: fit-content;
+}
+.scope-note {
+  margin-top: 7px;
+  font-size: 11px;
+  color: #c7d9c6;
+}
+.scope-note summary {
+  width: fit-content;
+}
+.scope-note span {
+  display: block;
+  margin: 3px 0;
+}
+.gate input:focus-visible {
+  outline-offset: 2px;
+}
+@media (max-width: 520px) {
+  .desk-nav button {
+    font-size: 12px;
+    min-height: 39px;
+  }
+  .rail {
+    min-width: 0;
+  }
+  .gate h3 {
+    overflow-wrap: anywhere;
+  }
+  .raw-fields {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr));
+  }
+}
+@media print {
+  .top,
+  .hero-instrument,
+  .rail,
+  .desk-nav,
+  .controls,
+  .actions,
+  .mark,
+  .calculation,
+  footer,
+  button,
+  dialog,
+  #notice {
+    display: none !important;
+  }
+  .bench,
+  .work {
+    display: block;
+  }
+  main {
+    padding: 0;
+  }
+  .hero {
+    padding: 0 0 8px;
+  }
+  .gate {
+    break-inside: avoid;
+  }
+  .case-head {
+    background: white;
+    color: black;
+    border: 1px solid #999;
+  }
+  .case-head :is(.head-meta, .head-meta span, .scope-note, p) {
+    color: #323232;
+  }
+  .desk-view[hidden] {
+    display: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

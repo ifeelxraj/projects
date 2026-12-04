@@ -1,3 +1,4 @@
+import { navigation, method } from './signal_school_navigation.mjs';
 import { repository } from './signal_school_store.mjs';
 import { evaluate, holds, target } from './signal_school_engine.mjs';
 import { install } from './signal_school_extensions.mjs';
@@ -79,7 +80,11 @@ function sheet() {
       );
       reading.className = 'readings';
       limit.className = 'limit';
-      content.append(h, reading, limit);
+      const calc = el('details'),
+        explain = el('summary', 'Calculation');
+      calc.className = 'calculation';
+      calc.append(explain, el('span', method(r.op) + ' Equality meets the brief.'));
+      content.append(h, reading, limit, calc);
       box.type = 'checkbox';
       box.checked = marked.has(r.id);
       box.id = 'flag-' + r.id;
@@ -128,6 +133,7 @@ async function open(key, id, no) {
   $('result').textContent = '';
   $('mission-name').textContent = m.name;
   $('brief').textContent = m.brief;
+  $('case-scope').textContent = c.scope;
   $('course-tag').textContent = c.group + ' / ' + c.title;
   $('case-no').textContent = 'Case ' + String(no).padStart(3, '0') + ' / 128';
   options(
@@ -223,5 +229,6 @@ async function start() {
     `${courses.length} courses · ${courses.length * 6} briefs`;
   await open(courses[0].id, courses[0].missions[0].id, 1);
   install(desk);
+  navigation(desk);
 }
 start().catch(problem);
