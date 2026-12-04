@@ -1,4 +1,6 @@
-import { $, esc } from './tapehouse_shell.mjs';
+import { casePlot } from './tapehouse_case_plot.mjs';
+import { evidenceCSV } from './tapehouse_evidence.mjs';
+import { $, esc, exportFile } from './tapehouse_shell.mjs';
 import { BOOKS, PER_BOOK, codeAt, locate } from './tapehouse_books.mjs';
 const initial = () => new URLSearchParams(location.search).get('case') || 'F-0001';
 let current = null,
@@ -53,6 +55,7 @@ function paint(q) {
   $('result').hidden = true;
   $('trace').replaceChildren();
   $('visual').replaceChildren();
+  casePlot($('visual'), q.chart, q.headline + ' evidence');
   $('status').textContent = '';
   $('check').disabled = $('reveal').disabled = false;
   $('handoff').innerHTML =
@@ -107,6 +110,7 @@ async function review(answer) {
     $('trace').innerHTML = r.solution.data
       ? `<details><summary>Inspect supporting ledger</summary><div class="table-wrap">${table(r.solution.data)}</div></details>`
       : '';
+    casePlot($('trace'), r.solution.chart, 'Tested balance against the required floor');
     $('result').hidden = false;
     $('result').focus({ preventScroll: true });
   } catch (e) {
@@ -156,3 +160,7 @@ $('reveal').onclick = () => review(null);
 window.addEventListener('popstate', () => show(initial(), false));
 nav('F-0001');
 await show(initial(), false);
+
+$('download-evidence').onclick = () => {
+  if (current) exportFile(current.id + '-evidence.csv', evidenceCSV(current.data));
+};

@@ -248,3 +248,21 @@ summary {
     padding: 10px;
   }
 }
+.case-plot {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  min-width: 0;
+  margin: 10px 0 14px;
+}
+.case-plot .plot {
+  height: 175px;
+}
+.case-plot .plot-reading {
+  overflow-wrap: anywhere;
+}
+#download-evidence {
+  min-height: 25px;
+}
+#trace details {
+  margin-top: 10px;
+}
