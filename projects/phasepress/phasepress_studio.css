@@ -595,3 +595,32 @@ dialog textarea {
 .bank textarea {
   font-size: 12px;
 }
+
+.papers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 8px 0;
+}
+.papers button {
+  background: var(--tone);
+  color: var(--mark);
+  border: 1px solid #3333;
+  min-height: 23px;
+  width: 23px;
+  padding: 0;
+  border-radius: 50%;
+}
+.papers button:hover:not(:disabled) {
+  background: var(--tone);
+  outline: 1px solid var(--ink);
+}
+.papers button[aria-pressed='true']:after {
+  content: '✓';
+  font-size: 13px;
+}
+.swatch-read {
+  font: 10px/1.4 var(--mono);
+  color: var(--muted);
+  margin: 5px 0 0;
+}
