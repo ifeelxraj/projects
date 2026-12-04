@@ -85,11 +85,16 @@ export class Workspace {
       $('fallback-key').focus();
       $('fallback-key').select();
     };
-    $('fallback-close').onclick = () => $('key-fallback').close();
-    $('key-fallback').addEventListener('close', () => {
+    const clearFallback = () => {
       $('fallback-key').value = '';
       $('fallback-key').type = 'password';
-    });
+    };
+    $('fallback-close').onclick = () => {
+      clearFallback();
+      $('key-fallback').close();
+    };
+    $('key-fallback').addEventListener('cancel', clearFallback);
+    $('key-fallback').addEventListener('close', clearFallback);
     this.mode = 'create';
     $('mode-create').onclick = () => this.authMode('create');
     $('mode-connect').onclick = () => this.authMode('connect');
