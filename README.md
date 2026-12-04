@@ -20,7 +20,7 @@ GitHub builds and tests each standalone app without a laptop, prompt, local stag
 
 | Project | What it does | A good first code file | Status |
 | --- | --- | --- | --- |
-| [Second Line](long-distance/second-line/) | Plan a backup check-in across two time zones. | [Callback windows](long-distance/second-line/second_line_plan.mjs) | Runnable · two-station plan |
+| [Second Line](long-distance/second-line/) | Plan a backup check-in, rehearse a suspicious request and optionally practice with Claude Pro. | [Callback windows](long-distance/second-line/second_line_plan.mjs) | Runnable · two-station plan |
 | [Mixtape for Two](long-distance/mixtape/) | Invite a partner, queue YouTube videos or Spotify tracks and share a playhead. | [Room and queue rules](long-distance/mixtape/mixtape_queue.mjs) | Runnable · live room |
 | [Petal Diary](long-distance/petal-diary/) | Log a period, mood and private journal entry on a calendar. | [Daily check-in model](long-distance/petal-diary/petal_diary_model.mjs) | Runnable · device only |
 | [Red-Letter Days](long-distance/red-letter-days/) | Circle anniversaries and reunions, count down and export calendar dates. | [Anniversary recurrence](long-distance/red-letter-days/red_letter_days_occurrences.mjs) | Runnable · local + invites |

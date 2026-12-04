@@ -568,3 +568,80 @@ section[id] {
     display: none !important;
   }
 }
+.intro figure {
+  width: min(100%, 390px);
+}
+.intro img {
+  width: 100%;
+}
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+  padding: 0;
+  margin: 18px 0;
+  gap: 0;
+}
+.timeline li {
+  position: relative;
+  padding: 12px 8px 0 0;
+  border-top: 2px solid #829991;
+}
+.timeline li:nth-child(2) {
+  border-top-style: dashed;
+}
+.timeline li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -6px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #52716a;
+  background: var(--paper);
+  border-radius: 50%;
+}
+.timeline li:last-child::before {
+  background: #9fb675;
+}
+.timeline span,
+.timeline strong {
+  display: block;
+}
+.timeline span {
+  font: 650 10px/1.4 var(--mono);
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  color: #4e675f;
+}
+.timeline strong {
+  font:
+    500 clamp(18px, 2.2vw, 29px) / 1.35 Georgia,
+    serif;
+}
+.proof .timing-note {
+  font-weight: 650;
+  color: #354f4b;
+}
+.proof [role='status'],
+.exchange [role='status'],
+.coach [role='status'] {
+  background: transparent;
+  padding: 0;
+  margin-top: 10px;
+}
+@media (scripting: none) {
+  .quick,
+  .bench,
+  #extras,
+  .training,
+  .coach {
+    display: none !important;
+  }
+}
+@media (max-width: 720px) {
+  .intro figure {
+    width: 160px;
+    max-width: 100%;
+  }
+}

@@ -4,6 +4,7 @@ import { once } from 'node:events';
 import { app } from '../server/between_us_app.mjs';
 import { roomApi } from '../server/mixtape_api.mjs';
 import { keepsakesDemo } from './between_us_keepsakes_demo.mjs';
+import { callbackDemo } from './second_line_callback_demo.mjs';
 import { firstDispatch } from './halfway_home_dispatch_demo.mjs';
 import { postcardDemo } from './between_us_postcards_demo.mjs';
 
@@ -41,7 +42,12 @@ try {
   assert.equal(heard.state.queue[0].label, 'Demo song');
   console.log('Mixtape: second reader sees Demo song (no provider contacted)');
   assert.equal((await fetch(room, { method: 'DELETE', headers })).status, 200);
-  for (const line of [...keepsakesDemo(), ...postcardDemo(), firstDispatch()])
+  for (const line of [
+    ...keepsakesDemo(),
+    ...postcardDemo(),
+    firstDispatch(),
+    callbackDemo(),
+  ])
     console.log(line);
 } finally {
   srv.closeAllConnections();

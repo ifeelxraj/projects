@@ -40,18 +40,19 @@ export async function run({ page, newContext, base, assert }) {
     plan = await download(page, 'Download plan card');
   assert.equal(plan.name, 'second-line.plan.json');
   assert.deepEqual(JSON.parse(copied), JSON.parse(plan.body));
+  await page.getByLabel('Their time zone').selectOption('Asia/Kathmandu');
+  assert.match(await page.locator('#sheet').innerText(), /UTC\+05:45/);
+  assert.equal((await download(page, 'Download plan card')).body, plan.body);
   const cal = await download(page, 'Calendar .ics');
   assert.equal(cal.name, 'second-line.ics');
   assert.match(cal.body, /DTSTART:20300108T190000Z/);
   await other.getByLabel('Your time zone').selectOption('Pacific/Auckland');
   await mail(other);
-  await other
-    .locator('#mail-file')
-    .setInputFiles({
-      name: plan.name,
-      mimeType: 'application/json',
-      buffer: Buffer.from(plan.body),
-    });
+  await other.locator('#mail-file').setInputFiles({
+    name: plan.name,
+    mimeType: 'application/json',
+    buffer: Buffer.from(plan.body),
+  });
   await other.getByText('Valid plan. Your own plan has not changed.').waitFor();
   assert.match(await other.locator('#mail-times').innerText(), /2030-01-09 07:15/);
   assert.equal(await other.locator('#plan-badge').textContent(), 'Not prepared');

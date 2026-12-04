@@ -69,13 +69,37 @@ const sync = exchangeDesk({
     draw();
   },
 });
-function draw() {
-  sync();
+function draw(updateTools = true) {
+  if (updateTools) sync();
   const sheet = $('sheet');
   sheet.replaceChildren();
   $('plan-badge').textContent = current ? 'Prepared' : 'Not prepared';
   if (!current) {
-    sheet.append(el('p', {}, 'Prepare the plan to see both local start and end times.'));
+    const length = Number($('length').value),
+      gap = Number($('gap').value);
+    const strip = el('ol', {
+      class: 'timeline',
+      'aria-label': 'Relative timing before preparing the plan',
+    });
+    for (const [key, n] of [
+      ['A / First call', length],
+      ['Wait', gap],
+      ['B / Retry', length],
+    ])
+      strip.append(el('li', {}, el('span', {}, key), el('strong', {}, n + ' min')));
+    sheet.append(
+      strip,
+      el(
+        'p',
+        { class: 'timing-note' },
+        `The backup starts ${length + gap} minutes after the first call begins.`,
+      ),
+      el(
+        'p',
+        {},
+        'Prepare the plan to see dates, local start times and UTC offsets on both clocks.',
+      ),
+    );
     return;
   }
   for (const w of clocks(current, $('home-zone').value, $('away-zone').value)) {
@@ -115,19 +139,13 @@ function folds() {
   $('fold-wrap').hidden = all.length < 2;
   options($('fold'), [['', 'Select an offset'], ...all.map((o) => [o.start, o.label])], '');
 }
-for (const id of [
-  'local-time',
-  'home-zone',
-  'away-zone',
-  'fold',
-  'length',
-  'gap',
-  'channel',
-])
+for (const id of ['local-time', 'home-zone', 'fold', 'length', 'gap', 'channel'])
   $(id).addEventListener('input', () => {
     invalidate();
     if (['local-time', 'home-zone'].includes(id)) folds();
   });
+// The other clock is a display preference, not part of the shared appointment.
+$('away-zone').addEventListener('input', () => draw(false));
 $('prepare').addEventListener('click', () => {
   try {
     const input = {

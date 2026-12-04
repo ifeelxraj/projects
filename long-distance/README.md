@@ -15,7 +15,7 @@ Use a second terminal in this folder for `npm test`. `localhost` is for a same-c
 
 | Space | Try this | Where the data goes |
 | --- | --- | --- |
-| [Second Line](second-line/) | Plan a backup callback on two clocks using a route already agreed. | Device-memory only; no phone numbers, accounts or connection between partners. |
+| [Second Line](second-line/) | Plan a backup call, rehearse an unexpected request and optionally use a fictional Claude Pro brief. | In memory; deliberate plan/reply downloads. No contact details or AI connection. |
 | [Mixtape for Two](mixtape/) | Choose guest seats, share an invite, admit your partner, add your own playlist and chat while listening. | Seat-gated queue, chat and clock in server RAM; each device opts into provider playback. |
 | [Petal Diary](petal-diary/) | Choose a day, log a note or period flow and mark a start explicitly. | Local browser storage; no automatic partner access. |
 | [Red-Letter Days](red-letter-days/) | Mark an annual first hello, share a date postcard or download upcoming dates. | Local; optional note-free link or all-day `.ics`. |
@@ -44,7 +44,7 @@ These five spaces don’t synchronize in the background. A link is the state at 
 
 A local notebook is not a cloud account or an encrypted vault. Other users of the same browser profile can see it; clearing site data can erase it. Backups are readable files. Only a listening room syncs live; all other transfers are explicit copies. Keep room invitations private, and use the [separate player origin](mixtape/README.md#isolate-third-party-players-in-a-deployment) to isolate provider code from notebook storage. No app requests real health records, credentials or personal photos as sample data.
 
-For a non-interactive walkthrough, run `npm run demo` here. It starts a temporary loopback-only room, admits a second client and checks it can read the track, closes it, then exercises the five private notebooks and five partner-handoff spaces with fictional data. It proves both seats can finish a chart, stamp a shared walk, deduce a café order fit a whole call and get both couriers home. No provider streams, real photos or saved notebooks are used.
+For a non-interactive walkthrough, run `npm run demo` here. It starts a temporary loopback-only room, admits a second client and checks it can read the track, closes it, then exercises the five private notebooks and five partner-handoff spaces with fictional data. It also matches an exact Second Line reply, holds a fictional request and prepares a Hinglish coaching brief without a model. Both seats can finish a chart, stamp a shared walk, deduce a café order, fit a whole call and get both couriers home. No provider streams, real photos or saved notebooks are used.
 
 For actual UI coverage (including phones, partner invitations, uploads and playback commands), see the [optional browser verification guide](browser-tests/). A real two-device, provider-permitted playback check is still appropriate before deploying for others.
 
