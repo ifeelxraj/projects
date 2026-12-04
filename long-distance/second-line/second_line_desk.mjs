@@ -1,3 +1,4 @@
+import { coachDesk } from './second_line_coach_ui.mjs';
 import { drillDesk } from './second_line_drill_ui.mjs';
 import { exchangeDesk } from './second_line_exchange.mjs';
 import { el } from '../shared/between_us_dom.mjs';
@@ -149,4 +150,6 @@ $('prepare').addEventListener('click', () => {
 folds();
 draw();
 
-drillDesk({ $, options });
+let refreshCoach = () => {};
+const drill = drillDesk({ $, options, changed: () => refreshCoach() });
+refreshCoach = coachDesk({ $, options, drill });

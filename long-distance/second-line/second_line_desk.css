@@ -512,3 +512,59 @@ section[id] {
     display: none !important;
   }
 }
+.coach {
+  background: #edf2ec;
+  border-color: #c9d4cd;
+}
+.coach h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 500;
+}
+.coach > p {
+  max-width: 79ch;
+}
+.coach-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 3vw, 40px);
+  margin-top: 15px;
+}
+.coach-grid > div {
+  min-width: 0;
+}
+.coach h3 {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  margin: 0 0 9px;
+}
+.coach textarea {
+  font: 12px/1.5 var(--mono);
+  resize: vertical;
+}
+.coach .actions {
+  margin-top: 7px;
+}
+.coach .strong {
+  margin-top: 2px;
+}
+.coach-grid > div + div {
+  border-left: 1px dashed #c2cec4;
+  padding-left: clamp(15px, 2.5vw, 35px);
+}
+@media (max-width: 720px) {
+  .coach-grid {
+    grid-template-columns: 1fr;
+  }
+  .coach-grid > div + div {
+    padding-left: 0;
+    border-left: 0;
+    padding-top: 14px;
+    border-top: 1px dashed #c2cec4;
+  }
+}
+@media print {
+  .coach {
+    display: none !important;
+  }
+}

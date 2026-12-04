@@ -45,6 +45,7 @@
       <nav class="quick" aria-label="Field guide sections">
         <a href="#rendezvous">01 &nbsp; Plan a call</a
         ><a href="#drill">02 &nbsp; Practice a callback</a>
+        <a href="#coach">03 &nbsp; Try with Claude Pro</a>
       </nav>
       <div class="bench" id="rendezvous">
         <section class="panel planner">
@@ -116,6 +117,63 @@
           <div class="decisions" id="drill-options"></div>
           <p class="message" role="status" id="drill-feedback"></p>
           <button id="drill-restart" type="button">Restart this rehearsal</button>
+        </div>
+      </section>
+      <section class="panel coach" id="coach" aria-labelledby="coach-title">
+        <div class="stamp">05 / OPTIONAL COACH</div>
+        <h2 id="coach-title">A practice brief for Claude Pro</h2>
+        <p>
+          Use your own chat to coach the fictional partners. Only the scene, practice
+          decisions and coaching settings enter the brief. It cannot read your call sheet.
+          No account or subscription is needed to use Second Line.
+        </p>
+        <div class="coach-grid">
+          <div>
+            <h3>1. Review before copying</h3>
+            <label>Coaching goal<select id="coach-goal"></select></label
+            ><label>Response language<select id="coach-language"></select></label
+            ><button id="coach-generate" class="strong" type="button">
+              Preview fictional brief
+            </button>
+            <div id="brief-box" hidden>
+              <label
+                >Brief to copy<textarea
+                  id="coach-text"
+                  rows="8"
+                  readonly
+                  spellcheck="false"
+                ></textarea></label
+              ><button type="button" id="coach-copy">Copy fictional brief</button>
+            </div>
+            <p id="brief-note" role="status" class="hint">
+              Manual handoff only. Nothing goes to Claude unless you paste it there
+              yourself.
+            </p>
+          </div>
+          <div>
+            <h3>2. Bring back a rehearsal</h3>
+            <p class="hint">
+              Read the debrief in your chat. Bring back only the small recommendation
+              object, never the conversation. Or try the local sample without Claude.
+            </p>
+            <label
+              >Recommendation JSON<textarea
+                id="coach-reply"
+                rows="4"
+                maxlength="1024"
+                spellcheck="false"
+                placeholder="Paste the recommendation object only"
+              ></textarea>
+            </label>
+            <div class="actions">
+              <button type="button" id="coach-sample">Load local sample</button
+              ><button type="button" id="coach-check">Check recommendation</button
+              ><button type="button" class="strong" id="coach-apply" disabled>
+                Start reviewed round
+              </button>
+            </div>
+            <p id="reply-note" role="status" class="hint"></p>
+          </div>
         </div>
       </section>
       <p role="status" id="desk-status" class="sr"></p>

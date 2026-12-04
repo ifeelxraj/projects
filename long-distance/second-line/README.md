@@ -15,3 +15,9 @@ Your partner chooses their own time zone, opens **Exchange a card**, and preview
 ## Rehearse a suspicious request
 
 Under **When the message feels off**, choose a new-contact request, unexpected sign-in, changed travel payment, or surprise album invitation. Play the recipient. Each has two endings: nobody answers on the known route, or the partner says the request was not theirs. A missed decision explains the risk without advancing the round. Try the other choice and compare the three-step debrief together. In particular, **no answer means still unconfirmed**: do not approve, pay, or replace details just because a window elapsed. Use the service’s official app or support route for real account recovery; this exercise does not diagnose a real incident.
+
+## Optional: practice with Claude Pro
+
+1. Select a scene, try some decisions, then choose a coaching goal and **English, Hindi or Hinglish**. Click **Preview fictional brief** and inspect every line. It names only the public invented scene, simulated outcome, training milestones and coaching settings. It does **not** include a plan, local times, phone number, location, clipboard contents or card ID.
+2. If you already use Claude Pro, copy it into your own chat manually. Do **not** attach your plan, paste a real incident message, or add a code, login, name or contact detail. No Claude account, API key or paid plan is required by this app. There is no provider connection here; anything you personally paste into another service is handled by that service.
+3. Read the model’s debrief there. Back here, paste **only** the recommendation JSON, check the named round, then explicitly start it. Only a fixed version, public scene ID and listed outcome are accepted. No model prose, settings changes, instructions or code are applied. **Load local sample** tests the whole return path without a model call.
