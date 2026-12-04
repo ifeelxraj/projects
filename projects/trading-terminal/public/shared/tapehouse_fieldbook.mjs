@@ -116,8 +116,11 @@ function paint(q) {
   casePlot($('visual'), q.chart, q.headline + ' evidence');
   $('status').textContent = '';
   $('check').disabled = $('reveal').disabled = false;
+  const dest = new URL(q.handoff.path, location.origin);
+  if (q.handoff.symbol) dest.searchParams.set('symbol', q.handoff.symbol);
+  if (l.book.prefix === 'F') dest.searchParams.set('case', q.id);
   $('handoff').innerHTML =
-    `<a href="${q.handoff.path}${q.handoff.symbol ? '?symbol=' + encodeURIComponent(q.handoff.symbol) : ''}">Open ${esc(l.book.topic)} workspace ↗</a>`;
+    `<a href="${esc(dest.pathname + dest.search)}">${l.book.prefix === 'F' ? 'Try assumptions in the finance planner' : 'Open ' + esc(l.book.topic) + ' workspace'} ↗</a>`;
 }
 async function show(id, write = true) {
   let l;
