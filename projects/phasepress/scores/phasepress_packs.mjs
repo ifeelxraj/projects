@@ -2,8 +2,10 @@
 import {rows as orbit} from './phasepress_orbit.mjs';
 import {rows as pleat} from './phasepress_pleat.mjs';
 import {rows as swell} from './phasepress_swell.mjs';
+import {rows as prism} from './phasepress_prism.mjs';
 export const packs = [
   ['orbit', orbit],
   ['pleat', pleat],
   ['swell', swell],
+  ['prism', prism],
 ];
