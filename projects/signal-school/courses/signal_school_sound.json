@@ -1,0 +1,200 @@
+{
+  "id": "sound",
+  "title": "Audio post-production",
+  "group": "Creative",
+  "purpose": "Proof the timing and storage ledger for a spoken-word production.",
+  "scope": "Invented edit measurements; no recordings, microphone or external media.",
+  "rules": [
+    {
+      "id": "program",
+      "label": "Finished programme length",
+      "op": "net",
+      "side": "max",
+      "unit": "s",
+      "cap": 10800,
+      "step": 12,
+      "fields": [
+        "Assembled clips (s)",
+        "Crossfade overlaps (s)"
+      ],
+      "why": "Overlaps should be subtracted once, not ignored or double-counted.",
+      "repair": "Adjust the assembled clips or transitions to fit the slot."
+    },
+    {
+      "id": "silence",
+      "label": "Longest unintended gap",
+      "op": "max",
+      "side": "max",
+      "unit": "ms",
+      "cap": 8000,
+      "step": 60,
+      "fields": [
+        "First edit gap (ms)",
+        "Second edit gap (ms)"
+      ],
+      "why": "One long gap can make an edit sound interrupted.",
+      "repair": "Trim or purposefully mark the longest gap."
+    },
+    {
+      "id": "peak",
+      "label": "Minimum headroom",
+      "op": "min",
+      "side": "min",
+      "unit": "tenths dB",
+      "cap": 180,
+      "step": 2,
+      "fields": [
+        "Voice headroom",
+        "Music headroom"
+      ],
+      "why": "The channel with less headroom dictates the remaining margin.",
+      "repair": "Rebalance the channel with the least headroom."
+    },
+    {
+      "id": "storage",
+      "label": "Usable edit storage",
+      "op": "net",
+      "side": "min",
+      "unit": "MiB",
+      "cap": 16000,
+      "step": 64,
+      "fields": [
+        "Free session space (MiB)",
+        "Reserved space (MiB)"
+      ],
+      "why": "Temporary bounces require writable space beyond the reserve.",
+      "repair": "Free or reserve enough edit storage before bouncing."
+    },
+    {
+      "id": "notes",
+      "label": "Annotated edit markers",
+      "op": "pct",
+      "side": "min",
+      "unit": "%",
+      "cap": 100,
+      "step": 3,
+      "fields": [
+        "Markers with review notes",
+        "Required review markers"
+      ],
+      "why": "Empty markers do not tell another editor what to change.",
+      "repair": "Add an actionable note to each remaining marker."
+    },
+    {
+      "id": "room",
+      "label": "Clean room-tone sample",
+      "op": "min",
+      "side": "min",
+      "unit": "s",
+      "cap": 120,
+      "step": 2,
+      "fields": [
+        "Opening sample (s)",
+        "Closing sample (s)"
+      ],
+      "why": "The shorter clean sample limits usable ambience.",
+      "repair": "Capture or choose a longer clean segment in the exercise."
+    },
+    {
+      "id": "turn",
+      "label": "Time to delivery proof",
+      "op": "sum",
+      "side": "max",
+      "unit": "min",
+      "cap": 240,
+      "step": 3,
+      "fields": [
+        "Bounce (min)",
+        "Listen-through (min)"
+      ],
+      "why": "A bounce is not delivered until the proof is heard.",
+      "repair": "Budget time for both bounce and review."
+    }
+  ],
+  "missions": [
+    {
+      "id": "podcast",
+      "name": "Podcast pilot",
+      "brief": "Deliver a short spoken-word pilot with space for the final bounce.",
+      "limits": [
+        900,
+        900,
+        18,
+        640,
+        96,
+        5,
+        40
+      ]
+    },
+    {
+      "id": "radio",
+      "name": "Radio feature",
+      "brief": "Fit a fixed broadcast slot and a stricter gap budget.",
+      "limits": [
+        600,
+        550,
+        20,
+        480,
+        100,
+        6,
+        32
+      ]
+    },
+    {
+      "id": "archive",
+      "name": "Oral-history excerpt",
+      "brief": "Keep a longer ambience bed and a traceable edit log.",
+      "limits": [
+        1500,
+        1100,
+        24,
+        960,
+        100,
+        12,
+        65
+      ]
+    },
+    {
+      "id": "lesson",
+      "name": "Audio lesson",
+      "brief": "Make a paced lesson that is easy to hand off to another editor.",
+      "limits": [
+        720,
+        750,
+        18,
+        520,
+        98,
+        7,
+        36
+      ]
+    },
+    {
+      "id": "guide",
+      "name": "Museum guide",
+      "brief": "Check a concise gallery stop and leave time for a listen-through.",
+      "limits": [
+        240,
+        500,
+        22,
+        320,
+        97,
+        5,
+        18
+      ]
+    },
+    {
+      "id": "roundtable",
+      "name": "Roundtable highlights",
+      "brief": "Proof a large multitrack edit with wider storage headroom.",
+      "limits": [
+        1800,
+        1000,
+        16,
+        1800,
+        98,
+        9,
+        80
+      ]
+    }
+  ]
+}
