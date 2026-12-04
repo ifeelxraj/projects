@@ -1,5 +1,9 @@
 # Small projects
 
+## Second Line · a backup call for two
+
+[Open the field guide](long-distance/second-line/). Make a plan on two clocks, exchange a plan and reply, then practice responding to an unexpected account change. An optional fictional coaching brief works with your own Claude Pro chat in English, Hindi or Hinglish; the app sends nothing. For the standalone version, unzip **Second-Line-offline-field-guide** from [Project checks](https://github.com/ifeelxraj/projects/actions/workflows/project-checks.yml) and open `Second-Line.html`.
+
 ## Signal School · practice all the field topics together
 
 [Open the evidence desk guide](projects/signal-school/). Diagnose synthetic project evidence across 12 courses, learn from a changed measurement, and turn a checked review into a motion website. The **Signal-School-offline-classroom** artifact in [Project checks](https://github.com/ifeelxraj/projects/actions/workflows/project-checks.yml) contains all 72 project briefs, 9,216 checked cases and a double-click offline app. From source: `make -C projects/signal-school serve`.
@@ -20,6 +24,7 @@ GitHub builds and tests each standalone app without a laptop, prompt, local stag
 
 | Project | What it does | A good first code file | Status |
 | --- | --- | --- | --- |
+| [Second Line](long-distance/second-line/) | Plan a backup check-in, rehearse a suspicious request and optionally practice with Claude Pro. | [Callback windows](long-distance/second-line/second_line_plan.mjs) | Runnable · two-station plan |
 | [Mixtape for Two](long-distance/mixtape/) | Invite a partner, queue YouTube videos or Spotify tracks and share a playhead. | [Room and queue rules](long-distance/mixtape/mixtape_queue.mjs) | Runnable · live room |
 | [Petal Diary](long-distance/petal-diary/) | Log a period, mood and private journal entry on a calendar. | [Daily check-in model](long-distance/petal-diary/petal_diary_model.mjs) | Runnable · device only |
 | [Red-Letter Days](long-distance/red-letter-days/) | Circle anniversaries and reunions, count down and export calendar dates. | [Anniversary recurrence](long-distance/red-letter-days/red_letter_days_occurrences.mjs) | Runnable · local + invites |

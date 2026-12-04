@@ -70,6 +70,14 @@ The pusher, Git author and default-branch landing are separate facts. For an own
 
 If the handoff has a published head but **no confirmed main merge**, use its comparison link to open or locate the PR. Confirm the head still matches the checked head, wait for required checks/reviews and choose **Create a merge commit**, not squash or rebase. If the head moved, inspect the new changes and checks; do not assume the old verification covers them. The studio will not bypass repository policy to get profile credit. Merging does not transfer old bot-only contributions. Even after an eligible landing, [GitHub's profile index](https://docs.github.com/en/account-and-profile/how-tos/contribution-settings/troubleshooting-missing-contributions) can take up to 24 hours to reflect the commits. Neither a green workflow nor this handoff queries the owner's actual profile count.
 
+To measure it separately, use the read-only [profile-day reporter](projects_profile_credit.py) from a checkout with an already authenticated `gh` CLI:
+
+```sh
+python3 tools/projects_profile_credit.py ifeelxraj 2026-12-04 --goal 10000
+```
+
+Use the requested GitHub calendar date. The query asks for that date’s 00:00:00Z–23:59:59Z collection; it does not recompute credit from local commit timestamps. **Personal commit contributions** come directly from `totalCommitContributions`. The calendar square includes other activity; visible repository detail (up to 25 repos) is a breakdown, not a replacement for that total. Use `--json` to keep a timestamped reading. The remaining figure is a difference between profile numbers, **not** a recommended number of new Git commits. If eligible work has just landed, re-run this same read-only command after indexing rather than repushing or changing dates. If a discrepancy persists after 24 hours, check the resolved author and default-branch ancestry before contacting GitHub Support with the merged PR and both readings.
+
 ## See the result without waiting for the clock
 
 The [Actions page](https://github.com/ifeelxraj/projects/actions/workflows/evening-commit-push.yml) lists each run. A manual **Run workflow** on `main` is an optional **full rehearsal**, never a second push: it really creates the day’s commits in runner storage and runs all pre-push checks. If the date is already in Git history, it does not author it again. Successful verification attaches the actual standalone project as `night-school-YYYY-MM-DD` (14 days). On storyboard nights there is also a `motion-sample-YYYY-MM-DD` artifact with a real browser-encoded and decoded WebM, its storyboard and captions; no media binaries are committed. `evening-handoff` (30 days) and the job summaries distinguish selection, authoring, verification, push and PR. Inspect the first failed job and compare its candidate SHA with the remote; a failed final confirmation is not proof that no push occurred. GitHub Actions availability and repository policies still apply.
