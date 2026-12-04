@@ -1,3 +1,6 @@
+import { FieldbookStore } from './trading_terminal_fieldbook_store.mjs';
+import { question, grade } from './trading_terminal_fieldbook_lesson.mjs';
+import { BOOKS, PER_BOOK } from './public/shared/tapehouse_books.mjs';
 import { createServer } from 'node:http';
 import { readFile, mkdir, chmod } from 'node:fs/promises';
 import { resolve, dirname, join } from 'node:path';
@@ -38,6 +41,8 @@ async function body(req) {
   }
 }
 function staticFile(path) {
+  if (path === '/practice/' || path === '/practice')
+    return join(dir, 'public', 'shared', 'tapehouse_fieldbook.html');
   if (path === '/favicon.ico') return join(dir, 'public', 'shared', 'tapehouse_mark.svg');
   if (path === '/finance/finance_runway.mjs')
     return join(root, 'finance', 'finance_runway.mjs');
@@ -50,6 +55,7 @@ function staticFile(path) {
   return join(root, m[1], 'public', m[2] || 'index.html');
 }
 export function handler(store) {
+  const library = new FieldbookStore();
   let windowStart = Date.now(),
     created = 0;
   return async (req, res) => {
@@ -66,6 +72,23 @@ export function handler(store) {
         key = req.headers['x-tapehouse-key'];
       if (p === '/api/health' && req.method === 'GET')
         return send(res, 200, { service: 'Tapehouse', mode: 'paper' });
+      if (p === '/api/fieldbook' && req.method === 'GET')
+        return send(res, 200, {
+          books: BOOKS,
+          perBook: PER_BOOK,
+          total: BOOKS.length * PER_BOOK,
+        });
+      const lesson = /^\/api\/fieldbook\/([FMTA]-\d{4})(\/grade)?$/.exec(p);
+      if (lesson) {
+        if ((lesson[2] ? 'POST' : 'GET') !== req.method)
+          throw new DeskError(405, 'Unsupported practice method.');
+        const c = await library.get(lesson[1]);
+        if (!lesson[2]) return send(res, 200, question(c));
+        const payload = await body(req);
+        if (Object.keys(payload).join(',') !== 'answer')
+          throw new DeskError(400, 'Provide only an answer or null to reveal.');
+        return send(res, 200, grade(c, payload.answer));
+      }
       if (p.startsWith('/api/')) {
         const symbol = url.searchParams.get('symbol') ?? 'VYRA';
         instrument(symbol);

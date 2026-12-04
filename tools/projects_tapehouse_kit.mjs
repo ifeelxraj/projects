@@ -1,3 +1,11 @@
+import { offlineBooks } from './projects_tapehouse_offline_books.mjs';
+import {
+  BOOKS,
+  PER_BOOK,
+  PER_SHARD,
+  codeAt,
+  locate,
+} from '../projects/trading-terminal/public/shared/tapehouse_books.mjs';
 // Build only from a reviewed manifest; never copy a live desk database, keys, node_modules or arbitrary files.
 import { mkdir, copyFile, writeFile, readFile } from 'node:fs/promises';
 import { dirname, resolve, join } from 'node:path';
@@ -51,6 +59,7 @@ const manifests = {
     'browser/package-lock.json',
     'browser/package.json',
     'browser/trading_terminal_journey.mjs',
+    'browser/trading_terminal_fieldbook_journey.mjs',
     'public/terminal.css',
     'public/terminal_desk.mjs',
     'public/terminal_chart.mjs',
@@ -60,6 +69,43 @@ const manifests = {
     'public/shared/tapehouse_base.css',
   ],
 };
+const additions = {
+  finance: ['finance_reserve_lab', 'finance_reserve_cases'],
+  'stock-market': ['stock_market_window', 'stock_market_window_cases'],
+  'free-demo-account': ['demo_account_lot_lab', 'demo_account_lot_cases'],
+  'trading-terminal': [
+    'trading_terminal_ladder_lab',
+    'trading_terminal_ladder_cases',
+    'trading_terminal_fieldbook_lesson',
+  ],
+};
+for (const b of BOOKS) {
+  for (const n of additions[b.slug]) manifests[b.slug].push(n + '.mjs', n + '.test.mjs');
+  for (let n = 1; n <= PER_BOOK; n += PER_SHARD)
+    manifests[b.slug].push(
+      locate(codeAt(b, n)).path.slice(('projects/' + b.slug + '/').length),
+    );
+}
+manifests['trading-terminal'].push(
+  'trading_terminal_fieldbooks.md',
+  'trading_terminal_books.test.mjs',
+  'trading_terminal_practice_cli.mjs',
+  'trading_terminal_practice_cli.test.mjs',
+  'trading_terminal_fieldbook_store.mjs',
+  'trading_terminal_fieldbook_http.test.mjs',
+  'public/shared/tapehouse_books.mjs',
+  'public/shared/tapehouse_answers.mjs',
+  'public/shared/tapehouse_fieldbook.html',
+  'public/shared/tapehouse_fieldbook.mjs',
+  'public/shared/tapehouse_fieldbook.css',
+  'public/shared/tapehouse_evidence.mjs',
+  'public/shared/tapehouse_notebook.mjs',
+  'trading_terminal_notebook.test.mjs',
+  'trading_terminal_worksheet.test.mjs',
+  'public/shared/tapehouse_worksheet.mjs',
+  'public/shared/tapehouse_case_plot.mjs',
+  'trading_terminal_evidence.test.mjs',
+);
 for (const [name, items] of Object.entries(manifests))
   for (const item of ['README.md', 'Makefile', 'public/index.html', ...items]) {
     const rel = 'projects/' + name + '/' + item,
@@ -86,8 +132,9 @@ await emit('examples/round-trip-fills.csv', fillsCSV(s));
 await emit('examples/cash-flow.csv', csvPlan(sample));
 await emit(
   'START-HERE.txt',
-  `TAPEHOUSE / PAPER EXCHANGE\n==========================\nFour separate projects. One local fictional market. No email, deposit, API key or broker.\n\n1. Extract the whole archive into a writable folder. Keep the four projects together.\n2. With Node.js 22.13 or newer installed, open a terminal in the extracted folder.\n3. Run:  node start-tapehouse.mjs\n4. Open the address it prints (normally http://127.0.0.1:4310/) on the SAME machine.\n   Do not double-click individual HTML files: the account requires the local SQLite server.\n   Windows, macOS and Linux use the same Node command. No npm install needed to use it.\n\nFIRST REPLAY · compare your own CSV to examples/round-trip-fills.csv\n- Account: create a free desk with an invented alias and Sector rotation. It opens at 10:49 IST.\n- Market: compare VYRA with Paper 8; you can star it or arm a below-1334.50 alert.\n- Terminal: buy 10 VYRA at market; review and confirm. Choose 5 min, press Step once, sell all 10.\n- Account: see the two fills. Market movement -1.50 INR, crossing cost 3.00, fees 2.00: net -6.50.\n  Export the actual journal; the market alert stamps the first eligible 10:51 close, not the 10:54 endpoint.\n- Finance: the sample base ends at 379000 INR; cutting flexible spending by 6000 per month ends at 451000.\n  Export your monthly ledger and compare it with examples/cash-flow.csv. Saving a plan never spends cash.\n\nIn the account tab, deliberately reveal and save your DEMO key before signing out if you want to return.\nKeys only work with the same database. All data is fictional; do not enter real financial details.\nStop with Ctrl+C. Restarting uses projects/trading-terminal/build/tapehouse.sqlite by default.\nKeep that database private, along with any SQLite sidecar files; don't share a used copy of the kit.\nThe archive starts clean and contains no accounts, paid services, real credentials or live prices.\n`,
+  `TAPEHOUSE / PAPER EXCHANGE\n==========================\nFour separate projects. One local fictional market. No email, deposit, API key or broker.\n\nNo-install practice: extract the archive and open Open-Fieldbooks.html. The four offline books include every case. No network or account.\n\nFor the full exchange and persistent paper accounts:\n1. Extract the whole archive into a writable folder. Keep the four projects together.\n2. With Node.js 22.13 or newer installed, open a terminal in the extracted folder.\n3. Run:  node start-tapehouse.mjs\n4. Open the address it prints (normally http://127.0.0.1:4310/) on the SAME machine.\n   Do not double-click individual HTML files: the account requires the local SQLite server.\n   Windows, macOS and Linux use the same Node command. No npm install needed to use it.\n\nFIRST REPLAY · compare your own CSV to examples/round-trip-fills.csv\n- Account: create a free desk with an invented alias and Sector rotation. It opens at 10:49 IST.\n- Market: compare VYRA with Paper 8; you can star it or arm a below-1334.50 alert.\n- Terminal: buy 10 VYRA at market; review and confirm. Choose 5 min, press Step once, sell all 10.\n- Account: see the two fills. Market movement -1.50 INR, crossing cost 3.00, fees 2.00: net -6.50.\n  Export the actual journal; the market alert stamps the first eligible 10:51 close, not the 10:54 endpoint.\n- Finance: the sample base ends at 379000 INR; cutting flexible spending by 6000 per month ends at 451000.\n  Export your monthly ledger and compare it with examples/cash-flow.csv. Saving a plan never spends cash.\n\nIn the account tab, deliberately reveal and save your DEMO key before signing out if you want to return.\nKeys only work with the same database. All data is fictional; do not enter real financial details.\nStop with Ctrl+C. Restarting uses projects/trading-terminal/build/tapehouse.sqlite by default.\nKeep that database private, along with any SQLite sidecar files; don't share a used copy of the kit.\nThe archive starts clean and contains no accounts, paid services, real credentials or live prices.\n`,
 );
+files.push(...(await offlineBooks(out)));
 const hashes = [];
 for (const rel of files.sort())
   hashes.push(

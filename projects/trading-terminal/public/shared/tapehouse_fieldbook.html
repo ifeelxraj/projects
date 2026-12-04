@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101519" />
+    <title>Decision fieldbooks · Tapehouse</title>
+    <link rel="icon" href="/shared/tapehouse_mark.svg" />
+    <link rel="stylesheet" href="/shared/tapehouse_base.css" />
+    <link rel="stylesheet" href="/shared/tapehouse_fieldbook.css" />
+  </head>
+  <body>
+    <a class="skip" href="#case">Skip to exercise</a>
+    <header id="mast">
+      <div class="frame library-head">
+        <a class="brand" href="/trading-terminal/"
+          ><img src="/shared/tapehouse_mark.svg" alt="" />Tapehouse</a
+        ><span class="brand-tag">FIELDNOTES / 01</span
+        ><a class="desk-back" href="/trading-terminal/">Open terminal ↗</a>
+      </div>
+    </header>
+    <main class="frame">
+      <div class="heading">
+        <div>
+          <span class="eyebrow"
+            ><em>Paper exchange</em> &nbsp;/&nbsp; Practice library</span
+          >
+          <h1>Decision fieldbooks</h1>
+          <p>Read the evidence. Make a call. Reconcile the result to the paisa.</p>
+        </div>
+        <span class="chip">No account required</span>
+      </div>
+      <noscript
+        >This practice reader needs JavaScript. The case records and console tools are also
+        in the four project folders.</noscript
+      >
+      <div class="library-grid">
+        <aside>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Bookshelf</h2>
+              <span class="chip">04</span>
+            </div>
+            <nav id="books" aria-label="Practice books"></nav>
+          </section>
+          <section class="panel jump-panel">
+            <div class="eyebrow">Direct lookup</div>
+            <form id="lookup">
+              <label
+                >Case ID<input
+                  id="code"
+                  value="F-0001"
+                  maxlength="6"
+                  spellcheck="false"
+                  autocomplete="off"
+              /></label>
+              <div class="buttons">
+                <button type="submit">Open case</button
+                ><button type="button" id="shuffle">Draw one ↗</button>
+              </div>
+            </form>
+            <p class="small">
+              6,240 cases per book. Fictional inputs and independently checked working.
+            </p>
+          </section>
+          <section class="panel jump-panel">
+            <div class="line">
+              <h2 class="section-label">Study notebook</h2>
+              <span id="pin-count" class="chip">0 pinned</span>
+            </div>
+            <label class="check-line"
+              ><input id="keep-notes" type="checkbox" /> Keep on this browser</label
+            >
+            <div id="notebook" aria-label="Study queues"></div>
+            <div class="buttons">
+              <button id="packet">Print packet ↓</button
+              ><button id="clear-notes">Clear notebook</button>
+            </div>
+            <small class="muted"
+              >Exports the first eight pins, or the open case, with a separate worked
+              key.</small
+            >
+            <p class="small">
+              Tab memory unless enabled. Stores case IDs and latest outcomes only.
+            </p>
+          </section>
+        </aside>
+        <section id="case" class="panel case-panel" aria-labelledby="headline">
+          <div class="case-top">
+            <span id="case-id" class="eyebrow">Loading…</span>
+            <div class="buttons">
+              <button id="prev" aria-label="Previous case">←</button
+              ><button id="next" aria-label="Next case">→</button>
+            </div>
+          </div>
+          <div id="status" role="status"></div>
+          <div id="sheet" hidden>
+            <div class="case-pad">
+              <span id="topic" class="eyebrow"></span>
+              <h2 id="headline"></h2>
+              <div class="facts" id="facts"></div>
+              <div class="line">
+                <h3 class="section-label">Evidence</h3>
+                <button id="download-evidence" class="tiny">Export evidence ↓</button>
+              </div>
+              <div class="table-wrap" id="evidence"></div>
+              <div id="visual"></div>
+              <div class="decision">
+                <span class="eyebrow">Your decision</span>
+                <h3 id="ask"></h3>
+                <form id="answer-form">
+                  <div id="answers"></div>
+                  <div class="buttons">
+                    <button class="primary" type="submit" id="check">Check my answer</button
+                    ><button id="reveal" type="button">Reveal working</button>
+                  </div>
+                </form>
+                <details>
+                  <summary>Reasoning hint</summary>
+                  <p id="hint"></p>
+                </details>
+              </div>
+              <section id="result" class="result" hidden tabindex="-1">
+                <span id="verdict" class="eyebrow"></span>
+                <h3 id="outcome"></h3>
+                <ol id="steps"></ol>
+                <div id="trace"></div>
+              </section>
+              <div class="buttons end-tools">
+                <button id="pin" aria-pressed="false">Pin case ☆</button>
+                <div id="handoff"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <b>Tapehouse / Decision fieldbooks</b
+        ><span>Generated practice data · No real securities, payments or orders</span>
+      </footer>
+    </main>
+    <script type="module" src="/shared/tapehouse_fieldbook.mjs"></script>
+  </body>
+</html>

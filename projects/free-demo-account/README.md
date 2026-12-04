@@ -7,3 +7,7 @@ A persistent practice desk, not a brokerage account. No email, phone, KYC, depos
 **Browser:** `make serve` → `/free-demo-account/`. Choose **Create free account**, an invented alias and scenario. The default key lives in this tab's session storage; **Remember on this browser** opts into local storage. Reveal the key deliberately on the Account page to reconnect elsewhere on the same server. Signing out removes the browser's key, not the account. A typed `RESET` starts a new trading session without touching the saved finance plan or watchlist. The journal CSV is generated from confirmed fills, including simulated fees and realised P&L.
 
 **Why did I gain or lose?** The execution debrief reconciles movement at minute closes − cost of crossing the displayed book − fees = net marked P&L. Drawdown is the largest rupee decline from an earlier peak among the recorded minute marks, not intrabar extremes. Three practice checks cite actual order or fill IDs; there is no score for trading volume or profit. Example: from a fresh **Sector rotation** desk, buy 10 VYRA at 10:49, step five minutes, and sell all 10. A ₹1.50 adverse move, ₹3.00 in execution cost and ₹2.00 in fees leave **−₹6.50**. None of these values is a real quote.
+
+## Decision fieldbook
+
+Open `/practice/?case=A-0002` for a worked problem, or browse the [6,240 synthetic case records](practice/) in this project. The [four-book guide](../trading-terminal/trading_terminal_fieldbooks.md) explains the coverage, independent validation, CLI, print packets and no-install offline editions.

@@ -1,6 +1,6 @@
 import { $, Workspace, money, exportFile } from '/shared/tapehouse_shell.mjs';
 import { plot } from '/shared/tapehouse_plot.mjs';
-import { sample, paise, projectPlan, csvPlan } from './finance_runway.mjs';
+import { sample, paise, projectPlan, csvPlan, validatePlan } from './finance_runway.mjs';
 const ws = new Workspace('finance');
 let current = null;
 const amounts = [
@@ -119,3 +119,24 @@ ws.on((s) => {
 });
 load(sample);
 await ws.refresh();
+
+// A deep link proposes public assumptions; even a signed-in desk is never overwritten automatically.
+const caseID = new URLSearchParams(location.search).get('case');
+if (caseID && /^F-\d{4}$/.test(caseID)) {
+  try {
+    const resp = await fetch('/api/fieldbook/' + caseID, { credentials: 'omit' });
+    if (!resp.ok) throw Error('Practice case not available.');
+    const q = await resp.json();
+    if (q.id !== caseID || q.slug !== 'finance') throw Error('Not a finance worksheet.');
+    const draft = validatePlan({ ...q.handoff.plan, cut: q.handoff.cap });
+    $('practice-proposal').textContent =
+      `${caseID}: ${q.headline}. Test the monthly cap of ${money(draft.cut)} without saving.`;
+    $('practice-import').hidden = false;
+    $('apply-practice').onclick = () => {
+      load(draft);
+      ws.note('Practice inputs copied into the draft. Saved plan and cash did not change.');
+    };
+  } catch (e) {
+    ws.note(e.message, true);
+  }
+}
