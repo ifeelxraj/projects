@@ -3,7 +3,7 @@ import { sceneFrom } from './phasepress_project.mjs';
 export function audition(old, next) {
   const previous = sceneFrom(score(old.score)),
     defaults = sceneFrom(next);
-  for (const key of ['title', 'body', 'eyebrow', 'paper', 'layout'])
+  for (const key of ['title', 'body', 'eyebrow', 'paper', 'layout', 'trigger'])
     if (old[key] !== previous[key]) defaults[key] = old[key];
   return defaults;
 }

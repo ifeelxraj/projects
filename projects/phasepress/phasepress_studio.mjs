@@ -142,7 +142,11 @@ function toggle() {
 function draw() {
   const s = chosen(),
     g = gestures[s.move];
-  sheet.textContent = sceneCSS(scene());
+  sheet.textContent =
+    sceneCSS(scene()) +
+    (scene().trigger === 'still' ? '.stage .mat{animation:none!important}' : '');
+  $('play').disabled = scene().trigger === 'still';
+  $('seek').disabled = scene().trigger === 'still';
   $('stage').innerHTML = sceneHTML(scene());
   $('canvas-meta').textContent = 'SECTION ' + String(active + 1).padStart(2, '0');
   $('plate-number').textContent = String(scores.indexOf(s) + 1).padStart(3, '0');

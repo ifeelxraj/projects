@@ -9,6 +9,7 @@ export const sceneFields = [
   'ms',
   'power',
   'layout',
+  'trigger',
 ];
 function shape(v, allowed, label) {
   if (

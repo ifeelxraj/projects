@@ -19,6 +19,7 @@ export const sceneFrom = (s) => ({
   ms: s.ms,
   power: 100,
   layout: 'split',
+  trigger: 'load',
 });
 export const fresh = () => ({
   version: 1,
@@ -43,6 +44,9 @@ export function project(input) {
   const scenes = input.scenes.map((s) => {
     if (!s || typeof s !== 'object') throw Error('Missing section.');
     score(s.score);
+    const trigger = s.trigger === undefined ? 'load' : s.trigger;
+    if (!['load', 'scroll', 'still'].includes(trigger))
+      throw Error('Unknown playback trigger.');
     const layout = s.layout === undefined ? 'split' : s.layout;
     if (!['split', 'mirror', 'poster'].includes(layout))
       throw Error('Unknown page layout.');
@@ -62,6 +66,7 @@ export function project(input) {
     return {
       score: s.score,
       layout,
+      trigger,
       eyebrow: s.eyebrow,
       title: s.title,
       body: s.body,
