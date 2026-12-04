@@ -98,6 +98,8 @@ manifests['trading-terminal'].push(
   'public/shared/tapehouse_evidence.mjs',
   'public/shared/tapehouse_notebook.mjs',
   'trading_terminal_notebook.test.mjs',
+  'trading_terminal_worksheet.test.mjs',
+  'public/shared/tapehouse_worksheet.mjs',
   'public/shared/tapehouse_case_plot.mjs',
   'trading_terminal_evidence.test.mjs',
 );

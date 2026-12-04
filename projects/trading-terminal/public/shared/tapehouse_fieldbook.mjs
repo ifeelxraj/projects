@@ -1,3 +1,4 @@
+import { worksheet } from './tapehouse_worksheet.mjs';
 import { blank, restore, togglePin, recordAttempt } from './tapehouse_notebook.mjs';
 import { casePlot } from './tapehouse_case_plot.mjs';
 import { evidenceCSV } from './tapehouse_evidence.mjs';
@@ -226,4 +227,26 @@ await show(initial(), false);
 
 $('download-evidence').onclick = () => {
   if (current) exportFile(current.id + '-evidence.csv', evidenceCSV(current.data));
+};
+
+$('packet').onclick = async () => {
+  const ids = mem.pins.length ? mem.pins.slice(0, 8) : current ? [current.id] : [];
+  if (!ids.length) return;
+  const button = $('packet');
+  button.disabled = true;
+  try {
+    const cards = await Promise.all(
+      ids.map(async (id) => {
+        const [q, r] = await Promise.all([api(id), api(id, null)]);
+        return { q, s: r.solution };
+      }),
+    );
+    exportFile('Tapehouse-worksheet.html', worksheet(cards), 'text/html;charset=utf-8');
+    $('status').textContent =
+      `Exported ${cards.length} exercise(s) with a separate worked key. Notebook results were not changed.`;
+  } catch (e) {
+    $('status').textContent = e.message;
+  } finally {
+    button.disabled = false;
+  }
 };
