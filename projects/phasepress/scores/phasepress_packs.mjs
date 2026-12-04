@@ -14,6 +14,7 @@ import {rows as reel} from './phasepress_reel.mjs';
 import {rows as aperture} from './phasepress_aperture.mjs';
 import {rows as ripple} from './phasepress_ripple.mjs';
 import {rows as helix} from './phasepress_helix.mjs';
+import {rows as vault} from './phasepress_vault.mjs';
 export const packs = [
   ['orbit', orbit],
   ['pleat', pleat],
@@ -30,4 +31,5 @@ export const packs = [
   ['aperture', aperture],
   ['ripple', ripple],
   ['helix', helix],
+  ['vault', vault],
 ];
