@@ -1,3 +1,4 @@
+import { failureLocation } from './between_us_failure_location.mjs';
 import { chromium } from 'playwright-core';
 import { createServer } from 'node:http';
 import { readdir } from 'node:fs/promises';
@@ -65,6 +66,10 @@ try {
       await (await import('./' + file)).run({ page, context, newContext, base, assert });
       assert.deepEqual(errors, []);
       console.log('PASS ' + file);
+    } catch (error) {
+      if (process.env.GITHUB_ACTIONS === 'true')
+        console.error(failureLocation(file, error));
+      throw error;
     } finally {
       await Promise.all(contexts.map((context) => context.close()));
     }
