@@ -45,3 +45,4 @@
 {"id":"M-6045","window":{"symbol":"OMBR","scene":"rebound","start":160,"minutes":15,"direction":"above","offset":56},"expected":{"target":31160,"through":175,"first":null,"price":null,"wick":null,"end":30835,"state":"untouched"}}
 {"id":"M-6046","window":{"symbol":"OMBR","scene":"rebound","start":160,"minutes":15,"direction":"below","offset":1},"expected":{"target":30875,"through":175,"first":161,"price":30860,"wick":161,"end":30835,"state":"held"}}
 {"id":"M-6047","window":{"symbol":"OMBR","scene":"rebound","start":160,"minutes":15,"direction":"below","offset":6},"expected":{"target":30850,"through":175,"first":166,"price":30830,"wick":161,"end":30835,"state":"held"}}
+{"id":"M-6048","window":{"symbol":"OMBR","scene":"rebound","start":160,"minutes":15,"direction":"below","offset":14},"expected":{"target":30810,"through":175,"first":169,"price":30810,"wick":168,"end":30835,"state":"reversed"}}
