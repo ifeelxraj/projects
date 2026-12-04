@@ -560,3 +560,17 @@ footer span {
     padding: 13px;
   }
 }
+.head-link {
+  border: 1px solid #63806b;
+  background: transparent;
+  color: #ecf3e6;
+  font: 600 10px var(--mono);
+  min-height: 27px;
+  padding: 5px 7px;
+}
+.head-link:hover:not(:disabled) {
+  color: var(--ink);
+}
+.head-meta #case-no {
+  margin-left: auto;
+}

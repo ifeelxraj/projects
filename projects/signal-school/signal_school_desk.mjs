@@ -178,7 +178,10 @@ const desk = {
     sheet();
   },
   grade,
-  onCase: (fn) => hooks.case.push(fn),
+  onCase: (fn) => {
+    hooks.case.push(fn);
+    if (current) fn(current);
+  },
   onGrade: (fn) => hooks.grade.push(fn),
   module(id, title, desc) {
     const s = el('section'),
