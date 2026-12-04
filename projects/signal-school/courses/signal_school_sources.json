@@ -1,0 +1,200 @@
+{
+  "id": "sources",
+  "title": "Source verification",
+  "group": "Research",
+  "purpose": "Assess an invented public-service claim using independent, current evidence.",
+  "scope": "No scraping, private persons, social profiles or live lookups. Counts describe fictional source records.",
+  "rules": [
+    {
+      "id": "origin",
+      "label": "Independent supporting origins",
+      "op": "net",
+      "side": "min",
+      "unit": "origins",
+      "cap": 24,
+      "step": 1,
+      "fields": [
+        "Primary supporting records",
+        "Additional records from same origin"
+      ],
+      "why": "Repetition of one origin does not create corroboration.",
+      "repair": "Find another independently produced primary record."
+    },
+    {
+      "id": "age",
+      "label": "Age of oldest relied-on record",
+      "op": "max",
+      "side": "max",
+      "unit": "days",
+      "cap": 730,
+      "step": 5,
+      "fields": [
+        "Primary record age (days)",
+        "Corroborating record age (days)"
+      ],
+      "why": "A stale original can misstate a current service.",
+      "repair": "Replace or qualify the older evidence."
+    },
+    {
+      "id": "withdrawn",
+      "label": "Withdrawn items still relied on",
+      "op": "sum",
+      "side": "max",
+      "unit": "items",
+      "cap": 30,
+      "step": 1,
+      "fields": [
+        "Primary packet",
+        "Supporting annex"
+      ],
+      "why": "A withdrawn item should not silently support a conclusion.",
+      "repair": "Remove or explicitly replace withdrawn evidence."
+    },
+    {
+      "id": "conflict",
+      "label": "Unresolved contradictions",
+      "op": "net",
+      "side": "max",
+      "unit": "items",
+      "cap": 30,
+      "step": 1,
+      "fields": [
+        "Recorded contradictions",
+        "Independently resolved contradictions"
+      ],
+      "why": "Unresolved disagreement must be surfaced.",
+      "repair": "Resolve the conflict or qualify the claim."
+    },
+    {
+      "id": "trace",
+      "label": "Traceable citations",
+      "op": "pct",
+      "side": "min",
+      "unit": "%",
+      "cap": 100,
+      "step": 4,
+      "fields": [
+        "Citations with provenance",
+        "Relied-on citations"
+      ],
+      "why": "The reader needs a path to each original.",
+      "repair": "Add missing origin and version information."
+    },
+    {
+      "id": "review",
+      "label": "Independent review passes",
+      "op": "net",
+      "side": "min",
+      "unit": "passes",
+      "cap": 10,
+      "step": 1,
+      "fields": [
+        "Review passes",
+        "Repeat passes by same desk"
+      ],
+      "why": "Repeated approval is not a second review.",
+      "repair": "Record review by another editorial role."
+    },
+    {
+      "id": "context",
+      "label": "Required context represented",
+      "op": "pct",
+      "side": "min",
+      "unit": "%",
+      "cap": 100,
+      "step": 3,
+      "fields": [
+        "Context fields supported",
+        "Required context fields"
+      ],
+      "why": "A true detail can be misleading without scope and time.",
+      "repair": "Document the remaining contextual limits."
+    }
+  ],
+  "missions": [
+    {
+      "id": "transit",
+      "name": "Transit timetable claim",
+      "brief": "Review an invented timetable announcement before a public note.",
+      "limits": [
+        2,
+        21,
+        0,
+        0,
+        100,
+        2,
+        95
+      ]
+    },
+    {
+      "id": "water",
+      "name": "Water service notice",
+      "brief": "Require fresh, independently scoped records for a fictional service update.",
+      "limits": [
+        3,
+        7,
+        0,
+        0,
+        100,
+        2,
+        100
+      ]
+    },
+    {
+      "id": "archive",
+      "name": "Historical exhibit label",
+      "brief": "Allow older records but preserve their provenance and context.",
+      "limits": [
+        2,
+        365,
+        0,
+        1,
+        98,
+        2,
+        96
+      ]
+    },
+    {
+      "id": "budget",
+      "name": "Civic budget summary",
+      "brief": "Check the version and independence of a synthetic spending claim.",
+      "limits": [
+        3,
+        90,
+        0,
+        0,
+        100,
+        3,
+        100
+      ]
+    },
+    {
+      "id": "park",
+      "name": "Park opening hours",
+      "brief": "Assess a routine local-services note without live research.",
+      "limits": [
+        2,
+        30,
+        0,
+        0,
+        95,
+        1,
+        92
+      ]
+    },
+    {
+      "id": "school",
+      "name": "School calendar bulletin",
+      "brief": "Use the reviewed calendar version and clarify exceptions.",
+      "limits": [
+        2,
+        45,
+        0,
+        0,
+        98,
+        2,
+        98
+      ]
+    }
+  ]
+}
