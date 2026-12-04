@@ -11,6 +11,7 @@ import {rows as fan} from './phasepress_fan.mjs';
 import {rows as loom} from './phasepress_loom.mjs';
 import {rows as dune} from './phasepress_dune.mjs';
 import {rows as reel} from './phasepress_reel.mjs';
+import {rows as aperture} from './phasepress_aperture.mjs';
 export const packs = [
   ['orbit', orbit],
   ['pleat', pleat],
@@ -24,4 +25,5 @@ export const packs = [
   ['loom', loom],
   ['dune', dune],
   ['reel', reel],
+  ['aperture', aperture],
 ];
