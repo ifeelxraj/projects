@@ -1,6 +1,8 @@
+import { transportDesk } from './phasepress_transport.mjs';
 import { paperDesk } from './phasepress_papers.mjs';
 import { copyDesk } from './phasepress_copy.mjs';
 export function install(desk) {
+  transportDesk(desk);
   paperDesk(desk);
   copyDesk(desk);
 }

@@ -624,3 +624,21 @@ dialog textarea {
   color: var(--muted);
   margin: 5px 0 0;
 }
+
+.bank output {
+  float: right;
+  font: 10px var(--mono);
+  color: var(--ink);
+}
+.track-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+.track-actions button {
+  font: 11px var(--sans);
+  min-height: 28px;
+  padding: 3px 8px;
+  background: var(--soft);
+}
