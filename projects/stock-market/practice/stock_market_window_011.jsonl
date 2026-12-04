@@ -65,3 +65,4 @@
 {"id":"M-0865","window":{"symbol":"NILA","scene":"rotation","start":182,"minutes":15,"direction":"above","offset":56},"expected":{"target":66035,"through":197,"first":192,"price":66070,"wick":192,"end":66125,"state":"held"}}
 {"id":"M-0866","window":{"symbol":"NILA","scene":"rotation","start":182,"minutes":15,"direction":"below","offset":1},"expected":{"target":65750,"through":197,"first":183,"price":65730,"wick":183,"end":66125,"state":"reversed"}}
 {"id":"M-0867","window":{"symbol":"NILA","scene":"rotation","start":182,"minutes":15,"direction":"below","offset":6},"expected":{"target":65725,"through":197,"first":184,"price":65690,"wick":183,"end":66125,"state":"reversed"}}
+{"id":"M-0868","window":{"symbol":"NILA","scene":"rotation","start":182,"minutes":15,"direction":"below","offset":14},"expected":{"target":65685,"through":197,"first":null,"price":null,"wick":184,"end":66125,"state":"wick-only"}}
