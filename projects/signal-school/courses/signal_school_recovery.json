@@ -1,0 +1,200 @@
+{
+  "id": "recovery",
+  "title": "Recovery planning",
+  "group": "Defensive",
+  "purpose": "Review a fictional backup drill and decide what evidence is still missing.",
+  "scope": "Tabletop evidence only. No filesystem access, malware, scanning or restoration commands.",
+  "rules": [
+    {
+      "id": "loss",
+      "label": "Age of recovery point",
+      "op": "sum",
+      "side": "max",
+      "unit": "min",
+      "cap": 1440,
+      "step": 10,
+      "fields": [
+        "Capture lag (min)",
+        "Queue lag (min)"
+      ],
+      "why": "An old point exceeds the data-loss budget.",
+      "repair": "Choose a documented later clean point."
+    },
+    {
+      "id": "time",
+      "label": "End-to-end restore drill",
+      "op": "sum",
+      "side": "max",
+      "unit": "min",
+      "cap": 1200,
+      "step": 8,
+      "fields": [
+        "Restore (min)",
+        "Verification (min)"
+      ],
+      "why": "A copied dataset is not ready until checked.",
+      "repair": "Repeat the drill with a timed verification stage."
+    },
+    {
+      "id": "copies",
+      "label": "Independently held copies",
+      "op": "net",
+      "side": "min",
+      "unit": "copies",
+      "cap": 12,
+      "step": 1,
+      "fields": [
+        "Recorded copies",
+        "Copies sharing a failure domain"
+      ],
+      "why": "Several entries may fail together.",
+      "repair": "Document an additional independently held copy."
+    },
+    {
+      "id": "proof",
+      "label": "Objects with verified digests",
+      "op": "pct",
+      "side": "min",
+      "unit": "%",
+      "cap": 100,
+      "step": 2,
+      "fields": [
+        "Digest checks passed",
+        "Objects sampled"
+      ],
+      "why": "An unverified object leaves uncertainty about integrity.",
+      "repair": "Recheck outstanding sample objects offline."
+    },
+    {
+      "id": "drill",
+      "label": "Age of last successful drill",
+      "op": "max",
+      "side": "max",
+      "unit": "days",
+      "cap": 365,
+      "step": 4,
+      "fields": [
+        "Application drill age (days)",
+        "Data drill age (days)"
+      ],
+      "why": "The older rehearsal sets the confidence ceiling.",
+      "repair": "Rehearse the older part of the recovery plan."
+    },
+    {
+      "id": "space",
+      "label": "Available staging capacity",
+      "op": "net",
+      "side": "min",
+      "unit": "GiB",
+      "cap": 2000,
+      "step": 12,
+      "fields": [
+        "Provisioned capacity (GiB)",
+        "Reserved capacity (GiB)"
+      ],
+      "why": "Existing reservations reduce usable restore space.",
+      "repair": "Reserve enough scratch space for the drill."
+    },
+    {
+      "id": "handoff",
+      "label": "Time to assigned recovery owner",
+      "op": "sum",
+      "side": "max",
+      "unit": "min",
+      "cap": 180,
+      "step": 3,
+      "fields": [
+        "Acknowledgement (min)",
+        "Ownership transfer (min)"
+      ],
+      "why": "The drill needs one accountable owner in time.",
+      "repair": "Rehearse acknowledgement and name a backup owner."
+    }
+  ],
+  "missions": [
+    {
+      "id": "archive",
+      "name": "Reading-room archive",
+      "brief": "Assess a reference collection with a loose recovery point but limited staging space.",
+      "limits": [
+        360,
+        240,
+        2,
+        96,
+        90,
+        180,
+        45
+      ]
+    },
+    {
+      "id": "clinic",
+      "name": "Fictional appointment board",
+      "brief": "Protect a short continuity window for a fictional appointment service.",
+      "limits": [
+        30,
+        60,
+        3,
+        100,
+        30,
+        96,
+        15
+      ]
+    },
+    {
+      "id": "catalog",
+      "name": "Product catalogue",
+      "brief": "Reopen a synthetic catalogue before its morning publication window.",
+      "limits": [
+        120,
+        90,
+        2,
+        98,
+        45,
+        140,
+        25
+      ]
+    },
+    {
+      "id": "ledger",
+      "name": "Practice ledger",
+      "brief": "Require a recent, fully checked point for a mock accounting ledger.",
+      "limits": [
+        20,
+        75,
+        3,
+        100,
+        21,
+        110,
+        12
+      ]
+    },
+    {
+      "id": "museum",
+      "name": "Exhibit media vault",
+      "brief": "Budget enough capacity for large offline exhibit masters.",
+      "limits": [
+        480,
+        360,
+        2,
+        97,
+        120,
+        480,
+        60
+      ]
+    },
+    {
+      "id": "school",
+      "name": "Campus timetable",
+      "brief": "Return a fictional timetable to service within the published window.",
+      "limits": [
+        60,
+        110,
+        2,
+        99,
+        42,
+        80,
+        20
+      ]
+    }
+  ]
+}
