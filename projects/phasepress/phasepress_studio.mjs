@@ -1,3 +1,5 @@
+import { install } from './phasepress_tools.mjs';
+import { audition } from './phasepress_copy.mjs';
 import { scores, collections, score } from './phasepress_library.mjs';
 import { forms, gestures } from './phasepress_catalog.mjs';
 import { fresh, papers, project, sceneFrom } from './phasepress_project.mjs';
@@ -102,7 +104,7 @@ function library() {
       label.append(el('b', gestures[s.move].name), el('small', forms[s.key].name));
       b.append(sw, label);
       b.onclick = () => {
-        patch({ ...sceneFrom(s) });
+        patch(audition(scene(), s));
       };
       return b;
     }),
@@ -190,4 +192,30 @@ listen('export', 'click', () => {
   download('index.html', site(doc), 'text/html;charset=utf-8');
   note('Downloaded index.html — open it offline or upload it to a static host.');
 });
+const desk = {
+  $,
+  el,
+  listen,
+  options,
+  note,
+  download,
+  get: () => doc,
+  index: () => active,
+  scene,
+  chosen,
+  set,
+  patch,
+  draw,
+  stop,
+  toggle,
+  position: () => progress,
+  seek: (p) => {
+    stop();
+    progress = Math.max(0, Math.min(1, p));
+    paint();
+  },
+  onDraw: (fn) => hooks.draw.push(fn),
+  onChange: (fn) => hooks.change.push(fn),
+};
+install(desk);
 draw();

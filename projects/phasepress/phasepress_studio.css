@@ -574,3 +574,24 @@ dialog textarea {
     padding: 10px;
   }
 }
+
+.bank {
+  padding-block: 10px 13px;
+  border-bottom: 1px solid var(--edge);
+}
+.bank:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.bank h3 {
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.bank label {
+  color: var(--muted);
+  font-size: 11px;
+}
+.bank textarea {
+  font-size: 12px;
+}
