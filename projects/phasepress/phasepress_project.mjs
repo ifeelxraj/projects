@@ -18,6 +18,7 @@ export const sceneFrom = (s) => ({
   paper: forms[s.key].paper,
   ms: s.ms,
   power: 100,
+  layout: 'split',
 });
 export const fresh = () => ({
   version: 1,
@@ -42,6 +43,9 @@ export function project(input) {
   const scenes = input.scenes.map((s) => {
     if (!s || typeof s !== 'object') throw Error('Missing section.');
     score(s.score);
+    const layout = s.layout === undefined ? 'split' : s.layout;
+    if (!['split', 'mirror', 'poster'].includes(layout))
+      throw Error('Unknown page layout.');
     if (
       !bounded(s.eyebrow, 48, true) ||
       !bounded(s.title, 88) ||
@@ -57,6 +61,7 @@ export function project(input) {
       throw Error('Invalid section copy, paper or motion limits.');
     return {
       score: s.score,
+      layout,
       eyebrow: s.eyebrow,
       title: s.title,
       body: s.body,

@@ -1,6 +1,15 @@
 import { project } from './phasepress_project.mjs';
 export const LIMIT = 65536;
-export const sceneFields = ['score', 'title', 'body', 'eyebrow', 'paper', 'ms', 'power'];
+export const sceneFields = [
+  'score',
+  'title',
+  'body',
+  'eyebrow',
+  'paper',
+  'ms',
+  'power',
+  'layout',
+];
 function shape(v, allowed, label) {
   if (
     !v ||
