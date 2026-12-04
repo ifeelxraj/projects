@@ -661,3 +661,13 @@ dialog h2 {
   border-radius: 5px;
   font: 12px/1.5 var(--mono);
 }
+
+#journal-entries {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#journal-entries button {
+  font: 11px var(--mono);
+  min-height: 28px;
+}

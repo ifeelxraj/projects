@@ -1,3 +1,4 @@
+import { journalDesk } from './signal_school_journal.mjs';
 import { practiceDesk } from './signal_school_practice.mjs';
 import { counterDesk } from './signal_school_counter.mjs';
 import { repairDesk } from './signal_school_repair.mjs';
@@ -5,6 +6,7 @@ import { benchDesk } from './signal_school_bench.mjs';
 import { finderDesk } from './signal_school_finder.mjs';
 import { addressDesk } from './signal_school_address.mjs';
 export function install(desk) {
+  journalDesk(desk);
   practiceDesk(desk);
   counterDesk(desk);
   repairDesk(desk);
