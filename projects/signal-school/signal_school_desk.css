@@ -624,3 +624,22 @@ dialog h2 {
   font: 10px var(--mono);
   color: var(--muted);
 }
+
+.raw-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
+  gap: 10px;
+}
+.raw-fields .dialog-field {
+  margin: 4px 0;
+}
+.readout:not(:empty) {
+  padding: 8px 11px;
+  border-left: 3px solid #739865;
+  background: #eef3e6;
+  color: #273c2e;
+  margin-top: 9px;
+}
+.module .dialog-field {
+  max-width: 42rem;
+}
