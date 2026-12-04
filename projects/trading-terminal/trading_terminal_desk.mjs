@@ -1,0 +1,109 @@
+import {
+  START,
+  LAST,
+  bar,
+  overview,
+  book,
+  bulletin,
+  history,
+  instrument,
+  instruments,
+  scenarios,
+  time,
+} from '../stock-market/stock_market_tape.mjs';
+import {
+  fresh,
+  balances,
+  place,
+  advance,
+  cancel,
+  CAPITAL,
+  FEE,
+} from './trading_terminal_exchange.mjs';
+import { validatePlan } from '../finance/finance_runway.mjs';
+export function sheet(scene) {
+  return { exchange: fresh(scene), watch: ['VYRA', 'NILA', 'REVA'], plan: null };
+}
+export function change(s, a) {
+  const keys = (...ks) => {
+    if (
+      !a ||
+      typeof a !== 'object' ||
+      Array.isArray(a) ||
+      Object.keys(a).length !== ks.length + 1 ||
+      !ks.every((k) => Object.hasOwn(a, k))
+    )
+      throw Error('Unexpected command fields.');
+  };
+  switch (a?.type) {
+    case 'order':
+      keys('order');
+      place(s.exchange, a.order);
+      break;
+    case 'cancel':
+      keys('id');
+      cancel(s.exchange, a.id);
+      break;
+    case 'advance':
+      keys('minutes');
+      advance(s.exchange, a.minutes);
+      break;
+    case 'watch':
+      keys('symbol', 'on');
+      instrument(a.symbol);
+      if (typeof a.on !== 'boolean') throw Error('Invalid watch preference.');
+      s.watch = s.watch.filter((x) => x !== a.symbol);
+      if (a.on) s.watch.push(a.symbol);
+      break;
+    case 'plan':
+      keys('plan');
+      s.plan = validatePlan(a.plan);
+      break;
+    case 'reset':
+      keys('scene', 'confirm');
+      if (a.confirm !== 'RESET')
+        throw Error('Type RESET to replace the simulated session.');
+      s.exchange = fresh(a.scene);
+      break;
+    default:
+      throw Error('Unknown desk command.');
+  }
+}
+export function view(d, symbol, guestScene = 'rotation', guestMinute = START) {
+  instrument(symbol);
+  const x = d?.sheet.exchange,
+    scene = x?.scene ?? guestScene,
+    t = x?.t ?? guestMinute;
+  if (!Object.hasOwn(scenarios, scene)) throw Error('Choose a listed scenario.');
+  const bars = history(symbol, scene, t),
+    rows = overview(scene, t),
+    basket = bars.map(({ t: i }) =>
+      Math.round(
+        (instruments.reduce((n, a) => n + (bar(a.symbol, scene, i).c / a.base - 1), 0) *
+          10000) /
+          instruments.length,
+      ),
+    );
+  return {
+    desk: d ? { id: d.id, alias: d.alias, version: d.version } : null,
+    scene,
+    scenarios,
+    t,
+    clock: time(t),
+    start: START,
+    last: LAST,
+    capital: CAPITAL,
+    fee: FEE,
+    symbol,
+    rows,
+    bars,
+    basket,
+    book: book(symbol, scene, t, x?.used),
+    news: bulletin(t),
+    watch: d?.sheet.watch ?? [],
+    plan: d?.sheet.plan ?? null,
+    account: x
+      ? { ...balances(x), orders: x.orders, fills: x.fills, trail: x.trail }
+      : null,
+  };
+}
