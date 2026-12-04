@@ -1,0 +1,160 @@
+.account-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  gap: 14px;
+  align-items: stretch;
+}
+.desk-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid #637854;
+  background:
+    radial-gradient(ellipse at 85% -20%, #90b97977, transparent 59%),
+    linear-gradient(112deg, #1d322b, #344b3c 70%, #4d6243);
+  padding: 23px;
+  min-height: 224px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.desk-card:after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 30%;
+  background: repeating-radial-gradient(
+    ellipse at 116% 5%,
+    transparent 0 9px,
+    #b7d99926 10px 11px,
+    transparent 12px 15px
+  );
+  transform: rotate(-11deg) scale(1.4);
+}
+.desk-card .eyebrow {
+  color: #cadeac;
+}
+.desk-card img {
+  position: absolute;
+  right: 20px;
+  top: 18px;
+}
+.desk-card h2 {
+  margin-top: 23px;
+  color: #d9e6cd;
+  font-size: 17px;
+}
+.desk-card > strong {
+  font: 550 clamp(28px, 3.2vw, 45px) / 1.2 var(--mono);
+  letter-spacing: -0.07em;
+  color: #edf8d8;
+}
+.card-foot {
+  display: flex;
+  justify-content: space-between;
+  font: 11px var(--mono);
+  letter-spacing: 0.1em;
+  color: #bdd3aa;
+  margin-top: 24px;
+}
+.join {
+  padding: 24px;
+}
+.join h2,
+.account-grid.lower h2 {
+  margin: 4px 0 9px;
+  letter-spacing: -0.045em;
+}
+.join h2 {
+  font-size: clamp(23px, 2.4vw, 35px);
+}
+.join p {
+  color: var(--muted);
+  max-width: 62ch;
+}
+.join .buttons {
+  margin: 16px 0;
+}
+.account-body,
+.lower,
+#explore {
+  margin-top: 14px;
+}
+.account-grid.lower .muted {
+  margin: 5px 0 13px;
+  font-size: 13px;
+}
+.history-panel .plot {
+  height: 165px;
+}
+.allocation {
+  height: 14px;
+  background: var(--line);
+  border-radius: 3px;
+  display: flex;
+  overflow: hidden;
+  margin: 0 0 12px;
+}
+.alloc-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 7px 0;
+}
+.alloc-row b {
+  font: 13px var(--mono);
+}
+.alloc-row span i {
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  display: inline-block;
+  border-radius: 50%;
+}
+#allocation-rows {
+  margin-bottom: 12px;
+}
+#journal {
+  max-height: 265px;
+}
+.explore-links {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.explore-links a {
+  font-weight: 560;
+}
+.lower h2 {
+  font-size: 19px;
+}
+.lower .panel-head h2 {
+  margin: 0;
+  font-size: 14px;
+}
+.lower .panel-head button {
+  font-size: 11px;
+}
+#private-key {
+  font: 12px var(--mono);
+}
+@media (max-width: 720px) {
+  .account-grid {
+    grid-template-columns: 1fr;
+  }
+  .desk-card {
+    min-height: 175px;
+    padding: 17px;
+  }
+  .card-foot {
+    margin-top: 12px;
+  }
+  .join {
+    padding: 16px;
+  }
+  .explore-links {
+    gap: 8px 14px;
+  }
+}
