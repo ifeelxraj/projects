@@ -21,3 +21,16 @@ Under **When the message feels off**, choose a new-contact request, unexpected s
 1. Select a scene, try some decisions, then choose a coaching goal and **English, Hindi or Hinglish**. Click **Preview fictional brief** and inspect every line. It names only the public invented scene, simulated outcome, training milestones and coaching settings. It does **not** include a plan, local times, phone number, location, clipboard contents or card ID.
 2. If you already use Claude Pro, copy it into your own chat manually. Do **not** attach your plan, paste a real incident message, or add a code, login, name or contact detail. No Claude account, API key or paid plan is required by this app. There is no provider connection here; anything you personally paste into another service is handled by that service.
 3. Read the model’s debrief there. Back here, paste **only** the recommendation JSON, check the named round, then explicitly start it. Only a fixed version, public scene ID and listed outcome are accepted. No model prose, settings changes, instructions or code are applied. **Load local sample** tests the whole return path without a model call.
+
+## Use on two devices without a server
+
+Download **Second-Line-offline-field-guide** from a successful [Project checks run](https://github.com/ifeelxraj/projects/actions/workflows/project-checks.yml), unzip and open `Second-Line.html` in a modern browser. Give each partner their own copy; no install or internet is required for the planner and exercises. The included Hinglish brief and sample recommendation are fictional. A static content policy blocks connections, frames and form submission; only the bundled script and styles are allowed.
+
+To build the same kit from the repository root (build tools only):
+
+```sh
+npm ci --prefix tools/phasepress-pack --include=optional --ignore-scripts
+node tools/phasepress-pack/second_line_package.mjs /tmp/Second-Line-kit  # new directory
+```
+
+**Where to start reading:** [appointment rules](second_line_plan.mjs), [card validation](second_line_cards.mjs), [four fictional scenes](second_line_cases.mjs), [three-decision rehearsal](second_line_rehearsal.mjs) and [coaching contract](second_line_coach.mjs). The [two-device walkthrough](../browser-tests/second_line_handoff.scenario.mjs) and [standalone smoke check](../browser-tests/second_line_file_smoke.mjs) use invented data, not real accounts.

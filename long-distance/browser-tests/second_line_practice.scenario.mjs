@@ -16,7 +16,10 @@ export async function practiceFlow(page, assert) {
   await click('Copy JSON');
   const card = JSON.parse(await page.locator('#copy-fallback').inputValue());
   assert.equal(card.start, Date.UTC(2030, 10, 3, 6, 30));
-  await page.locator('a[href="#drill"]').click();
+  await page
+    .getByRole('navigation', { name: 'Field guide sections' })
+    .locator('a[href="#drill"]')
+    .click();
   await page.getByLabel('Practice scene').selectOption('sign-in');
   await page.getByLabel('What happens on the known route?').selectOption('no-answer');
   const answer = async (key) => {
