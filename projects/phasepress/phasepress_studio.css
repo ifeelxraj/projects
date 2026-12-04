@@ -925,3 +925,22 @@ dialog [role='status'] {
     width: 32px;
   }
 }
+
+.starter-btn {
+  margin-top: 13px;
+  width: 100%;
+  font-size: 12px;
+  background: var(--soft);
+}
+#start-dialog select {
+  padding: 7px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: white;
+}
+#starter-scenes {
+  padding-left: 24px;
+  font:
+    500 21px/1.5 Georgia,
+    serif;
+}
