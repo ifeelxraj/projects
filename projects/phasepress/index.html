@@ -45,10 +45,20 @@
             ><span class="statusdot"></span>
           </div>
           <h2 id="lib-title">Score library</h2>
+          <label for="find-score">Find a score</label
+          ><input
+            id="find-score"
+            type="search"
+            maxlength="64"
+            placeholder="Try ‘orbit’ or ‘tension’"
+          />
           <label for="collection">Collection</label
           ><select id="collection"></select>
           <div class="listbar"><span id="count"></span><span>PLATES</span></div>
           <div class="scorelist" id="score-list" aria-label="Motion scores"></div>
+          <p id="empty-library" class="tip" hidden>
+            No match. Clear the search or try another collection.
+          </p>
           <div class="pages">
             <button id="prev" type="button" aria-label="Previous scores">←</button
             ><span id="page-number"></span
@@ -115,6 +125,10 @@
           <div class="inspect-section">
             <span class="tag">CURRENT SCORE</span><strong id="motion-name"></strong>
             <p id="motion-note"></p>
+          </div>
+          <div class="bookmark">
+            <button id="share-score" type="button">Copy score bookmark</button
+            ><input id="share-url" aria-label="Public score bookmark" readonly hidden />
           </div>
           <div id="fields"></div>
         </aside>

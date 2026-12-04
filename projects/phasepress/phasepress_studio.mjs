@@ -1,3 +1,4 @@
+import { find, linked, link } from './phasepress_finder.mjs';
 import { journal } from './phasepress_history.mjs';
 import { tracksFor } from './phasepress_keys.mjs';
 import { install } from './phasepress_tools.mjs';
@@ -79,13 +80,14 @@ options($('collection'), [
   ...collections.map((k) => [k, forms[k].name]),
 ]);
 function visible() {
-  return scores.filter((s) => !$('collection').value || s.key === $('collection').value);
+  return find($('collection').value, $('find-score').value);
 }
 function library() {
   const all = visible(),
     pages = Math.max(1, Math.ceil(all.length / size));
   page = Math.max(0, Math.min(pages - 1, page));
   $('count').textContent = all.length + ' scores';
+  $('empty-library').hidden = all.length !== 0;
   $('page-number').textContent =
     String(page + 1).padStart(2, '0') + ' / ' + String(pages).padStart(2, '0');
   $('prev').disabled = !page;
@@ -105,7 +107,10 @@ function library() {
       sw.style.setProperty('--paper', paper);
       sw.style.setProperty('--ink', ink);
       sw.innerHTML = plate(s.key);
-      label.append(el('b', gestures[s.move].name), el('small', forms[s.key].name));
+      label.append(
+        el('b', $('collection').value ? gestures[s.move].name : forms[s.key].name),
+        el('small', $('collection').value ? forms[s.key].name : gestures[s.move].name),
+      );
       b.append(sw, label);
       b.onclick = () => {
         patch(audition(scene(), s));
@@ -158,6 +163,8 @@ function draw() {
   $('canvas-meta').textContent = 'SECTION ' + String(active + 1).padStart(2, '0');
   $('plate-number').textContent = String(scores.indexOf(s) + 1).padStart(3, '0');
   $('score-note').textContent = s.name;
+  $('share-url').hidden = true;
+  $('share-url').value = '';
   $('motion-name').textContent = g.name;
   $('motion-note').textContent = g.note;
   $('end-time').textContent = fmtTime(scene().ms);
@@ -206,6 +213,10 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault();
     travel(forward);
   }
+});
+listen('find-score', 'input', () => {
+  page = 0;
+  library();
 });
 listen('collection', 'change', () => {
   page = 0;
@@ -256,3 +267,33 @@ const desk = {
 };
 install(desk);
 draw();
+function fromHash() {
+  try {
+    const s = linked(location.hash);
+    if (!s) return;
+    $('find-score').value = '';
+    $('collection').value = s.key;
+    page = Math.floor(visible().findIndex((v) => v.id === s.id) / size);
+    patch(audition(scene(), s));
+  } catch (e) {
+    note(e.message);
+  }
+}
+fromHash();
+window.addEventListener('hashchange', fromHash);
+$('share-score').onclick = async () => {
+  const s = chosen(),
+    u = link(location.href, s.id);
+  try {
+    await navigator.clipboard.writeText(u);
+    note('Score bookmark copied. No site copy is included.');
+  } catch {
+    if (chosen() !== s) return;
+    const field = $('share-url');
+    field.hidden = false;
+    field.value = u;
+    field.focus();
+    field.select();
+    note('Select and copy this public score bookmark.');
+  }
+};

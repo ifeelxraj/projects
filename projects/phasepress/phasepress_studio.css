@@ -806,3 +806,23 @@ dialog [role='status'] {
   align-items: center;
   gap: 6px;
 }
+
+.bookmark {
+  margin-top: 9px;
+}
+.bookmark button {
+  padding: 2px 7px;
+  font-size: 11px;
+  min-height: 27px;
+}
+.module > .row {
+  margin-top: 10px;
+}
+.library #find-score {
+  font-size: 12px;
+}
+.scoreitem small {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
