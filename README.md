@@ -1,5 +1,9 @@
 # Small projects
 
+## Signal School · practice all the field topics together
+
+[Open the evidence desk guide](projects/signal-school/). Diagnose synthetic project evidence across 12 courses, learn from a changed measurement, and turn a checked review into a motion website. The **Signal-School-offline-classroom** artifact in [Project checks](https://github.com/ifeelxraj/projects/actions/workflows/project-checks.yml) contains all 72 project briefs, 9,216 checked cases and a double-click offline app. From source: `make -C projects/signal-school serve`.
+
 ## Fieldwork · a different project at 8 PM India time
 
 Open the [evening project shelf](nightly/) or the [topic calendar and guide](tools/projects-evening-publisher.md#the-topic-rotation). **Ten nights out of eleven** are practical labs: Claude tools and storyboard-to-video, ransomware recovery, phishing response, OSINT source verification, software reliability, accessibility, data engineering, energy and audio. The eleventh keeps a legacy couples project in the mix.
