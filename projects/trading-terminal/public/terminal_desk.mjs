@@ -1,3 +1,4 @@
+import { aggregate } from '/stock-market/stock_market_candles.mjs';
 import {
   $,
   Workspace,
@@ -24,6 +25,13 @@ const stat = (title, value, note, extra = '') =>
 function drawing() {
   const s = w.state;
   if (!s) return;
+  $('bar-data').innerHTML = table(
+    ['IST', 'Open', 'High', 'Low', 'Close', 'Vol'],
+    aggregate(s.bars, frame)
+      .slice(-5)
+      .reverse()
+      .map((b) => [clock(b.t), ...['o', 'h', 'l', 'c'].map((k) => money(b[k])), num(b.v)]),
+  );
   candles(
     $('chart'),
     $('ohlc'),
@@ -202,13 +210,6 @@ function render(s) {
   const max = Math.max(...s.book.asks.concat(s.book.bids).map((l) => l.qty), 1);
   $('depth').innerHTML =
     `<div class="depth-grid"><span class="tiny dim">Bid / size</span><span class="tiny dim">Ask / size</span>${s.book.bids.map((b, i) => [b, s.book.asks[i]].map((l, j) => `<div class="lvl ${j ? 'ask' : 'bid'}" style="--w:${(l.qty / max) * 100}%"><span>${(l.price / 100).toFixed(2)}</span><small>${l.qty}</small></div>`).join('')).join('')}</div>`;
-  $('bar-data').innerHTML = table(
-    ['IST', 'Open', 'High', 'Low', 'Close', 'Vol'],
-    s.bars
-      .slice(-5)
-      .reverse()
-      .map((b) => [clock(b.t), ...['o', 'h', 'l', 'c'].map((k) => money(b[k])), num(b.v)]),
-  );
   $('orders-count').textContent = a?.orders.length ?? 0;
   $('positions-count').textContent = a?.holdings.length ?? 0;
   $('fills-count').textContent = a?.fills.length ?? 0;

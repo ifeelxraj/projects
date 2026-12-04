@@ -312,3 +312,26 @@ export function spark(values, w = 100, h = 28) {
     .join(' ');
   return `<svg class="spark" aria-hidden="true" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="${path}" fill="none" stroke="currentColor" stroke-width="1.45" vector-effect="non-scaling-stroke"/></svg>`;
 }
+
+// Redraw pixel-based SVG axes as their panel changes size, not only on the next replay tick.
+const measurements = new WeakMap();
+export function redrawOnResize(node, draw) {
+  if (!globalThis.ResizeObserver) return;
+  const current = measurements.get(node);
+  if (current) {
+    current.draw = draw;
+    return;
+  }
+  const o = { draw, w: node.clientWidth, h: node.clientHeight };
+  measurements.set(node, o);
+  const observer = new ResizeObserver(() => {
+    const w = node.clientWidth,
+      h = node.clientHeight;
+    if (w && h && (o.w !== w || o.h !== h)) {
+      o.w = w;
+      o.h = h;
+      o.draw();
+    }
+  });
+  observer.observe(node);
+}

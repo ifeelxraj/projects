@@ -1,36 +1,18 @@
-import { clock, money, num } from '/shared/tapehouse_shell.mjs';
-export function buckets(raw, step) {
-  let pv = 0,
-    v = 0,
-    result = [];
-  for (const b of raw) {
-    pv += (b.h + b.l + b.c) * b.v;
-    v += b.v;
-    const id = Math.floor(b.t / step),
-      prev = result.at(-1);
-    if (prev?.id === id) {
-      prev.end = b.t;
-      prev.h = Math.max(prev.h, b.h);
-      prev.l = Math.min(prev.l, b.l);
-      prev.c = b.c;
-      prev.v += b.v;
-      prev.avg = Math.round(pv / (3 * v));
-    } else result.push({ ...b, end: b.t, id, avg: Math.round(pv / (3 * v)) });
-  }
-  return result;
-}
+import { clock, num, redrawOnResize } from '/shared/tapehouse_shell.mjs';
+import { aggregate } from '/stock-market/stock_market_candles.mjs';
 export function candles(node, readout, raw, fills, { frame, showVWAP }) {
-  const bars = buckets(raw, frame).slice(-74),
-    W = 780,
-    H = 302,
+  redrawOnResize(node, () => candles(node, readout, raw, fills, { frame, showVWAP }));
+  const W = Math.max(250, node.clientWidth),
+    H = Math.max(185, node.clientHeight),
+    bars = aggregate(raw, frame).slice(W < 475 ? -32 : -74),
     x0 = 10,
-    x1 = 686,
+    x1 = W - 83,
     y0 = 14,
-    y1 = 216,
-    v0 = 232,
-    v1 = 272;
-  const min = Math.min(...bars.map((b) => Math.min(b.l, showVWAP ? b.avg : b.l))),
-    max = Math.max(...bars.map((b) => Math.max(b.h, showVWAP ? b.avg : b.h))),
+    y1 = H - 80,
+    v0 = H - 64,
+    v1 = H - 29;
+  const min = Math.min(...bars.map((b) => Math.min(b.l, showVWAP ? b.vwap : b.l))),
+    max = Math.max(...bars.map((b) => Math.max(b.h, showVWAP ? b.vwap : b.h))),
     pad = Math.max(10, (max - min) * 0.1),
     hi = max + pad,
     lo = min - pad;
@@ -48,10 +30,10 @@ export function candles(node, readout, raw, fills, { frame, showVWAP }) {
     const cy = y0 + ((y1 - y0) * i) / 4;
     svg += `<path class="gridline" d="M${x0} ${cy}H${x1}"/><text class="axis" x="${x1 + 8}" y="${cy + 4}">${price(hi - ((hi - lo) * i) / 4)}</text>`;
   }
-  const labelCount = Math.min(6, bars.length);
+  const labelCount = Math.min(W < 475 ? 3 : 6, bars.length);
   for (let n = 0; n < labelCount; n++) {
     const i = Math.round(((bars.length - 1) * n) / Math.max(1, labelCount - 1));
-    svg += `<path class="gridline v" d="M${x(i)} ${y0}V${v1}"/><text class="axis" x="${x(i)}" y="291" text-anchor="${n === 0 ? 'start' : n === labelCount - 1 ? 'end' : 'middle'}">${clock(bars[i].t)}</text>`;
+    svg += `<path class="gridline v" d="M${x(i)} ${y0}V${v1}"/><text class="axis" x="${x(i)}" y="${H - 8}" text-anchor="${n === 0 ? 'start' : n === labelCount - 1 ? 'end' : 'middle'}">${clock(bars[i].t)}</text>`;
   }
   for (const [i, b] of bars.entries()) {
     const u = b.c >= b.o ? 'bull' : 'bear',
@@ -67,10 +49,10 @@ export function candles(node, readout, raw, fills, { frame, showVWAP }) {
     }
   }
   if (showVWAP)
-    svg += `<path class="vwap-line" d="${bars.map((b, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(b.avg)).join(' ')}"/>`;
+    svg += `<path class="vwap-line" d="${bars.map((b, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(b.vwap)).join(' ')}"/>`;
   const last = bars.at(-1),
     cy = y(last.c);
-  svg += `<path class="last-line" d="M${x0} ${cy}H${x1}"/><rect class="price-tag" x="${x1}" y="${cy - 9}" width="84" height="18" rx="2"/><text class="price-label" x="${x1 + 42}" y="${cy + 4}" text-anchor="middle">${price(last.c)}</text><line id="hair" class="crosshair" x1="0" x2="0" y1="${y0}" y2="${v1}" visibility="hidden"/>`;
+  svg += `<path class="last-line" d="M${x0} ${cy}H${x1}"/><rect class="price-tag" x="${x1}" y="${cy - 9}" width="80" height="18" rx="2"/><text class="price-label" x="${x1 + 40}" y="${cy + 4}" text-anchor="middle">${price(last.c)}</text><line id="hair" class="crosshair" x1="0" x2="0" y1="${y0}" y2="${v1}" visibility="hidden"/>`;
   node.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${bars.length} revealed ${frame}-minute candlesticks and volume">${svg}</svg>`;
   let cursor = bars.length - 1;
   function show(i, active) {

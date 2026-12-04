@@ -741,3 +741,27 @@ footer b {
   font: 11px var(--sans);
   letter-spacing: 0;
 }
+.top-nav {
+  align-items: stretch;
+}
+@media (max-width: 700px) {
+  .mast-inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .mast-end {
+    justify-self: end;
+    max-width: 100%;
+  }
+  .top-nav {
+    grid-column: 1/-1;
+  }
+  .mast-end button {
+    max-width: 145px;
+  }
+}
+@media (max-width: 410px) {
+  .mast-end .paper-flag {
+    display: none;
+  }
+}

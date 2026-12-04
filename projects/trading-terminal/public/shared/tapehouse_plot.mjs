@@ -1,12 +1,13 @@
-import { esc } from './tapehouse_shell.mjs';
+import { esc, redrawOnResize } from './tapehouse_shell.mjs';
 // Equally spaced observed samples. No smoothing or extrapolating a future price.
 export function plot(node, { series, labels, format, description, readout }) {
-  const W = 750,
-    H = 212,
+  redrawOnResize(node, () => plot(node, { series, labels, format, description, readout }));
+  const W = Math.max(260, node.clientWidth),
+    H = Math.max(150, node.clientHeight),
     x0 = 12,
-    x1 = 640,
+    x1 = W - 105,
     y0 = 12,
-    y1 = 176,
+    y1 = H - 30,
     n = labels.length,
     values = series.flatMap((s) => s.values);
   if (!n || !values.length) {
@@ -27,7 +28,7 @@ export function plot(node, { series, labels, format, description, readout }) {
   }
   for (let j = 0; j < Math.min(5, n); j++) {
     const i = Math.round(((n - 1) * j) / Math.max(1, Math.min(5, n) - 1));
-    g += `<text x="${x(i)}" y="199" text-anchor="${j === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${esc(labels[i])}</text>`;
+    g += `<text x="${x(i)}" y="${H - 7}" text-anchor="${j === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${esc(labels[i])}</text>`;
   }
   const colors = ['#bdf17c', '#8dbaff', '#e3b373'];
   series.forEach((s, j) => {
