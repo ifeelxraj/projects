@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "name": "Afterimage Press",
+  "scenes": [
+    {
+      "score": "orbit-gather",
+      "layout": "split",
+      "trigger": "load",
+      "edits": [],
+      "eyebrow": "01 / PRINT STUDIO",
+      "title": "The line comes round.",
+      "body": "Ink, pressure and patient repetition. A portfolio of small editions made on a hand press.",
+      "paper": "apricot",
+      "ms": 3500,
+      "power": 88
+    },
+    {
+      "score": "loom-relay",
+      "layout": "mirror",
+      "trigger": "scroll",
+      "edits": [],
+      "eyebrow": "02 / EDITION 04",
+      "title": "A woven interval.",
+      "body": "Two lines trade places at the edge of each sheet. Follow one across the edition.",
+      "paper": "linen",
+      "ms": 4350,
+      "power": 91
+    },
+    {
+      "score": "petal-settle",
+      "layout": "poster",
+      "trigger": "still",
+      "edits": [],
+      "eyebrow": "03 / OPEN STUDIO",
+      "title": "Visit the print room.",
+      "body": "The proofs are pinned in working order, from first registration to the last wash of ink.",
+      "paper": "rose",
+      "ms": 2900,
+      "power": 68
+    }
+  ]
+}

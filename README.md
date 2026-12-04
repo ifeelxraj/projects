@@ -6,6 +6,10 @@ Open the [evening project shelf](nightly/) or the [topic calendar and guide](too
 
 GitHub builds and tests each standalone app without a laptop, prompt, local staging or paid AI key. `make evening-topics` shows the next 11 slots. To try the topics before they publish, see the guide’s offline demo atlas command.
 
+## Phasepress · make a motion website
+
+[Open the studio guide](projects/phasepress/README.md) to compose a one-page site from 480 motion scores, edit its keyframes and export a single offline HTML file. Optional: write an editable Claude brief and validate its JSON reply; no API key needed. The portable kit from [Project checks](https://github.com/ifeelxraj/projects/actions/workflows/project-checks.yml) includes a double-click editor, finished example, working JSON and prompt. Or run `make -C projects/phasepress serve` from this checkout.
+
 ## Between Us · projects for long-distance couples
 
 [Open the collection guide](long-distance/) for setup, privacy and the two-person walkthrough. Start the web apps with `cd long-distance && npm start` (Node 22+, no API keys). Open `http://localhost:3000/` on the host; to invite someone elsewhere, share a reachable HTTPS deployment, **not** a localhost URL.
@@ -40,12 +44,13 @@ that program works.
 ## See a program in action
 
 From the repository root, pick one demo. The ATM needs GNU Make and a C++17
-compiler; the other two demos use Make, a shell and Python 3.9 or later.
+compiler; the two Python demos use Make, a shell and Python 3.9 or later. Phasepress uses Node 22+.
 
 ```sh
 make -C projects/atm-simulator demo   # replay a deposit, a withdrawal and a statement
 make -C projects/csv-cleaner demo     # turn three messy stock rows into two clean rows
 make -C projects/slot-finder demo     # suggest two meeting times in a shared morning
+make -C projects/phasepress demo      # validate and print a three-section motion site
 ```
 
 Want to see the Python projects work together? The [booking import example](examples/availability/)
