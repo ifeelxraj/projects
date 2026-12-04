@@ -425,3 +425,90 @@ dialog .message:not(:empty),
 .exchange .hint {
   margin-bottom: 0;
 }
+.quick {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: -9px 0 16px;
+}
+.quick a {
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  padding: 5px 12px;
+  text-decoration: none;
+  min-height: 32px;
+  font: 650 12px/20px var(--sans);
+  background: var(--paper);
+  color: #365450;
+}
+.quick a:hover {
+  text-decoration: underline;
+}
+.training {
+  display: grid;
+  grid-template-columns: minmax(0, 0.87fr) minmax(0, 1.13fr);
+  gap: clamp(15px, 3vw, 42px);
+  margin: 15px 0;
+  background: #f5f5e9;
+}
+.training h2 {
+  font-family: Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(26px, 3vw, 38px);
+}
+.drill-card {
+  min-width: 0;
+  border: 1px solid #cdd5c7;
+  border-radius: 8px;
+  background: var(--paper);
+  padding: clamp(14px, 1.8vw, 24px);
+}
+.drill-card h3 {
+  font-size: 21px;
+  letter-spacing: -0.035em;
+  margin: 7px 0;
+}
+.decisions {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+}
+.decisions button {
+  text-align: left;
+  font-weight: 550;
+  min-height: 42px;
+  background: #f5f6ed;
+}
+.drill-card .message[data-kind='retry'] {
+  background: #f9ecdc;
+  border-color: #ba8759;
+}
+.debrief {
+  padding-left: 21px;
+  font-size: 14px;
+  margin: 0;
+}
+.debrief li + li {
+  margin-top: 5px;
+}
+section[id] {
+  scroll-margin-top: 12px;
+}
+@media (max-width: 720px) {
+  .training {
+    grid-template-columns: 1fr;
+  }
+  .quick {
+    margin: 0 0 10px;
+    gap: 5px;
+  }
+  .quick a {
+    padding: 4px 8px;
+  }
+}
+@media print {
+  .training,
+  .quick {
+    display: none !important;
+  }
+}

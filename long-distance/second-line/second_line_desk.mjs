@@ -1,3 +1,4 @@
+import { drillDesk } from './second_line_drill_ui.mjs';
 import { exchangeDesk } from './second_line_exchange.mjs';
 import { el } from '../shared/between_us_dom.mjs';
 import { localZone, wall } from '../date-night/date_night_zones.mjs';
@@ -147,3 +148,5 @@ $('prepare').addEventListener('click', () => {
 });
 folds();
 draw();
+
+drillDesk({ $, options });
