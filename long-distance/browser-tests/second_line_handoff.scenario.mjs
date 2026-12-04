@@ -59,6 +59,16 @@ export async function run({ page, newContext, base, assert }) {
   await other.getByLabel('Your choice').selectOption('backup');
   const reply = await download(other, 'Download reply');
   assert.equal(reply.name, 'second-line.reply.json');
+  await other.clock.setFixedTime(new Date('2030-01-08T19:00:00Z'));
+  await other.getByRole('button', { name: 'Download reply' }).click();
+  assert.match(await other.locator('#mail-message').innerText(), /future window/);
+  assert.equal(await other.getByLabel('Your choice').inputValue(), 'pass');
+  assert.equal(
+    await other
+      .locator('#mail-choice option[value=backup]')
+      .evaluate((option) => option.disabled),
+    true,
+  );
   await other.keyboard.press('Escape');
   assert.equal(await other.locator('#mail-dialog').isVisible(), false);
   await page.reload();

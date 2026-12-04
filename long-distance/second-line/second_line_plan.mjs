@@ -1,5 +1,6 @@
 // An appointment card, not an identity token. Deliberately no names, contacts,
 // text messages, local time zones, credentials or editable free-form notes.
+import { dayNumber, isoDay } from '../shared/between_us_dates.mjs';
 import { instants, wall, zone } from '../date-night/date_night_zones.mjs';
 import { face } from '../common-hours/common_hours_windows.mjs';
 export const MINUTE = 60000;
@@ -51,6 +52,11 @@ export function idFor(crypto = globalThis.crypto) {
       .join('')
   );
 }
+// Advance the civil date, not 24 elapsed hours across a clock change.
+export function nextEvening(now, tz) {
+  const today = wall(now, zone(tz)).slice(0, 10);
+  return isoDay(dayNumber(today) + 1) + 'T19:30';
+}
 export function occurrences(local, tz) {
   return instants(local, zone(tz)).map((start) => ({ start, label: face(start, tz) }));
 }
@@ -77,7 +83,8 @@ export function windows(card) {
   ];
 }
 export function clocks(card, home, away) {
-  const zones = [zone(home), zone(away)];
+  const zones = [home, away];
+  zones.forEach(zone); // Validate without relabeling a chosen IANA alias on the call sheet.
   return windows(card).map((w) => ({
     ...w,
     clocks: zones.map((z) => ({

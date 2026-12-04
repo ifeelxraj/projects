@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   schedule,
   occurrences,
+  nextEvening,
   clocks,
   windows,
   validate,
@@ -63,4 +64,12 @@ test('cards stay within shared bounds and reject unexpected private content inst
   ])
     assert.throws(() => validate({ ...p, ...change }));
   assert.throws(() => occurrences(fixture.local, 'Invalid/Zone'));
+});
+
+test('tomorrow is the next civil date near both New York clock changes, not 24 elapsed hours', () => {
+  const z = 'America/New_York';
+  assert.equal(nextEvening(Date.parse('2030-03-10T04:45Z'), z), '2030-03-10T19:30');
+  assert.equal(nextEvening(Date.parse('2030-11-03T04:15Z'), z), '2030-11-04T19:30');
+  const p = schedule(fixture, id, 0);
+  assert.ok(clocks(p, 'Asia/Kolkata', 'UTC')[0].clocks[0].from.includes('Asia/Kolkata'));
 });

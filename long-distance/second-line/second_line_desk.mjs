@@ -10,6 +10,7 @@ import {
   clocks,
   idFor,
   occurrences,
+  nextEvening,
   schedule,
 } from './second_line_plan.mjs';
 const $ = (id) => document.getElementById(id);
@@ -50,7 +51,7 @@ options(
   30,
 );
 options($('channel'), channels, 'saved-call');
-$('local-time').value = wall(Date.now() + 86400000, system).slice(0, 10) + 'T19:30';
+$('local-time').value = nextEvening(Date.now(), system);
 let current = null;
 const sync = exchangeDesk({
   $,

@@ -36,6 +36,16 @@ export function exchangeDesk({ $, get, restore, options }) {
     msg('');
   }
   const stringify = (v) => JSON.stringify(v, null, 2);
+  function refreshChoices(c) {
+    const allowed = available(c);
+    options(
+      $('mail-choice'),
+      choices.map((k) => [k, names[k]]),
+      allowed[0],
+    );
+    for (const o of $('mail-choice').options) o.disabled = !allowed.includes(o.value);
+    return allowed;
+  }
   function proof() {
     clear();
     $('mail-state').textContent = 'No reply matched in this check.';
@@ -65,13 +75,7 @@ export function exchangeDesk({ $, get, restore, options }) {
       $('mail-times').append(
         el('span', { class: 'received-window' }, channels.get(c.channel)),
       );
-      const allowed = available(c);
-      options(
-        $('mail-choice'),
-        choices.map((k) => [k, names[k]]),
-        allowed[0],
-      );
-      for (const o of $('mail-choice').options) o.disabled = !allowed.includes(o.value);
+      const allowed = refreshChoices(c);
       $('mail-plan').hidden = false;
       msg(
         allowed.length === 1
@@ -118,6 +122,7 @@ export function exchangeDesk({ $, get, restore, options }) {
       $('mail-state').textContent = 'Reply downloaded. Nothing is sent automatically.';
       msg('Reply downloaded. Share the file through the route you trust.');
     } catch (e) {
+      if (read) refreshChoices(read);
       msg(e.message);
     }
   };
