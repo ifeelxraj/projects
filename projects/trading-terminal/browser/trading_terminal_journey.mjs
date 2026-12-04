@@ -285,6 +285,12 @@ try {
   );
 } catch (e) {
   console.error('Tapehouse browser stage: ' + stage);
+  if (process.env.GITHUB_ACTIONS === 'true') {
+    const line = String(e.stack ?? '').match(/trading_terminal_journey\.mjs:(\d+):/);
+    console.error(
+      `::error file=projects/trading-terminal/browser/trading_terminal_journey.mjs,line=${line?.[1] ?? 1}::Tapehouse browser journey failed during ${stage}.`,
+    );
+  }
   throw e;
 } finally {
   await browser?.close();

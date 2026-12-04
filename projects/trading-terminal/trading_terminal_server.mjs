@@ -38,6 +38,7 @@ async function body(req) {
   }
 }
 function staticFile(path) {
+  if (path === '/favicon.ico') return join(dir, 'public', 'shared', 'tapehouse_mark.svg');
   if (path === '/finance/finance_runway.mjs')
     return join(root, 'finance', 'finance_runway.mjs');
   const m =
