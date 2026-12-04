@@ -16,6 +16,7 @@ import {rows as ripple} from './phasepress_ripple.mjs';
 import {rows as helix} from './phasepress_helix.mjs';
 import {rows as vault} from './phasepress_vault.mjs';
 import {rows as coil} from './phasepress_coil.mjs';
+import {rows as sail} from './phasepress_sail.mjs';
 export const packs = [
   ['orbit', orbit],
   ['pleat', pleat],
@@ -34,4 +35,5 @@ export const packs = [
   ['helix', helix],
   ['vault', vault],
   ['coil', coil],
+  ['sail', sail],
 ];
