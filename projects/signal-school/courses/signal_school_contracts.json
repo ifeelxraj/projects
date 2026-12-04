@@ -1,0 +1,200 @@
+{
+  "id": "contracts",
+  "title": "Claude tool contracts",
+  "group": "Engineering",
+  "purpose": "Proof a read-only tool contract with local examples before sharing a brief.",
+  "scope": "Synthetic schemas and validation evidence only. No model key, external call or tool execution.",
+  "rules": [
+    {
+      "id": "required",
+      "label": "Required fields documented",
+      "op": "pct",
+      "side": "min",
+      "unit": "%",
+      "cap": 100,
+      "step": 3,
+      "fields": [
+        "Documented required fields",
+        "Required fields"
+      ],
+      "why": "An undocumented requirement makes valid input hard to construct.",
+      "repair": "Document each missing field and its type."
+    },
+    {
+      "id": "unknown",
+      "label": "Unexpected fields accepted",
+      "op": "sum",
+      "side": "max",
+      "unit": "cases",
+      "cap": 90,
+      "step": 1,
+      "fields": [
+        "Object-case acceptances",
+        "Nested-case acceptances"
+      ],
+      "why": "Unrecognized input must follow the declared contract.",
+      "repair": "Tighten the documented additional-field rule."
+    },
+    {
+      "id": "examples",
+      "label": "Independent example families",
+      "op": "net",
+      "side": "min",
+      "unit": "families",
+      "cap": 40,
+      "step": 1,
+      "fields": [
+        "Example groups",
+        "Groups duplicating another family"
+      ],
+      "why": "Renamed duplicates do not exercise a new behaviour.",
+      "repair": "Add an example from an uncovered input family."
+    },
+    {
+      "id": "depth",
+      "label": "Maximum nesting depth",
+      "op": "max",
+      "side": "max",
+      "unit": "levels",
+      "cap": 32,
+      "step": 1,
+      "fields": [
+        "Input depth",
+        "Output depth"
+      ],
+      "why": "Excess nesting makes the tool harder to validate and review.",
+      "repair": "Flatten the deeper part of the example contract."
+    },
+    {
+      "id": "payload",
+      "label": "Example payload allowance",
+      "op": "sum",
+      "side": "max",
+      "unit": "KiB",
+      "cap": 1024,
+      "step": 4,
+      "fields": [
+        "Input (KiB)",
+        "Output (KiB)"
+      ],
+      "why": "Input and output both consume the review budget.",
+      "repair": "Remove redundant data from the largest example."
+    },
+    {
+      "id": "reject",
+      "label": "Invalid samples correctly rejected",
+      "op": "pct",
+      "side": "min",
+      "unit": "%",
+      "cap": 100,
+      "step": 2,
+      "fields": [
+        "Rejected invalid samples",
+        "Supplied invalid samples"
+      ],
+      "why": "Positive-only tests miss malformed inputs.",
+      "repair": "Add a rejecting check for the missed case."
+    },
+    {
+      "id": "sidefx",
+      "label": "Declared write operations",
+      "op": "max",
+      "side": "max",
+      "unit": "ops",
+      "cap": 30,
+      "step": 1,
+      "fields": [
+        "Local write operations",
+        "Remote write operations"
+      ],
+      "why": "This exercise promises a read-only tool.",
+      "repair": "Remove the proposed side effect from the contract."
+    }
+  ],
+  "missions": [
+    {
+      "id": "notes",
+      "name": "Note validator",
+      "brief": "Proof a small read-only annotation validator for a museum desk.",
+      "limits": [
+        100,
+        0,
+        4,
+        4,
+        48,
+        100,
+        0
+      ]
+    },
+    {
+      "id": "shots",
+      "name": "Shot-list checker",
+      "brief": "Review a contract that describes timings but never renders remotely.",
+      "limits": [
+        100,
+        0,
+        5,
+        5,
+        80,
+        98,
+        0
+      ]
+    },
+    {
+      "id": "budget",
+      "name": "Budget review",
+      "brief": "Check a local budget-input contract and its bounded report.",
+      "limits": [
+        98,
+        0,
+        4,
+        3,
+        32,
+        100,
+        0
+      ]
+    },
+    {
+      "id": "index",
+      "name": "Index lookup schema",
+      "brief": "Keep a read-only catalogue lookup compact and documented.",
+      "limits": [
+        100,
+        0,
+        6,
+        4,
+        64,
+        100,
+        0
+      ]
+    },
+    {
+      "id": "captions",
+      "name": "Caption parser brief",
+      "brief": "Cover malformed caption records and the intended nested output.",
+      "limits": [
+        100,
+        0,
+        5,
+        6,
+        96,
+        99,
+        0
+      ]
+    },
+    {
+      "id": "lesson",
+      "name": "Lesson planner brief",
+      "brief": "Proof a beginner-friendly schema with concise examples.",
+      "limits": [
+        96,
+        0,
+        3,
+        3,
+        36,
+        97,
+        0
+      ]
+    }
+  ]
+}
