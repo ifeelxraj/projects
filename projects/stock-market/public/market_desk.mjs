@@ -40,6 +40,14 @@ function screen(s) {
     ? `<table><thead><tr><th>Watch</th><th>Instrument</th><th>Sector</th><th>Last</th><th>Change</th><th>Session trace</th><th>Day range</th><th>Volume</th><th></th></tr></thead><tbody>${rows.map((r) => `<tr class="${r.symbol === s.symbol ? 'selected' : ''}"><td><button class="star" data-star="${r.symbol}" aria-label="Watch ${r.symbol}" aria-pressed="${s.watch.includes(r.symbol)}">${s.watch.includes(r.symbol) ? '★' : '☆'}</button></td><td><button class="ticker-btn" data-inspect="${r.symbol}">${r.symbol}<small>${r.name}</small></button></td><td class="muted">${r.sector}</td><td class="num">${money(r.price)}</td><td class="num ${tone(r.bps)}">${pct(r.bps)}</td><td><span class="mini-trace ${tone(r.bps)}">${spark(r.spark)}</span></td><td class="num small">${money(r.low)} – ${money(r.high)}</td><td class="num">${num(r.volume)}</td><td><a class="trade-link" href="/trading-terminal/?symbol=${sym(r.symbol)}">Trade ↗</a></td></tr>`).join('')}</tbody></table>`
     : '<div class="empty"><strong>No matching equities</strong>Change the search or sector, or turn off the watchlist filter.</div>';
 }
+let alertSymbol = '';
+function suggest() {
+  const s = w.state;
+  if (!s) return;
+  const p = s.rows.find((r) => r.symbol === s.symbol).price,
+    sign = $('direction').value === 'above' ? 1 : -1;
+  $('target').value = ((p + sign * 5) / 100).toFixed(2);
+}
 function render(s) {
   const sectors = [...new Set(s.rows.map((r) => r.sector))];
   if ($('filter-sector').options.length === 1)
@@ -65,6 +73,15 @@ function render(s) {
     readout: $('line-read'),
   });
   screen(s);
+  $('alert-symbol').textContent = s.symbol + ' · ' + money(r.price);
+  if (alertSymbol !== s.symbol) {
+    alertSymbol = s.symbol;
+    suggest();
+  }
+  $('arm').disabled = s.t === s.last;
+  $('alerts').innerHTML = s.alerts.length
+    ? `<table><thead><tr><th>Symbol</th><th>Condition</th><th>Armed</th><th>State</th><th>Trigger print</th><th></th></tr></thead><tbody>${s.alerts.map((a) => `<tr><td>${a.symbol}</td><td>${a.direction} ${money(a.target)}</td><td>${clock(a.armedAt)}</td><td>${a.state}</td><td>${a.hit ? clock(a.hit.t) + ' · ' + money(a.hit.price) : '—'}</td><td><button data-disarm="${a.id}">Remove</button></td></tr>`).join('')}</tbody></table>`
+    : '<div class="empty">No alerts on this desk. Select an instrument and a threshold to watch.</div>';
   $('news').innerHTML = s.news
     .map(
       (n) =>
@@ -99,6 +116,27 @@ $('screen').onclick = async (e) => {
     await w.command({ type: 'watch', symbol, on: !w.state.watch.includes(symbol) });
   }
   if (b) await w.select(b.dataset.inspect);
+};
+$('direction').onchange = suggest;
+$('arm').onclick = async () => {
+  const v = $('target').value;
+  if (!/^\d{1,7}(\.\d{1,2})?$/.test(v)) {
+    w.note('Enter a rupee price with up to two decimals.', true);
+    return;
+  }
+  if (
+    await w.command({
+      type: 'alert',
+      symbol: w.symbol,
+      direction: $('direction').value,
+      target: Math.round(Number(v) * 100),
+    })
+  )
+    w.note('Paper alert armed. Step the replay to observe new prints.');
+};
+$('alerts').onclick = async (e) => {
+  const b = e.target.closest('[data-disarm]');
+  if (b) await w.command({ type: 'disarm', id: Number(b.dataset.disarm) });
 };
 w.controls();
 w.on(render);

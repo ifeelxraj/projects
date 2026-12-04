@@ -1,3 +1,4 @@
+import { emptyAlerts, arm, sweep, disarm } from '../stock-market/stock_market_alerts.mjs';
 import {
   START,
   LAST,
@@ -22,7 +23,12 @@ import {
 } from './trading_terminal_exchange.mjs';
 import { validatePlan } from '../finance/finance_runway.mjs';
 export function sheet(scene) {
-  return { exchange: fresh(scene), watch: ['VYRA', 'NILA', 'REVA'], plan: null };
+  return {
+    exchange: fresh(scene),
+    watch: ['VYRA', 'NILA', 'REVA'],
+    plan: null,
+    alerts: emptyAlerts(),
+  };
 }
 export function change(s, a) {
   const keys = (...ks) => {
@@ -44,10 +50,28 @@ export function change(s, a) {
       keys('id');
       cancel(s.exchange, a.id);
       break;
-    case 'advance':
+    case 'alert':
+      keys('symbol', 'direction', 'target');
+      arm(
+        (s.alerts ??= emptyAlerts()),
+        s.exchange.scene,
+        s.exchange.t,
+        a.symbol,
+        a.direction,
+        a.target,
+      );
+      break;
+    case 'disarm':
+      keys('id');
+      disarm((s.alerts ??= emptyAlerts()), a.id);
+      break;
+    case 'advance': {
+      const from = s.exchange.t;
       keys('minutes');
       advance(s.exchange, a.minutes);
+      if (s.alerts) sweep(s.alerts, s.exchange.scene, from, s.exchange.t);
       break;
+    }
     case 'watch':
       keys('symbol', 'on');
       instrument(a.symbol);
@@ -64,6 +88,7 @@ export function change(s, a) {
       if (a.confirm !== 'RESET')
         throw Error('Type RESET to replace the simulated session.');
       s.exchange = fresh(a.scene);
+      s.alerts = emptyAlerts();
       break;
     default:
       throw Error('Unknown desk command.');
@@ -101,6 +126,7 @@ export function view(d, symbol, guestScene = 'rotation', guestMinute = START) {
     book: book(symbol, scene, t, x?.used),
     news: bulletin(t),
     watch: d?.sheet.watch ?? [],
+    alerts: d?.sheet.alerts?.entries ?? [],
     plan: d?.sheet.plan ?? null,
     account: x
       ? { ...balances(x), orders: x.orders, fills: x.fills, trail: x.trail }
