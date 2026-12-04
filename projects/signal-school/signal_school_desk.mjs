@@ -168,6 +168,14 @@ const desk = {
   open,
   note,
   get: () => current,
+  async lookup(key, id, no) {
+    const c = courses.find((k) => k.id === key),
+      m = c?.missions.find((v) => v.id === id);
+    if (!m || !Number.isInteger(no) || no < 1 || no > 128)
+      throw Error('Unknown local case.');
+    const rows = await db.pack(key, id);
+    return { c, m, no, rows, row: rows[no - 1] };
+  },
   courses: () => courses,
   marked: () => [...marked],
   graded: () => graded,
