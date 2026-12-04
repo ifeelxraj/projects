@@ -91,3 +91,31 @@ jobs:
         run: |
           python3 -m tools.studio.preview render fieldwork "$RUNNER_TEMP/fieldwork" --start 2030-01-01 --cards 3
           CHROME_PATH="$(command -v google-chrome)" node long-distance/browser-tests/studio_edition_smoke.mjs "$RUNNER_TEMP"/fieldwork/*/
+
+  phasepress:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      matrix: { node: ['22', '24'] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ matrix.node }}' }
+      - name: Check all kinetic scores, project exchange, Claude briefs and the HTML compiler
+        run: make -C projects/phasepress test demo
+      - name: Print the portable editor and prove it can publish with networking off
+        if: matrix.node == '22'
+        run: |
+          npm ci --prefix tools/phasepress-pack --include=optional --ignore-scripts --no-audit --no-fund
+          npm ci --prefix long-distance/browser-tests --ignore-scripts --no-audit --no-fund
+          node tools/phasepress-pack/phasepress_package.mjs "$RUNNER_TEMP/Phasepress"
+          CHROME_PATH="$(command -v google-chrome)" node long-distance/browser-tests/phasepress_smoke.mjs "$RUNNER_TEMP/Phasepress/Phasepress.html"
+      - name: Keep the browser-tested editor, sample site, working JSON and prompt together
+        if: matrix.node == '22'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Phasepress-portable-studio
+          path: ${{ runner.temp }}/Phasepress/
+          if-no-files-found: error
+          retention-days: 14

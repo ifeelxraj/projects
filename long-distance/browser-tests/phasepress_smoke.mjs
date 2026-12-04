@@ -227,6 +227,35 @@ try {
       ),
   );
   assert.ok(await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  if (process.argv[2]) {
+    const kit = await browser.newContext({
+      offline: true,
+      viewport: { width: 390, height: 820 },
+    });
+    kit.on('request', (r) => {
+      if (/^https?:/.test(r.url())) external.push(r.url());
+    });
+    const editor = await kit.newPage();
+    editor.on('pageerror', (e) => errors.push(e.message));
+    await editor.goto(pathToFileURL(process.argv[2]).href);
+    await editor.locator('#score-list button').first().waitFor();
+    assert.equal(await editor.locator('#count').textContent(), '480 scores');
+    assert.equal(await editor.locator('#share-score').textContent(), 'Copy score ID');
+    await editor.locator('#start-sites').click();
+    await editor.locator('#starter-id').selectOption('aperture');
+    await editor.locator('#use-starter').click();
+    const [art] = await Promise.all([
+      editor.waitForEvent('download'),
+      editor.locator('#export').click(),
+    ]);
+    assert.equal(art.suggestedFilename(), 'index.html');
+    const actual = await readFile(await art.path(), 'utf8');
+    assert.ok(actual.includes('Aperture Sessions') && !actual.includes('<script>'));
+    await kit.close();
+    console.log(
+      'Standalone editor opened and published a two-section site with networking off.',
+    );
+  }
   assert.deepEqual(external, []);
   assert.deepEqual(errors, []);
   console.log(

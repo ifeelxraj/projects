@@ -1,0 +1,8 @@
+{
+  "name": "phasepress-offline-print-room",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build-only tooling for a portable Phasepress editor. No runtime dependencies in the studio or exported sites.",
+  "devDependencies": { "esbuild": "0.28.2" },
+  "engines": { "node": ">=22" }
+}

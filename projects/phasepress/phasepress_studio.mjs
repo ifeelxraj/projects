@@ -302,12 +302,19 @@ function fromHash() {
 }
 fromHash();
 window.addEventListener('hashchange', fromHash);
+const shareable = /^https?:$/.test(location.protocol);
+if (!shareable) {
+  $('share-score').textContent = 'Copy score ID';
+  $('share-url').setAttribute('aria-label', 'Public score ID');
+}
 $('share-score').onclick = async () => {
   const s = chosen(),
-    u = link(location.href, s.id);
+    u = shareable ? link(location.href, s.id) : s.id;
   try {
     await navigator.clipboard.writeText(u);
-    note('Score bookmark copied. No site copy is included.');
+    note(
+      shareable ? 'Score bookmark copied. No site copy is included.' : 'Score ID copied.',
+    );
   } catch {
     if (chosen() !== s) return;
     const field = $('share-url');
@@ -315,6 +322,10 @@ $('share-score').onclick = async () => {
     field.value = u;
     field.focus();
     field.select();
-    note('Select and copy this public score bookmark.');
+    note(
+      shareable
+        ? 'Select and copy this public score bookmark.'
+        : 'Select and copy this score ID.',
+    );
   }
 };

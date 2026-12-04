@@ -4,6 +4,7 @@ test: catalog couples-test
 	$(MAKE) -C projects/atm-simulator test
 	$(MAKE) -C projects/csv-cleaner test
 	$(MAKE) -C projects/slot-finder test
+	$(MAKE) -C projects/phasepress test
 
 catalog:
 	python3 tools/projects_catalog_check.py
@@ -15,6 +16,7 @@ demo: couples-demo
 	$(MAKE) -C projects/atm-simulator demo
 	$(MAKE) -C projects/csv-cleaner demo
 	$(MAKE) -C projects/slot-finder demo
+	$(MAKE) -C projects/phasepress demo
 	python3 examples/availability/csv_cleaner_to_slot_finder.py
 
 .PHONY: verify
