@@ -730,3 +730,28 @@ dialog [role='status'] {
     margin-left: 1px;
   }
 }
+
+.proof-dialog {
+  width: min(1040px, 95vw);
+}
+.proof-dialog iframe {
+  display: block;
+  width: 100%;
+  height: min(57vh, 640px);
+  background: var(--soft);
+  border: 1px solid var(--edge);
+  margin: 12px auto 0;
+}
+.proof-dialog iframe.phone {
+  width: min(360px, 100%);
+}
+.proof-dialog .widths {
+  justify-content: flex-start;
+  margin-top: 9px;
+}
+.widths [aria-pressed='true'] {
+  background: #e4ebd9;
+}
+.module > button {
+  margin-top: 9px;
+}
