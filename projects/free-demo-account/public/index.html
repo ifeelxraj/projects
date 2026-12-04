@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Free paper account · Tapehouse</title>
+    <link rel="icon" href="/shared/tapehouse_mark.svg" />
+    <link rel="stylesheet" href="/shared/tapehouse_base.css" />
+    <link rel="stylesheet" href="account.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to account</a>
+    <header id="mast"></header>
+    <main class="frame" id="main">
+      <div class="heading">
+        <div>
+          <span class="eyebrow"><em>Workspace 04</em> &nbsp;/&nbsp; Funded simulation</span>
+          <h1>Paper account</h1>
+          <p>
+            Your practice capital, trade journal and access settings. No real deposits or
+            withdrawals.
+          </p>
+        </div>
+        <span class="chip" id="account-state">Guest view</span>
+      </div>
+      <noscript>Enable JavaScript to create or reconnect a virtual-money account.</noscript>
+      <div class="account-grid">
+        <section class="desk-card">
+          <span class="eyebrow">Tapehouse &nbsp;/&nbsp; Desk passport</span
+          ><img src="/shared/tapehouse_mark.svg" alt="" width="38" height="38" />
+          <h2 id="owner">Practice capital</h2>
+          <strong id="capital">₹10,00,000</strong>
+          <div class="card-foot">
+            <span id="desk-id">VIRTUAL INR ONLY</span><span>TH / 01</span>
+          </div>
+        </section>
+        <section class="panel join" id="guest">
+          <div class="eyebrow">Start here</div>
+          <h2>A free desk, not a broker account.</h2>
+          <p>
+            Choose an alias and a replay scenario. Get ₹10 lakh in virtual cash, a private
+            access key, a watchlist and a persistent paper ledger. No email, KYC or bank
+            details.
+          </p>
+          <div class="buttons">
+            <button class="primary" id="create">Create free account →</button
+            ><button id="connect">Reconnect with key</button>
+          </div>
+          <p class="small">
+            Your key belongs to this installation. It cannot access an exchange or hold real
+            funds.
+          </p>
+        </section>
+        <section class="panel history-panel" id="history" hidden>
+          <div class="panel-head">
+            <h2>Equity history</h2>
+            <span class="chip">Marked each minute</span>
+          </div>
+          <div class="legend"><span>Equity</span><span>Opening capital</span></div>
+          <div
+            class="plot"
+            id="equity-chart"
+            tabindex="0"
+            aria-label="Equity history; use arrow keys to inspect"
+          ></div>
+          <div class="plot-reading" id="equity-read"></div>
+        </section>
+      </div>
+      <div class="account-body" id="funded" hidden>
+        <div id="metrics" class="stats"></div>
+        <div class="account-grid lower">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Execution debrief</h2>
+              <span class="chip">Paise reconciled</span>
+            </div>
+            <div class="pad" id="debrief"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Desk practice</h2>
+              <span id="drill-count" class="chip">0 / 3</span>
+            </div>
+            <div id="drills"></div>
+          </section>
+        </div>
+        <div class="account-grid lower">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Capital allocation</h2>
+              <a class="small" href="/trading-terminal/">Open terminal ↗</a>
+            </div>
+            <div class="pad">
+              <div class="allocation" id="allocation"></div>
+              <div id="allocation-rows"></div>
+              <p class="small">
+                Equity = all cash + marked holdings. Open buy orders reserve cash, not extra
+                equity.
+              </p>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Trade journal</h2>
+              <button id="download">Export fills CSV ↓</button>
+            </div>
+            <div id="journal" class="table-wrap"></div>
+          </section>
+        </div>
+        <div class="account-grid lower">
+          <section class="panel pad">
+            <div class="eyebrow">Private access</div>
+            <h2>Reconnect on another device</h2>
+            <p class="muted">
+              Keep your key private. Anyone with it can manage this paper desk on this
+              server. It is not a bank password. Signing out removes access from this
+              browser, not the stored desk.
+            </p>
+            <div class="buttons">
+              <button id="reveal">Reveal demo key</button
+              ><button id="logout">Sign out here</button>
+            </div>
+            <div id="key-box" hidden>
+              <label
+                >Private demo key<input
+                  id="private-key"
+                  readonly
+                  spellcheck="false"
+                  autocomplete="off" /></label
+              ><button id="copy-key">Copy key</button>
+            </div>
+          </section>
+          <section class="panel pad">
+            <div class="eyebrow">New session</div>
+            <h2>Reset practice capital</h2>
+            <p class="muted">
+              Replaces orders, holdings, price alerts, fills and replay history with a fresh
+              ₹10 lakh session. Your alias, access key, watchlist and saved finance plan
+              stay. Export your journal first.
+            </p>
+            <button id="reset-open">Review reset…</button>
+          </section>
+        </div>
+      </div>
+      <section id="explore" class="panel pad">
+        <div class="eyebrow">Explore before signing up</div>
+        <div class="explore-links">
+          <a href="/trading-terminal/">01 · Trading terminal ↗</a
+          ><a href="/stock-market/">02 · Market screener ↗</a
+          ><a href="/finance/">03 · Finance planner ↗</a>
+        </div>
+      </section>
+      <footer>
+        <b>Tapehouse / Free demo account</b
+        ><span
+          >Demo keys and balances apply only to this server · Educational paper
+          trading</span
+        >
+      </footer>
+    </main>
+    <dialog id="reset-dialog" aria-labelledby="reset-title">
+      <div class="dialog-bar">
+        <span class="eyebrow">Destructive in this simulation</span
+        ><button id="reset-close" aria-label="Close reset">×</button>
+      </div>
+      <h2 id="reset-title">Replace trading session?</h2>
+      <p class="small">
+        Current orders, price alerts and fill history will be removed. This cannot be
+        undone.
+      </p>
+      <label
+        >New scenario<select id="new-scene">
+          <option value="rotation">Sector rotation</option>
+          <option value="range">Range day</option>
+          <option value="rebound">Late recovery</option>
+        </select></label
+      ><label>Type RESET to confirm<input id="reset-word" autocomplete="off" /></label
+      ><button class="wide" id="reset" disabled>Reset this paper session</button>
+    </dialog>
+    <script type="module" src="account_desk.mjs"></script>
+  </body>
+</html>

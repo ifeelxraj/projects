@@ -160,3 +160,31 @@ jobs:
           path: ${{ runner.temp }}/Signal-School/
           if-no-files-found: error
           retention-days: 14
+
+  tapehouse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      matrix: { node: ['22', '24'] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ matrix.node }}' }
+      - name: Check all four paper desks and reconcile seeded sessions with a BigInt ledger
+        run: make tapehouse-test tapehouse-demo tapehouse-audit
+      - name: Launch the actual portable kit and trade from two isolated browser contexts
+        if: matrix.node == '22'
+        run: |
+          node tools/projects_tapehouse_kit.mjs "$RUNNER_TEMP/Tapehouse"
+          (cd "$RUNNER_TEMP/Tapehouse" && sha256sum -c SHA256SUMS.txt)
+          npm ci --prefix projects/trading-terminal/browser --ignore-scripts --no-audit --no-fund
+          CHROME_PATH="$(command -v google-chrome)" node projects/trading-terminal/browser/trading_terminal_journey.mjs "$RUNNER_TEMP/Tapehouse"
+      - name: Keep only the clean four-project kit and fictional example ledgers
+        if: matrix.node == '22'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tapehouse-paper-exchange
+          path: ${{ runner.temp }}/Tapehouse/
+          if-no-files-found: error
+          retention-days: 14

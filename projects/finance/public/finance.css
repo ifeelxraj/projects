@@ -1,0 +1,100 @@
+.finance-grid {
+  display: grid;
+  grid-template-columns: minmax(265px, 0.77fr) minmax(0, 1.9fr);
+  gap: 15px;
+  align-items: start;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.inputs label {
+  margin: 5px 0 9px;
+}
+.inputs input {
+  font-family: var(--mono);
+}
+.whatif {
+  border: 1px solid #3b4c3c;
+  background: #1b281f;
+  border-radius: 6px;
+  padding: 11px;
+  margin: 10px 0;
+}
+.whatif .eyebrow {
+  color: var(--accent);
+}
+.whatif input[type='range'] {
+  padding: 0;
+  accent-color: var(--accent);
+  width: 100%;
+}
+.plan-actions {
+  margin: 14px 0 9px;
+}
+.plan-actions button {
+  font-size: 12px;
+}
+.projection {
+  min-width: 0;
+}
+.projection .stat {
+  padding: 10px;
+}
+.projection .stat strong {
+  font-size: clamp(13px, 1.4vw, 21px);
+}
+.summary {
+  margin: 12px 0;
+  padding: 10px 13px;
+  background: #172329;
+  border-left: 3px solid #5a838c;
+  color: var(--muted);
+  font-size: 13px;
+}
+.outlay {
+  background: #302a1f;
+}
+.projection .table-wrap {
+  max-height: 325px;
+}
+.projection td {
+  font-family: var(--mono);
+}
+@media (max-width: 850px) {
+  .finance-grid {
+    grid-template-columns: 1fr;
+  }
+  .inputs .pad {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+  }
+  .whatif,
+  .plan-actions,
+  #saved-note,
+  #plan-error {
+    grid-column: 1/-1;
+  }
+  .inputs .whatif {
+    margin: 4px 0;
+  }
+  .projection {
+    order: 0;
+  }
+}
+@media (max-width: 520px) {
+  .inputs .pad {
+    display: block;
+  }
+  .finance-grid {
+    gap: 10px;
+  }
+  .pair {
+    gap: 6px;
+  }
+  .projection .stat strong {
+    font-size: 17px;
+  }
+}

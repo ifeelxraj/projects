@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b0e12" />
+    <title>Trading terminal · Tapehouse</title>
+    <link rel="icon" href="/shared/tapehouse_mark.svg" />
+    <link rel="stylesheet" href="/shared/tapehouse_base.css" />
+    <link rel="stylesheet" href="terminal.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to terminal</a>
+    <header id="mast"></header>
+    <main class="frame" id="main">
+      <div class="heading">
+        <div>
+          <div class="eyebrow"><em>Workspace 01</em> &nbsp;/&nbsp; Execution desk</div>
+          <h1>Trading terminal<span class="edition">PAPER</span></h1>
+        </div>
+        <div class="replay" id="replay-controls"></div>
+      </div>
+      <noscript
+        >Enable JavaScript to use this simulated trading terminal. No real orders are
+        sent.</noscript
+      >
+      <div id="metrics" class="stats"></div>
+      <div class="terminal-grid">
+        <aside class="panel watch">
+          <div class="panel-head">
+            <h2>Market watch</h2>
+            <span class="chip">08</span>
+          </div>
+          <div id="instruments"></div>
+          <a class="panel-link" href="/stock-market/">Open market screener ↗</a>
+          <div class="wire">
+            <div class="eyebrow">Session wire</div>
+            <div id="bulletin"></div>
+          </div>
+        </aside>
+        <section class="panel chart-card">
+          <div class="quote-head">
+            <div>
+              <span class="eyebrow" id="sector">INR / EQUITY</span>
+              <h2><b id="symbol">VYRA</b> <span id="company"></span></h2>
+            </div>
+            <div class="quote-price">
+              <strong id="price">—</strong><span id="move"></span>
+            </div>
+          </div>
+          <div class="chart-tools">
+            <div class="row">
+              <span class="candles-label">▥ &nbsp; Candles</span>
+              <div id="frames" class="switch">
+                <button data-frame="1" aria-pressed="true">1m</button
+                ><button data-frame="5" aria-pressed="false">5m</button
+                ><button data-frame="15" aria-pressed="false">15m</button>
+              </div>
+            </div>
+            <button
+              id="vwap"
+              aria-pressed="true"
+              title="Session volume-weighted average price"
+            >
+              ━ VWAP
+            </button>
+          </div>
+          <div class="ohlc" id="ohlc"></div>
+          <div
+            id="chart"
+            tabindex="0"
+            role="group"
+            aria-label="Price chart. Use left and right arrows to inspect candles."
+          ></div>
+          <div class="chart-footer">
+            <span><i></i> Simulated intraday tape</span><span id="range">—</span>
+          </div>
+          <details class="data-view">
+            <summary>Latest candle data</summary>
+            <div class="table-wrap" id="bar-data"></div>
+          </details>
+        </section>
+        <aside class="panel ticket">
+          <div class="panel-head">
+            <h2>Order ticket</h2>
+            <span class="chip">Cash equity</span>
+          </div>
+          <div class="pad">
+            <div class="switch sides">
+              <button id="buy" aria-pressed="true">Buy</button
+              ><button id="sell" aria-pressed="false">Sell</button>
+            </div>
+            <label
+              >Order type<select id="kind">
+                <option value="market">Market · immediate or cancel</option>
+                <option value="limit">Limit · valid this session</option>
+              </select></label
+            ><label
+              >Quantity · shares<input
+                id="qty"
+                type="number"
+                min="1"
+                max="10000"
+                step="1"
+                value="10"
+            /></label>
+            <div class="qty-chips">
+              <button data-qty="1">1</button><button data-qty="10">10</button
+              ><button data-qty="25">25</button><button data-qty="100">100</button>
+            </div>
+            <label id="limit-wrap" hidden
+              >Limit price · INR<input id="limit" type="number" min="0.05" step="0.05"
+            /></label>
+            <dl class="estimate">
+              <div>
+                <dt id="est-label">Est. order value</dt>
+                <dd id="estimate">—</dd>
+              </div>
+              <div>
+                <dt>Simulated fee</dt>
+                <dd id="fee">—</dd>
+              </div>
+              <div>
+                <dt>Available cash</dt>
+                <dd id="free">Demo only</dd>
+              </div>
+            </dl>
+            <button id="review" class="primary wide">Open free demo account</button>
+            <p class="ticket-note" id="ticket-note">Fictional prices. No real orders.</p>
+          </div>
+        </aside>
+        <section class="panel activity">
+          <div class="tabbar" id="tabs">
+            <button data-tab="orders" aria-pressed="true">
+              Orders <span id="orders-count" class="tab-count">0</span></button
+            ><button data-tab="positions" aria-pressed="false">
+              Positions <span id="positions-count" class="tab-count">0</span></button
+            ><button data-tab="fills" aria-pressed="false">
+              Fills <span id="fills-count" class="tab-count">0</span>
+            </button>
+          </div>
+          <div id="blotter" class="table-wrap"></div>
+        </section>
+        <section class="panel depth">
+          <div class="panel-head">
+            <h2>Market depth</h2>
+            <span class="chip">5 levels</span>
+          </div>
+          <div id="depth"></div>
+        </section>
+      </div>
+      <footer>
+        <b>Tapehouse / Execution desk</b
+        ><span
+          >Fictional market · ₹0.10 simulated fee per filled share · No broker
+          connection</span
+        >
+      </footer>
+    </main>
+    <dialog id="confirm" aria-labelledby="confirm-name">
+      <div class="dialog-bar">
+        <span class="eyebrow">Order preview / simulation</span
+        ><button id="confirm-close" aria-label="Close preview">×</button>
+      </div>
+      <h2 id="confirm-name">Review order</h2>
+      <div id="confirm-detail"></div>
+      <button id="place" class="primary wide">Place paper order</button>
+    </dialog>
+    <script type="module" src="terminal_desk.mjs"></script>
+  </body>
+</html>

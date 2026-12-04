@@ -1,0 +1,7 @@
+{
+  "name": "tapehouse-browser-journey",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node trading_terminal_journey.mjs" },
+  "devDependencies": { "playwright-core": "1.49.1" }
+}
