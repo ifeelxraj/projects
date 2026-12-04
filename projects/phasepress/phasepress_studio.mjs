@@ -1,0 +1,193 @@
+import { scores, collections, score } from './phasepress_library.mjs';
+import { forms, gestures } from './phasepress_catalog.mjs';
+import { fresh, papers, project, sceneFrom } from './phasepress_project.mjs';
+import { plate } from './phasepress_plates.mjs';
+import { sheetCSS, sceneCSS, sceneHTML, site } from './phasepress_render.mjs';
+import { fmtTime } from './phasepress_motion.mjs';
+const $ = (id) => document.getElementById(id),
+  el = (tag, txt) => Object.assign(document.createElement(tag), { textContent: txt ?? '' });
+let doc = fresh(),
+  active = 0,
+  progress = 0,
+  playing = false,
+  start = 0,
+  raf = 0,
+  page = 0;
+const scene = () => doc.scenes[active],
+  chosen = () => score(scene().score),
+  hooks = { draw: [], change: [] };
+let timer;
+function note(msg) {
+  clearTimeout(timer);
+  $('notice').textContent = msg;
+  timer = setTimeout(() => ($('notice').textContent = ''), 4400);
+}
+function download(name, data, type) {
+  const u = URL.createObjectURL(new Blob([data], { type })),
+    a = el('a');
+  a.href = u;
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 2500);
+}
+function set(docNext, idx = active) {
+  const safe = project(docNext);
+  stop();
+  doc = safe;
+  active = Math.max(0, Math.min(idx, doc.scenes.length - 1));
+  progress = 0;
+  draw();
+  for (const f of hooks.change) f();
+}
+function patch(values) {
+  const scenes = doc.scenes.map((s, i) => (i === active ? { ...s, ...values } : s));
+  set({ ...doc, scenes });
+}
+function listen(id, event, fn) {
+  $(id).addEventListener(event, (e) => {
+    try {
+      fn(e);
+    } catch (err) {
+      note(err.message);
+    }
+  });
+}
+const css = el('style'),
+  sheet = el('style');
+css.textContent = sheetCSS;
+document.head.append(css, sheet);
+const size = 6;
+function options(select, rows) {
+  select.replaceChildren(
+    ...rows.map(([v, t]) => {
+      const o = el('option', t);
+      o.value = v;
+      return o;
+    }),
+  );
+}
+options($('collection'), [
+  ['', 'All collections'],
+  ...collections.map((k) => [k, forms[k].name]),
+]);
+function visible() {
+  return scores.filter((s) => !$('collection').value || s.key === $('collection').value);
+}
+function library() {
+  const all = visible(),
+    pages = Math.max(1, Math.ceil(all.length / size));
+  page = Math.max(0, Math.min(pages - 1, page));
+  $('count').textContent = all.length + ' scores';
+  $('page-number').textContent =
+    String(page + 1).padStart(2, '0') + ' / ' + String(pages).padStart(2, '0');
+  $('prev').disabled = !page;
+  $('next').disabled = page === pages - 1;
+  $('score-list').replaceChildren(
+    ...all.slice(page * size, (page + 1) * size).map((s) => {
+      const b = el('button'),
+        sw = el('span'),
+        label = el('span');
+      b.type = 'button';
+      b.className = 'scoreitem';
+      b.dataset.score = s.id;
+      b.setAttribute('aria-pressed', String(s.id === scene().score));
+      b.setAttribute('aria-label', s.name);
+      sw.className = 'swatch';
+      const [, paper, ink] = papers[forms[s.key].paper];
+      sw.style.setProperty('--paper', paper);
+      sw.style.setProperty('--ink', ink);
+      sw.innerHTML = plate(s.key);
+      label.append(el('b', gestures[s.move].name), el('small', forms[s.key].name));
+      b.append(sw, label);
+      b.onclick = () => {
+        patch({ ...sceneFrom(s) });
+      };
+      return b;
+    }),
+  );
+}
+function paint() {
+  const seek = -Math.round(scene().ms * progress);
+  $('stage').style.setProperty('--seek', seek + 'ms');
+  $('seek').value = Math.round(progress * 1000);
+  $('clock').textContent = fmtTime(-seek);
+  $('seek').setAttribute('aria-valuetext', fmtTime(-seek));
+}
+function stop() {
+  cancelAnimationFrame(raf);
+  playing = false;
+  $('play').textContent = '▶ Play';
+}
+function tick(now) {
+  progress = Math.min(1, (now - start) / scene().ms);
+  paint();
+  if (progress === 1) stop();
+  else raf = requestAnimationFrame(tick);
+}
+function toggle() {
+  if (playing) {
+    stop();
+    return;
+  }
+  if (progress >= 1) progress = 0;
+  playing = true;
+  $('play').textContent = 'Ⅱ Pause';
+  start = performance.now() - progress * scene().ms;
+  raf = requestAnimationFrame(tick);
+}
+function draw() {
+  const s = chosen(),
+    g = gestures[s.move];
+  sheet.textContent = sceneCSS(scene());
+  $('stage').innerHTML = sceneHTML(scene());
+  $('canvas-meta').textContent = 'SECTION ' + String(active + 1).padStart(2, '0');
+  $('plate-number').textContent = String(scores.indexOf(s) + 1).padStart(3, '0');
+  $('score-note').textContent = s.name;
+  $('motion-name').textContent = g.name;
+  $('motion-note').textContent = g.note;
+  $('end-time').textContent = fmtTime(scene().ms);
+  $('tracks').replaceChildren(
+    ...s.tracks.map((t, i) => {
+      const line = el('div'),
+        rail = el('span');
+      line.className = 'track';
+      rail.className = 'rail';
+      line.append(el('span', ['Ground', 'Body', 'Trace'][i]), rail);
+      for (const f of t) {
+        const k = el('i');
+        k.className = 'key';
+        k.style.left = f[0] + '%';
+        rail.append(k);
+      }
+      return line;
+    }),
+  );
+  paint();
+  library();
+  for (const f of hooks.draw) f();
+}
+listen('collection', 'change', () => {
+  page = 0;
+  library();
+});
+listen('prev', 'click', () => {
+  page--;
+  library();
+});
+listen('next', 'click', () => {
+  page++;
+  library();
+});
+listen('seek', 'input', () => {
+  stop();
+  progress = Number($('seek').value) / 1000;
+  paint();
+});
+listen('play', 'click', toggle);
+listen('export', 'click', () => {
+  download('index.html', site(doc), 'text/html;charset=utf-8');
+  note('Downloaded index.html — open it offline or upload it to a static host.');
+});
+draw();
