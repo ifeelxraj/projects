@@ -79,16 +79,56 @@ export async function run({ page, base, assert }) {
   await page.setViewportSize({ width: 320, height: 720 });
   await manualClipboard(page);
   await page.clock.setFixedTime(new Date('2030-01-02T12:00:00Z'));
+  const staticPaths = new Set([
+    '/second-line/',
+    '/second-line/second_line_desk.css',
+    '/second-line/second_line_switchboard.svg',
+    ...[
+      'cards',
+      'cases',
+      'coach',
+      'coach_ui',
+      'desk',
+      'drill_ui',
+      'exchange',
+      'plan',
+      'rehearsal',
+    ].map((k) => `/second-line/second_line_${k}.mjs`),
+    '/shared/between_us_base.css',
+    ...['dates', 'dom', 'files', 'ical', 'share'].map((k) => `/shared/between_us_${k}.mjs`),
+    '/date-night/date_night_zones.mjs',
+    '/common-hours/common_hours_windows.mjs',
+  ]);
+  let interacting = false;
+  const unexpected = [];
+  page.on('request', (r) => {
+    if (!/^https?:/.test(r.url())) return;
+    const url = new URL(r.url()),
+      local = url.origin === base,
+      known = staticPaths.has(url.pathname);
+    if (
+      interacting ||
+      !local ||
+      r.method() !== 'GET' ||
+      !known ||
+      url.search ||
+      r.postData() !== null
+    ) {
+      // Only vetted static names (never an arbitrary URL, query, card or header) in CI diagnostics.
+      const safe = `${interacting ? 'interaction' : 'initial load'}, ${local ? 'same origin' : 'other origin'}, ${known ? url.pathname : 'unlisted resource'}, ${url.search ? 'query present' : 'no query'}`;
+      unexpected.push(safe);
+      if (process.env.GITHUB_ACTIONS === 'true')
+        console.error('::error title=Unexpected field guide request::' + safe);
+    }
+  });
   await page.goto(base + '/second-line/');
   await page.locator('#drill-q').getByText('What can wait?').waitFor();
-  const requests = [];
-  page.on('request', (r) => {
-    if (/^https?:/.test(r.url())) requests.push(r.url());
-  });
+  await page.waitForLoadState('networkidle');
+  interacting = true;
   await practiceFlow(page, assert);
   assert.deepEqual(
-    requests,
+    unexpected,
     [],
-    'no request while planning, rehearsing, copying or applying a recommendation',
+    'only static assets at boot and no HTTP while planning, rehearsing or reviewing a recommendation',
   );
 }

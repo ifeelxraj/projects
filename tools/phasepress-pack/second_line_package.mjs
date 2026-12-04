@@ -50,11 +50,6 @@ async function pack(dir) {
   );
   html = one(
     html,
-    'href="../shared/between_us_mark.svg"',
-    'href="' + dataSvg(await read('../shared/between_us_mark.svg')) + '"',
-  );
-  html = one(
-    html,
     'src="second_line_switchboard.svg"',
     'src="' + dataSvg(await read('second_line_switchboard.svg')) + '"',
   );
