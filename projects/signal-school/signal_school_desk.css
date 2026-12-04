@@ -574,3 +574,53 @@ footer span {
 .head-meta #case-no {
   margin-left: auto;
 }
+
+dialog {
+  width: min(540px, 94vw);
+  max-height: 84vh;
+  overflow: auto;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  padding: 20px;
+}
+dialog::backdrop {
+  background: #14251dbc;
+}
+dialog h2 {
+  margin: 0;
+  letter-spacing: -0.04em;
+}
+.dialog-field {
+  margin: 12px 0 6px;
+  font-size: 12px;
+}
+.dialog-field input,
+.dialog-field select,
+.dialog-field textarea {
+  width: 100%;
+}
+#find-open {
+  margin: 0 0 9px;
+  width: 100%;
+  background: #f1f4eb;
+  text-align: left;
+  color: #3c5c48;
+}
+#find-results {
+  display: grid;
+  gap: 4px;
+  margin-top: 7px;
+}
+#find-results button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+}
+#find-results small {
+  font: 10px var(--mono);
+  color: var(--muted);
+}
