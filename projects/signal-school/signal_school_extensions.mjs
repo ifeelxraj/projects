@@ -1,3 +1,4 @@
+import { capstoneDesk } from './signal_school_capstone.mjs';
 import { folioDesk } from './signal_school_folio.mjs';
 import { reportDesk } from './signal_school_report.mjs';
 import { transferDesk } from './signal_school_transfer.mjs';
@@ -12,6 +13,7 @@ import { benchDesk } from './signal_school_bench.mjs';
 import { finderDesk } from './signal_school_finder.mjs';
 import { addressDesk } from './signal_school_address.mjs';
 export function install(desk) {
+  capstoneDesk(desk);
   folioDesk(desk);
   reportDesk(desk);
   transferDesk(desk);
