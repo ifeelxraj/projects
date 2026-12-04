@@ -15,6 +15,7 @@ Use a second terminal in this folder for `npm test`. `localhost` is for a same-c
 
 | Space | Try this | Where the data goes |
 | --- | --- | --- |
+| [Second Line](second-line/) | Plan a backup callback on two clocks using a route already agreed. | Device-memory only; no phone numbers, accounts or connection between partners. |
 | [Mixtape for Two](mixtape/) | Choose guest seats, share an invite, admit your partner, add your own playlist and chat while listening. | Seat-gated queue, chat and clock in server RAM; each device opts into provider playback. |
 | [Petal Diary](petal-diary/) | Choose a day, log a note or period flow and mark a start explicitly. | Local browser storage; no automatic partner access. |
 | [Red-Letter Days](red-letter-days/) | Mark an annual first hello, share a date postcard or download upcoming dates. | Local; optional note-free link or all-day `.ics`. |

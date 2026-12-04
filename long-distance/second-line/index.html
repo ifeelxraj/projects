@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#193840" />
+    <title>Second Line · Between Us</title>
+    <link rel="icon" href="../shared/between_us_mark.svg" />
+    <link rel="stylesheet" href="../shared/between_us_base.css" />
+    <link rel="stylesheet" href="second_line_desk.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to plan</a>
+    <header class="mast">
+      <div class="frame mast-row">
+        <a class="wordmark" href="../index.html"
+          ><span aria-hidden="true">↔</span> Between Us</a
+        ><span class="divider"></span><span class="section-tag">Field guides</span
+        ><a class="home" href="../index.html">← All spaces</a>
+      </div>
+    </header>
+    <main id="main" class="frame">
+      <section class="intro">
+        <div>
+          <div class="eyeline">BETWEEN US &nbsp;/&nbsp; FIELD GUIDE 12</div>
+          <h1>Second <em>Line.</em></h1>
+          <p>
+            When the usual chat feels off, have a way back to each other. Agree on a call,
+            leave room for a retry, and use a route you already know.
+          </p>
+        </div>
+        <figure>
+          <img
+            src="second_line_switchboard.svg"
+            alt="Two signal consoles connected by a single winding cable"
+          />
+          <figcaption><b>FIG. 01</b> &nbsp; TWO STATIONS, ONE KNOWN LINE</figcaption>
+        </figure>
+      </section>
+      <noscript
+        >Enable JavaScript to plan a call on two clocks. If a request seems unexpected,
+        pause and contact your partner through a route agreed beforehand.</noscript
+      >
+      <div class="bench">
+        <section class="panel planner">
+          <div class="stamp">01 / RENDEZVOUS</div>
+          <h2>Make a callback plan</h2>
+          <p>
+            Choose the first window on your clock. If you miss it, the backup starts after
+            the first window ends and the retry gap has passed.
+          </p>
+          <div class="pair">
+            <label>Your time zone<select id="home-zone"></select></label
+            ><label>Their time zone<select id="away-zone"></select></label>
+          </div>
+          <label
+            >First window on your clock<input
+              id="local-time"
+              type="datetime-local"
+              required
+          /></label>
+          <div id="fold-wrap" hidden>
+            <label>Which occurrence?<select id="fold"></select></label
+            ><small>This time occurs twice. Choose the intended offset.</small>
+          </div>
+          <div class="pair">
+            <label>Call length<select id="length"></select></label
+            ><label>Retry gap<select id="gap"></select></label>
+          </div>
+          <label>Route already agreed<select id="channel"></select></label>
+          <p class="hint">
+            Use contact details saved before a questionable request. No number, handle,
+            secret or link goes into this plan.
+          </p>
+          <button class="strong" type="button" id="prepare">
+            Prepare plan <span aria-hidden="true">↗</span>
+          </button>
+          <p id="plan-error" class="error" role="alert"></p>
+        </section>
+        <section class="panel proof" aria-labelledby="proof-title">
+          <div class="ticket-header">
+            <span class="stamp">02 / CALL SHEET</span
+            ><span class="tag" id="plan-badge">Not prepared</span>
+          </div>
+          <h2 id="proof-title">Your two windows</h2>
+          <div id="sheet" aria-live="polite">
+            <p>Prepare the plan to see both local start and end times.</p>
+          </div>
+          <div id="plan-tools"></div>
+        </section>
+      </div>
+      <div id="extras"></div>
+      <p role="status" id="desk-status" class="sr"></p>
+      <footer>
+        <b>Second Line</b
+        ><span>Shared by choice · no accounts, tracking or automatic calls</span>
+      </footer>
+    </main>
+    <script type="module" src="second_line_desk.mjs"></script>
+  </body>
+</html>

@@ -1,5 +1,16 @@
 export const spaces = [
   {
+    slug: 'second-line',
+    name: 'Second Line',
+    category: 'Together',
+    tone: 'blue',
+    art: 'second_line_switchboard.svg',
+    badge: 'Backup call',
+    description:
+      'Make a check-in plan on two clocks and agree on a route you already know.',
+    cta: 'Plan a callback',
+  },
+  {
     slug: 'mixtape',
     name: 'Mixtape for Two',
     category: 'Together',

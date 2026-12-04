@@ -9,6 +9,7 @@ const spaces = [
   'counterpart-cafe',
   'common-hours',
   'halfway-home',
+  'second-line',
 ];
 test('bookmarked postcard paths reach real pages, but cannot open connections, submit forms or embed players', () =>
   serving(site, async (base) => {

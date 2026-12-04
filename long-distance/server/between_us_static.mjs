@@ -7,6 +7,7 @@ const types = {
 };
 const folders = new Set([
   'shared',
+  'second-line',
   'mixtape',
   'petal-diary',
   'red-letter-days',
