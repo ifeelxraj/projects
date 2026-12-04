@@ -30,12 +30,13 @@ GitHub builds and tests each standalone app without a laptop, prompt, local stag
 
 ## General-purpose projects
 
-There are four general-purpose programs below. You don't need to read or run them in order.
+There are five general-purpose programs below. You don't need to read or run them in order.
 **Click a project name for its instructions**, or use the code link to see how
 that program works.
 
 | Project | What it's for | A good first code file | Status |
 | --- | --- | --- | --- |
+| [Signal School](projects/signal-school/) | Diagnose a project from synthetic evidence and verify the proposed repairs. | [Decision scorer](projects/signal-school/signal_school_engine.mjs) | Runnable · evidence lab |
 | [Phasepress](projects/phasepress/) | Compose and export an animated editorial website in the browser. | [HTML publisher](projects/phasepress/phasepress_render.mjs) | Runnable · kinetic site studio |
 | [ATM simulator](projects/atm-simulator/) | Use a pretend ATM: deposit money, withdraw it, and see the new balance. No real banking. | [The ATM menu and prompts](projects/atm-simulator/src/atm_simulator_session.cpp) | Complete |
 | [CSV cleaner](projects/csv-cleaner/) | Check a spreadsheet saved as CSV, spot bad rows, and write a tidy copy without editing the original. | [How a row gets cleaned](projects/csv-cleaner/csvclean/csv_cleaner_pipeline.py) | Complete |

@@ -1,0 +1,200 @@
+{
+  "id": "storyboard",
+  "title": "Storyboard & video",
+  "group": "Creative",
+  "purpose": "Proof a captioned motion sequence before giving a shot list to Claude or an editor.",
+  "scope": "Synthetic timings from a silent edit; no footage or model calls.",
+  "rules": [
+    {
+      "id": "cut",
+      "label": "Finished running time",
+      "op": "sum",
+      "side": "max",
+      "unit": "s",
+      "cap": 600,
+      "step": 2,
+      "fields": [
+        "Picture sequence (s)",
+        "End slate (s)"
+      ],
+      "why": "The venue has a hard playback slot.",
+      "repair": "Trim a beat or shorten the end slate."
+    },
+    {
+      "id": "read",
+      "label": "Caption reading rate",
+      "op": "ratio",
+      "side": "max",
+      "unit": "char/s",
+      "cap": 40,
+      "step": 2,
+      "fields": [
+        "Visible characters",
+        "Display time (s)"
+      ],
+      "why": "Dense captions can disappear before they can be read.",
+      "repair": "Cut the line or lengthen its hold."
+    },
+    {
+      "id": "hold",
+      "label": "Shortest reading hold",
+      "op": "min",
+      "side": "min",
+      "unit": "frames",
+      "cap": 240,
+      "step": 3,
+      "fields": [
+        "Opening hold (frames)",
+        "Closing hold (frames)"
+      ],
+      "why": "A single short hold can break an otherwise legible cut.",
+      "repair": "Extend the shorter hold and recheck the cut."
+    },
+    {
+      "id": "safe",
+      "label": "Inset from crop edge",
+      "op": "min",
+      "side": "min",
+      "unit": "px",
+      "cap": 240,
+      "step": 5,
+      "fields": [
+        "Title inset (px)",
+        "Caption inset (px)"
+      ],
+      "why": "Either text layer can cross the safe frame.",
+      "repair": "Move the nearer text block inward."
+    },
+    {
+      "id": "coverage",
+      "label": "Caption coverage",
+      "op": "pct",
+      "side": "min",
+      "unit": "%",
+      "cap": 100,
+      "step": 4,
+      "fields": [
+        "Captioned beats",
+        "Beats needing captions"
+      ],
+      "why": "Uncaptioned beats lose their written context.",
+      "repair": "Add text for the uncovered beats."
+    },
+    {
+      "id": "flash",
+      "label": "Peak hard cuts in a second",
+      "op": "max",
+      "side": "max",
+      "unit": "cuts/s",
+      "cap": 18,
+      "step": 1,
+      "fields": [
+        "First sample (cuts/s)",
+        "Second sample (cuts/s)"
+      ],
+      "why": "This edit brief restricts rapid cutting.",
+      "repair": "Space out adjacent cuts in the busiest sample."
+    },
+    {
+      "id": "render",
+      "label": "Render time on the proof station",
+      "op": "sum",
+      "side": "max",
+      "unit": "min",
+      "cap": 180,
+      "step": 3,
+      "fields": [
+        "Drawing (min)",
+        "Encoding (min)"
+      ],
+      "why": "The cut needs to finish before its review session.",
+      "repair": "Simplify the longest render stage."
+    }
+  ],
+  "missions": [
+    {
+      "id": "gallery",
+      "name": "Gallery loop",
+      "brief": "Proof a silent wall loop that people can read while walking by.",
+      "limits": [
+        45,
+        14,
+        36,
+        48,
+        96,
+        3,
+        18
+      ]
+    },
+    {
+      "id": "kiosk",
+      "name": "Museum kiosk",
+      "brief": "Keep a short touch-free introduction legible on a cropped display.",
+      "limits": [
+        36,
+        12,
+        48,
+        64,
+        100,
+        2,
+        12
+      ]
+    },
+    {
+      "id": "course",
+      "name": "Lesson opener",
+      "brief": "Deliver an accessible chapter opener with time for terminology.",
+      "limits": [
+        60,
+        13,
+        60,
+        52,
+        100,
+        3,
+        24
+      ]
+    },
+    {
+      "id": "trailer",
+      "name": "Festival teaser",
+      "brief": "Meet a short programme slot without sacrificing the credit text.",
+      "limits": [
+        30,
+        17,
+        32,
+        42,
+        94,
+        4,
+        16
+      ]
+    },
+    {
+      "id": "field",
+      "name": "Field notebook",
+      "brief": "Fit an observational sequence on a quiet research-room monitor.",
+      "limits": [
+        90,
+        15,
+        42,
+        38,
+        97,
+        3,
+        32
+      ]
+    },
+    {
+      "id": "credits",
+      "name": "Closing titles",
+      "brief": "Check the final credits reel before handing it to the projectionist.",
+      "limits": [
+        75,
+        11,
+        72,
+        56,
+        100,
+        2,
+        28
+      ]
+    }
+  ]
+}
