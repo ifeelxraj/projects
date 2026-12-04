@@ -1,0 +1,200 @@
+{
+  "id": "response",
+  "title": "Reported incident handoff",
+  "group": "Defensive",
+  "purpose": "Check whether a previously reported suspicious-message incident is ready to hand over.",
+  "scope": "Fictional incident bookkeeping, not email content. No links, tracking, credentials or outreach.",
+  "rules": [
+    {
+      "id": "ack",
+      "label": "Acknowledgement delay",
+      "op": "sum",
+      "side": "max",
+      "unit": "min",
+      "cap": 240,
+      "step": 3,
+      "fields": [
+        "Triage wait (min)",
+        "Confirmation (min)"
+      ],
+      "why": "A receipt is useful only if it reaches the review owner in time.",
+      "repair": "Rehearse a shorter internal acknowledgement path."
+    },
+    {
+      "id": "route",
+      "label": "Independent route checks",
+      "op": "net",
+      "side": "min",
+      "unit": "checks",
+      "cap": 14,
+      "step": 1,
+      "fields": [
+        "Logged route checks",
+        "Checks using the original route"
+      ],
+      "why": "Self-confirmation is not independent verification.",
+      "repair": "Record an independently approved contact route."
+    },
+    {
+      "id": "impact",
+      "label": "Observed-impact fields",
+      "op": "pct",
+      "side": "min",
+      "unit": "%",
+      "cap": 100,
+      "step": 3,
+      "fields": [
+        "Documented required fields",
+        "Required impact fields"
+      ],
+      "why": "Unknown impact is not evidence of zero impact.",
+      "repair": "Fill the missing impact fields from the incident record."
+    },
+    {
+      "id": "privacy",
+      "label": "Unnecessary personal fields",
+      "op": "max",
+      "side": "max",
+      "unit": "fields",
+      "cap": 30,
+      "step": 1,
+      "fields": [
+        "Summary fields",
+        "Attachment fields"
+      ],
+      "why": "A handoff should minimise nonessential personal data.",
+      "repair": "Remove fields not needed for the documented handoff."
+    },
+    {
+      "id": "clock",
+      "label": "Age of the oldest status",
+      "op": "max",
+      "side": "max",
+      "unit": "min",
+      "cap": 720,
+      "step": 6,
+      "fields": [
+        "Scope update age (min)",
+        "Owner update age (min)"
+      ],
+      "why": "Stale scope or ownership misdirects the next reviewer.",
+      "repair": "Refresh the older status before handoff."
+    },
+    {
+      "id": "owner",
+      "label": "Assigned review tasks",
+      "op": "pct",
+      "side": "min",
+      "unit": "%",
+      "cap": 100,
+      "step": 3,
+      "fields": [
+        "Tasks with named role",
+        "Open review tasks"
+      ],
+      "why": "Unassigned actions can disappear during transfer.",
+      "repair": "Assign remaining tasks to accountable roles."
+    },
+    {
+      "id": "followup",
+      "label": "Time until next review",
+      "op": "sum",
+      "side": "max",
+      "unit": "min",
+      "cap": 720,
+      "step": 6,
+      "fields": [
+        "Queue delay (min)",
+        "Review slot offset (min)"
+      ],
+      "why": "An open incident needs a bounded next checkpoint.",
+      "repair": "Bring the next review forward or reassign it."
+    }
+  ],
+  "missions": [
+    {
+      "id": "intake",
+      "name": "Help desk intake",
+      "brief": "Hand over a fictional low-impact report after the first internal review.",
+      "limits": [
+        30,
+        1,
+        95,
+        0,
+        90,
+        95,
+        120
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "Payment-team tabletop",
+      "brief": "Use tighter acknowledgement and ownership budgets in this financial exercise.",
+      "limits": [
+        12,
+        2,
+        100,
+        0,
+        40,
+        100,
+        45
+      ]
+    },
+    {
+      "id": "school",
+      "name": "Campus support desk",
+      "brief": "Keep the record minimal and check the independent contact path.",
+      "limits": [
+        25,
+        2,
+        98,
+        0,
+        70,
+        95,
+        100
+      ]
+    },
+    {
+      "id": "library",
+      "name": "Library service report",
+      "brief": "Make a weekday handoff with a clear next checkpoint.",
+      "limits": [
+        45,
+        1,
+        92,
+        1,
+        120,
+        90,
+        180
+      ]
+    },
+    {
+      "id": "shift",
+      "name": "Late shift transfer",
+      "brief": "Prove the next shift accepts every open review task.",
+      "limits": [
+        18,
+        2,
+        98,
+        0,
+        55,
+        100,
+        75
+      ]
+    },
+    {
+      "id": "vendor",
+      "name": "Supplier liaison drill",
+      "brief": "Record independent routing and status freshness before escalation.",
+      "limits": [
+        22,
+        3,
+        96,
+        0,
+        60,
+        98,
+        90
+      ]
+    }
+  ]
+}
