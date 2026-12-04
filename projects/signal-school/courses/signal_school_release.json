@@ -1,0 +1,200 @@
+{
+  "id": "release",
+  "title": "Release reliability",
+  "group": "Engineering",
+  "purpose": "Judge a synthetic rollout window using measurements rather than a green label.",
+  "scope": "Read-only exercise with invented telemetry; no live service, deployment or endpoint.",
+  "rules": [
+    {
+      "id": "error",
+      "label": "Failed requests per thousand",
+      "op": "permille",
+      "side": "max",
+      "unit": "‰",
+      "cap": 1000,
+      "step": 2,
+      "fields": [
+        "Failed requests",
+        "Observed requests"
+      ],
+      "why": "A small absolute count can mask a large affected fraction.",
+      "repair": "Extend the observation or address the failing path before widening."
+    },
+    {
+      "id": "latency",
+      "label": "Worst regional p95",
+      "op": "max",
+      "side": "max",
+      "unit": "ms",
+      "cap": 4000,
+      "step": 15,
+      "fields": [
+        "East sample p95 (ms)",
+        "West sample p95 (ms)"
+      ],
+      "why": "A fleet mean can hide a slow region.",
+      "repair": "Inspect the slower sample in a new rehearsal."
+    },
+    {
+      "id": "spare",
+      "label": "Spare worker capacity",
+      "op": "net",
+      "side": "min",
+      "unit": "workers",
+      "cap": 180,
+      "step": 3,
+      "fields": [
+        "Ready workers",
+        "Committed workers"
+      ],
+      "why": "A nominal fleet size overstates room for a spike.",
+      "repair": "Reduce the trial load or reserve more workers."
+    },
+    {
+      "id": "window",
+      "label": "Uninterrupted observation",
+      "op": "net",
+      "side": "min",
+      "unit": "min",
+      "cap": 240,
+      "step": 3,
+      "fields": [
+        "Elapsed minutes",
+        "Paused minutes"
+      ],
+      "why": "Paused periods do not count as observed service.",
+      "repair": "Collect a longer uninterrupted window."
+    },
+    {
+      "id": "sample",
+      "label": "Smallest cohort",
+      "op": "min",
+      "side": "min",
+      "unit": "requests",
+      "cap": 50000,
+      "step": 100,
+      "fields": [
+        "Candidate requests",
+        "Reference requests"
+      ],
+      "why": "Both cohorts must support the comparison.",
+      "repair": "Collect more records for the smaller cohort."
+    },
+    {
+      "id": "rollback",
+      "label": "Rollback rehearsal time",
+      "op": "sum",
+      "side": "max",
+      "unit": "min",
+      "cap": 180,
+      "step": 2,
+      "fields": [
+        "Decision to start (min)",
+        "Return to baseline (min)"
+      ],
+      "why": "A quick decision alone is not a quick rollback.",
+      "repair": "Rehearse the slowest rollback stage."
+    },
+    {
+      "id": "visibility",
+      "label": "Instrumented operations",
+      "op": "pct",
+      "side": "min",
+      "unit": "%",
+      "cap": 100,
+      "step": 3,
+      "fields": [
+        "Measured operations",
+        "Expected operations"
+      ],
+      "why": "Blind spots make an apparent success hard to interpret.",
+      "repair": "Cover the missing operation classes before signoff."
+    }
+  ],
+  "missions": [
+    {
+      "id": "api",
+      "name": "Public catalogue API",
+      "brief": "Assess a small rollout against its baseline service budget.",
+      "limits": [
+        8,
+        300,
+        12,
+        30,
+        1200,
+        18,
+        98
+      ]
+    },
+    {
+      "id": "search",
+      "name": "Search pilot",
+      "brief": "Accept a longer query window only with enough reference traffic.",
+      "limits": [
+        12,
+        650,
+        16,
+        45,
+        2400,
+        22,
+        96
+      ]
+    },
+    {
+      "id": "queue",
+      "name": "Dispatch queue",
+      "brief": "Prioritise rollback time and a healthy spare-worker pool.",
+      "limits": [
+        5,
+        220,
+        24,
+        25,
+        900,
+        12,
+        100
+      ]
+    },
+    {
+      "id": "reader",
+      "name": "Reader application",
+      "brief": "Proof an editorial reader during a steady synthetic traffic period.",
+      "limits": [
+        10,
+        400,
+        10,
+        40,
+        1600,
+        20,
+        95
+      ]
+    },
+    {
+      "id": "sync",
+      "name": "Offline sync service",
+      "brief": "Allow long tail reads but insist on complete operation visibility.",
+      "limits": [
+        7,
+        900,
+        15,
+        60,
+        800,
+        25,
+        100
+      ]
+    },
+    {
+      "id": "forms",
+      "name": "Registration forms",
+      "brief": "Hold the change if a small cohort hides form failures.",
+      "limits": [
+        4,
+        350,
+        18,
+        50,
+        3200,
+        15,
+        99
+      ]
+    }
+  ]
+}
