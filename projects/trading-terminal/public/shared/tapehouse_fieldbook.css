@@ -1,0 +1,250 @@
+.library-head,
+.case-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 55px;
+}
+.desk-back {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.library-grid {
+  display: grid;
+  grid-template-columns: minmax(200px, 0.75fr) minmax(0, 2.45fr);
+  gap: 14px;
+  align-items: start;
+}
+.case-top {
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 7px 16px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(90deg, #253329, #141b1d 60%);
+}
+.case-top .eyebrow {
+  color: var(--accent);
+}
+.case-top button {
+  min-height: 26px;
+}
+.case-pad {
+  padding: clamp(14px, 2.3vw, 33px);
+}
+.case-pad > h2 {
+  font-size: clamp(23px, 2.6vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -0.055em;
+  margin: 4px 0 15px;
+}
+.book-link {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--faint);
+  border-radius: 0;
+}
+.book-link i {
+  font: 12px var(--mono);
+  color: var(--dim);
+}
+.book-link small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 500;
+}
+.book-link[aria-current='true'] {
+  background: #223127;
+  box-shadow: inset 2px 0 var(--accent);
+}
+.book-link[aria-current='true'] i,
+.book-link[aria-current='true'] b {
+  color: var(--accent);
+}
+.jump-panel {
+  margin-top: 12px;
+  padding: 15px;
+}
+.jump-panel .small {
+  margin-top: 10px;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  margin: 0 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.facts div {
+  padding: 8px 11px;
+  background: #171e23;
+}
+.facts small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+}
+.facts strong {
+  font: 600 13px/1.55 var(--mono);
+}
+#evidence,
+#trace .table-wrap {
+  max-height: 280px;
+  overflow: auto;
+  margin: 6px 0 14px;
+  border: 1px solid var(--faint);
+  border-radius: 5px;
+}
+.case-panel th {
+  position: sticky;
+  top: 0;
+  background: var(--panel2);
+}
+.case-panel td {
+  font: 12px var(--mono);
+}
+.decision {
+  padding: 14px;
+  border: 1px solid #36483c;
+  background: #17201c;
+  border-radius: 6px;
+}
+.decision > .eyebrow {
+  color: var(--accent);
+}
+.decision h3,
+.result h3 {
+  font-size: 18px;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+  margin: 5px 0 10px;
+}
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.choice input {
+  accent-color: var(--accent);
+  width: 15px;
+  height: 15px;
+}
+.choice:has(:checked) {
+  border-color: var(--accent);
+}
+#answer-form .buttons {
+  margin: 9px 0;
+}
+.decision details {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+summary {
+  cursor: pointer;
+}
+.result {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.result .eyebrow {
+  color: var(--gold);
+}
+.result ol {
+  padding-left: 21px;
+  color: var(--muted);
+}
+.result li {
+  margin: 4px 0;
+}
+.end-tools {
+  margin-top: 9px;
+}
+.end-tools a {
+  color: var(--accent);
+  font-size: 12px;
+}
+#status:not(:empty) {
+  padding: 10px 14px;
+  color: var(--gold);
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 740px) {
+  .library-grid {
+    grid-template-columns: 1fr;
+  }
+  .library-grid > aside {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .jump-panel {
+    padding: 9px;
+  }
+  .jump-panel .small {
+    display: none;
+  }
+  #lookup {
+    display: flex;
+    gap: 8px;
+    align-items: end;
+    flex-wrap: wrap;
+  }
+  #lookup label {
+    margin: 4px 0 0;
+    max-width: 130px;
+  }
+  #books {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .book-link {
+    gap: 4px;
+    padding: 7px;
+    grid-template-columns: 17px 1fr;
+  }
+  .book-link > span {
+    display: none;
+  }
+  .choice-grid {
+    grid-template-columns: 1fr;
+  }
+  .facts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .facts div {
+    padding: 7px;
+  }
+  .case-pad {
+    padding: 12px;
+  }
+  .case-top {
+    padding: 6px 11px;
+  }
+  .decision {
+    padding: 10px;
+  }
+}

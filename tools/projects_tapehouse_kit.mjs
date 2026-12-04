@@ -90,6 +90,9 @@ manifests['trading-terminal'].push(
   'trading_terminal_fieldbook_http.test.mjs',
   'public/shared/tapehouse_books.mjs',
   'public/shared/tapehouse_answers.mjs',
+  'public/shared/tapehouse_fieldbook.html',
+  'public/shared/tapehouse_fieldbook.mjs',
+  'public/shared/tapehouse_fieldbook.css',
 );
 for (const [name, items] of Object.entries(manifests))
   for (const item of ['README.md', 'Makefile', 'public/index.html', ...items]) {
