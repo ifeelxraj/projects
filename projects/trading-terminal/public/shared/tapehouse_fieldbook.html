@@ -63,6 +63,20 @@
               6,240 cases per book. Fictional inputs and independently checked working.
             </p>
           </section>
+          <section class="panel jump-panel">
+            <div class="line">
+              <h2 class="section-label">Study notebook</h2>
+              <span id="pin-count" class="chip">0 pinned</span>
+            </div>
+            <label class="check-line"
+              ><input id="keep-notes" type="checkbox" /> Keep on this browser</label
+            >
+            <div id="notebook" aria-label="Study queues"></div>
+            <button id="clear-notes">Clear notebook</button>
+            <p class="small">
+              Tab memory unless enabled. Stores case IDs and latest outcomes only.
+            </p>
+          </section>
         </aside>
         <section id="case" class="panel case-panel" aria-labelledby="headline">
           <div class="case-top">
@@ -105,7 +119,10 @@
                 <ol id="steps"></ol>
                 <div id="trace"></div>
               </section>
-              <div class="buttons end-tools" id="handoff"></div>
+              <div class="buttons end-tools">
+                <button id="pin" aria-pressed="false">Pin case ☆</button>
+                <div id="handoff"></div>
+              </div>
             </div>
           </div>
         </section>

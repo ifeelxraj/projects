@@ -266,3 +266,29 @@ summary {
 #trace details {
   margin-top: 10px;
 }
+.queue {
+  margin: 8px 0;
+}
+.queue > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-height: 110px;
+  overflow: auto;
+}
+.queue button {
+  font: 11px var(--mono);
+  min-height: 24px;
+  padding: 3px 5px;
+}
+.queue small {
+  color: var(--dim);
+}
+#pin[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: #506a41;
+}
+#clear-notes {
+  font-size: 11px;
+  min-height: 26px;
+}

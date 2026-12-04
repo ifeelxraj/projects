@@ -1,3 +1,4 @@
+import { blank, restore, togglePin, recordAttempt } from './tapehouse_notebook.mjs';
 import { casePlot } from './tapehouse_case_plot.mjs';
 import { evidenceCSV } from './tapehouse_evidence.mjs';
 import { $, esc, exportFile } from './tapehouse_shell.mjs';
@@ -34,8 +35,65 @@ function nav(id) {
   $('prev').disabled = l.n === 1;
   $('next').disabled = l.n === PER_BOOK;
 }
+const notebookKey = 'tapehouse.fieldbooks.notebook.v1';
+let mem = blank();
+try {
+  const text = localStorage.getItem(notebookKey);
+  if (text) {
+    mem = restore(text);
+    $('keep-notes').checked = true;
+  }
+} catch {}
+function notebook(write = false) {
+  if (write) {
+    try {
+      if ($('keep-notes').checked) localStorage.setItem(notebookKey, JSON.stringify(mem));
+      else localStorage.removeItem(notebookKey);
+    } catch {
+      $('keep-notes').checked = false;
+      $('status').textContent = 'Storage blocked: notebook is available in this tab only.';
+    }
+  }
+  $('pin-count').textContent = mem.pins.length + ' pinned';
+  const pool = (label, ids) =>
+    `<div class="queue"><span class="eyebrow">${label} · ${ids.length}</span><div>${ids.length ? ids.map((id) => `<button data-study="${id}">${id}</button>`).join('') : '<small>None yet</small>'}</div></div>`;
+  $('notebook').innerHTML =
+    pool('Pinned', mem.pins) +
+    pool(
+      'Try again',
+      mem.attempts.filter((a) => !a.ok).map((a) => a.id),
+    );
+  $('clear-notes').disabled = !mem.pins.length && !mem.attempts.length;
+  if (current) {
+    const on = mem.pins.includes(current.id);
+    $('pin').textContent = on ? 'Pinned ★' : 'Pin case ☆';
+    $('pin').setAttribute('aria-pressed', String(on));
+  }
+}
+$('notebook').onclick = (e) => {
+  const b = e.target.closest('[data-study]');
+  if (b) show(b.dataset.study);
+};
+$('keep-notes').onchange = () => notebook(true);
+$('pin').onclick = () => {
+  if (current)
+    try {
+      mem = togglePin(mem, current.id);
+      notebook(true);
+    } catch (e) {
+      $('status').textContent = e.message;
+    }
+};
+$('clear-notes').onclick = () => {
+  if (confirm('Clear pinned cases and results on this browser?')) {
+    mem = blank();
+    notebook(true);
+  }
+};
+notebook();
 function paint(q) {
   current = q;
+  notebook();
   const l = locate(q.id);
   nav(q.id);
   $('sheet').hidden = false;
@@ -99,6 +157,8 @@ async function review(answer) {
   try {
     const r = await api(id, answer);
     if (run !== seq) return;
+    mem = recordAttempt(mem, id, r.correct);
+    notebook(r.correct !== null);
     $('verdict').textContent =
       r.correct === null
         ? 'Worked example'
