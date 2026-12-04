@@ -73,3 +73,4 @@
 {"id":"M-3513","window":{"symbol":"REVA","scene":"range","start":237,"minutes":15,"direction":"above","offset":14},"expected":{"target":153320,"through":252,"first":238,"price":153440,"wick":238,"end":153345,"state":"held"}}
 {"id":"M-3514","window":{"symbol":"REVA","scene":"range","start":237,"minutes":15,"direction":"above","offset":29},"expected":{"target":153395,"through":252,"first":238,"price":153440,"wick":238,"end":153345,"state":"reversed"}}
 {"id":"M-3515","window":{"symbol":"REVA","scene":"range","start":237,"minutes":15,"direction":"above","offset":56},"expected":{"target":153530,"through":252,"first":239,"price":153575,"wick":239,"end":153345,"state":"reversed"}}
+{"id":"M-3516","window":{"symbol":"REVA","scene":"range","start":237,"minutes":15,"direction":"below","offset":1},"expected":{"target":153245,"through":252,"first":null,"price":null,"wick":238,"end":153345,"state":"wick-only"}}
