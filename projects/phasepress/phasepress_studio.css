@@ -701,3 +701,32 @@ dialog [role='status'] {
   min-height: 1.45em;
   color: #435337;
 }
+
+.brief-btn {
+  background: #efeee8;
+  font-size: 13px;
+}
+#brief-dialog > button {
+  margin-top: 7px;
+}
+#brief-dialog > .row {
+  margin-block: 8px;
+}
+@media (max-width: 440px) {
+  .brand {
+    gap: 6px;
+  }
+  .brand strong {
+    font-size: 18px;
+  }
+  .brand img {
+    width: 27px;
+    height: 27px;
+  }
+  .bar-end button {
+    font-size: 11px;
+  }
+  .bar .solid span {
+    margin-left: 1px;
+  }
+}
