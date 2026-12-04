@@ -1,0 +1,202 @@
+{
+  "id": "together",
+  "title": "Two-person planning",
+  "group": "Together",
+  "purpose": "Build a feasible shared itinerary without spending either partner’s private buffer.",
+  "scope": "Fictional availability windows and budgets; no names, messages or private calendar connection.",
+  "rules": [
+    {
+      "id": "overlap",
+      "label": "Shared window",
+      "op": "overlap",
+      "side": "min",
+      "unit": "min",
+      "cap": 480,
+      "step": 6,
+      "fields": [
+        "A starts (min)",
+        "A ends (min)",
+        "B starts (min)",
+        "B ends (min)"
+      ],
+      "why": "Two long windows can still barely overlap.",
+      "repair": "Move one window so the shared time covers the activity."
+    },
+    {
+      "id": "travel",
+      "label": "Longest one-way travel",
+      "op": "max",
+      "side": "max",
+      "unit": "min",
+      "cap": 360,
+      "step": 4,
+      "fields": [
+        "First route (min)",
+        "Second route (min)"
+      ],
+      "why": "A balanced average can hide one impractical route.",
+      "repair": "Choose a meeting point that shortens the longer route."
+    },
+    {
+      "id": "cost",
+      "label": "Combined entry budget",
+      "op": "sum",
+      "side": "max",
+      "unit": "credits",
+      "cap": 600,
+      "step": 5,
+      "fields": [
+        "First place (credits)",
+        "Second place (credits)"
+      ],
+      "why": "Both entries count against the shared budget.",
+      "repair": "Choose a lower-cost activity or shorten the itinerary."
+    },
+    {
+      "id": "buffer",
+      "label": "Time left around activities",
+      "op": "net",
+      "side": "min",
+      "unit": "min",
+      "cap": 360,
+      "step": 4,
+      "fields": [
+        "Reserved itinerary (min)",
+        "Planned activity (min)"
+      ],
+      "why": "A full schedule leaves no recovery margin.",
+      "repair": "Reduce the activity duration or widen the reservation."
+    },
+    {
+      "id": "choice",
+      "label": "Mutually approved stops",
+      "op": "pct",
+      "side": "min",
+      "unit": "%",
+      "cap": 100,
+      "step": 4,
+      "fields": [
+        "Stops both approved",
+        "Suggested stops"
+      ],
+      "why": "A plan is not shared if only one person chose each stop.",
+      "repair": "Replace unapproved stops with mutually chosen alternatives."
+    },
+    {
+      "id": "turns",
+      "label": "Shortest uninterrupted turn",
+      "op": "min",
+      "side": "min",
+      "unit": "min",
+      "cap": 120,
+      "step": 2,
+      "fields": [
+        "First contribution (min)",
+        "Second contribution (min)"
+      ],
+      "why": "A combined speaking budget can hide unequal participation.",
+      "repair": "Reserve a longer turn for the person with less time."
+    },
+    {
+      "id": "links",
+      "label": "Unassigned handoff tasks",
+      "op": "net",
+      "side": "max",
+      "unit": "tasks",
+      "cap": 60,
+      "step": 1,
+      "fields": [
+        "Open tasks",
+        "Tasks with an agreed owner"
+      ],
+      "why": "Each open step needs someone to carry it to the next turn.",
+      "repair": "Agree an owner or remove the unnecessary task."
+    }
+  ],
+  "missions": [
+    {
+      "id": "walk",
+      "name": "Halfway walking date",
+      "brief": "Plan a short walk while protecting both participants' travel buffers.",
+      "limits": [
+        45,
+        35,
+        36,
+        12,
+        95,
+        6,
+        0
+      ]
+    },
+    {
+      "id": "cook",
+      "name": "Shared kitchen session",
+      "brief": "Reserve enough overlapping time for a slow recipe and conversation.",
+      "limits": [
+        75,
+        25,
+        52,
+        18,
+        100,
+        10,
+        0
+      ]
+    },
+    {
+      "id": "map",
+      "name": "Paired map game",
+      "brief": "Leave separate uninterrupted turns for a complementary-clue puzzle.",
+      "limits": [
+        35,
+        20,
+        24,
+        10,
+        95,
+        8,
+        0
+      ]
+    },
+    {
+      "id": "lantern",
+      "name": "Lantern switchboard",
+      "brief": "Schedule a handoff session for a two-person constellation puzzle.",
+      "limits": [
+        30,
+        18,
+        18,
+        8,
+        98,
+        6,
+        0
+      ]
+    },
+    {
+      "id": "keepsake",
+      "name": "Keepsake exchange",
+      "brief": "Keep a small creative exchange affordable and mutually chosen.",
+      "limits": [
+        50,
+        30,
+        40,
+        15,
+        100,
+        9,
+        0
+      ]
+    },
+    {
+      "id": "itinerary",
+      "name": "Weekend itinerary",
+      "brief": "Check the longer route and both participants' available windows.",
+      "limits": [
+        120,
+        55,
+        90,
+        25,
+        100,
+        15,
+        0
+      ]
+    }
+  ]
+}
