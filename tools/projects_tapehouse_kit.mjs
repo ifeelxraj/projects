@@ -86,6 +86,8 @@ for (const b of BOOKS) {
 }
 manifests['trading-terminal'].push(
   'trading_terminal_books.test.mjs',
+  'trading_terminal_practice_cli.mjs',
+  'trading_terminal_practice_cli.test.mjs',
   'trading_terminal_fieldbook_store.mjs',
   'trading_terminal_fieldbook_http.test.mjs',
   'public/shared/tapehouse_books.mjs',

@@ -172,7 +172,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '${{ matrix.node }}' }
       - name: Check all four paper desks and reconcile seeded sessions with a BigInt ledger
-        run: make tapehouse-test tapehouse-demo tapehouse-audit
+        run: make tapehouse-test tapehouse-demo tapehouse-audit tapehouse-fieldbooks
       - name: Launch the actual portable kit and trade from two isolated browser contexts
         if: matrix.node == '22'
         run: |
