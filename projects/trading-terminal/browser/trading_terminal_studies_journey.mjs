@@ -70,10 +70,29 @@ try {
   await p.goto(base + '/labs/?case=NOPE');
   await see(p, '#message', 'Unknown link');
   await see(p, '#topic', 'D-0001');
-  assert.deepEqual(writes, ['/api/studies/D-0001/compare']);
+  stage = 'drawdown witnesses';
+  await p.goto(base + '/stock-market/');
+  await p.locator('a[href="/labs/?case=P-0001"]').click();
+  await see(p, '#topic', 'P-0001');
+  await see(p, '#metrics', '2.10%');
+  assert.equal(await p.locator('#ledger tbody tr').count(), 61);
+  await p.locator('[data-input=weight]').fill('100');
+  await p.locator('#apply').click();
+  await see(p, '#comparison', '10 → 100');
+  await see(p, '#paired', '2.10%');
+  await p.locator('#reset').click();
+  await see(p, '#badge', 'Reference');
+  assert.ok(await p.locator('#comparison').isHidden());
+  await p.locator('#next').click();
+  await see(p, '#topic', 'P-0002');
+  await p.goBack();
+  await see(p, '#topic', 'P-0001');
+  await p.locator('button[data-lab=payoff]').click();
+  await see(p, '#topic', 'D-0001');
+  assert.deepEqual(writes, ['/api/studies/D-0001/compare', '/api/studies/P-0001/compare']);
   assert.deepEqual(issues, []);
   console.log(
-    'Scenario room passed: baseline, edited payoff, keyboard chart, actual CSV, reset, bounded navigation and phone. No external requests or account access.',
+    'Scenario room passed: baseline, edited payoff, keyboard chart, actual CSV, reset, bounded navigation, portfolio peak/trough, reference-vs-edited ledger, history, lab switch and phone. No external requests or account access.',
   );
 } catch (e) {
   console.error('Scenario journey: ' + stage);

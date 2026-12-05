@@ -7,7 +7,8 @@ import {
   StudyStore,
 } from './trading_terminal_studies.mjs';
 import { payoffReport } from '../finance/finance_payoff_report.mjs';
-const presenters = { payoff: payoffReport };
+import { drawdownReport } from '../stock-market/stock_market_drawdown_report.mjs';
+const presenters = { payoff: payoffReport, drawdown: drawdownReport };
 export class StudyService {
   constructor(store = new StudyStore()) {
     this.store = store;
@@ -42,6 +43,7 @@ export class StudyService {
       baseline,
       inputs,
       modified,
+      referenceMetrics: modified ? presenters[s.key](baseline, base).metrics : null,
       report: presenters[s.key](inputs, run),
     };
   }

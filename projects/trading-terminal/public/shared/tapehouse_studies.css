@@ -144,3 +144,34 @@ summary {
     display: none;
   }
 }
+
+.comparison {
+  border-left: 2px solid var(--accent);
+  padding: 1px 12px 9px;
+  background: #192124;
+  margin: 12px 0;
+}
+.comparison h3 {
+  margin: 8px 0 3px;
+}
+.comparison p,
+.comparison small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.comparison small {
+  display: block;
+  white-space: normal;
+}
+.comparison p {
+  margin: 2px 0 6px;
+}
+.comparison th[scope='row'] {
+  color: var(--ink);
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.comparison td {
+  white-space: normal;
+}

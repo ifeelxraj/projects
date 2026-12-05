@@ -95,10 +95,17 @@ manifests['trading-terminal'].push(
   'trading_terminal_studies.test.mjs',
   'trading_terminal_study_service.mjs',
   'trading_terminal_study_service.test.mjs',
+  'trading_terminal_studies_http.test.mjs',
 );
+manifests['stock-market'].push('stock_market_drawdown_report.mjs');
 const additions = {
   finance: ['finance_reserve_lab', 'finance_reserve_cases'],
-  'stock-market': ['stock_market_window', 'stock_market_window_cases'],
+  'stock-market': [
+    'stock_market_window',
+    'stock_market_window_cases',
+    'stock_market_drawdown',
+    'stock_market_drawdown_cases',
+  ],
   'free-demo-account': ['demo_account_lot_lab', 'demo_account_lot_cases'],
   'trading-terminal': [
     'trading_terminal_ladder_lab',

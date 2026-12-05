@@ -9,3 +9,9 @@ A reproducible one-minute paper session in eight fictional Indian companies. Thr
 ## Decision fieldbook
 
 Open `/practice/?case=M-0001` for a worked problem, or browse the [6,240 synthetic case records](practice/) in this project. The [four-book guide](../trading-terminal/trading_terminal_fieldbooks.md) explains the coverage, independent validation, CLI, print packets and no-install offline editions.
+
+## Portfolio drawdown bench
+
+Open `/labs/?case=P-0001` on the local exchange. The opening rotation basket (10% VYRA, 90% NILA) loses **2.10%** from the 09:16 high to the 10:14 trough; it does **not** regain that peak in its 60-minute observation window. It ends at ₹97,981.20. Peak-to-trough loss is not the same as the −2.02% return from entry. Edit the weights or replay and both the reference and the new metrics stay visible. The displayed chart has a keyboard readout; the 61 closing marks are available in the ledger and CSV.
+
+Read the [marking and drawdown model](stock_market_drawdown.mjs), [independent all-pairs checker](stock_market_drawdown_cases.mjs), or the [840 checked materialised studies](studies/drawdown/). No real prices, brokerage, balancing trades or return predictions. Reproduce with `make tapehouse-studies` from the repository root.
