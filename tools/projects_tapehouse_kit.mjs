@@ -95,6 +95,7 @@ manifests['trading-terminal'].push(
   'trading_terminal_studies.test.mjs',
   'trading_terminal_study_service.mjs',
   'trading_terminal_study_service.test.mjs',
+  'trading_terminal_execution_report.mjs',
   'trading_terminal_studies_http.test.mjs',
 );
 manifests['stock-market'].push('stock_market_drawdown_report.mjs');
@@ -106,11 +107,17 @@ const additions = {
     'stock_market_drawdown',
     'stock_market_drawdown_cases',
   ],
-  'free-demo-account': ['demo_account_lot_lab', 'demo_account_lot_cases'],
+  'free-demo-account': [
+    'demo_account_lot_lab',
+    'demo_account_lot_cases',
+    'demo_account_shortfall',
+  ],
   'trading-terminal': [
     'trading_terminal_ladder_lab',
     'trading_terminal_ladder_cases',
     'trading_terminal_fieldbook_lesson',
+    'trading_terminal_execution',
+    'trading_terminal_execution_cases',
   ],
 };
 for (const b of BOOKS) {
