@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101519" />
+    <title>Scenario room · Tapehouse</title>
+    <link rel="icon" href="/shared/tapehouse_mark.svg" />
+    <link rel="stylesheet" href="/shared/tapehouse_base.css" />
+    <link rel="stylesheet" href="/shared/tapehouse_studies.css" />
+  </head>
+  <body>
+    <a class="skip" href="#experiment">Skip to experiment</a>
+    <header id="mast">
+      <div class="frame study-mast">
+        <a class="brand" href="/trading-terminal/"
+          ><img src="/shared/tapehouse_mark.svg" alt="" />Tapehouse</a
+        ><span class="brand-tag">RESEARCH DESK</span
+        ><a href="/practice/">Decision fieldbooks ↗</a>
+      </div>
+    </header>
+    <main class="frame">
+      <div class="heading">
+        <div>
+          <span class="eyebrow"
+            ><em>Paper exchange</em> &nbsp;/&nbsp; Experiment series</span
+          >
+          <h1>Scenario room</h1>
+          <p>Start with a checked reference. Change an assumption and compare the paths.</p>
+        </div>
+        <span class="chip" id="shelf-size">Read-only lab</span>
+      </div>
+      <noscript
+        >Enable JavaScript for interactive plots and comparisons. Reference records and unit
+        tests are in each project’s studies folder.</noscript
+      >
+      <nav id="study-nav" aria-label="Scenario labs"></nav>
+      <div id="message" role="status"></div>
+      <div class="study-grid" id="experiment" hidden>
+        <aside class="panel">
+          <div class="panel-head">
+            <h2>Experiment setup</h2>
+            <span id="badge" class="chip"></span>
+          </div>
+          <div class="pad">
+            <form id="open-case">
+              <label
+                >Reference ID<input
+                  id="case-id"
+                  maxlength="6"
+                  spellcheck="false"
+                  autocomplete="off"
+              /></label>
+              <div class="buttons">
+                <button>Open</button
+                ><button type="button" id="previous" aria-label="Previous reference">
+                  ←</button
+                ><button type="button" id="next" aria-label="Next reference">→</button>
+              </div>
+            </form>
+            <hr />
+            <form id="rerun">
+              <div id="inputs"></div>
+              <div class="buttons">
+                <button class="primary" id="apply">Compare changes</button
+                ><button type="button" id="reset">Reset</button>
+              </div>
+            </form>
+            <p class="small" id="state"></p>
+          </div>
+        </aside>
+        <section class="panel output">
+          <div class="panel-head">
+            <div>
+              <small class="eyebrow" id="topic"></small>
+              <h2 id="headline"></h2>
+            </div>
+            <a id="workspace" class="small" href="/finance/">Workspace ↗</a>
+          </div>
+          <div class="pad">
+            <div id="metrics"></div>
+            <div class="chart-box">
+              <div id="legend" class="legend"></div>
+              <div
+                tabindex="0"
+                id="curve"
+                class="plot"
+                role="group"
+                aria-label="Experiment chart. Use the arrow keys to inspect observations."
+              ></div>
+              <div id="reading" class="plot-reading"></div>
+            </div>
+            <div class="line">
+              <h3>Evidence ledger</h3>
+              <button id="csv">Export CSV ↓</button>
+            </div>
+            <div id="ledger" class="table-wrap"></div>
+            <details id="method">
+              <summary>Assumptions and method</summary>
+              <ul id="notes"></ul>
+            </details>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <b>Tapehouse / Scenario room</b
+        ><span>Fictional inputs · No account writes or real-world advice</span>
+      </footer>
+    </main>
+    <script type="module" src="/shared/tapehouse_studies.mjs"></script>
+  </body>
+</html>

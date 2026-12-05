@@ -42,6 +42,8 @@ async function body(req) {
   }
 }
 function staticFile(path) {
+  if (path === '/labs' || path === '/labs/')
+    return join(dir, 'public', 'shared', 'tapehouse_studies.html');
   if (path === '/practice/' || path === '/practice')
     return join(dir, 'public', 'shared', 'tapehouse_fieldbook.html');
   if (path === '/favicon.ico') return join(dir, 'public', 'shared', 'tapehouse_mark.svg');
