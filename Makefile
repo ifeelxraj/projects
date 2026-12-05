@@ -22,7 +22,7 @@ demo: couples-demo tapehouse-demo
 	python3 examples/availability/csv_cleaner_to_slot_finder.py
 
 .PHONY: verify
-verify: test tapehouse-audit tapehouse-fieldbooks
+verify: test tapehouse-audit tapehouse-fieldbooks tapehouse-studies
 	$(MAKE) -C projects/atm-simulator test-ubsan
 	$(MAKE) demo
 
@@ -54,3 +54,7 @@ tapehouse-audit:
 tapehouse-fieldbooks:
 	node tools/projects_tapehouse_books.mjs check
 	node projects/trading-terminal/trading_terminal_practice_cli.mjs grade T-0005 Partial
+
+.PHONY: tapehouse-studies
+tapehouse-studies:
+	node tools/projects_tapehouse_studies.mjs check

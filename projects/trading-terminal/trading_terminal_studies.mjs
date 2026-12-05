@@ -1,0 +1,96 @@
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { readFile } from 'node:fs/promises';
+import {
+  payoffStudy,
+  payoffCases,
+  checkPayoff,
+  runPayoff,
+} from '../finance/finance_payoff_cases.mjs';
+export const studyList = [
+  { ...payoffStudy, make: payoffCases, check: checkPayoff, run: runPayoff },
+];
+export const span = 40;
+export const publicStudy = ({ key, prefix, count, title, subtitle, fields, slug }) => ({
+  key,
+  prefix,
+  count,
+  title,
+  subtitle,
+  fields,
+  slug,
+});
+export function studyAt(id) {
+  if (typeof id !== 'string' || !/^([A-Z])-\d{4}$/.test(id))
+    throw RangeError('Choose a study ID such as D-0001.');
+  const s = studyList.find((b) => b.prefix === id[0]),
+    n = Number(id.slice(2));
+  if (!s || n < 1 || n > s.count)
+    throw RangeError('Study ID is outside the reference shelf.');
+  return {
+    s,
+    n,
+    offset: (n - 1) % span,
+    relative: `projects/${s.slug}/studies/${s.key}/${s.stem}_${String(1 + Math.floor((n - 1) / span)).padStart(3, '0')}.jsonl`,
+  };
+}
+export function validateInputs(s, v) {
+  if (
+    v === null ||
+    typeof v !== 'object' ||
+    Array.isArray(v) ||
+    Object.keys(v).length !== s.fields.length ||
+    !s.fields.every((f) => Object.hasOwn(v, f.key))
+  )
+    throw Error('Use exactly the listed experiment inputs.');
+  for (const f of s.fields) {
+    const x = v[f.key];
+    if (
+      f.options
+        ? !f.options.some((o) => o.value === x)
+        : !Number.isSafeInteger(x) || x < f.min || x > f.max
+    )
+      throw RangeError('Invalid ' + f.label + '.');
+  }
+  return Object.fromEntries(s.fields.map((f) => [f.key, v[f.key]]));
+}
+export class StudyStore {
+  constructor(root = fileURLToPath(new URL('../../', import.meta.url))) {
+    this.root = root;
+    this.cache = new Map();
+  }
+  async get(id) {
+    const { s, relative, offset } = studyAt(id);
+    let rows = this.cache.get(relative);
+    if (!rows) {
+      try {
+        const text = await readFile(join(this.root, relative), 'utf8');
+        if (!text.endsWith('\n') || text.length > 200000) throw Error();
+        rows = text
+          .trimEnd()
+          .split('\n')
+          .map((x) => JSON.parse(x));
+        if (
+          rows.length !== span ||
+          !rows.every((r, i) => {
+            const l = studyAt(r.id);
+            return (
+              l.relative === relative &&
+              l.offset === i &&
+              r.expected &&
+              validateInputs(s, r.inputs)
+            );
+          })
+        )
+          throw Error();
+      } catch {
+        const e = Error('Verified study shard unavailable.');
+        e.status = 503;
+        throw e;
+      }
+      if (this.cache.size >= 8) this.cache.delete(this.cache.keys().next().value);
+    } else this.cache.delete(relative);
+    this.cache.set(relative, rows);
+    return rows[offset];
+  }
+}

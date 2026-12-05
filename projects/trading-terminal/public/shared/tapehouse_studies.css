@@ -1,0 +1,146 @@
+.study-mast {
+  min-height: 57px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.study-mast > a:last-child {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+#study-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 12px;
+}
+#study-nav button[aria-current='true'] {
+  border-color: #718d55;
+  background: #253323;
+  color: var(--accent);
+}
+.study-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.72fr) minmax(0, 2.1fr);
+  align-items: start;
+  gap: 14px;
+}
+.study-grid hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 16px 0;
+}
+.study-grid #state {
+  margin-top: 10px;
+  color: var(--muted);
+}
+.output h2 {
+  font-size: clamp(18px, 2.2vw, 29px);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+.output h3 {
+  font-size: 15px;
+}
+.chart-box {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  margin: 12px 0;
+  background: #10171a;
+}
+.chart-box .plot {
+  height: clamp(170px, 19vw, 255px);
+}
+#metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+#metrics > div {
+  background: #1b2527;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 8px 10px;
+  overflow-wrap: anywhere;
+}
+#metrics small,
+#metrics em {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  font-style: normal;
+}
+#metrics strong {
+  font: 600 clamp(12px, 1.35vw, 19px) var(--mono);
+  color: #d8ebc7;
+}
+#ledger {
+  max-height: 295px;
+  margin: 6px 0 12px;
+  border: 1px solid var(--faint);
+}
+#ledger td {
+  font: 11px var(--mono);
+}
+#ledger th {
+  position: sticky;
+  top: 0;
+  background: var(--panel2);
+}
+summary {
+  cursor: pointer;
+}
+#notes {
+  font-size: 13px;
+  color: var(--muted);
+  padding-left: 18px;
+}
+#message:not(:empty) {
+  color: var(--gold);
+  margin: 7px 0;
+}
+#csv {
+  min-height: 26px;
+  font-size: 11px;
+}
+.study-grid .buttons {
+  gap: 5px;
+}
+.plot-reading {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 790px) {
+  .study-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 9px;
+  }
+  #open-case {
+    display: flex;
+    gap: 10px;
+    align-items: end;
+  }
+  #open-case label {
+    margin: 0;
+    max-width: 125px;
+  }
+  #metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .output > .panel-head {
+    align-items: start;
+  }
+  .study-grid hr {
+    margin: 10px 0;
+  }
+  .study-grid .pad {
+    padding: 12px;
+  }
+  .study-mast .brand-tag {
+    display: none;
+  }
+}
