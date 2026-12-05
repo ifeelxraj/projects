@@ -172,7 +172,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '${{ matrix.node }}' }
       - name: Check all four paper desks and reconcile seeded sessions with a BigInt ledger
-        run: make tapehouse-test tapehouse-demo tapehouse-audit tapehouse-fieldbooks
+        run: make tapehouse-test tapehouse-demo tapehouse-audit tapehouse-fieldbooks tapehouse-studies
       - name: Launch the actual portable kit and trade from two isolated browser contexts
         if: matrix.node == '22'
         run: |
@@ -181,6 +181,7 @@ jobs:
           npm ci --prefix projects/trading-terminal/browser --ignore-scripts --no-audit --no-fund
           CHROME_PATH="$(command -v google-chrome)" node projects/trading-terminal/browser/trading_terminal_journey.mjs "$RUNNER_TEMP/Tapehouse"
           CHROME_PATH="$(command -v google-chrome)" node projects/trading-terminal/browser/trading_terminal_fieldbook_journey.mjs "$RUNNER_TEMP/Tapehouse"
+          CHROME_PATH="$(command -v google-chrome)" node projects/trading-terminal/browser/trading_terminal_studies_journey.mjs "$RUNNER_TEMP/Tapehouse"
       - name: Keep only the clean four-project kit and fictional example ledgers
         if: matrix.node == '22'
         uses: actions/upload-artifact@v4

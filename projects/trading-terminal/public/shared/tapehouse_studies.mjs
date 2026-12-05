@@ -79,12 +79,12 @@ function render(v) {
   $('notes').innerHTML = r.notes.map((x) => `<li>${esc(x)}</li>`).join('');
 }
 async function load(id, payload, historyMode = true) {
-  const seq = ++turn,
-    lab = labs.find((l) => l.prefix === id?.[0]);
+  const lab = labs.find((l) => l.prefix === id?.[0]);
   if (!/^[A-Z]-\d{4}$/.test(id) || !lab || +id.slice(2) < 1 || +id.slice(2) > lab.count) {
     msg('Unknown reference ID; choose a case in the published labs.');
     return;
   }
+  const seq = ++turn;
   msg('Computing study…');
   $('apply').disabled = true;
   try {
