@@ -19,3 +19,4 @@
 {"id":"E-0779","inputs":{"symbol":"OMBR","side":"sell","session":"turn","qty":1200,"clips":3},"expected":{"block":-118375,"paced":-109660,"blockFilled":645,"pacedFilled":1200,"blockOpportunity":-135975,"pacedOpportunity":0,"terminal":30850}}
 {"id":"E-0780","inputs":{"symbol":"OMBR","side":"sell","session":"turn","qty":1200,"clips":5},"expected":{"block":-118375,"paced":-108200,"blockFilled":645,"pacedFilled":1200,"blockOpportunity":-135975,"pacedOpportunity":0,"terminal":30850}}
 {"id":"E-0781","inputs":{"symbol":"OMBR","side":"buy","session":"close","qty":25,"clips":3},"expected":{"block":375,"paced":2175,"blockFilled":25,"pacedFilled":25,"blockOpportunity":0,"pacedOpportunity":0,"terminal":32235}}
+{"id":"E-0782","inputs":{"symbol":"OMBR","side":"buy","session":"close","qty":25,"clips":5},"expected":{"block":375,"paced":2650,"blockFilled":25,"pacedFilled":25,"blockOpportunity":0,"pacedOpportunity":0,"terminal":32235}}
