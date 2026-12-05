@@ -9,3 +9,4 @@
 {"id":"E-0209","inputs":{"symbol":"ARVO","side":"buy","session":"open","qty":1200,"clips":3},"expected":{"block":-80800,"paced":-107370,"blockFilled":745,"pacedFilled":1200,"blockOpportunity":-118300,"pacedOpportunity":0,"terminal":93320}}
 {"id":"E-0210","inputs":{"symbol":"ARVO","side":"buy","session":"open","qty":1200,"clips":5},"expected":{"block":-80800,"paced":-142780,"blockFilled":745,"pacedFilled":1200,"blockOpportunity":-118300,"pacedOpportunity":0,"terminal":93320}}
 {"id":"E-0211","inputs":{"symbol":"ARVO","side":"sell","session":"open","qty":25,"clips":3},"expected":{"block":750,"paced":3590,"blockFilled":25,"pacedFilled":25,"blockOpportunity":0,"pacedOpportunity":0,"terminal":93320}}
+{"id":"E-0212","inputs":{"symbol":"ARVO","side":"sell","session":"open","qty":25,"clips":5},"expected":{"block":750,"paced":4250,"blockFilled":25,"pacedFilled":25,"blockOpportunity":0,"pacedOpportunity":0,"terminal":93320}}
