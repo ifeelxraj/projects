@@ -1,3 +1,4 @@
+import { StudyService } from './trading_terminal_study_service.mjs';
 import { FieldbookStore } from './trading_terminal_fieldbook_store.mjs';
 import { question, grade } from './trading_terminal_fieldbook_lesson.mjs';
 import { BOOKS, PER_BOOK } from './public/shared/tapehouse_books.mjs';
@@ -55,6 +56,7 @@ function staticFile(path) {
   return join(root, m[1], 'public', m[2] || 'index.html');
 }
 export function handler(store) {
+  const studies = new StudyService();
   const library = new FieldbookStore();
   let windowStart = Date.now(),
     created = 0;
@@ -72,6 +74,21 @@ export function handler(store) {
         key = req.headers['x-tapehouse-key'];
       if (p === '/api/health' && req.method === 'GET')
         return send(res, 200, { service: 'Tapehouse', mode: 'paper' });
+      if (p === '/api/studies' && req.method === 'GET')
+        return send(res, 200, studies.index());
+      const trial = /^\/api\/studies\/([A-Z]-\d{4})(\/compare)?$/.exec(p);
+      if (trial) {
+        if (req.method !== (trial[2] ? 'POST' : 'GET'))
+          throw new DeskError(405, 'Unsupported scenario method.');
+        let inputs;
+        if (trial[2]) {
+          const x = await body(req);
+          if (Object.keys(x).join(',') !== 'inputs')
+            throw new DeskError(400, 'Supply only experiment inputs.');
+          inputs = x.inputs;
+        }
+        return send(res, 200, await studies.evaluate(trial[1], inputs));
+      }
       if (p === '/api/fieldbook' && req.method === 'GET')
         return send(res, 200, {
           books: BOOKS,

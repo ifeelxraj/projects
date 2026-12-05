@@ -1,3 +1,8 @@
+import {
+  studyList,
+  studyAt,
+  span,
+} from '../projects/trading-terminal/trading_terminal_studies.mjs';
 import { offlineBooks } from './projects_tapehouse_offline_books.mjs';
 import {
   BOOKS,
@@ -69,6 +74,24 @@ const manifests = {
     'public/shared/tapehouse_base.css',
   ],
 };
+for (const b of studyList)
+  for (let k = 1; k <= b.count; k += span) {
+    const relative = studyAt(b.prefix + '-' + String(k).padStart(4, '0')).relative;
+    manifests[b.slug].push(relative.slice(('projects/' + b.slug + '/').length));
+  }
+manifests.finance.push(
+  'finance_payoff.mjs',
+  'finance_payoff.test.mjs',
+  'finance_payoff_cases.mjs',
+  'finance_payoff_cases.test.mjs',
+  'finance_payoff_report.mjs',
+);
+manifests['trading-terminal'].push(
+  'trading_terminal_studies.mjs',
+  'trading_terminal_studies.test.mjs',
+  'trading_terminal_study_service.mjs',
+  'trading_terminal_study_service.test.mjs',
+);
 const additions = {
   finance: ['finance_reserve_lab', 'finance_reserve_cases'],
   'stock-market': ['stock_market_window', 'stock_market_window_cases'],
