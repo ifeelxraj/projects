@@ -29,3 +29,4 @@
 {"id":"E-0029","inputs":{"symbol":"VYRA","side":"buy","session":"range","qty":1200,"clips":3},"expected":{"block":147925,"paced":136775,"blockFilled":580,"pacedFilled":1200,"blockOpportunity":111600,"pacedOpportunity":0,"terminal":128350}}
 {"id":"E-0030","inputs":{"symbol":"VYRA","side":"buy","session":"range","qty":1200,"clips":5},"expected":{"block":147925,"paced":76755,"blockFilled":580,"pacedFilled":1200,"blockOpportunity":111600,"pacedOpportunity":0,"terminal":128350}}
 {"id":"E-0031","inputs":{"symbol":"VYRA","side":"sell","session":"range","qty":25,"clips":3},"expected":{"block":625,"paced":-735,"blockFilled":25,"pacedFilled":25,"blockOpportunity":0,"pacedOpportunity":0,"terminal":128350}}
+{"id":"E-0032","inputs":{"symbol":"VYRA","side":"sell","session":"range","qty":25,"clips":5},"expected":{"block":625,"paced":100,"blockFilled":25,"pacedFilled":25,"blockOpportunity":0,"pacedOpportunity":0,"terminal":128350}}
