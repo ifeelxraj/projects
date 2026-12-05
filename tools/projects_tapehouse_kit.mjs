@@ -95,6 +95,7 @@ manifests['trading-terminal'].push(
   'trading_terminal_studies.test.mjs',
   'trading_terminal_study_service.mjs',
   'trading_terminal_study_service.test.mjs',
+  'trading_terminal_studies_http.test.mjs',
 );
 manifests['stock-market'].push('stock_market_drawdown_report.mjs');
 const additions = {
