@@ -9,3 +9,9 @@ Start with [the exact-paise projection](finance_runway.mjs). `make test demo` ru
 ## Decision fieldbook
 
 Open `/practice/?case=F-0504` for a worked problem, or browse the [6,240 synthetic case records](practice/) in this project. The [four-book guide](../trading-terminal/trading_terminal_fieldbooks.md) explains the coverage, independent validation, CLI, print packets and no-install offline editions.
+
+## Debt payoff bench
+
+Open `/labs/?case=D-0001` from the same server. In the Workshop reference, rate-first retires both loans in 45 months for ₹84,119.04 in interest; balance-first also takes 45 months but costs ₹85,036.61. Balance-first closes the first loan in month 26, one month sooner. Change the monthly surplus to see why interest and time to the first closure are different objectives. **Reset** restores the verified reference; neither the counterfactual nor the CSV export needs an account or saves a debt record.
+
+Browse [840 generated two-loan references](studies/payoff/) or inspect the [repayment rules](finance_payoff.mjs) and the [independent integer checker](finance_payoff_cases.mjs). Run `make tapehouse-studies` from the repository root to reproduce the evidence. Inputs are fictional, not lending terms or a recommendation.
