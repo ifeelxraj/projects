@@ -7,8 +7,15 @@ import {
   checkPayoff,
   runPayoff,
 } from '../finance/finance_payoff_cases.mjs';
+import {
+  drawdownStudy,
+  drawdownCases,
+  checkDrawdown,
+} from '../stock-market/stock_market_drawdown_cases.mjs';
+import { runDrawdown } from '../stock-market/stock_market_drawdown.mjs';
 export const studyList = [
   { ...payoffStudy, make: payoffCases, check: checkPayoff, run: runPayoff },
+  { ...drawdownStudy, make: drawdownCases, check: checkDrawdown, run: runDrawdown },
 ];
 export const span = 40;
 export const publicStudy = ({ key, prefix, count, title, subtitle, fields, slug }) => ({
