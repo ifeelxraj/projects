@@ -177,7 +177,7 @@ jobs:
         if: matrix.node == '22'
         run: |
           node tools/projects_tapehouse_kit.mjs "$RUNNER_TEMP/Tapehouse"
-          (cd "$RUNNER_TEMP/Tapehouse" && sha256sum -c SHA256SUMS.txt)
+          (cd "$RUNNER_TEMP/Tapehouse" && sha256sum -c SHA256SUMS.txt && node tools/projects_tapehouse_studies.mjs check)
           npm ci --prefix projects/trading-terminal/browser --ignore-scripts --no-audit --no-fund
           CHROME_PATH="$(command -v google-chrome)" node projects/trading-terminal/browser/trading_terminal_journey.mjs "$RUNNER_TEMP/Tapehouse"
           CHROME_PATH="$(command -v google-chrome)" node projects/trading-terminal/browser/trading_terminal_fieldbook_journey.mjs "$RUNNER_TEMP/Tapehouse"

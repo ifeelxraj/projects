@@ -11,3 +11,7 @@ A persistent practice desk, not a brokerage account. No email, phone, KYC, depos
 ## Decision fieldbook
 
 Open `/practice/?case=A-0002` for a worked problem, or browse the [6,240 synthetic case records](practice/) in this project. The [four-book guide](../trading-terminal/trading_terminal_fieldbooks.md) explains the coverage, independent validation, CLI, print packets and no-install offline editions.
+
+## Practice attribution without an account
+
+The **Open execution lab** link opens `/labs/?case=E-0050` without using account cash, portfolio, fills or keys. The lab compares two hypothetical execution schedules against a common arrival benchmark; the account's actual debrief still uses its own confirmed fills. Read the [signed shortfall calculation](demo_account_shortfall.mjs) or [walk through the four cost components](../trading-terminal/trading_terminal_scenario_room.md#reconcile-one-order-yourself).

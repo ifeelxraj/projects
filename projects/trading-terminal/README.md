@@ -38,3 +38,7 @@ From the repository root, `make tapehouse-test tapehouse-demo tapehouse-audit` c
 ## Decision fieldbook
 
 Open `/practice/?case=T-0005` for a worked problem, or browse the [6,240 synthetic case records](practice/) in this project. The [four-book guide](../trading-terminal/trading_terminal_fieldbooks.md) explains the coverage, independent validation, CLI, print packets and no-install offline editions.
+
+## Scenario room
+
+Open `/labs/?case=E-0050` to compare one immediate VYRA ticket with five smaller tickets, with no paper order or account access. Mark the unfilled shares, check the four signed cost components, or download a receipt that reproduces an edited experiment. The [three-lab guide and delivery audit](trading_terminal_scenario_room.md) also covers the debt-payoff and portfolio benches, their materialized references and the standalone kit.
