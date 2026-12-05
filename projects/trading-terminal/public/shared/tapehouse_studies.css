@@ -198,3 +198,15 @@ summary {
   font-size: 11px;
   min-height: 26px;
 }
+
+#inputs label,
+#inputs select,
+#inputs input {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 790px) {
+  #inputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

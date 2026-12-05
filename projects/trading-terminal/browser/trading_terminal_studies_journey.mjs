@@ -89,10 +89,61 @@ try {
   await see(p, '#topic', 'P-0001');
   await p.locator('button[data-lab=payoff]').click();
   await see(p, '#topic', 'D-0001');
-  assert.deepEqual(writes, ['/api/studies/D-0001/compare', '/api/studies/P-0001/compare']);
+  stage = 'execution attribution and receipt';
+  await p.goto(base + '/free-demo-account/');
+  await p.locator('a[href="/labs/?case=E-0050"]').click();
+  await see(p, '#topic', 'E-0050');
+  await see(p, '#metrics', '780/1200');
+  await see(p, '#costs', '₹516.00');
+  assert.equal(await p.locator('#ledger tbody tr').count(), 13);
+  assert.equal(await p.locator('#costs tbody tr').count(), 5);
+  assert.ok(
+    await p.evaluate(
+      () =>
+        document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
+    ),
+    '320px execution bench',
+  );
+  const [costs] = await Promise.all([
+    p.waitForEvent('download'),
+    p.locator('#cost-csv').click(),
+  ]);
+  assert.equal(costs.suggestedFilename(), 'E-0050-reference-attribution.csv');
+  assert.match(await readFile(await costs.path(), 'utf8'), /Unfilled opportunity/);
+  await p.locator('[data-input=side]').selectOption('sell');
+  await p.locator('[data-input=qty]').fill('1201');
+  await p.locator('#apply').click();
+  await see(p, '#changed-inputs', '1200 → 1201');
+  const [file] = await Promise.all([
+    p.waitForEvent('download'),
+    p.locator('#receipt').click(),
+  ]);
+  assert.equal(file.suggestedFilename(), 'E-0050-what-if-receipt.json');
+  const receipt = JSON.parse(await readFile(await file.path(), 'utf8'));
+  assert.equal(receipt.baseline.scores.paced, -51150);
+  assert.equal(receipt.observed.inputs.side, 'sell');
+  assert.equal(receipt.replay.path, '/api/studies/E-0050/compare');
+  const replay = await ctx.request.post(base + receipt.replay.path, {
+    data: receipt.replay.body,
+  });
+  assert.equal(replay.status(), 200);
+  assert.deepEqual((await replay.json()).report.scores, receipt.observed.scores);
+  await p.locator('#case-id').fill('E-0800');
+  await p.locator('#case-id').press('Enter');
+  await see(p, '#topic', 'E-0800');
+  assert.ok(await p.locator('#next').isDisabled());
+  await p.locator('button[data-lab=payoff]').click();
+  await see(p, '#topic', 'D-0001');
+  assert.ok(await p.locator('#attribution').isHidden());
+  assert.equal(await p.locator('#costs tbody tr').count(), 0);
+  assert.deepEqual(writes, [
+    '/api/studies/D-0001/compare',
+    '/api/studies/P-0001/compare',
+    '/api/studies/E-0050/compare',
+  ]);
   assert.deepEqual(issues, []);
   console.log(
-    'Scenario room passed: baseline, edited payoff, keyboard chart, actual CSV, reset, bounded navigation, portfolio peak/trough, reference-vs-edited ledger, history, lab switch and phone. No external requests or account access.',
+    'Scenario room passed: baseline, edited payoff, keyboard chart, actual CSV, reset, bounded navigation, portfolio peak/trough, reference-vs-edited ledger, history, signed execution attribution, exported and replayed JSON receipt, lab switch and phone. No external requests or account access.',
   );
 } catch (e) {
   console.error('Scenario journey: ' + stage);
