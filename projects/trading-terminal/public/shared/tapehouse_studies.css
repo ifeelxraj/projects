@@ -175,3 +175,38 @@ summary {
 .comparison td {
   white-space: normal;
 }
+
+#attribution {
+  margin: 12px 0;
+}
+#costs tr:last-child {
+  font-weight: 700;
+  color: var(--accent);
+}
+.receipt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+.receipt small {
+  color: var(--muted);
+  font-size: 11px;
+}
+#cost-csv {
+  font-size: 11px;
+  min-height: 26px;
+}
+
+#inputs label,
+#inputs select,
+#inputs input {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 790px) {
+  #inputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

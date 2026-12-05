@@ -13,9 +13,16 @@ import {
   checkDrawdown,
 } from '../stock-market/stock_market_drawdown_cases.mjs';
 import { runDrawdown } from '../stock-market/stock_market_drawdown.mjs';
+import {
+  executionStudy,
+  executionCases,
+  checkExecution,
+} from './trading_terminal_execution_cases.mjs';
+import { runExecution } from './trading_terminal_execution.mjs';
 export const studyList = [
   { ...payoffStudy, make: payoffCases, check: checkPayoff, run: runPayoff },
   { ...drawdownStudy, make: drawdownCases, check: checkDrawdown, run: runDrawdown },
+  { ...executionStudy, make: executionCases, check: checkExecution, run: runExecution },
 ];
 export const span = 40;
 export const publicStudy = ({ key, prefix, count, title, subtitle, fields, slug }) => ({
