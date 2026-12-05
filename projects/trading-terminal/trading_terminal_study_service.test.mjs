@@ -22,3 +22,18 @@ test('mismatched reference evidence is an explicit service failure', async () =>
   };
   await assert.rejects(new StudyService(mock).evaluate('D-0001'), { status: 503 });
 });
+
+test('paired comparison preserves the exact original market metrics, even when the replay and allocation both change', async () => {
+  const service = new StudyService(),
+    id = 'P-0001',
+    base = await service.evaluate(id),
+    edited = await service.evaluate(id, { scene: 'rebound', weight: 100 });
+  assert.equal(base.referenceMetrics, null);
+  assert.deepEqual(edited.referenceMetrics, base.report.metrics);
+  assert.notDeepEqual(edited.report.metrics, edited.referenceMetrics);
+  assert.equal(edited.report.table.rows.length, 61);
+  assert.equal(edited.report.chart.series[0].values[0], 10000000);
+  assert.equal((await service.evaluate(id, { ...base.inputs })).modified, false);
+  assert.equal(base.report.scores.bps, 210);
+  assert.equal(base.report.scores.recovered, null);
+});

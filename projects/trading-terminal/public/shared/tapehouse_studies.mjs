@@ -60,6 +60,29 @@ function render(v) {
         `<div><small>${esc(k)}</small><strong>${esc(v)}</strong><em>${esc(n)}</em></div>`,
     )
     .join('');
+  $('comparison').hidden = !modified;
+  if (modified) {
+    const label = (f, x) => f.options?.find((o) => o.value === x)?.label ?? String(x);
+    text(
+      'changed-inputs',
+      lab.fields
+        .filter((f) => v.baseline[f.key] !== inputs[f.key])
+        .map(
+          (f) => `${f.label}: ${label(f, v.baseline[f.key])} → ${label(f, inputs[f.key])}`,
+        )
+        .join(' · '),
+    );
+    $('paired').innerHTML =
+      `<table><thead><tr><th>Measure</th><th>Reference ${esc(id)}</th><th>What if</th></tr></thead><tbody>${r.metrics
+        .map(([label, value, note], k) => {
+          const [, before, previousNote] = v.referenceMetrics[k];
+          return `<tr><th scope="row">${esc(label)}</th><td>${esc(before)}<small>${esc(previousNote)}</small></td><td>${esc(value)}<small>${esc(note)}</small></td></tr>`;
+        })
+        .join('')}</tbody></table>`;
+  } else {
+    $('paired').replaceChildren();
+    text('changed-inputs', '');
+  }
   $('legend').innerHTML = r.chart.series.map((s) => `<span>${esc(s.name)}</span>`).join('');
   const format = (v) =>
     r.chart.unit === 'paise'
