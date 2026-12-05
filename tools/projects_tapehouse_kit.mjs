@@ -91,6 +91,7 @@ manifests['trading-terminal'].push(
   'public/shared/tapehouse_studies.html',
   'public/shared/tapehouse_studies.css',
   'public/shared/tapehouse_studies.mjs',
+  'public/shared/tapehouse_study_receipt.mjs',
   'trading_terminal_studies.mjs',
   'trading_terminal_studies.test.mjs',
   'trading_terminal_study_service.mjs',

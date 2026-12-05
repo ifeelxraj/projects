@@ -48,6 +48,7 @@ export class StudyService {
       baseline,
       inputs,
       modified,
+      referenceScores: base.scores,
       referenceMetrics: modified ? presenters[s.key](baseline, base).metrics : null,
       report: presenters[s.key](inputs, run),
     };

@@ -1,3 +1,4 @@
+import { studyReceipt } from './tapehouse_study_receipt.mjs';
 import { $, esc, money, num, exportFile } from './tapehouse_shell.mjs';
 import { plot } from './tapehouse_plot.mjs';
 import { evidenceCSV } from './tapehouse_evidence.mjs';
@@ -97,8 +98,11 @@ function render(v) {
     description: r.headline,
     readout: $('reading'),
   });
-  $('ledger').innerHTML =
-    `<table><thead><tr>${r.table.headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${r.table.rows.map((row) => `<tr>${row.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const table = ({ headers, rows }) =>
+    `<table><thead><tr>${headers.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  $('ledger').innerHTML = table(r.table);
+  $('attribution').hidden = !r.components;
+  $('costs').innerHTML = r.components ? table(r.components) : '';
   $('notes').innerHTML = r.notes.map((x) => `<li>${esc(x)}</li>`).join('');
 }
 async function load(id, payload, historyMode = true) {
@@ -162,6 +166,21 @@ $('csv').onclick = () => {
     exportFile(
       `${current.id}-${current.modified ? 'what-if' : 'reference'}.csv`,
       evidenceCSV(current.report.table),
+    );
+};
+$('cost-csv').onclick = () => {
+  if (current?.report.components)
+    exportFile(
+      `${current.id}-${current.modified ? 'what-if' : 'reference'}-attribution.csv`,
+      evidenceCSV(current.report.components),
+    );
+};
+$('receipt').onclick = () => {
+  if (current)
+    exportFile(
+      `${current.id}-${current.modified ? 'what-if' : 'reference'}-receipt.json`,
+      JSON.stringify(studyReceipt(current), null, 2) + '\n',
+      'application/json;charset=utf-8',
     );
 };
 window.addEventListener('popstate', () => load(linkID(), undefined, false));

@@ -37,3 +37,29 @@ test('paired comparison preserves the exact original market metrics, even when t
   assert.equal(base.report.scores.bps, 210);
   assert.equal(base.report.scores.recovered, null);
 });
+
+test('portable study receipt replays exactly and includes only scenario inputs, not account or client state', async () => {
+  const { studyReceipt } = await import('./public/shared/tapehouse_study_receipt.mjs'),
+    s = new StudyService(),
+    id = 'E-0050';
+  const v = await s.evaluate(id, { side: 'sell', qty: 1201 });
+  const original = await s.evaluate(id),
+    r = studyReceipt({
+      ...v,
+      account: 'not part of a scenario',
+      inputs: { ...v.inputs, alias: 'not a study field' },
+    });
+  assert.equal(r.mode, 'what-if');
+  assert.equal(r.replay.path, '/api/studies/E-0050/compare');
+  assert.deepEqual(r.baseline.scores, original.report.scores);
+  assert.deepEqual(r.replay.body.inputs, v.inputs);
+  assert.deepEqual(
+    r.observed.scores,
+    (await s.evaluate(r.id, r.replay.body.inputs)).report.scores,
+  );
+  assert.equal(r.account, undefined);
+  assert.equal(r.observed.inputs.alias, undefined);
+  assert.equal(original.report.components.rows.length, 5);
+  assert.equal(original.report.scores.blockFilled, 780);
+  assert.equal(original.report.scores.paced, -51150);
+});
