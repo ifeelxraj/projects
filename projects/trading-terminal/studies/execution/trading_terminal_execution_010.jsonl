@@ -29,3 +29,4 @@
 {"id":"E-0389","inputs":{"symbol":"KESR","side":"buy","session":"close","qty":1200,"clips":3},"expected":{"block":107225,"paced":150340,"blockFilled":695,"pacedFilled":1200,"blockOpportunity":88375,"pacedOpportunity":0,"terminal":44045}}
 {"id":"E-0390","inputs":{"symbol":"KESR","side":"buy","session":"close","qty":1200,"clips":5},"expected":{"block":107225,"paced":150585,"blockFilled":695,"pacedFilled":1200,"blockOpportunity":88375,"pacedOpportunity":0,"terminal":44045}}
 {"id":"E-0391","inputs":{"symbol":"KESR","side":"sell","session":"close","qty":25,"clips":3},"expected":{"block":375,"paced":-2105,"blockFilled":25,"pacedFilled":25,"blockOpportunity":0,"pacedOpportunity":0,"terminal":44045}}
+{"id":"E-0392","inputs":{"symbol":"KESR","side":"sell","session":"close","qty":25,"clips":5},"expected":{"block":375,"paced":-2300,"blockFilled":25,"pacedFilled":25,"blockOpportunity":0,"pacedOpportunity":0,"terminal":44045}}
