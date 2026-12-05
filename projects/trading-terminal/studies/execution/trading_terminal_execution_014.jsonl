@@ -20,3 +20,4 @@
 {"id":"E-0540","inputs":{"symbol":"TULA","side":"sell","session":"range","qty":1200,"clips":5},"expected":{"block":50950,"paced":100400,"blockFilled":780,"pacedFilled":1200,"blockOpportunity":16800,"pacedOpportunity":0,"terminal":80680}}
 {"id":"E-0541","inputs":{"symbol":"TULA","side":"buy","session":"desk","qty":25,"clips":3},"expected":{"block":500,"paced":-1940,"blockFilled":25,"pacedFilled":25,"blockOpportunity":0,"pacedOpportunity":0,"terminal":79095}}
 {"id":"E-0542","inputs":{"symbol":"TULA","side":"buy","session":"desk","qty":25,"clips":5},"expected":{"block":500,"paced":-1450,"blockFilled":25,"pacedFilled":25,"blockOpportunity":0,"pacedOpportunity":0,"terminal":79095}}
+{"id":"E-0543","inputs":{"symbol":"TULA","side":"buy","session":"desk","qty":95,"clips":3},"expected":{"block":1900,"paced":-7620,"blockFilled":95,"pacedFilled":95,"blockOpportunity":0,"pacedOpportunity":0,"terminal":79095}}
