@@ -28,3 +28,4 @@
 {"id":"C-0588","inputs":{"plan":"repair","weekday":2,"delay":0,"due":24,"bill":16000},"expected":{"minimum":19000,"worstDay":28,"topUp":0,"firstShort":null,"shortDays":0,"nominalMin":19000,"end":19000}}
 {"id":"C-0589","inputs":{"plan":"repair","weekday":2,"delay":1,"due":2,"bill":750},"expected":{"minimum":160000,"worstDay":15,"topUp":0,"firstShort":null,"shortDays":0,"nominalMin":214000,"end":1544000}}
 {"id":"C-0590","inputs":{"plan":"repair","weekday":2,"delay":1,"due":2,"bill":4800},"expected":{"minimum":-245000,"worstDay":15,"topUp":245000,"firstShort":14,"shortDays":2,"nominalMin":-191000,"end":1139000}}
+{"id":"C-0591","inputs":{"plan":"repair","weekday":2,"delay":1,"due":2,"bill":16000},"expected":{"minimum":-1365000,"worstDay":15,"topUp":1365000,"firstShort":2,"shortDays":14,"nominalMin":-1311000,"end":19000}}
