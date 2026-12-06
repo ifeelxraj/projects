@@ -99,6 +99,8 @@ manifests['trading-terminal'].push(
   'trading_terminal_studies.test.mjs',
   'trading_terminal_study_service.mjs',
   'trading_terminal_study_service.test.mjs',
+  'trading_terminal_study_cli.mjs',
+  'trading_terminal_study_cli.test.mjs',
   'trading_terminal_execution_report.mjs',
   'trading_terminal_studies_http.test.mjs',
 );
