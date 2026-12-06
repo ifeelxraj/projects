@@ -31,7 +31,7 @@ test('accountless scenario HTTP contract: exact catalog, bounded inputs, portabl
     catalog.total,
     catalog.labs.reduce((a, b) => a + b.count, 0),
   );
-  assert.equal(catalog.total, 6140);
+  assert.equal(catalog.total, 7460);
   assert.deepEqual(
     catalog.labs.map((s) => [s.prefix, s.count]),
     [
@@ -41,6 +41,7 @@ test('accountless scenario HTTP contract: exact catalog, bounded inputs, portabl
       ['C', 1260],
       ['V', 1200],
       ['B', 1200],
+      ['U', 1320],
     ],
   );
   const path = '/api/studies/P-0840',
