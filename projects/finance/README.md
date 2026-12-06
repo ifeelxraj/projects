@@ -15,3 +15,7 @@ Open `/practice/?case=F-0504` for a worked problem, or browse the [6,240 synthet
 Open `/labs/?case=D-0001` from the same server. In the Workshop reference, rate-first retires both loans in 45 months for ₹84,119.04 in interest; balance-first also takes 45 months but costs ₹85,036.61. Balance-first closes the first loan in month 26, one month sooner. Change the monthly surplus to see why interest and time to the first closure are different objectives. **Reset** restores the verified reference; neither the counterfactual nor the CSV export needs an account or saves a debt record.
 
 Browse [840 generated two-loan references](studies/payoff/) or inspect the [repayment rules](finance_payoff.mjs) and the [independent integer checker](finance_payoff_cases.mjs). Run `make tapehouse-studies` from the repository root to reproduce the evidence. Inputs are fictional, not lending terms or a recommendation.
+
+## When does the paycheck actually clear?
+
+Open `/labs/?case=C-0182` in the same server. In this Saturday-start example the first pay is posted Monday (day 3), after the day 2 rent and ₹4,800 one-off. The plan ends the month **positive ₹3,305**, but needs **₹9,740 more opening cash** to cover every daily close. Switch day one to Monday and compare the two references. Compare all [1,260 finite schedules](studies/calendar/) or reproduce them with `node tools/projects_tapehouse_studies.mjs check calendar` from the repository root. Weekends are modelled; holidays, overdrafts and real banking are not.
