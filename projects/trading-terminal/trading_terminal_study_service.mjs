@@ -1,3 +1,4 @@
+import { deskReport as calendarReport } from '../finance/finance_cash_calendar_report.mjs';
 import { isDeepStrictEqual } from 'node:util';
 import {
   studyAt,
@@ -10,6 +11,7 @@ import { payoffReport } from '../finance/finance_payoff_report.mjs';
 import { drawdownReport } from '../stock-market/stock_market_drawdown_report.mjs';
 import { executionReport } from './trading_terminal_execution_report.mjs';
 const presenters = {
+  calendar: calendarReport,
   payoff: payoffReport,
   drawdown: drawdownReport,
   execution: executionReport,

@@ -103,6 +103,14 @@ manifests['trading-terminal'].push(
   'trading_terminal_studies_http.test.mjs',
 );
 manifests['stock-market'].push('stock_market_drawdown_report.mjs');
+manifests['finance'].push(
+  'finance_cash_calendar.mjs',
+  'finance_cash_calendar.test.mjs',
+  'finance_cash_calendar_cases.mjs',
+  'finance_cash_calendar_cases.test.mjs',
+  'finance_cash_calendar_report.mjs',
+  'finance_cash_calendar_report.test.mjs',
+);
 const additions = {
   finance: ['finance_reserve_lab', 'finance_reserve_cases'],
   'stock-market': [

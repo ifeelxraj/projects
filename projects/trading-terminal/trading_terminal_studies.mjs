@@ -1,3 +1,4 @@
+import { deskStudy as calendarStudy } from '../finance/finance_cash_calendar_cases.mjs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readFile } from 'node:fs/promises';
@@ -23,6 +24,7 @@ export const studyList = [
   { ...payoffStudy, make: payoffCases, check: checkPayoff, run: runPayoff },
   { ...drawdownStudy, make: drawdownCases, check: checkDrawdown, run: runDrawdown },
   { ...executionStudy, make: executionCases, check: checkExecution, run: runExecution },
+  calendarStudy,
 ];
 export const span = 40;
 export const publicStudy = ({ key, prefix, count, title, subtitle, fields, slug }) => ({
