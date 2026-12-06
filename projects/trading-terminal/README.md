@@ -42,3 +42,7 @@ Open `/practice/?case=T-0005` for a worked problem, or browse the [6,240 synthet
 ## Scenario room
 
 Open `/labs/?case=E-0050` to compare one immediate VYRA ticket with five smaller tickets, with no paper order or account access. Mark the unfilled shares, check the four signed cost components, or download a receipt that reproduces an edited experiment. The [three-lab guide and delivery audit](trading_terminal_scenario_room.md) also covers the debt-payoff and portfolio benches, their materialized references and the standalone kit.
+
+## Can the candle identify the exit?
+
+At `/labs/?case=B-0001` the 09:17 bar touches **both** levels of a one-share VYRA bracket. A 09:16 entry of ₹1,283.80 has net outcomes from **−₹0.75 to +₹0.35**, after ₹0.10 per side. Select **First exit** above the ledger to inspect the actual bar. Close prices cannot settle which threshold came first. The [1,200 checked brackets](studies/bracket/) compare open/high/low/close and open/low/high/close traversals; the bench never sends a real or paper order.

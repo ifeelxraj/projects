@@ -15,6 +15,7 @@ export function deskReport(i, { rows, entry, reason, scores: s }) {
         s.high === s.low ? 'Determinate in this model' : 'Intrabar order unresolved',
       ],
     ],
+    witnesses: [{ name: 'First exit', row: s.exitAt - i.start }],
     chart: {
       unit: 'paise',
       labels: rows.map((r) => time(r.t)),

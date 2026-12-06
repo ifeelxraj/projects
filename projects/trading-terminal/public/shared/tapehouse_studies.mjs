@@ -101,6 +101,13 @@ function render(v) {
   const table = ({ headers, rows }) =>
     `<table><thead><tr>${headers.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   $('ledger').innerHTML = table(r.table);
+  const marks = (r.witnesses ?? []).filter(
+    (w) => Number.isInteger(w.row) && w.row >= 0 && w.row < r.table.rows.length,
+  );
+  $('witnesses').hidden = !marks.length;
+  $('witnesses').innerHTML = marks
+    .map((w) => `<button type="button" data-row="${w.row}">${esc(w.name)} ↧</button>`)
+    .join('');
   $('attribution').hidden = !r.components;
   $('costs').innerHTML = r.components ? table(r.components) : '';
   $('notes').innerHTML = r.notes.map((x) => `<li>${esc(x)}</li>`).join('');
@@ -129,6 +136,16 @@ async function load(id, payload, historyMode = true) {
     if (seq === turn) $('apply').disabled = false;
   }
 }
+$('witnesses').onclick = (e) => {
+  const el = e.target.closest('button[data-row]');
+  if (!el) return;
+  const row = $('ledger').querySelector('tbody')?.rows[Number(el.dataset.row)];
+  if (row) {
+    row.tabIndex = -1;
+    row.focus({ preventScroll: true });
+    row.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+};
 $('open-case').onsubmit = (e) => {
   e.preventDefault();
   load($('case-id').value.trim().toUpperCase());

@@ -12,3 +12,11 @@ test('both admissible prices and net outcomes survive presentation; no fictitiou
   assert.equal(r.table.rows[1].at(-1), 'Both touched; order unknown');
   assert.equal(r.table.rows[2].at(-1), 'Already exited');
 });
+
+test('evidence link goes to the exit row even when the 30-minute horizon ends with neither barrier touched', () => {
+  const i = { symbol: 'VYRA', scene: 'rotation', start: 94, stop: 64, take: 24 },
+    r = deskReport(i, runBracket(i)),
+    row = r.table.rows[r.witnesses[0].row];
+  assert.equal(row.at(-1), 'Window close');
+  assert.equal(row[0], r.metrics[0][1]);
+});

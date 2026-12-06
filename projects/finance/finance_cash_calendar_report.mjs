@@ -14,6 +14,12 @@ export function deskReport(i, { opening, posting, rows, scores: s }) {
       ],
       ['Day 28 balance', money(s.end), 'After all credits and bills'],
     ],
+    witnesses: [
+      { name: 'Lowest balance', row: s.worstDay - 1 },
+      ...(s.firstShort === null
+        ? []
+        : [{ name: 'First funding gap', row: s.firstShort - 1 }]),
+    ],
     chart: {
       unit: 'paise',
       labels: rows.map((r) => 'D' + r.day),

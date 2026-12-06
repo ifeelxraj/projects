@@ -11,6 +11,10 @@ export function deskReport(i, { rows, scores: s }) {
       ['Half of volume by', time(s.halfAt), 'Earliest inclusive close · IST'],
       ['Above running benchmark', `${s.above} / ${i.length}`, 'Before display rounding'],
     ],
+    witnesses: [
+      { name: 'Half of volume', row: s.halfAt - i.start },
+      { name: 'Busiest bar', row: s.peakAt - i.start },
+    ],
     chart: {
       unit: 'paise',
       labels: rows.map((r) => time(r.t)),
