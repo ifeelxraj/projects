@@ -27,3 +27,18 @@ class HistoryContract(unittest.TestCase):
                     self.patch[:2]+['+{"id":"D-0041","inputs":{},"expected":{}}']]:
             with self.assertRaises(ValueError):
                 record_patch(bad, c)
+
+    def test_liquidity_edition_checks_its_own_paths_and_partial_chapter(self):
+        from tools.projects_tapehouse_study_history import LIQUIDITY, shard_lengths
+        p = 'projects/finance/studies/calendar/finance_cash_calendar_032.jsonl'
+        change = [['1', '0', p]]
+        title = 'test(finance): C-1260 last actual calendar record'
+        self.assertEqual(case_change(title, change, LIQUIDITY), ('C', 1260, p))
+        self.assertEqual(shard_lengths(1260), [40]*31+[20])
+        self.assertEqual(shard_lengths(1200), [40]*30)
+        with self.assertRaises(ValueError):
+            case_change(title.replace('1260', '1261'), change, LIQUIDITY)
+        with self.assertRaises(ValueError):
+            case_change(title, change)
+        with self.assertRaises(ValueError):
+            case_change(self.title, self.files, LIQUIDITY)
