@@ -1,0 +1,26 @@
+{
+  "format": 2,
+  "day": "2026-12-06",
+  "kind": "claude-tools",
+  "name": "Quartz Tool Contract Bench",
+  "purpose": "Build a Claude-compatible tool definition and test example inputs against its JSON schema locally. Export a prompt pack or expose the validator as a read-only Claude tool. No model call or account is required.",
+  "question": "Which proposed tool input conforms to the published contract?",
+  "label": "Claude tool development",
+  "rules": {
+    "tool": "record_exhibit",
+    "task": "an exhibit label",
+    "text": "caption",
+    "qty": "display_days",
+    "category": "medium",
+    "choices": [
+      "paper",
+      "print",
+      "textile"
+    ],
+    "minText": 7,
+    "maxText": 59,
+    "minQty": 7,
+    "maxQty": 561
+  },
+  "fingerprint": "ead803301009a331d2e5f282b3ff97c7d16908adb9b3a2c4209a098c45c213ae"
+}
