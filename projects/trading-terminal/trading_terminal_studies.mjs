@@ -1,3 +1,4 @@
+import { deskStudy as bracketStudy } from './trading_terminal_bracket_cases.mjs';
 import { deskStudy as benchmarkStudy } from '../stock-market/stock_market_benchmark_cases.mjs';
 import { deskStudy as calendarStudy } from '../finance/finance_cash_calendar_cases.mjs';
 import { join } from 'node:path';
@@ -27,6 +28,7 @@ export const studyList = [
   { ...executionStudy, make: executionCases, check: checkExecution, run: runExecution },
   calendarStudy,
   benchmarkStudy,
+  bracketStudy,
 ];
 export const span = 40;
 export const publicStudy = ({ key, prefix, count, title, subtitle, fields, slug }) => ({

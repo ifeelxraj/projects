@@ -1,3 +1,4 @@
+import { deskReport as bracketReport } from './trading_terminal_bracket_report.mjs';
 import { deskReport as benchmarkReport } from '../stock-market/stock_market_benchmark_report.mjs';
 import { deskReport as calendarReport } from '../finance/finance_cash_calendar_report.mjs';
 import { isDeepStrictEqual } from 'node:util';
@@ -12,6 +13,7 @@ import { payoffReport } from '../finance/finance_payoff_report.mjs';
 import { drawdownReport } from '../stock-market/stock_market_drawdown_report.mjs';
 import { executionReport } from './trading_terminal_execution_report.mjs';
 const presenters = {
+  bracket: bracketReport,
   benchmark: benchmarkReport,
   calendar: calendarReport,
   payoff: payoffReport,

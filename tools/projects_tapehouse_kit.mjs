@@ -119,6 +119,14 @@ manifests['stock-market'].push(
   'stock_market_benchmark_report.mjs',
   'stock_market_benchmark_report.test.mjs',
 );
+manifests['trading-terminal'].push(
+  'trading_terminal_bracket.mjs',
+  'trading_terminal_bracket.test.mjs',
+  'trading_terminal_bracket_cases.mjs',
+  'trading_terminal_bracket_cases.test.mjs',
+  'trading_terminal_bracket_report.mjs',
+  'trading_terminal_bracket_report.test.mjs',
+);
 const additions = {
   finance: ['finance_reserve_lab', 'finance_reserve_cases'],
   'stock-market': [
