@@ -1,3 +1,4 @@
+import { deskStudy as benchmarkStudy } from '../stock-market/stock_market_benchmark_cases.mjs';
 import { deskStudy as calendarStudy } from '../finance/finance_cash_calendar_cases.mjs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,6 +26,7 @@ export const studyList = [
   { ...drawdownStudy, make: drawdownCases, check: checkDrawdown, run: runDrawdown },
   { ...executionStudy, make: executionCases, check: checkExecution, run: runExecution },
   calendarStudy,
+  benchmarkStudy,
 ];
 export const span = 40;
 export const publicStudy = ({ key, prefix, count, title, subtitle, fields, slug }) => ({

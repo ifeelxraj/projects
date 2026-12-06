@@ -111,6 +111,14 @@ manifests['finance'].push(
   'finance_cash_calendar_report.mjs',
   'finance_cash_calendar_report.test.mjs',
 );
+manifests['stock-market'].push(
+  'stock_market_benchmark.mjs',
+  'stock_market_benchmark.test.mjs',
+  'stock_market_benchmark_cases.mjs',
+  'stock_market_benchmark_cases.test.mjs',
+  'stock_market_benchmark_report.mjs',
+  'stock_market_benchmark_report.test.mjs',
+);
 const additions = {
   finance: ['finance_reserve_lab', 'finance_reserve_cases'],
   'stock-market': [
