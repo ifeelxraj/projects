@@ -30,3 +30,4 @@
 {"id":"C-0070","inputs":{"plan":"apprentice","weekday":1,"delay":3,"due":24,"bill":750},"expected":{"minimum":-516000,"worstDay":3,"topUp":516000,"firstShort":2,"shortDays":2,"nominalMin":88500,"end":735500}}
 {"id":"C-0071","inputs":{"plan":"apprentice","weekday":1,"delay":3,"due":24,"bill":4800},"expected":{"minimum":-516000,"worstDay":3,"topUp":516000,"firstShort":2,"shortDays":2,"nominalMin":88500,"end":330500}}
 {"id":"C-0072","inputs":{"plan":"apprentice","weekday":1,"delay":3,"due":24,"bill":16000},"expected":{"minimum":-789500,"worstDay":28,"topUp":789500,"firstShort":2,"shortDays":7,"nominalMin":-789500,"end":-789500}}
+{"id":"C-0073","inputs":{"plan":"apprentice","weekday":2,"delay":0,"due":2,"bill":750},"expected":{"minimum":13500,"worstDay":14,"topUp":0,"firstShort":null,"shortDays":0,"nominalMin":13500,"end":735500}}
