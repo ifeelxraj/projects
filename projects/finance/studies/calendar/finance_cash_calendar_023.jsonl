@@ -17,3 +17,4 @@
 {"id":"C-0897","inputs":{"plan":"care","weekday":3,"delay":3,"due":16,"bill":16000},"expected":{"minimum":-1448000,"worstDay":18,"topUp":1448000,"firstShort":2,"shortDays":14,"nominalMin":-464000,"end":-464000}}
 {"id":"C-0898","inputs":{"plan":"care","weekday":3,"delay":3,"due":24,"bill":750},"expected":{"minimum":-512000,"worstDay":4,"topUp":512000,"firstShort":2,"shortDays":3,"nominalMin":274000,"end":1061000}}
 {"id":"C-0899","inputs":{"plan":"care","weekday":3,"delay":3,"due":24,"bill":4800},"expected":{"minimum":-512000,"worstDay":4,"topUp":512000,"firstShort":2,"shortDays":3,"nominalMin":274000,"end":656000}}
+{"id":"C-0900","inputs":{"plan":"care","weekday":3,"delay":3,"due":24,"bill":16000},"expected":{"minimum":-512000,"worstDay":4,"topUp":512000,"firstShort":2,"shortDays":8,"nominalMin":-464000,"end":-464000}}
