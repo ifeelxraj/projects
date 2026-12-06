@@ -1,6 +1,6 @@
 # Tapehouse scenario room
 
-These are **three read-only experiments**, not three new accounts. Each starts with a reproducible, independently checked reference. Edit its assumptions, press **Compare changes**, then inspect the reference and the new result side by side. Reset restores the original. Reloading or following the case link opens the reference, not the most recent draft. No debt details, account key, live quote or broker connection is needed.
+This guide covers the **original three read-only experiments**, not new accounts. The [four additional liquidity labs](trading_terminal_liquidity_guide.md) extend the same room without replacing these references. Each starts with a reproducible, independently checked reference. Edit its assumptions, press **Compare changes**, then inspect the reference and the new result side by side. Reset restores the original. Reloading or following the case link opens the reference, not the most recent draft. No debt details, account key, live quote or broker connection is needed.
 
 From the repository root, run `node projects/trading-terminal/trading_terminal_server.mjs` (Node 22.13+) and open `http://127.0.0.1:4310/labs/` on the same computer. From an extracted Tapehouse kit, run `node start-tapehouse.mjs` and add `/labs/` to its printed address. **Scenario room needs the local Node server**; `Open-Fieldbooks.html` is the separate no-Node decision reader.
 
@@ -33,7 +33,7 @@ Use the chart's left/right arrow keys or the evidence table to inspect each mark
 The 2,480 generated references are stored in 62 shards of 40 one-line records. A record has an ID, its assumptions, and the independently checked result. It is a synthetic scenario, not a new market observation. On either the source tree or the extracted kit:
 
 ```sh
-node tools/projects_tapehouse_studies.mjs check             # all three models and canonical shard bytes
+node tools/projects_tapehouse_studies.mjs check             # all registered models and canonical shard bytes
 node tools/projects_tapehouse_studies.mjs check execution   # just the 800 order experiments
 ```
 

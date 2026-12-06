@@ -54,7 +54,7 @@ export function deskReport(i, { rows, scores: s }) {
     notes: [
       `Start at ${time(START)} with ${money(fundCapital)}. Buy whole shares at the close and keep cash left over. At ${time(START + i.at)}, mark equity before applying ${money(i.flow * 100)}; adjust whole shares at the same mark. No fees, taxes or interest.`,
       `The time-weighted return multiplies pre-flow / opening value by ending / post-flow value, then subtracts one. A deposit is not a gain. Negative flows withdraw money, not returns.`,
-      `Modified Dietz uses the net investment gain and weights the flow by its remaining share of the ${fundWindow}-minute window. These are realised hypothetical path measures, not annualised forecasts and not the return of your actual demo account.`,
+      `Modified Dietz uses the net investment gain and weights the flow by its remaining share of the ${fundWindow}-minute window. Ending shares are marked, not sold. These path returns are not annualised forecasts or the return of your actual demo account.`,
     ],
     scores: s,
   };

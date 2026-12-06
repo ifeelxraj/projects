@@ -8,6 +8,8 @@
 
 **Scenario room:** [Three labs, 2,480 checked references and the 2,500-commit delivery audit](projects/trading-terminal/trading_terminal_scenario_room.md). Open `/labs/?case=E-0050` to compare a block order with five clips and export its cost breakdown, or switch to loan payoff and portfolio drawdown. The labs never place orders or read a private desk.
 
+**Four new liquidity labs:** [Payday timing, volume benchmarks, bracket exit bounds and cash-flow-adjusted returns](projects/trading-terminal/trading_terminal_liquidity_guide.md). Start at `/labs/?case=U-0113` to see why a deposit can disguise an investment loss. Each home desk links its worked example. The guide includes the local receipt verifier and the separate 5,000-original branch audit.
+
 ## Second Line · a backup call for two
 
 [Open the field guide](long-distance/second-line/). Make a plan on two clocks, exchange a plan and reply, then practice responding to an unexpected account change. An optional fictional coaching brief works with your own Claude Pro chat in English, Hindi or Hinglish; the app sends nothing. For the standalone version, unzip **Second-Line-offline-field-guide** from [Project checks](https://github.com/ifeelxraj/projects/actions/workflows/project-checks.yml) and open `Second-Line.html`.
