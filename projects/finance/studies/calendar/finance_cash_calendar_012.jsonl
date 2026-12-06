@@ -3,3 +3,4 @@
 {"id":"C-0443","inputs":{"plan":"studio","weekday":5,"delay":0,"due":24,"bill":4800},"expected":{"minimum":-743000,"worstDay":2,"topUp":743000,"firstShort":2,"shortDays":1,"nominalMin":199000,"end":798000}}
 {"id":"C-0444","inputs":{"plan":"studio","weekday":5,"delay":0,"due":24,"bill":16000},"expected":{"minimum":-743000,"worstDay":2,"topUp":743000,"firstShort":2,"shortDays":6,"nominalMin":-322000,"end":-322000}}
 {"id":"C-0445","inputs":{"plan":"studio","weekday":5,"delay":1,"due":2,"bill":750},"expected":{"minimum":-818000,"worstDay":2,"topUp":818000,"firstShort":2,"shortDays":1,"nominalMin":124000,"end":1203000}}
+{"id":"C-0446","inputs":{"plan":"studio","weekday":5,"delay":1,"due":2,"bill":4800},"expected":{"minimum":-1223000,"worstDay":2,"topUp":1223000,"firstShort":2,"shortDays":6,"nominalMin":-281000,"end":798000}}
