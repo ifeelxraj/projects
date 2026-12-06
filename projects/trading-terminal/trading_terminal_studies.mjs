@@ -41,11 +41,19 @@ export function studyAt(id) {
     n = Number(id.slice(2));
   if (!s || n < 1 || n > s.count)
     throw RangeError('Study ID is outside the reference shelf.');
+  return studyLocation(s, n);
+}
+// Canonical location for a registered source schema, including the actual length of the final shard.
+export function studyLocation(s, n) {
+  if (!Number.isSafeInteger(n) || n < 1 || n > s.count)
+    throw RangeError('Study number outside its series.');
+  const shard = Math.floor((n - 1) / span);
   return {
     s,
     n,
     offset: (n - 1) % span,
-    relative: `projects/${s.slug}/studies/${s.key}/${s.stem}_${String(1 + Math.floor((n - 1) / span)).padStart(3, '0')}.jsonl`,
+    rows: Math.min(span, s.count - shard * span),
+    relative: `projects/${s.slug}/studies/${s.key}/${s.stem}_${String(shard + 1).padStart(3, '0')}.jsonl`,
   };
 }
 export function validateInputs(s, v) {
@@ -74,7 +82,7 @@ export class StudyStore {
     this.cache = new Map();
   }
   async get(id) {
-    const { s, relative, offset } = studyAt(id);
+    const { s, relative, offset, rows: expectedRows } = studyAt(id);
     let rows = this.cache.get(relative);
     if (!rows) {
       try {
@@ -85,7 +93,7 @@ export class StudyStore {
           .split('\n')
           .map((x) => JSON.parse(x));
         if (
-          rows.length !== span ||
+          rows.length !== expectedRows ||
           !rows.every((r, i) => {
             const l = studyAt(r.id);
             return (

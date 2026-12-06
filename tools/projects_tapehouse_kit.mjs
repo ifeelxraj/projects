@@ -177,6 +177,10 @@ place(s, { ...ticket, side: 'sell' });
 await emit('examples/round-trip-fills.csv', fillsCSV(s));
 await emit('examples/cash-flow.csv', csvPlan(sample));
 await emit(
+  'tools/projects_tapehouse_study_io.mjs',
+  await readFile(join(root, 'tools', 'projects_tapehouse_study_io.mjs'), 'utf8'),
+);
+await emit(
   'tools/projects_tapehouse_studies.mjs',
   await readFile(join(root, 'tools', 'projects_tapehouse_studies.mjs'), 'utf8'),
 );
