@@ -59,9 +59,16 @@ export function plot(node, { series, labels, format, description, readout }) {
   };
   node.onpointerleave = () => show(n - 1, false);
   node.onkeydown = (e) => {
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) {
       e.preventDefault();
-      show(cursor + (e.key === 'ArrowLeft' ? -1 : 1), true);
+      show(
+        e.key === 'Home'
+          ? 0
+          : e.key === 'End'
+            ? n - 1
+            : cursor + (e.key === 'ArrowLeft' ? -1 : 1),
+        true,
+      );
     }
   };
   show(n - 1, false);
