@@ -824,3 +824,13 @@ footer b {
     font-size: 8px;
   }
 }
+
+.practice-banner .lab-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+.practice-banner .lab-links a {
+  margin: 0;
+}

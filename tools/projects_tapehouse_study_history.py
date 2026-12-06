@@ -16,6 +16,17 @@ SERIES = {
     'P': ('stock-market', 'drawdown', 'stock_market_drawdown', 840),
     'E': ('trading-terminal', 'execution', 'trading_terminal_execution', 800),
 }
+LIQUIDITY = {
+    'C': ('finance', 'calendar', 'finance_cash_calendar', 1260),
+    'V': ('stock-market', 'benchmark', 'stock_market_benchmark', 1200),
+    'B': ('trading-terminal', 'bracket', 'trading_terminal_bracket', 1200),
+    'U': ('free-demo-account', 'unitreturn', 'demo_account_unit_return', 1320),
+}
+EDITIONS = {'scenario': SERIES, 'liquidity': LIQUIDITY}
+
+
+def shard_lengths(n):
+    return [min(40, n-start) for start in range(0, n, 40)]
 
 
 def require(ok, message):
@@ -27,15 +38,16 @@ def stamp(t):
     return datetime.fromtimestamp(int(t), timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
-def case_change(title, files):
+def case_change(title, files, series=SERIES):
     """Classify the actual path change first. A case subject alone is not a data commit."""
     study = any('/studies/' in f[-1] and f[-1].endswith('.jsonl') for f in files)
-    match = re.fullmatch(r'test\(([a-z-]+)\): ([DPE])-(\d{4}) .+', title)
+    match = re.fullmatch(r'test\(([a-z-]+)\): ([A-Z])-(\d{4}) .+', title)
     require(bool(match) == study, 'Study subject and changed material disagree: ' + title)
     if not study:
         return None
     slug, prefix, digits = match.groups()
-    project, lab, stem, size = SERIES[prefix]
+    require(prefix in series, 'Case belongs to another delivery: ' + title)
+    project, lab, stem, size = series[prefix]
     n = int(digits)
     path = f'projects/{project}/studies/{lab}/{stem}_{(n-1)//40+1:03}.jsonl'
     require(1 <= n <= size and slug == project and files == [['1', '0', path]],
@@ -60,7 +72,8 @@ def record_patch(lines, contract):
     return raw+'\n', json.dumps(c['inputs'], sort_keys=True, separators=(',', ':'))
 
 
-def audit(repo, start, head, expect=None, day=None, complete=False):
+def audit(repo, start, head, expect=None, day=None, complete=False, edition='scenario'):
+    series = EDITIONS[edition]
     def git(*args):
         return subprocess.run(['git', '-c', 'color.ui=never', '-c', 'log.showSignature=false', *args],
                               cwd=repo, text=True, capture_output=True, check=True).stdout
@@ -84,7 +97,7 @@ def audit(repo, start, head, expect=None, day=None, complete=False):
         require(not day or stamp(ct)[:10] == day, 'Original outside requested UTC day: '+oid)
         require('assistant-assisted' in body and title not in titles, 'Missing disclosure or repeated subject: '+oid)
         titles.add(title)
-        contract = case_change(title, files)
+        contract = case_change(title, files, series)
         if contract:
             contracts[oid] = contract
         previous, tree, last = oid, new_tree, int(ct)
@@ -108,14 +121,16 @@ def audit(repo, start, head, expect=None, day=None, complete=False):
         contents[path].append(raw)
     require(not contracts, 'Data changes missing from patch walk.')
     if complete:
-        require(counts == {k: v[3] for k, v in SERIES.items()}, 'Incomplete scenario shelf.')
+        require(counts == {k: v[3] for k, v in series.items()}, 'Incomplete scenario shelf.')
     digests = {}
-    for prefix, (slug, lab, _, _) in SERIES.items():
+    for prefix, (slug, lab, _, _) in series.items():
         folder = f'projects/{slug}/studies/{lab}/'
         paths = sorted(p for p in contents if p.startswith(folder))
         if not paths:
             continue
         require(git('ls-tree', '-r', '--name-only', head, '--', folder).splitlines() == paths, 'Unexpected shard set: '+folder)
+        require([len(contents[p]) for p in paths] == shard_lengths(counts[prefix]),
+                'Missing rows or padding in a reference shard: '+folder)
         digest = hashlib.sha256()
         for p in paths:
             text = ''.join(contents[p])
@@ -133,10 +148,12 @@ def main(argv=None):
     p.add_argument('--repo', type=Path, default=ROOT, help='Local repository or independent bare fetch')
     p.add_argument('--expect-originals', type=int)
     p.add_argument('--day', help='Require every original author/committer timestamp to be on this YYYY-MM-DD UTC')
-    p.add_argument('--complete', action='store_true', help='Require all three complete scenario series')
+    p.add_argument('--edition', choices=tuple(EDITIONS), default='scenario',
+                   help='Select exactly the original or liquidity delivery, never combine them.')
+    p.add_argument('--complete', action='store_true', help='Require all series in the chosen delivery')
     a = p.parse_args(argv)
     try:
-        print(json.dumps(audit(a.repo, a.start, a.head, a.expect_originals, a.day, a.complete), indent=2))
+        print(json.dumps(audit(a.repo, a.start, a.head, a.expect_originals, a.day, a.complete, a.edition), indent=2))
     except (ValueError, KeyError, OSError, subprocess.CalledProcessError) as exc:
         print('History not verified: '+str(exc), file=sys.stderr)
         return 1

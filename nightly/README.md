@@ -6,6 +6,7 @@ Open an edition's `index.html` in a browser, or serve its directory using any st
 
 | IST edition | Project | Kind |
 | --- | --- | --- |
+| [2026-12-05](2026-12-05/) | Azure Source Ledger | OSINT source verification |
 | [2026-12-04](2026-12-04/) | Flint Interface Proof | Interface accessibility |
 | [2026-12-03](2026-12-03/) | Moss Report Handoff Desk | Phishing response |
 | [2026-12-02](2026-12-02/) | Moss Release Observatory | Software reliability |

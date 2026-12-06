@@ -15,3 +15,13 @@ Open `/practice/?case=A-0002` for a worked problem, or browse the [6,240 synthet
 ## Practice attribution without an account
 
 The **Open execution lab** link opens `/labs/?case=E-0050` without using account cash, portfolio, fills or keys. The lab compares two hypothetical execution schedules against a common arrival benchmark; the account's actual debrief still uses its own confirmed fills. Read the [signed shortfall calculation](demo_account_shortfall.mjs) or [walk through the four cost components](../trading-terminal/trading_terminal_scenario_room.md#reconcile-one-order-yourself).
+
+## A deposit is not an investment gain
+
+Open `/labs/?case=U-0113`. A ₹5,000 deposit makes the ending fund value ₹1,03,951.60, **up 3.95%** from initial cash, despite a **−₹1,048.40** investment loss. Time-weighted return is **−1.02%**; Modified Dietz is **−1.00%**. Open the flow row to see the pre/post marks. The [1,320 generated references](studies/unitreturn/) use a hypothetical one-share-class fund, not your database. Download a study receipt and verify it from the source tree or extracted kit (no server required):
+
+```sh
+node projects/trading-terminal/trading_terminal_study_cli.mjs verify path/to/receipt.json
+```
+
+The verifier uses the local reference shelf and recomputes all fields. It never follows a URL from a receipt. Reproduction is not a signature or proof of who made a file.

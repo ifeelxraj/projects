@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "day": "2026-12-05",
+  "kind": "osint",
+  "name": "Azure Source Ledger",
+  "purpose": "Review a fictional public-service claim. Trace records to independent original sources, distinguish reprints and surface contradictory or withdrawn evidence. No people or live lookups.",
+  "question": "Which evidence packet has enough independent, current originals to merit review?",
+  "label": "OSINT source verification",
+  "rules": {
+    "maxAge": 113,
+    "origins": 5,
+    "archived": 2,
+    "archiveAge": 29
+  },
+  "fingerprint": "319196556bdf24a4f6ffd5c1c9ab41eb829ea0c1aeef14873ab9847a89ce8d2b"
+}

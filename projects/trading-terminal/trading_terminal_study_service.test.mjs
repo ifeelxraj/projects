@@ -63,3 +63,15 @@ test('portable study receipt replays exactly and includes only scenario inputs, 
   assert.equal(original.report.scores.blockFilled, 780);
   assert.equal(original.report.scores.paced, -51150);
 });
+
+test('the last partial payday shard has 20 real references, and changing payday assumptions never changes the verified source', async () => {
+  const store = new StudyService(),
+    v = await store.evaluate('C-0182'),
+    m = await store.evaluate('C-0182', { weekday: 0 });
+  assert.equal(v.report.scores.topUp, 974000);
+  assert.deepEqual(m.referenceScores, v.report.scores);
+  assert.ok(m.report.scores.topUp < v.report.scores.topUp);
+  assert.equal((await store.evaluate('C-1260')).id, 'C-1260');
+  await assert.rejects(store.evaluate('C-1261'));
+  assert.deepEqual((await store.evaluate('C-0182')).report.scores, v.report.scores);
+});
