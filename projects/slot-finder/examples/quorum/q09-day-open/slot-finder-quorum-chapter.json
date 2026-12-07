@@ -1,0 +1,64 @@
+{
+  "code": "Q09",
+  "slug": "day-open",
+  "title": "At the first minute of the day",
+  "question": "Does setup before midnight consume minutes from a different day?",
+  "pivot": "Vary the early release of Desk A and the delayed arrival of Desk B; setup clamps at 00:00.",
+  "windows": [
+    [
+      "00:00",
+      "01:39"
+    ]
+  ],
+  "manual": [],
+  "step": 3,
+  "anchor": "00:00",
+  "durations": [
+    3,
+    11,
+    24,
+    39
+  ],
+  "bookings": [
+    [
+      "Desk A",
+      "00:01",
+      "00:27",
+      "busy",
+      0,
+      1
+    ],
+    [
+      "Desk B",
+      "00:31",
+      "00:58",
+      "busy",
+      1,
+      1
+    ],
+    [
+      "Desk C",
+      "00:00",
+      "00:13",
+      "tentative",
+      0,
+      0
+    ],
+    [
+      "Desk C",
+      "00:56",
+      "01:18",
+      "busy",
+      0,
+      0
+    ],
+    [
+      "Desk D",
+      "00:19",
+      "00:43",
+      "busy",
+      0,
+      0
+    ]
+  ]
+}
