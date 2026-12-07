@@ -1,0 +1,76 @@
+{
+  "code": "Q02",
+  "slug": "split-shift",
+  "title": "Across the lunch break",
+  "question": "Which starts survive two work windows when a single booking crosses the closed interval?",
+  "pivot": "Slide the Archive booking across lunch and move the Gallery reopening.",
+  "windows": [
+    [
+      "09:20",
+      "10:18"
+    ],
+    [
+      "10:38",
+      "11:45"
+    ]
+  ],
+  "manual": [],
+  "step": 7,
+  "anchor": "09:21",
+  "durations": [
+    9,
+    18,
+    33,
+    54
+  ],
+  "bookings": [
+    [
+      "Archive",
+      "10:02",
+      "10:57",
+      "busy",
+      1,
+      1
+    ],
+    [
+      "Gallery",
+      "10:00",
+      "10:44",
+      "busy",
+      0,
+      1
+    ],
+    [
+      "Studio",
+      "09:15",
+      "09:44",
+      "busy",
+      0,
+      -1
+    ],
+    [
+      "Studio",
+      "10:53",
+      "11:20",
+      "tentative",
+      0,
+      0
+    ],
+    [
+      "Loft",
+      "10:17",
+      "10:39",
+      "cancelled",
+      0,
+      0
+    ],
+    [
+      "Loft",
+      "11:23",
+      "11:41",
+      "busy",
+      0,
+      0
+    ]
+  ]
+}

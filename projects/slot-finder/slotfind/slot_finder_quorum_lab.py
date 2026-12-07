@@ -9,7 +9,7 @@ import re
 import shlex
 import sys
 
-from .slot_finder_quorum_clinic import COUNT, PER_SHARD, POLICIES, Day, compact, records
+from .slot_finder_quorum_clinic import COUNT, DELAYS, PER_SHARD, POLICIES, Day, compact, records
 from .slot_finder_time_ranges import clock
 
 SHELF = Path(__file__).resolve().parents[1] / 'examples' / 'quorum'
@@ -57,7 +57,6 @@ def locate(books, ident):
     k = int(match[2])-1
     case = json.loads((folder/shard(k//PER_SHARD+1)).read_text(encoding='utf-8').splitlines()[k%PER_SHARD])
     i = case['inputs']
-    from .slot_finder_quorum_clinic import DELAYS
     expected_inputs = {'chapter': match[1], 'delay': DELAYS[k//64], 'duration': spec['durations'][k%64//16],
                        'policy': list(POLICIES)[k%16//4], 'required': k%4+1}
     if case.get('id') != ident or i != expected_inputs:
