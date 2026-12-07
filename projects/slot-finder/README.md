@@ -86,3 +86,5 @@ See [Calendar contract and scheduling math](slot-finder-calendar-guide.md) for i
 ```
 
 The [start-range sweep](slotfind/slot_finder_quorum.py) changes membership only at grid boundaries. CSV encodes the room list as a JSON array in one field so commas in names are unambiguous.
+
+Try the [room quorum clinic](examples/quorum/) for reproducible calendars, worked counterexamples and independently checked start/room identities.
