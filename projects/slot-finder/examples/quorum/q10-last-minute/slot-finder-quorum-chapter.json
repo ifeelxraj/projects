@@ -1,0 +1,64 @@
+{
+  "code": "Q10",
+  "slug": "last-minute",
+  "title": "An exact midnight finish",
+  "question": "Which meetings can finish at 24:00 without rolling their cleanup into tomorrow?",
+  "pivot": "Move the release of Lantern and the final start at Beacon; the working day still ends at 24:00.",
+  "windows": [
+    [
+      "22:18",
+      "24:00"
+    ]
+  ],
+  "manual": [],
+  "step": 6,
+  "anchor": "24:00",
+  "durations": [
+    6,
+    18,
+    30,
+    48
+  ],
+  "bookings": [
+    [
+      "Lantern",
+      "22:39",
+      "23:29",
+      "busy",
+      0,
+      1
+    ],
+    [
+      "Beacon",
+      "23:39",
+      "23:59",
+      "busy",
+      1,
+      0
+    ],
+    [
+      "Signal",
+      "22:24",
+      "23:00",
+      "busy",
+      0,
+      0
+    ],
+    [
+      "Signal",
+      "23:40",
+      "23:56",
+      "tentative",
+      0,
+      0
+    ],
+    [
+      "Tower",
+      "22:55",
+      "23:13",
+      "busy",
+      0,
+      0
+    ]
+  ]
+}
