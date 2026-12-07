@@ -23,3 +23,4 @@ Each chapter has 13 numbered shards of 64 one-line records: 13 timing changes (�
 | [Q05 · Whole-building pause](q05-common-break/) | `Q05-0418` | 832 | 338 | 59 |
 | [Q06 · The off-grid interview](q06-grid-phase/) | `Q06-0434` | 832 | 135 | 205 |
 | [Q07 · Touching shifts and a one-minute closure](q07-window-seams/) | `Q07-0434` | 832 | 142 | 233 |
+| [Q08 · Nested and duplicated holds](q08-nested-holds/) | `Q08-0418` | 832 | 228 | 70 |
