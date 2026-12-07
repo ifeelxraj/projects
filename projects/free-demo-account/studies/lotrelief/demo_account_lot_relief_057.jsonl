@@ -4,3 +4,4 @@
 {"id":"L-2244","inputs":{"symbol":"OMBR","scene":"rotation","start":118,"schedule":"flat"},"expected":{"units":0,"fees":500,"net":2190,"fifoReal":2190,"lifoReal":2190,"poolReal":2190,"fifoBasis":0,"lifoBasis":0,"poolBasis":0}}
 {"id":"L-2245","inputs":{"symbol":"OMBR","scene":"rotation","start":118,"schedule":"reload"},"expected":{"units":6,"fees":400,"net":190,"fifoReal":910,"lifoReal":910,"poolReal":910,"fifoBasis":197820,"lifoBasis":197820,"poolBasis":197820}}
 {"id":"L-2246","inputs":{"symbol":"OMBR","scene":"rotation","start":118,"schedule":"small"},"expected":{"units":3,"fees":90,"net":-15,"fifoReal":345,"lifoReal":-30,"poolReal":146,"fifoBasis":98910,"lifoBasis":98535,"poolBasis":98711}}
+{"id":"L-2247","inputs":{"symbol":"OMBR","scene":"rotation","start":118,"schedule":"split"},"expected":{"units":13,"fees":670,"net":1250,"fifoReal":2810,"lifoReal":-65,"poolReal":1718,"fifoBasis":428610,"lifoBasis":425735,"poolBasis":427518}}
