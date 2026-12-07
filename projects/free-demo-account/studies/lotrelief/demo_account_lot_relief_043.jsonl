@@ -9,3 +9,4 @@
 {"id":"L-1689","inputs":{"symbol":"TULA","scene":"range","start":45,"schedule":"trim"},"expected":{"units":12,"fees":320,"net":-6175,"fifoReal":-5830,"lifoReal":-1660,"poolReal":-3818,"fifoBasis":969885,"lifoBasis":974055,"poolBasis":971897}}
 {"id":"L-1690","inputs":{"symbol":"TULA","scene":"range","start":45,"schedule":"stagger"},"expected":{"units":7,"fees":370,"net":-6880,"fifoReal":-6585,"lifoReal":-3990,"poolReal":-5326,"fifoBasis":565860,"lifoBasis":568455,"poolBasis":567119}}
 {"id":"L-1691","inputs":{"symbol":"TULA","scene":"range","start":45,"schedule":"rotate"},"expected":{"units":17,"fees":610,"net":-7900,"fifoReal":-9005,"lifoReal":-5930,"poolReal":-7214,"fifoBasis":1372410,"lifoBasis":1375485,"poolBasis":1374201}}
+{"id":"L-1692","inputs":{"symbol":"TULA","scene":"range","start":45,"schedule":"flat"},"expected":{"units":0,"fees":500,"net":-9820,"fifoReal":-9820,"lifoReal":-9820,"poolReal":-9820,"fifoBasis":0,"lifoBasis":0,"poolBasis":0}}
