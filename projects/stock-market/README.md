@@ -19,3 +19,7 @@ Read the [marking and drawdown model](stock_market_drawdown.mjs), [independent a
 ## Volume benchmark
 
 From the market desk, open `/labs/?case=V-0025`. The 90 fictional VYRA closes from 10:49 through 12:18 average **₹1,332.52** when every minute has equal weight, or **₹1,332.29** when weighted by bar volume. Half of 6,87,197 shares have printed by **11:37**. Focus the plot and press Home/End to inspect the first/last mark or use the arrow keys to step through it. These are close-price proxies, not tick-by-tick execution VWAP. Browse the [1,200 windows](studies/benchmark/) and reproduce with `node tools/projects_tapehouse_studies.mjs check benchmark` from the repository root.
+
+## Read a fractional loss tail
+
+At `/labs/?case=R-0053`, the worst 5% of 48 overlapping five-minute VYRA holding windows contains **2.4 observations**, not three whole observations. The average one-share loss in that tail is **₹3.86**; its boundary is **₹3.65**. Choose **Tail boundary** to see the 40% weight on the 11:20 entry. The [2,496 finite samples](studies/tailrisk/) are descriptive, not forecasts of future risk.

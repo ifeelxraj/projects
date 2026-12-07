@@ -25,3 +25,7 @@ node projects/trading-terminal/trading_terminal_study_cli.mjs verify path/to/rec
 ```
 
 The verifier uses the local reference shelf and recomputes all fields. It never follows a URL from a receipt. Reproduction is not a signature or proof of who made a file.
+
+## Same trades, different realised gains
+
+At `/labs/?case=L-0129`, five trades leave 12 shares and **₹16.15 total marked gain**. Oldest-first accounting shows **−₹15.50 realised** and **₹31.65 open**. Newest-first shows **₹9.20 realised** and **₹6.95 open**; pooled cost shows **−₹3.90** and **₹20.05**. Use **Reconcile totals** to see all three pairs on the same ledger row. [2,496 synthetic schedules](studies/lotrelief/) compare accounting arithmetic, not taxes or brokerage records. They never touch your demo account.

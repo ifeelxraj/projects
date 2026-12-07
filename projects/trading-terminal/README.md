@@ -46,3 +46,7 @@ Open `/labs/?case=E-0050` to compare one immediate VYRA ticket with five smaller
 ## Can the candle identify the exit?
 
 At `/labs/?case=B-0001` the 09:17 bar touches **both** levels of a one-share VYRA bracket. A 09:16 entry of ₹1,283.80 has net outcomes from **−₹0.75 to +₹0.35**, after ₹0.10 per side. Select **First exit** above the ledger to inspect the actual bar. Close prices cannot settle which threshold came first. The [1,200 checked brackets](studies/bracket/) compare open/high/low/close and open/low/high/close traversals; the bench never sends a real or paper order.
+
+## When is break-even executable?
+
+At `/labs/?case=X-0016`, a 950-share VYRA buy takes **660** across the available asks. The 09:28 close marks the position **+₹141.00** net of a hypothetical sale fee, but only **635** shares could be sold across the bids. The first fully executable break-even is **09:29**. Missing full exits are gaps in the chart, not zero P&L. Browse [2,496 independent depth experiments](studies/exitdepth/); no ticket is sent to an account.

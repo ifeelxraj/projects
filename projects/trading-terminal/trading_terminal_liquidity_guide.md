@@ -1,6 +1,6 @@
 # Tapehouse · liquidity and return experiments
 
-Four new read-only labs answer four different questions. The [original three scenario benches](trading_terminal_scenario_room.md) remain available. All numbers are synthetic. No bank details, brokerage, account key, network data or order placement is involved.
+These four read-only labs cover liquidity and returns. For goal funding, loss tails, executable exits and lot accounting, see the [research guide](trading_terminal_research_guide.md). The [original three scenario benches](trading_terminal_scenario_room.md) remain available. All numbers are synthetic. No bank details, brokerage, account key, network data or order placement is involved.
 
 From the repository root: `node projects/trading-terminal/trading_terminal_server.mjs` (Node 22.13+). From the extracted kit: `node start-tapehouse.mjs`. Open `/labs/` on the address printed by the local server and choose a lab. A shared case link opens its **unchanged reference**, not another person's draft.
 
@@ -22,7 +22,7 @@ From the repository root: `node projects/trading-terminal/trading_terminal_serve
 node projects/trading-terminal/trading_terminal_study_cli.mjs verify examples/U-0113-reference-receipt.json  # kit example
 node projects/trading-terminal/trading_terminal_study_cli.mjs receipt B-0001
 node projects/trading-terminal/trading_terminal_study_cli.mjs csv C-0182
-node tools/projects_tapehouse_studies.mjs check              # all seven labs, 7,460 reference cases
+node tools/projects_tapehouse_studies.mjs check              # all registered labs (7,460 cases in the liquidity edition)
 node tools/projects_tapehouse_studies.mjs check unitreturn    # one lab only
 ```
 

@@ -69,6 +69,8 @@ const manifests = {
     'browser/trading_terminal_journey.mjs',
     'browser/trading_terminal_studies_journey.mjs',
     'browser/trading_terminal_liquidity_journey.mjs',
+    'browser/trading_terminal_study_walk.mjs',
+    'browser/trading_terminal_research_journey.mjs',
     'browser/trading_terminal_fieldbook_journey.mjs',
     'public/terminal.css',
     'public/terminal_desk.mjs',
@@ -138,6 +140,38 @@ manifests['free-demo-account'].push(
   'demo_account_unit_return_report.mjs',
   'demo_account_unit_return_report.test.mjs',
 );
+manifests['finance'].push(
+  'finance_sinking_fund.mjs',
+  'finance_sinking_fund.test.mjs',
+  'finance_sinking_fund_cases.mjs',
+  'finance_sinking_fund_cases.test.mjs',
+  'finance_sinking_fund_report.mjs',
+  'finance_sinking_fund_report.test.mjs',
+);
+manifests['stock-market'].push(
+  'stock_market_tail_risk.mjs',
+  'stock_market_tail_risk.test.mjs',
+  'stock_market_tail_risk_cases.mjs',
+  'stock_market_tail_risk_cases.test.mjs',
+  'stock_market_tail_risk_report.mjs',
+  'stock_market_tail_risk_report.test.mjs',
+);
+manifests['trading-terminal'].push(
+  'trading_terminal_exit_depth.mjs',
+  'trading_terminal_exit_depth.test.mjs',
+  'trading_terminal_exit_depth_cases.mjs',
+  'trading_terminal_exit_depth_cases.test.mjs',
+  'trading_terminal_exit_depth_report.mjs',
+  'trading_terminal_exit_depth_report.test.mjs',
+);
+manifests['free-demo-account'].push(
+  'demo_account_lot_relief.mjs',
+  'demo_account_lot_relief.test.mjs',
+  'demo_account_lot_relief_cases.mjs',
+  'demo_account_lot_relief_cases.test.mjs',
+  'demo_account_lot_relief_report.mjs',
+  'demo_account_lot_relief_report.test.mjs',
+);
 const additions = {
   finance: ['finance_reserve_lab', 'finance_reserve_cases'],
   'stock-market': [
@@ -170,6 +204,7 @@ manifests['trading-terminal'].push(
   'trading_terminal_fieldbooks.md',
   'trading_terminal_scenario_room.md',
   'trading_terminal_liquidity_guide.md',
+  'trading_terminal_research_guide.md',
   'trading_terminal_books.test.mjs',
   'trading_terminal_practice_cli.mjs',
   'trading_terminal_practice_cli.test.mjs',
@@ -187,6 +222,7 @@ manifests['trading-terminal'].push(
   'public/shared/tapehouse_worksheet.mjs',
   'public/shared/tapehouse_case_plot.mjs',
   'trading_terminal_evidence.test.mjs',
+  'trading_terminal_plot_gaps.test.mjs',
 );
 for (const [name, items] of Object.entries(manifests))
   for (const item of ['README.md', 'Makefile', 'public/index.html', ...items]) {
@@ -223,6 +259,18 @@ await emit(
 const studyService = new StudyService(),
   reference = await studyService.evaluate('E-0050');
 await emit(
+  'examples/X-0016-reference-ledger.csv',
+  evidenceCSV((await studyService.evaluate('X-0016')).report.table),
+);
+await emit(
+  'examples/L-0129-end-flat-receipt.json',
+  JSON.stringify(
+    studyReceipt(await studyService.evaluate('L-0129', { schedule: 'flat' })),
+    null,
+    2,
+  ) + '\n',
+);
+await emit(
   'examples/U-0113-reference-receipt.json',
   JSON.stringify(studyReceipt(await studyService.evaluate('U-0113')), null, 2) + '\n',
 );
@@ -236,7 +284,7 @@ await emit(
 );
 await emit(
   'START-HERE.txt',
-  `TAPEHOUSE / PAPER EXCHANGE\n==========================\nFour separate projects. One local fictional market. No email, deposit, API key or broker.\n\nNo-install practice: extract the archive and open Open-Fieldbooks.html. The four offline books include every case. No network or account.\n\nFor the full exchange and persistent paper accounts:\n1. Extract the whole archive into a writable folder. Keep the four projects together.\n2. With Node.js 22.13 or newer installed, open a terminal in the extracted folder.\n3. Run:  node start-tapehouse.mjs\n4. Open the address it prints (normally http://127.0.0.1:4310/) on the SAME machine.\n   Do not double-click individual HTML files: the account requires the local SQLite server.\n   Windows, macOS and Linux use the same Node command. No npm install needed to use it.\n\nSCENARIO ROOM · no account needed\n- With the server running, open /labs/?case=E-0050. Compare a block order and five clips against the same close.\n- Switch to D-0001 for two-loan payoff or P-0001 for a whole-share drawdown window.\n- Four more desks: C-0182 payday timing, V-0025 volume weights, B-0001 bracket ambiguity, U-0113 cash-flow-adjusted returns.\n- Verify a downloaded receipt locally: node projects/trading-terminal/trading_terminal_study_cli.mjs verify examples/U-0113-reference-receipt.json\n- See projects/trading-terminal/trading_terminal_liquidity_guide.md for worked examples and assumptions.\n- See projects/trading-terminal/trading_terminal_scenario_room.md. Reproduce every reference with node tools/projects_tapehouse_studies.mjs check.\n- examples/E-0050-reference-attribution.csv and examples/E-0050-reference-receipt.json are clean, fictional reference exports.\n\nFIRST REPLAY · compare your own CSV to examples/round-trip-fills.csv\n- Account: create a free desk with an invented alias and Sector rotation. It opens at 10:49 IST.\n- Market: compare VYRA with Paper 8; you can star it or arm a below-1334.50 alert.\n- Terminal: buy 10 VYRA at market; review and confirm. Choose 5 min, press Step once, sell all 10.\n- Account: see the two fills. Market movement -1.50 INR, crossing cost 3.00, fees 2.00: net -6.50.\n  Export the actual journal; the market alert stamps the first eligible 10:51 close, not the 10:54 endpoint.\n- Finance: the sample base ends at 379000 INR; cutting flexible spending by 6000 per month ends at 451000.\n  Export your monthly ledger and compare it with examples/cash-flow.csv. Saving a plan never spends cash.\n\nIn the account tab, deliberately reveal and save your DEMO key before signing out if you want to return.\nKeys only work with the same database. All data is fictional; do not enter real financial details.\nStop with Ctrl+C. Restarting uses projects/trading-terminal/build/tapehouse.sqlite by default.\nKeep that database private, along with any SQLite sidecar files; don't share a used copy of the kit.\nThe archive starts clean and contains no accounts, paid services, real credentials or live prices.\n`,
+  `TAPEHOUSE / PAPER EXCHANGE\n==========================\nFour separate projects. One local fictional market. No email, deposit, API key or broker.\n\nNo-install practice: extract the archive and open Open-Fieldbooks.html. The four offline books include every case. No network or account.\n\nFor the full exchange and persistent paper accounts:\n1. Extract the whole archive into a writable folder. Keep the four projects together.\n2. With Node.js 22.13 or newer installed, open a terminal in the extracted folder.\n3. Run:  node start-tapehouse.mjs\n4. Open the address it prints (normally http://127.0.0.1:4310/) on the SAME machine.\n   Do not double-click individual HTML files: the account requires the local SQLite server.\n   Windows, macOS and Linux use the same Node command. No npm install needed to use it.\n\nSCENARIO ROOM · no account needed\n- With the server running, open /labs/?case=E-0050. Compare a block order and five clips against the same close.\n- Switch to D-0001 for two-loan payoff or P-0001 for a whole-share drawdown window.\n- For goal funding, historical loss tails, executable exits and lot relief, open G-0004, R-0053, X-0016 or L-0129. See projects/trading-terminal/trading_terminal_research_guide.md.\n- Compare examples/X-0016-reference-ledger.csv with the screen. Verify examples/L-0129-end-flat-receipt.json to reproduce a changed schedule.\n- Four liquidity experiments: C-0182 payday timing, V-0025 volume weights, B-0001 bracket ambiguity, U-0113 cash-flow-adjusted returns.\n- Verify a downloaded receipt locally: node projects/trading-terminal/trading_terminal_study_cli.mjs verify examples/U-0113-reference-receipt.json\n- See projects/trading-terminal/trading_terminal_liquidity_guide.md for worked examples and assumptions.\n- See projects/trading-terminal/trading_terminal_scenario_room.md. Reproduce every reference with node tools/projects_tapehouse_studies.mjs check.\n- examples/E-0050-reference-attribution.csv and examples/E-0050-reference-receipt.json are clean, fictional reference exports.\n\nFIRST REPLAY · compare your own CSV to examples/round-trip-fills.csv\n- Account: create a free desk with an invented alias and Sector rotation. It opens at 10:49 IST.\n- Market: compare VYRA with Paper 8; you can star it or arm a below-1334.50 alert.\n- Terminal: buy 10 VYRA at market; review and confirm. Choose 5 min, press Step once, sell all 10.\n- Account: see the two fills. Market movement -1.50 INR, crossing cost 3.00, fees 2.00: net -6.50.\n  Export the actual journal; the market alert stamps the first eligible 10:51 close, not the 10:54 endpoint.\n- Finance: the sample base ends at 379000 INR; cutting flexible spending by 6000 per month ends at 451000.\n  Export your monthly ledger and compare it with examples/cash-flow.csv. Saving a plan never spends cash.\n\nIn the account tab, deliberately reveal and save your DEMO key before signing out if you want to return.\nKeys only work with the same database. All data is fictional; do not enter real financial details.\nStop with Ctrl+C. Restarting uses projects/trading-terminal/build/tapehouse.sqlite by default.\nKeep that database private, along with any SQLite sidecar files; don't share a used copy of the kit.\nThe archive starts clean and contains no accounts, paid services, real credentials or live prices.\n`,
 );
 files.push(...(await offlineBooks(out)));
 const hashes = [];

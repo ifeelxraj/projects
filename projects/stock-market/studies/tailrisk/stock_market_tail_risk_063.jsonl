@@ -1,0 +1,16 @@
+{"id":"R-2481","inputs":{"symbol":"OMBR","scene":"rebound","start":252,"lag":1,"tail":5},"expected":{"cutoff":25,"tailMean":29,"worst":30,"worstStart":284,"cutStart":287,"included":3,"losing":10}}
+{"id":"R-2482","inputs":{"symbol":"OMBR","scene":"rebound","start":252,"lag":1,"tail":10},"expected":{"cutoff":15,"tailMean":25,"worst":30,"worstStart":284,"cutStart":275,"included":5,"losing":10}}
+{"id":"R-2483","inputs":{"symbol":"OMBR","scene":"rebound","start":252,"lag":1,"tail":15},"expected":{"cutoff":5,"tailMean":21,"worst":30,"worstStart":284,"cutStart":266,"included":8,"losing":10}}
+{"id":"R-2484","inputs":{"symbol":"OMBR","scene":"rebound","start":252,"lag":1,"tail":25},"expected":{"cutoff":0,"tailMean":14,"worst":30,"worstStart":284,"cutStart":286,"included":12,"losing":10}}
+{"id":"R-2485","inputs":{"symbol":"OMBR","scene":"rebound","start":252,"lag":5,"tail":5},"expected":{"cutoff":45,"tailMean":55,"worst":65,"worstStart":284,"cutStart":291,"included":3,"losing":12}}
+{"id":"R-2486","inputs":{"symbol":"OMBR","scene":"rebound","start":252,"lag":5,"tail":10},"expected":{"cutoff":20,"tailMean":45,"worst":65,"worstStart":284,"cutStart":290,"included":5,"losing":12}}
+{"id":"R-2487","inputs":{"symbol":"OMBR","scene":"rebound","start":252,"lag":5,"tail":15},"expected":{"cutoff":15,"tailMean":36,"worst":65,"worstStart":284,"cutStart":288,"included":8,"losing":12}}
+{"id":"R-2488","inputs":{"symbol":"OMBR","scene":"rebound","start":252,"lag":5,"tail":25},"expected":{"cutoff":5,"tailMean":25,"worst":65,"worstStart":284,"cutStart":293,"included":12,"losing":12}}
+{"id":"R-2489","inputs":{"symbol":"OMBR","scene":"rebound","start":315,"lag":1,"tail":5},"expected":{"cutoff":30,"tailMean":36,"worst":40,"worstStart":346,"cutStart":356,"included":3,"losing":21}}
+{"id":"R-2490","inputs":{"symbol":"OMBR","scene":"rebound","start":315,"lag":1,"tail":10},"expected":{"cutoff":25,"tailMean":31,"worst":40,"worstStart":346,"cutStart":337,"included":5,"losing":21}}
+{"id":"R-2491","inputs":{"symbol":"OMBR","scene":"rebound","start":315,"lag":1,"tail":15},"expected":{"cutoff":20,"tailMean":29,"worst":40,"worstStart":346,"cutStart":352,"included":8,"losing":21}}
+{"id":"R-2492","inputs":{"symbol":"OMBR","scene":"rebound","start":315,"lag":1,"tail":25},"expected":{"cutoff":15,"tailMean":24,"worst":40,"worstStart":346,"cutStart":357,"included":12,"losing":21}}
+{"id":"R-2493","inputs":{"symbol":"OMBR","scene":"rebound","start":315,"lag":5,"tail":5},"expected":{"cutoff":80,"tailMean":103,"worst":110,"worstStart":355,"cutStart":346,"included":3,"losing":20}}
+{"id":"R-2494","inputs":{"symbol":"OMBR","scene":"rebound","start":315,"lag":5,"tail":10},"expected":{"cutoff":50,"tailMean":80,"worst":110,"worstStart":355,"cutStart":354,"included":5,"losing":20}}
+{"id":"R-2495","inputs":{"symbol":"OMBR","scene":"rebound","start":315,"lag":5,"tail":15},"expected":{"cutoff":45,"tailMean":69,"worst":110,"worstStart":355,"cutStart":352,"included":8,"losing":20}}
+{"id":"R-2496","inputs":{"symbol":"OMBR","scene":"rebound","start":315,"lag":5,"tail":25},"expected":{"cutoff":30,"tailMean":56,"worst":110,"worstStart":355,"cutStart":347,"included":12,"losing":20}}
