@@ -12,3 +12,4 @@
 {"id":"R-1372","inputs":{"symbol":"REVA","scene":"range","start":24,"lag":1,"tail":25},"expected":{"cutoff":85,"tailMean":131,"worst":175,"worstStart":61,"cutStart":29,"included":12,"losing":22}}
 {"id":"R-1373","inputs":{"symbol":"REVA","scene":"range","start":24,"lag":5,"tail":5},"expected":{"cutoff":390,"tailMean":407,"worst":420,"worstStart":63,"cutStart":54,"included":3,"losing":26}}
 {"id":"R-1374","inputs":{"symbol":"REVA","scene":"range","start":24,"lag":5,"tail":10},"expected":{"cutoff":360,"tailMean":387,"worst":420,"worstStart":63,"cutStart":62,"included":5,"losing":26}}
+{"id":"R-1375","inputs":{"symbol":"REVA","scene":"range","start":24,"lag":5,"tail":15},"expected":{"cutoff":270,"tailMean":362,"worst":420,"worstStart":63,"cutStart":60,"included":8,"losing":26}}
