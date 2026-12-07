@@ -25,3 +25,4 @@
 {"id":"L-0025","inputs":{"symbol":"VYRA","scene":"rotation","start":45,"schedule":"trim"},"expected":{"units":12,"fees":320,"net":10075,"fifoReal":340,"lifoReal":1430,"poolReal":857,"fifoBasis":1580145,"lifoBasis":1581235,"poolBasis":1580662}}
 {"id":"L-0026","inputs":{"symbol":"VYRA","scene":"rotation","start":45,"schedule":"stagger"},"expected":{"units":7,"fees":370,"net":7030,"fifoReal":1365,"lifoReal":1925,"poolReal":1601,"fifoBasis":921765,"lifoBasis":922325,"poolBasis":922001}}
 {"id":"L-0027","inputs":{"symbol":"VYRA","scene":"rotation","start":45,"schedule":"rotate"},"expected":{"units":17,"fees":610,"net":12480,"fifoReal":-1545,"lifoReal":-795,"poolReal":-1154,"fifoBasis":2238305,"lifoBasis":2239055,"poolBasis":2238696}}
+{"id":"L-0028","inputs":{"symbol":"VYRA","scene":"rotation","start":45,"schedule":"flat"},"expected":{"units":0,"fees":500,"net":3925,"fifoReal":3925,"lifoReal":3925,"poolReal":3925,"fifoBasis":0,"lifoBasis":0,"poolBasis":0}}
