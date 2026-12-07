@@ -10,6 +10,7 @@ import shlex
 import sys
 
 from .slot_finder_quorum_clinic import COUNT, DELAYS, PER_SHARD, POLICIES, Day, compact, records
+from .slot_finder_quorum_compare import compare
 from .slot_finder_time_ranges import clock
 
 SHELF = Path(__file__).resolve().parents[1] / 'examples' / 'quorum'
@@ -88,6 +89,9 @@ def main(argv=None, *, root=SHELF, out=None):
     subs = parser.add_subparsers(required=True, dest='cmd')
     subs.add_parser('list')
     subs.add_parser('check').add_argument('chapter', nargs='?')
+    pairing = subs.add_parser('compare', help='compare two policies at the same experiment coordinate')
+    pairing.add_argument('before')
+    pairing.add_argument('after')
     for verb in ('show', 'calendar'):
         subs.add_parser(verb).add_argument('id')
     args = parser.parse_args(argv)
@@ -97,7 +101,9 @@ def main(argv=None, *, root=SHELF, out=None):
             for code, (_, s) in books.items():
                 print(f"{code} · {s['title']} · {COUNT} cases", file=out)
             return 0
-        if args.cmd == 'check':
+        if args.cmd == 'compare':
+            result = compare(locate(books, args.before), locate(books, args.after))
+        elif args.cmd == 'check':
             keys = [args.chapter] if args.chapter else books
             result = [check_chapter(*books[k]) for k in keys]
         else:

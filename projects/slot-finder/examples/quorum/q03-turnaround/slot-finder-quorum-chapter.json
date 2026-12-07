@@ -1,0 +1,72 @@
+{
+  "code": "Q03",
+  "slug": "turnaround",
+  "title": "Setup versus cleanup",
+  "question": "How do asymmetric buffers change the last feasible start before a booking and the first after it?",
+  "pivot": "Move the start of the Kiln cleanup and the end of the Press booking in opposite directions.",
+  "windows": [
+    [
+      "12:00",
+      "13:52"
+    ]
+  ],
+  "manual": [],
+  "step": 5,
+  "anchor": "12:02",
+  "durations": [
+    8,
+    16,
+    25,
+    40
+  ],
+  "bookings": [
+    [
+      "Kiln",
+      "12:30",
+      "13:01",
+      "busy",
+      1,
+      0
+    ],
+    [
+      "Press",
+      "12:35",
+      "13:14",
+      "busy",
+      0,
+      -1
+    ],
+    [
+      "Wash",
+      "12:12",
+      "12:41",
+      "busy",
+      0,
+      0
+    ],
+    [
+      "Wash",
+      "13:08",
+      "13:37",
+      "tentative",
+      0,
+      0
+    ],
+    [
+      "Bench",
+      "12:50",
+      "13:05",
+      "busy",
+      0,
+      0
+    ],
+    [
+      "Bench",
+      "13:06",
+      "13:20",
+      "free",
+      0,
+      0
+    ]
+  ]
+}
