@@ -9,3 +9,4 @@
 {"id":"L-1209","inputs":{"symbol":"KESR","scene":"rebound","start":151,"schedule":"trim"},"expected":{"units":12,"fees":320,"net":12885,"fifoReal":5580,"lifoReal":2330,"poolReal":3985,"fifoBasis":499095,"lifoBasis":495845,"poolBasis":497500}}
 {"id":"L-1210","inputs":{"symbol":"KESR","scene":"rebound","start":151,"schedule":"stagger"},"expected":{"units":7,"fees":370,"net":11880,"fifoReal":7515,"lifoReal":5155,"poolReal":6268,"fifoBasis":291035,"lifoBasis":288675,"poolBasis":289788}}
 {"id":"L-1211","inputs":{"symbol":"KESR","scene":"rebound","start":151,"schedule":"rotate"},"expected":{"units":17,"fees":610,"net":16380,"fifoReal":7795,"lifoReal":5245,"poolReal":6180,"fifoBasis":708815,"lifoBasis":706265,"poolBasis":707200}}
+{"id":"L-1212","inputs":{"symbol":"KESR","scene":"rebound","start":151,"schedule":"flat"},"expected":{"units":0,"fees":500,"net":10920,"fifoReal":10920,"lifoReal":10920,"poolReal":10920,"fifoBasis":0,"lifoBasis":0,"poolBasis":0}}
