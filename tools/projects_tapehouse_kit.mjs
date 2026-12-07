@@ -154,6 +154,14 @@ manifests['stock-market'].push(
   'stock_market_tail_risk_report.mjs',
   'stock_market_tail_risk_report.test.mjs',
 );
+manifests['trading-terminal'].push(
+  'trading_terminal_exit_depth.mjs',
+  'trading_terminal_exit_depth.test.mjs',
+  'trading_terminal_exit_depth_cases.mjs',
+  'trading_terminal_exit_depth_cases.test.mjs',
+  'trading_terminal_exit_depth_report.mjs',
+  'trading_terminal_exit_depth_report.test.mjs',
+);
 const additions = {
   finance: ['finance_reserve_lab', 'finance_reserve_cases'],
   'stock-market': [

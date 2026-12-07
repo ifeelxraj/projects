@@ -1,3 +1,4 @@
+import { deskReport as exitdepthReport } from './trading_terminal_exit_depth_report.mjs';
 import { deskReport as tailriskReport } from '../stock-market/stock_market_tail_risk_report.mjs';
 import { deskReport as sinkingReport } from '../finance/finance_sinking_fund_report.mjs';
 import { deskReport as unitreturnReport } from '../free-demo-account/demo_account_unit_return_report.mjs';
@@ -16,6 +17,7 @@ import { payoffReport } from '../finance/finance_payoff_report.mjs';
 import { drawdownReport } from '../stock-market/stock_market_drawdown_report.mjs';
 import { executionReport } from './trading_terminal_execution_report.mjs';
 const presenters = {
+  exitdepth: exitdepthReport,
   tailrisk: tailriskReport,
   sinking: sinkingReport,
   unitreturn: unitreturnReport,
