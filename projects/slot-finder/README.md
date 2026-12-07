@@ -94,3 +94,5 @@ Try the [room quorum clinic](examples/quorum/) for reproducible calendars, worke
 `python3 -m slotfind.slot_finder_quorum_lab at Q01-0434 09:00` explains an *omitted* start. Two rooms are free at every minute but only Cedar stays free for the full hour. The command distinguishes an actual room shortage, a handover, an off-grid start and a request outside work hours.
 
 For an offline handout, run `python3 -m slotfind.slot_finder_quorum_lab sheet Q01-0434 > handover.html`. Open the file locally or print it. It contains the checked alternatives, a minute-by-minute handover witness if one exists, and the fictional raw bookings. It has no scripts, external fonts or account data.
+
+For `quorum`, `--near HH:MM` ranks eligible starts by distance (earlier first at ties); `--non-overlap` instead packs a single chronological track. `--limit N` is applied **after** either operation. Each result keeps its own eligible room list; packing does not allocate individual rooms or optimize simultaneous sessions.

@@ -49,3 +49,17 @@ def options(plan, duration, *, required=1, step=15, anchor=0):
         active.difference_update(stops.get(boundary, ()))
         active.update(starts.get(boundary, ()))
         previous = boundary
+
+
+def rank(choices, *, near=None, pack=False):
+    """Rank alternatives or pack one time-ordered track, never reserve/balance rooms."""
+    if near is not None and pack:
+        raise ValueError("choose proximity or chronological packing, not both")
+    if near is not None:
+        yield from sorted(choices, key=lambda o: (abs(o.interval.start-near), o.interval.start))
+        return
+    until = 0
+    for option in choices:
+        if not pack or option.interval.start >= until:
+            yield option
+            until = option.interval.end

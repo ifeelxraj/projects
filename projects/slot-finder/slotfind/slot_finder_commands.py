@@ -5,7 +5,7 @@ import sys
 
 from .slot_finder_calendar_reader import CalendarError, SelectionError, bookings
 from .slot_finder_schedule import prepare
-from .slot_finder_quorum import options as quorum_options
+from .slot_finder_quorum import options as quorum_options, rank as rank_quorum
 from .slot_finder_output import write_quorum, write_blocks, write_explanation, write_names, write_summary
 from .slot_finder_meeting_slots import candidates, non_overlapping
 from .slot_finder_time_ranges import duration_minutes, minute, span
@@ -78,6 +78,9 @@ def parser():
     quorum.add_argument("--at-least", type=positive_count, required=True, metavar="ROOMS")
     quorum.add_argument("--step", type=positive_minutes, default=15)
     quorum.add_argument("--anchor", type=minute, default=0, metavar="HH:MM")
+    q_order = quorum.add_mutually_exclusive_group()
+    q_order.add_argument("--near", type=minute, metavar="HH:MM", help="rank qualifying starts by proximity")
+    q_order.add_argument("--non-overlap", action="store_true", help="pack one chronological sequence of meetings")
     quorum.add_argument("--limit", type=result_limit, metavar="N")
     summary = commands.add_parser("summary", help="reconcile working, free and occupied minutes")
     schedule_options(summary)
@@ -123,7 +126,8 @@ def main(argv=None, *, stdin=None, stdout=None, stderr=None):
         return 2
     if args.command == "quorum":
         choices = quorum_options(plan, args.duration, required=args.at_least, step=args.step, anchor=args.anchor)
-        count = write_quorum(islice(choices, args.limit), args.format, stdout)
+        ordered = rank_quorum(choices, near=args.near, pack=args.non_overlap)
+        count = write_quorum(islice(ordered, args.limit), args.format, stdout)
         return 3 if args.require_match and not count else 0
     if args.command == "rooms":
         names = plan.available_resources(args.request)
