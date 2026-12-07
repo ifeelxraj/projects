@@ -1,0 +1,72 @@
+{
+  "code": "Q07",
+  "slug": "window-seams",
+  "title": "Touching shifts and a one-minute closure",
+  "question": "May a meeting cross touching work windows? What changes at an actual one-minute closure?",
+  "pivot": "Move the Maple release across the touching seam; vary the Pine booking that spans the later closure.",
+  "windows": [
+    [
+      "10:00",
+      "10:37"
+    ],
+    [
+      "10:37",
+      "11:05"
+    ],
+    [
+      "11:06",
+      "11:49"
+    ]
+  ],
+  "manual": [],
+  "step": 4,
+  "anchor": "10:01",
+  "durations": [
+    8,
+    17,
+    29,
+    44
+  ],
+  "bookings": [
+    [
+      "Maple",
+      "10:06",
+      "10:38",
+      "busy",
+      0,
+      1
+    ],
+    [
+      "Pine",
+      "10:48",
+      "11:18",
+      "busy",
+      1,
+      1
+    ],
+    [
+      "Yew",
+      "10:31",
+      "10:56",
+      "tentative",
+      0,
+      0
+    ],
+    [
+      "Oak",
+      "11:05",
+      "11:06",
+      "busy",
+      0,
+      0
+    ],
+    [
+      "Oak",
+      "10:21",
+      "10:42",
+      "free",
+      0,
+      0
+    ]
+  ]
+}

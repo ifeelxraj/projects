@@ -1,4 +1,5 @@
 import io
+from copy import deepcopy
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -6,7 +7,7 @@ import unittest
 
 from slotfind.slot_finder_time_ranges import clock
 from slotfind.slot_finder_commands import main as query
-from slotfind.slot_finder_quorum_clinic import Day, compact, records
+from slotfind.slot_finder_quorum_clinic import Day, compact, records, validate_spec
 from slotfind.slot_finder_quorum_lab import SPEC, catalog, check_chapter, cli_args, locate, main, shard
 
 
@@ -49,3 +50,15 @@ class RoomClinic(unittest.TestCase):
                 locate(books,'Q00-0001')
             with self.assertRaises(ValueError):
                 check_chapter(folder,self.spec)
+
+    def test_reject_a_shared_template_mistake_even_if_both_engines_would_agree(self):
+        validate_spec(self.spec)
+        for index, value in [(0, '  A'), (3, 'tentitive'), (4, True), (4, 2)]:
+            s = deepcopy(self.spec)
+            s['bookings'][0][index] = value
+            with self.assertRaises(ValueError):
+                validate_spec(s)
+        s = deepcopy(self.spec)
+        s['bookings'][0][2] = '09:02'  # When delay is -12 the end would precede the start.
+        with self.assertRaises(ValueError):
+            validate_spec(s)
