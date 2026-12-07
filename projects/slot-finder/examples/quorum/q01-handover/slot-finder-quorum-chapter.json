@@ -1,0 +1,56 @@
+{
+  "code": "Q01",
+  "slug": "handover",
+  "title": "The room handover",
+  "question": "If two rooms are always free, are the same two free for the full hour?",
+  "pivot": "Move the handover between Birch and Ash; one booking ends exactly when the other starts.",
+  "windows": [
+    [
+      "09:00",
+      "10:00"
+    ]
+  ],
+  "manual": [],
+  "step": 5,
+  "anchor": "09:00",
+  "durations": [
+    10,
+    20,
+    30,
+    60
+  ],
+  "bookings": [
+    [
+      "Ash",
+      "09:00",
+      "09:30",
+      "busy",
+      0,
+      1
+    ],
+    [
+      "Birch",
+      "09:30",
+      "10:00",
+      "busy",
+      1,
+      0
+    ],
+    [
+      "Cedar",
+      "09:00",
+      "10:00",
+      "free",
+      0,
+      0
+    ],
+    [
+      "Dune",
+      "09:00",
+      "10:00",
+      "tentative",
+      0,
+      0
+    ]
+  ]
+}

@@ -61,3 +61,25 @@ def write_names(names, fmt, output):
     else:
         for name in names:
             print(name, file=output)
+
+
+def write_quorum(choices, fmt, output):
+    def rows():
+        for option in choices:
+            yield dict(describe(option.interval), count=len(option.rooms), rooms=list(option.rooms))
+    if fmt == "json":
+        result = list(rows())
+        print(json.dumps(result, ensure_ascii=False), file=output)
+        return len(result)
+    writer = csv.writer(output, lineterminator="\n") if fmt == "csv" else None
+    if writer:
+        writer.writerow(("start", "end", "minutes", "count", "rooms_json"))
+    count = 0
+    for r in rows():
+        rooms = json.dumps(r['rooms'], ensure_ascii=False)
+        if writer:
+            writer.writerow((r['start'], r['end'], r['minutes'], r['count'], rooms))
+        else:
+            print(f"{r['start']}-{r['end']} · {r['count']} available: {rooms}", file=output)
+        count += 1
+    return count

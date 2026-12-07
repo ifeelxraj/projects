@@ -5,7 +5,8 @@ import sys
 
 from .slot_finder_calendar_reader import CalendarError, SelectionError, bookings
 from .slot_finder_schedule import prepare
-from .slot_finder_output import write_blocks, write_explanation, write_names, write_summary
+from .slot_finder_quorum import options as quorum_options
+from .slot_finder_output import write_quorum, write_blocks, write_explanation, write_names, write_summary
 from .slot_finder_meeting_slots import candidates, non_overlapping
 from .slot_finder_time_ranges import duration_minutes, minute, span
 
@@ -29,6 +30,13 @@ def nonnegative_minutes(text):
         return duration_minutes(text)
     except ValueError as exc:
         raise argparse.ArgumentTypeError(str(exc)) from exc
+
+
+def positive_count(text):
+    n = int(text)
+    if n < 1:
+        raise argparse.ArgumentTypeError("room count must be positive")
+    return n
 
 
 def result_limit(text):
@@ -64,6 +72,13 @@ def parser():
     slots.add_argument("--limit", type=result_limit, metavar="N", help="emit at most N slots")
     slots.add_argument("--anchor", type=minute, default=0, metavar="HH:MM", help="grid reference time (default midnight)")
     slots.add_argument("--step", type=positive_minutes, default=15, metavar="MINUTES")
+    quorum = commands.add_parser("quorum", help="find starts with enough rooms free for the entire meeting")
+    schedule_options(quorum)
+    quorum.add_argument("--duration", type=positive_minutes, required=True)
+    quorum.add_argument("--at-least", type=positive_count, required=True, metavar="ROOMS")
+    quorum.add_argument("--step", type=positive_minutes, default=15)
+    quorum.add_argument("--anchor", type=minute, default=0, metavar="HH:MM")
+    quorum.add_argument("--limit", type=result_limit, metavar="N")
     summary = commands.add_parser("summary", help="reconcile working, free and occupied minutes")
     schedule_options(summary)
     summary.add_argument("--duration", type=positive_minutes, help="also report packable meeting capacity")
@@ -75,7 +90,7 @@ def parser():
     rooms = commands.add_parser("rooms", help="list individual resources available for the whole request")
     schedule_options(rooms)
     rooms.add_argument("request", type=interval_arg, metavar="START-END")
-    for cmd in (free, slots, rooms):
+    for cmd in (free, slots, rooms, quorum):
         cmd.add_argument("--require-match", action="store_true", help="exit 3 when no results match")
     return root
 
@@ -106,6 +121,10 @@ def main(argv=None, *, stdin=None, stdout=None, stderr=None):
     except (OSError, UnicodeError) as exc:
         print(f"calendar input: {exc}", file=stderr)
         return 2
+    if args.command == "quorum":
+        choices = quorum_options(plan, args.duration, required=args.at_least, step=args.step, anchor=args.anchor)
+        count = write_quorum(islice(choices, args.limit), args.format, stdout)
+        return 3 if args.require_match and not count else 0
     if args.command == "rooms":
         names = plan.available_resources(args.request)
         write_names(names, args.format, stdout)

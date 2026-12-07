@@ -75,3 +75,16 @@ The [examples](examples/) contain sample bookings and a command to try. The
   unknown resource or unreadable input. Diagnostics use stderr.
 
 See [Calendar contract and scheduling math](slot-finder-calendar-guide.md) for import details, boundary rules and ranking.
+
+### Find a whole-meeting room quorum
+
+`quorum --at-least N` lists grid starts where **the same N or more rooms** remain free for the entire meeting. It names all eligible rooms, not just the first N. Two rooms free for alternating halves cannot host one uninterrupted meeting. Candidates are alternatives, not reservations. All windows, resource filters, booking statuses and buffers have the same meaning as for `rooms`.
+
+```sh
+./slot-finder quorum --calendar examples/slot-finder-morning-bookings.csv \
+  --window 09:00-12:00 --duration 30m --step 10m --at-least 2 --format json
+```
+
+The [start-range sweep](slotfind/slot_finder_quorum.py) changes membership only at grid boundaries. CSV encodes the room list as a JSON array in one field so commas in names are unambiguous.
+
+Try the [room quorum clinic](examples/quorum/) for reproducible calendars, worked counterexamples and independently checked start/room identities.
