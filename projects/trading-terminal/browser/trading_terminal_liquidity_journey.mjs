@@ -82,7 +82,11 @@ try {
     await p.goto(base + '/' + l.slug + '/');
     await p.locator(`a[href="/labs/?case=${l.id}"]`).click();
     await p.locator('#metrics').filter({ hasText: l.expect }).waitFor();
-    assert.equal(await p.locator('#shelf-size').innerText(), shelfLabel);
+    // The chip visually uppercases its label. Check the visible count and words independently of that CSS casing.
+    assert.equal(
+      (await p.locator('#shelf-size').innerText()).trim().toLowerCase(),
+      shelfLabel,
+    );
     const before = await p.locator('#metrics').innerText();
     await p.getByRole('button', { name: l.witness, exact: false }).click();
     const focused = p.locator('#ledger tbody tr:focus');
