@@ -22,7 +22,13 @@ LIQUIDITY = {
     'B': ('trading-terminal', 'bracket', 'trading_terminal_bracket', 1200),
     'U': ('free-demo-account', 'unitreturn', 'demo_account_unit_return', 1320),
 }
-EDITIONS = {'scenario': SERIES, 'liquidity': LIQUIDITY}
+RESEARCH = {
+    'G': ('finance', 'sinking', 'finance_sinking_fund', 2496),
+    'R': ('stock-market', 'tailrisk', 'stock_market_tail_risk', 2496),
+    'X': ('trading-terminal', 'exitdepth', 'trading_terminal_exit_depth', 2496),
+    'L': ('free-demo-account', 'lotrelief', 'demo_account_lot_relief', 2496),
+}
+EDITIONS = {'scenario': SERIES, 'liquidity': LIQUIDITY, 'research': RESEARCH}
 
 
 def shard_lengths(n):
@@ -149,7 +155,7 @@ def main(argv=None):
     p.add_argument('--expect-originals', type=int)
     p.add_argument('--day', help='Require every original author/committer timestamp to be on this YYYY-MM-DD UTC')
     p.add_argument('--edition', choices=tuple(EDITIONS), default='scenario',
-                   help='Select exactly the original or liquidity delivery, never combine them.')
+                   help='Select one delivery; earlier or later reference records must not appear in its range.')
     p.add_argument('--complete', action='store_true', help='Require all series in the chosen delivery')
     a = p.parse_args(argv)
     try:

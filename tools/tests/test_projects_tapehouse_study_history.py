@@ -42,3 +42,25 @@ class HistoryContract(unittest.TestCase):
             case_change(title, change)
         with self.assertRaises(ValueError):
             case_change(self.title, self.files, LIQUIDITY)
+
+    def test_research_edition_has_four_short_final_shards_not_four_padded_ones(self):
+        from tools.projects_tapehouse_study_history import EDITIONS, shard_lengths
+        research = EDITIONS['research']
+        self.assertEqual(set(research), set('GRXL'))
+        for prefix, (slug, lab, stem, count) in research.items():
+            with self.subTest(prefix=prefix):
+                self.assertEqual(shard_lengths(count), [40]*62+[16])
+                path = f'projects/{slug}/studies/{lab}/{stem}_063.jsonl'
+                files = [['1', '0', path]]
+                title = f'test({slug}): {prefix}-2496 final observation'
+                contract = case_change(title, files, research)
+                self.assertEqual(contract, (prefix, 2496, path))
+                raw = '+{"id":"'+prefix+'-2496","inputs":{"n":1},"expected":{"n":2}}'
+                self.assertEqual(record_patch(['+++ b/'+path, '@@ -15,0 +16 @@', raw], contract)[0], raw[1:]+'\n')
+                with self.assertRaises(ValueError):
+                    case_change(title.replace('2496', '2497'), files, research)
+                for previous in ('scenario', 'liquidity'):
+                    with self.assertRaises(ValueError):
+                        case_change(title, files, EDITIONS[previous])
+        with self.assertRaises(ValueError):
+            case_change(self.title, self.files, research)
