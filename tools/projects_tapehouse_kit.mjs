@@ -69,6 +69,8 @@ const manifests = {
     'browser/trading_terminal_journey.mjs',
     'browser/trading_terminal_studies_journey.mjs',
     'browser/trading_terminal_liquidity_journey.mjs',
+    'browser/trading_terminal_study_walk.mjs',
+    'browser/trading_terminal_research_journey.mjs',
     'browser/trading_terminal_fieldbook_journey.mjs',
     'public/terminal.css',
     'public/terminal_desk.mjs',
