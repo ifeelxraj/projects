@@ -2,3 +2,4 @@
 {"id":"R-0802","inputs":{"symbol":"ARVO","scene":"range","start":182,"lag":1,"tail":10},"expected":{"cutoff":65,"tailMean":92,"worst":120,"worstStart":214,"cutStart":210,"included":5,"losing":24}}
 {"id":"R-0803","inputs":{"symbol":"ARVO","scene":"range","start":182,"lag":1,"tail":15},"expected":{"cutoff":55,"tailMean":81,"worst":120,"worstStart":214,"cutStart":223,"included":8,"losing":24}}
 {"id":"R-0804","inputs":{"symbol":"ARVO","scene":"range","start":182,"lag":1,"tail":25},"expected":{"cutoff":35,"tailMean":65,"worst":120,"worstStart":214,"cutStart":200,"included":12,"losing":24}}
+{"id":"R-0805","inputs":{"symbol":"ARVO","scene":"range","start":182,"lag":5,"tail":5},"expected":{"cutoff":195,"tailMean":220,"worst":245,"worstStart":210,"cutStart":204,"included":3,"losing":30}}
