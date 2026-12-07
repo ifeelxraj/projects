@@ -162,6 +162,14 @@ manifests['trading-terminal'].push(
   'trading_terminal_exit_depth_report.mjs',
   'trading_terminal_exit_depth_report.test.mjs',
 );
+manifests['free-demo-account'].push(
+  'demo_account_lot_relief.mjs',
+  'demo_account_lot_relief.test.mjs',
+  'demo_account_lot_relief_cases.mjs',
+  'demo_account_lot_relief_cases.test.mjs',
+  'demo_account_lot_relief_report.mjs',
+  'demo_account_lot_relief_report.test.mjs',
+);
 const additions = {
   finance: ['finance_reserve_lab', 'finance_reserve_cases'],
   'stock-market': [
