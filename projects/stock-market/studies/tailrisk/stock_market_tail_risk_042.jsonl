@@ -24,3 +24,4 @@
 {"id":"R-1664","inputs":{"symbol":"TULA","scene":"rotation","start":315,"lag":5,"tail":25},"expected":{"cutoff":75,"tailMean":163,"worst":285,"worstStart":321,"cutStart":355,"included":12,"losing":20}}
 {"id":"R-1665","inputs":{"symbol":"TULA","scene":"range","start":0,"lag":1,"tail":5},"expected":{"cutoff":75,"tailMean":90,"worst":95,"worstStart":44,"cutStart":13,"included":3,"losing":18}}
 {"id":"R-1666","inputs":{"symbol":"TULA","scene":"range","start":0,"lag":1,"tail":10},"expected":{"cutoff":65,"tailMean":81,"worst":95,"worstStart":44,"cutStart":3,"included":5,"losing":18}}
+{"id":"R-1667","inputs":{"symbol":"TULA","scene":"range","start":0,"lag":1,"tail":15},"expected":{"cutoff":50,"tailMean":73,"worst":95,"worstStart":44,"cutStart":4,"included":8,"losing":18}}
