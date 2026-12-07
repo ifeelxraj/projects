@@ -33,3 +33,4 @@
 {"id":"L-2033","inputs":{"symbol":"MORI","scene":"range","start":118,"schedule":"trim"},"expected":{"units":12,"fees":320,"net":19655,"fifoReal":7820,"lifoReal":5390,"poolReal":6583,"fifoBasis":1418445,"lifoBasis":1416015,"poolBasis":1417208}}
 {"id":"L-2034","inputs":{"symbol":"MORI","scene":"range","start":118,"schedule":"stagger"},"expected":{"units":7,"fees":370,"net":19435,"fifoReal":12405,"lifoReal":10105,"poolReal":11049,"fifoBasis":827300,"lifoBasis":825000,"poolBasis":825944}}
 {"id":"L-2035","inputs":{"symbol":"MORI","scene":"range","start":118,"schedule":"rotate"},"expected":{"units":17,"fees":610,"net":24905,"fifoReal":10285,"lifoReal":8135,"poolReal":8730,"fifoBasis":2011610,"lifoBasis":2009460,"poolBasis":2010055}}
+{"id":"L-2036","inputs":{"symbol":"MORI","scene":"range","start":118,"schedule":"flat"},"expected":{"units":0,"fees":500,"net":19040,"fifoReal":19040,"lifoReal":19040,"poolReal":19040,"fifoBasis":0,"lifoBasis":0,"poolBasis":0}}
