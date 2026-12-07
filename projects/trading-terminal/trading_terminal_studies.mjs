@@ -1,3 +1,4 @@
+import { deskStudy as sinkingStudy } from '../finance/finance_sinking_fund_cases.mjs';
 import { deskStudy as unitreturnStudy } from '../free-demo-account/demo_account_unit_return_cases.mjs';
 import { deskStudy as bracketStudy } from './trading_terminal_bracket_cases.mjs';
 import { deskStudy as benchmarkStudy } from '../stock-market/stock_market_benchmark_cases.mjs';
@@ -31,6 +32,7 @@ export const studyList = [
   benchmarkStudy,
   bracketStudy,
   unitreturnStudy,
+  sinkingStudy,
 ];
 export const span = 40;
 export const publicStudy = ({ key, prefix, count, title, subtitle, fields, slug }) => ({

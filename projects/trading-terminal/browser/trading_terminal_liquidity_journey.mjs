@@ -75,17 +75,14 @@ try {
       issues.push('Unexpected origin or account access');
     if (r.method() === 'POST') posts.push(u.pathname);
   });
+  const catalog = await (await ctx.request.get(base + '/api/studies')).json();
+  const shelfLabel = catalog.total.toLocaleString('en-IN') + ' reference experiments';
   for (const l of labs) {
     stage = l.id + ' reference';
     await p.goto(base + '/' + l.slug + '/');
     await p.locator(`a[href="/labs/?case=${l.id}"]`).click();
     await p.locator('#metrics').filter({ hasText: l.expect }).waitFor();
-    assert.ok(
-      await p
-        .locator('#shelf-size')
-        .innerText()
-        .then((s) => s.includes('7,460')),
-    );
+    assert.equal(await p.locator('#shelf-size').innerText(), shelfLabel);
     const before = await p.locator('#metrics').innerText();
     await p.getByRole('button', { name: l.witness, exact: false }).click();
     const focused = p.locator('#ledger tbody tr:focus');

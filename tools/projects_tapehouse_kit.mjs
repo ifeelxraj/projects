@@ -138,6 +138,14 @@ manifests['free-demo-account'].push(
   'demo_account_unit_return_report.mjs',
   'demo_account_unit_return_report.test.mjs',
 );
+manifests['finance'].push(
+  'finance_sinking_fund.mjs',
+  'finance_sinking_fund.test.mjs',
+  'finance_sinking_fund_cases.mjs',
+  'finance_sinking_fund_cases.test.mjs',
+  'finance_sinking_fund_report.mjs',
+  'finance_sinking_fund_report.test.mjs',
+);
 const additions = {
   finance: ['finance_reserve_lab', 'finance_reserve_cases'],
   'stock-market': [

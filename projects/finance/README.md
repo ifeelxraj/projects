@@ -19,3 +19,7 @@ Browse [840 generated two-loan references](studies/payoff/) or inspect the [repa
 ## When does the paycheck actually clear?
 
 Open `/labs/?case=C-0182` in the same server. In this Saturday-start example the first pay is posted Monday (day 3), after the day 2 rent and ₹4,800 one-off. The plan ends the month **positive ₹3,305**, but needs **₹9,740 more opening cash** to cover every daily close. Switch day one to Monday and compare the two references. Compare all [1,260 finite schedules](studies/calendar/) or reproduce them with `node tools/projects_tapehouse_studies.mjs check calendar` from the repository root. Weekends are modelled; holidays, overdrafts and real banking are not.
+
+## Prove a savings installment is enough
+
+Open `/labs/?case=G-0004`: a ₹24,000 tool kit, ₹3,000 opening cash, six months and no final-month deposit. Five installments of **₹4,200** meet the target; five of **₹4,199.99** miss by **₹0.05**. Compare a rising-cost goal or a different monthly yield. Each of the [2,496 reference studies](studies/sinking/) includes an independently checked minimality witness, not just a projected balance.
