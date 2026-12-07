@@ -11,6 +11,7 @@ import sys
 
 from .slot_finder_quorum_clinic import COUNT, DELAYS, PER_SHARD, POLICIES, Day, compact, records
 from .slot_finder_quorum_compare import compare
+from .slot_finder_quorum_sheet import sheet
 from .slot_finder_quorum_evidence import explain_start
 from .slot_finder_time_ranges import clock, minute
 
@@ -96,7 +97,7 @@ def main(argv=None, *, root=SHELF, out=None):
     pairing = subs.add_parser('compare', help='compare two policies at the same experiment coordinate')
     pairing.add_argument('before')
     pairing.add_argument('after')
-    for verb in ('show', 'calendar'):
+    for verb in ('show', 'calendar', 'sheet'):
         subs.add_parser(verb).add_argument('id')
     args = parser.parse_args(argv)
     try:
@@ -115,6 +116,9 @@ def main(argv=None, *, root=SHELF, out=None):
             result = [check_chapter(*books[k]) for k in keys]
         else:
             spec, c, day, starts = locate(books, args.id)
+            if args.cmd == 'sheet':
+                out.write(sheet(spec, c, day, starts))
+                return 0
             if args.cmd == 'calendar':
                 writer = csv.writer(out, lineterminator='\n')
                 writer.writerow(['resource','start','end','status'])
