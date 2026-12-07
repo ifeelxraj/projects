@@ -18,3 +18,4 @@ Each chapter has 13 numbered shards of 64 one-line records: 13 timing changes (�
 | --- | --- | ---: | ---: | ---: |
 | [Q01 · The room handover](q01-handover/) | `Q01-0434` | 832 | 377 | 104 |
 | [Q02 · Across the lunch break](q02-split-shift/) | `Q02-0419` | 832 | 243 | 271 |
+| [Q03 · Setup versus cleanup](q03-turnaround/) | `Q03-0434` | 832 | 132 | 142 |

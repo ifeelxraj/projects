@@ -88,3 +88,5 @@ See [Calendar contract and scheduling math](slot-finder-calendar-guide.md) for i
 The [start-range sweep](slotfind/slot_finder_quorum.py) changes membership only at grid boundaries. CSV encodes the room list as a JSON array in one field so commas in names are unambiguous.
 
 Try the [room quorum clinic](examples/quorum/) for reproducible calendars, worked counterexamples and independently checked start/room identities.
+
+`python3 -m slotfind.slot_finder_quorum_lab compare Q03-0402 Q03-0406` holds the calendar, 16-minute meeting and two-room threshold fixed and changes the turnaround policy. A lost start is different from a start that still works with fewer room choices; the report lists both separately.
