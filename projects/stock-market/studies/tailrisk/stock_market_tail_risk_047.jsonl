@@ -32,3 +32,4 @@
 {"id":"R-1872","inputs":{"symbol":"TULA","scene":"rebound","start":315,"lag":5,"tail":25},"expected":{"cutoff":-140,"tailMean":-90,"worst":-20,"worstStart":362,"cutStart":345,"included":12,"losing":0}}
 {"id":"R-1873","inputs":{"symbol":"MORI","scene":"rotation","start":0,"lag":1,"tail":5},"expected":{"cutoff":95,"tailMean":110,"worst":120,"worstStart":38,"cutStart":42,"included":3,"losing":15}}
 {"id":"R-1874","inputs":{"symbol":"MORI","scene":"rotation","start":0,"lag":1,"tail":10},"expected":{"cutoff":80,"tailMean":100,"worst":120,"worstStart":38,"cutStart":2,"included":5,"losing":15}}
+{"id":"R-1875","inputs":{"symbol":"MORI","scene":"rotation","start":0,"lag":1,"tail":15},"expected":{"cutoff":50,"tailMean":87,"worst":120,"worstStart":38,"cutStart":28,"included":8,"losing":15}}
