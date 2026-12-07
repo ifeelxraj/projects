@@ -15,3 +15,4 @@
 {"id":"R-0695","inputs":{"symbol":"ARVO","scene":"rotation","start":151,"lag":5,"tail":15},"expected":{"cutoff":105,"tailMean":225,"worst":450,"worstStart":154,"cutStart":151,"included":8,"losing":13}}
 {"id":"R-0696","inputs":{"symbol":"ARVO","scene":"rotation","start":151,"lag":5,"tail":25},"expected":{"cutoff":55,"tailMean":164,"worst":450,"worstStart":154,"cutStart":162,"included":12,"losing":13}}
 {"id":"R-0697","inputs":{"symbol":"ARVO","scene":"rotation","start":182,"lag":1,"tail":5},"expected":{"cutoff":70,"tailMean":76,"worst":80,"worstStart":218,"cutStart":208,"included":3,"losing":16}}
+{"id":"R-0698","inputs":{"symbol":"ARVO","scene":"rotation","start":182,"lag":1,"tail":10},"expected":{"cutoff":55,"tailMean":70,"worst":80,"worstStart":218,"cutStart":206,"included":5,"losing":16}}
