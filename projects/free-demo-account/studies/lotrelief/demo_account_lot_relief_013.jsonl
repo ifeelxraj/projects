@@ -30,3 +30,4 @@
 {"id":"L-0510","inputs":{"symbol":"NILA","scene":"range","start":252,"schedule":"small"},"expected":{"units":3,"fees":90,"net":-1145,"fifoReal":100,"lifoReal":-430,"poolReal":-206,"fifoBasis":203610,"lifoBasis":203080,"poolBasis":203304}}
 {"id":"L-0511","inputs":{"symbol":"NILA","scene":"range","start":252,"schedule":"split"},"expected":{"units":13,"fees":670,"net":-5595,"fifoReal":-200,"lifoReal":-3855,"poolReal":-1790,"fifoBasis":882310,"lifoBasis":878655,"poolBasis":880720}}
 {"id":"L-0512","inputs":{"symbol":"NILA","scene":"range","start":252,"schedule":"carry"},"expected":{"units":21,"fees":430,"net":-2785,"fifoReal":1980,"lifoReal":1210,"poolReal":1727,"fifoBasis":1421320,"lifoBasis":1420550,"poolBasis":1421067}}
+{"id":"L-0513","inputs":{"symbol":"NILA","scene":"range","start":340,"schedule":"trim"},"expected":{"units":12,"fees":320,"net":-3835,"fifoReal":-3130,"lifoReal":-1080,"poolReal":-2106,"fifoBasis":800565,"lifoBasis":802615,"poolBasis":801589}}
