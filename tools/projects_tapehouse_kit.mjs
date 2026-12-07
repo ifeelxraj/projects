@@ -203,6 +203,7 @@ manifests['trading-terminal'].push(
   'public/shared/tapehouse_worksheet.mjs',
   'public/shared/tapehouse_case_plot.mjs',
   'trading_terminal_evidence.test.mjs',
+  'trading_terminal_plot_gaps.test.mjs',
 );
 for (const [name, items] of Object.entries(manifests))
   for (const item of ['README.md', 'Makefile', 'public/index.html', ...items]) {
