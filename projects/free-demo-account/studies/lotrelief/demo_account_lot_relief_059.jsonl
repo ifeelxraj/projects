@@ -34,3 +34,4 @@
 {"id":"L-2354","inputs":{"symbol":"OMBR","scene":"range","start":151,"schedule":"stagger"},"expected":{"units":7,"fees":370,"net":-5415,"fifoReal":-4020,"lifoReal":-2570,"poolReal":-3245,"fifoBasis":221020,"lifoBasis":222470,"poolBasis":221795}}
 {"id":"L-2355","inputs":{"symbol":"OMBR","scene":"range","start":151,"schedule":"rotate"},"expected":{"units":17,"fees":610,"net":-6165,"fifoReal":-4040,"lifoReal":-2490,"poolReal":-3048,"fifoBasis":535500,"lifoBasis":537050,"poolBasis":536492}}
 {"id":"L-2356","inputs":{"symbol":"OMBR","scene":"range","start":151,"schedule":"flat"},"expected":{"units":0,"fees":500,"net":-5500,"fifoReal":-5500,"lifoReal":-5500,"poolReal":-5500,"fifoBasis":0,"lifoBasis":0,"poolBasis":0}}
+{"id":"L-2357","inputs":{"symbol":"OMBR","scene":"range","start":151,"schedule":"reload"},"expected":{"units":6,"fees":400,"net":-2660,"fifoReal":-1910,"lifoReal":-1910,"poolReal":-1910,"fifoBasis":189000,"lifoBasis":189000,"poolBasis":189000}}
