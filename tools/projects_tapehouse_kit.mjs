@@ -146,6 +146,14 @@ manifests['finance'].push(
   'finance_sinking_fund_report.mjs',
   'finance_sinking_fund_report.test.mjs',
 );
+manifests['stock-market'].push(
+  'stock_market_tail_risk.mjs',
+  'stock_market_tail_risk.test.mjs',
+  'stock_market_tail_risk_cases.mjs',
+  'stock_market_tail_risk_cases.test.mjs',
+  'stock_market_tail_risk_report.mjs',
+  'stock_market_tail_risk_report.test.mjs',
+);
 const additions = {
   finance: ['finance_reserve_lab', 'finance_reserve_cases'],
   'stock-market': [
