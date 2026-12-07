@@ -19,3 +19,4 @@
 {"id":"R-0379","inputs":{"symbol":"NILA","scene":"rotation","start":151,"lag":1,"tail":15},"expected":{"cutoff":60,"tailMean":75,"worst":90,"worstStart":162,"cutStart":163,"included":8,"losing":21}}
 {"id":"R-0380","inputs":{"symbol":"NILA","scene":"rotation","start":151,"lag":1,"tail":25},"expected":{"cutoff":25,"tailMean":60,"worst":90,"worstStart":162,"cutStart":168,"included":12,"losing":21}}
 {"id":"R-0381","inputs":{"symbol":"NILA","scene":"rotation","start":151,"lag":5,"tail":5},"expected":{"cutoff":225,"tailMean":263,"worst":310,"worstStart":162,"cutStart":161,"included":3,"losing":23}}
+{"id":"R-0382","inputs":{"symbol":"NILA","scene":"rotation","start":151,"lag":5,"tail":10},"expected":{"cutoff":210,"tailMean":239,"worst":310,"worstStart":162,"cutStart":159,"included":5,"losing":23}}
