@@ -1,0 +1,64 @@
+{
+  "code": "Q06",
+  "slug": "grid-phase",
+  "title": "The off-grid interview",
+  "question": "An apparently long gap need not contain a legal start on an eleven-minute grid. Which gaps do?",
+  "pivot": "Slide the Red booking relative to a fixed 09:07 grid; Blue moves the other way.",
+  "windows": [
+    [
+      "09:03",
+      "11:01"
+    ]
+  ],
+  "manual": [],
+  "step": 11,
+  "anchor": "09:07",
+  "durations": [
+    10,
+    11,
+    22,
+    34
+  ],
+  "bookings": [
+    [
+      "Red",
+      "09:35",
+      "10:13",
+      "busy",
+      1,
+      1
+    ],
+    [
+      "Blue",
+      "09:43",
+      "10:19",
+      "busy",
+      -1,
+      -1
+    ],
+    [
+      "Green",
+      "09:13",
+      "09:46",
+      "busy",
+      0,
+      0
+    ],
+    [
+      "Green",
+      "10:23",
+      "10:49",
+      "tentative",
+      0,
+      0
+    ],
+    [
+      "Gold",
+      "09:56",
+      "10:20",
+      "busy",
+      0,
+      0
+    ]
+  ]
+}

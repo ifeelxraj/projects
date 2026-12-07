@@ -26,3 +26,12 @@ class QuorumCLI(unittest.TestCase):
 
     def test_no_matches_and_strict_requirement(self):
         self.assertEqual(self.query('--at-least', '3', '--format', 'json', '--require-match'), (3, '[]\n'))
+
+    def test_limit_is_after_ranking_or_packing(self):
+        args = ('--at-least', '1', '--format', 'json', '--step', '5', '--limit', '2')
+        rc, ranked = self.query(*args, '--near', '09:10')
+        self.assertEqual(rc, 0)
+        self.assertEqual([r['start'] for r in json.loads(ranked)], ['09:10', '09:05'])
+        rc, packed = self.query(*args, '--non-overlap')
+        self.assertEqual(rc, 0)
+        self.assertEqual([r['start'] for r in json.loads(packed)], ['09:00', '09:15'])
