@@ -1,10 +1,10 @@
-import csv
 import io
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+from slotfind.slot_finder_time_ranges import clock
 from slotfind.slot_finder_commands import main as query
 from slotfind.slot_finder_quorum_clinic import Day, compact, records
 from slotfind.slot_finder_quorum_lab import SPEC, catalog, check_chapter, cli_args, locate, main, shard
@@ -40,7 +40,8 @@ class RoomClinic(unittest.TestCase):
                 self.assertEqual(main(['calendar',ident],root=root,out=pipe),0)
                 pipe.seek(0)
                 self.assertEqual(query(cli_args(spec,c,day),stdin=pipe,stdout=out),0)
-                self.assertEqual([tuple(r['rooms']) for r in json.loads(out.getvalue())], [rooms for _,rooms in starts])
+                self.assertEqual([(r['start'], r['end'], tuple(r['rooms'])) for r in json.loads(out.getvalue())],
+                                 [(clock(t), clock(t+c['inputs']['duration']), rooms) for t,rooms in starts])
             with self.assertRaises(ValueError):
                 locate(books,'Q00-0833')
             p=folder/shard(1); p.write_bytes(p.read_bytes().replace(b'"required":1',b'"required":2',1))
