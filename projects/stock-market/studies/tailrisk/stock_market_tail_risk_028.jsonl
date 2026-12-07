@@ -24,3 +24,4 @@
 {"id":"R-1104","inputs":{"symbol":"KESR","scene":"range","start":118,"lag":5,"tail":25},"expected":{"cutoff":50,"tailMean":76,"worst":100,"worstStart":130,"cutStart":142,"included":12,"losing":20}}
 {"id":"R-1105","inputs":{"symbol":"KESR","scene":"range","start":151,"lag":1,"tail":5},"expected":{"cutoff":30,"tailMean":49,"worst":60,"worstStart":188,"cutStart":189,"included":3,"losing":13}}
 {"id":"R-1106","inputs":{"symbol":"KESR","scene":"range","start":151,"lag":1,"tail":10},"expected":{"cutoff":30,"tailMean":39,"worst":60,"worstStart":188,"cutStart":197,"included":5,"losing":13}}
+{"id":"R-1107","inputs":{"symbol":"KESR","scene":"range","start":151,"lag":1,"tail":15},"expected":{"cutoff":20,"tailMean":34,"worst":60,"worstStart":188,"cutStart":186,"included":8,"losing":13}}
