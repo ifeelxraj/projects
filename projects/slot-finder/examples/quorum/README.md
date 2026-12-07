@@ -26,3 +26,4 @@ Each chapter has 13 numbered shards of 64 one-line records: 13 timing changes (�
 | [Q08 · Nested and duplicated holds](q08-nested-holds/) | `Q08-0418` | 832 | 228 | 70 |
 | [Q09 · At the first minute of the day](q09-day-open/) | `Q09-0434` | 832 | 129 | 294 |
 | [Q10 · An exact midnight finish](q10-last-minute/) | `Q10-0418` | 832 | 322 | 280 |
+| [Q11 · Names that survive a CSV round trip](q11-quoted-rooms/) | `Q11-0418` | 832 | 320 | 241 |

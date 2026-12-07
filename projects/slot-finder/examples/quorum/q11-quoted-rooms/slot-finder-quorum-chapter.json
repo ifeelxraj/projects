@@ -1,0 +1,72 @@
+{
+  "code": "Q11",
+  "slug": "quoted-rooms",
+  "title": "Names that survive a CSV round trip",
+  "question": "Do punctuation and non-ASCII names still refer to the same four physical rooms?",
+  "pivot": "Move the comma-named room and the quoted room independently; a cancelled duplicate does not take either away.",
+  "windows": [
+    [
+      "11:45",
+      "13:20"
+    ]
+  ],
+  "manual": [],
+  "step": 5,
+  "anchor": "11:47",
+  "durations": [
+    5,
+    15,
+    25,
+    38
+  ],
+  "bookings": [
+    [
+      "Studio, A",
+      "11:59",
+      "12:33",
+      "busy",
+      1,
+      1
+    ],
+    [
+      "Studio \"A\"",
+      "12:17",
+      "12:51",
+      "busy",
+      -1,
+      0
+    ],
+    [
+      "Studio, A",
+      "11:59",
+      "12:33",
+      "cancelled",
+      1,
+      1
+    ],
+    [
+      "कमरा",
+      "12:44",
+      "13:08",
+      "tentative",
+      0,
+      0
+    ],
+    [
+      "Café",
+      "11:49",
+      "12:13",
+      "busy",
+      0,
+      0
+    ],
+    [
+      "Café",
+      "12:54",
+      "13:12",
+      "busy",
+      0,
+      0
+    ]
+  ]
+}
