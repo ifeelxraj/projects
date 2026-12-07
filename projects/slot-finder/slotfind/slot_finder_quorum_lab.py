@@ -11,7 +11,8 @@ import sys
 
 from .slot_finder_quorum_clinic import COUNT, DELAYS, PER_SHARD, POLICIES, Day, compact, records
 from .slot_finder_quorum_compare import compare
-from .slot_finder_time_ranges import clock
+from .slot_finder_quorum_evidence import explain_start
+from .slot_finder_time_ranges import clock, minute
 
 SHELF = Path(__file__).resolve().parents[1] / 'examples' / 'quorum'
 SPEC = 'slot-finder-quorum-chapter.json'
@@ -89,6 +90,9 @@ def main(argv=None, *, root=SHELF, out=None):
     subs = parser.add_subparsers(required=True, dest='cmd')
     subs.add_parser('list')
     subs.add_parser('check').add_argument('chapter', nargs='?')
+    why = subs.add_parser('at', help='explain why a specific start qualifies or is omitted')
+    why.add_argument('id')
+    why.add_argument('time', metavar='HH:MM')
     pairing = subs.add_parser('compare', help='compare two policies at the same experiment coordinate')
     pairing.add_argument('before')
     pairing.add_argument('after')
@@ -101,7 +105,10 @@ def main(argv=None, *, root=SHELF, out=None):
             for code, (_, s) in books.items():
                 print(f"{code} · {s['title']} · {COUNT} cases", file=out)
             return 0
-        if args.cmd == 'compare':
+        if args.cmd == 'at':
+            _, c, day, _ = locate(books, args.id)
+            result = explain_start(day, minute(args.time), c['inputs']['duration'], c['inputs']['required'])
+        elif args.cmd == 'compare':
             result = compare(locate(books, args.before), locate(books, args.after))
         elif args.cmd == 'check':
             keys = [args.chapter] if args.chapter else books

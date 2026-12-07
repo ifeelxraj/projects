@@ -1,0 +1,72 @@
+{
+  "code": "Q04",
+  "slug": "tentative",
+  "title": "Soft holds and firm bookings",
+  "question": "When a tentative hold is ignored, which entire meetings actually reappear?",
+  "pivot": "Slide both soft holds, leaving confirmed bookings and cancelled holds in place.",
+  "windows": [
+    [
+      "14:00",
+      "15:45"
+    ]
+  ],
+  "manual": [],
+  "step": 6,
+  "anchor": "14:03",
+  "durations": [
+    12,
+    21,
+    36,
+    51
+  ],
+  "bookings": [
+    [
+      "Amber",
+      "14:12",
+      "14:55",
+      "tentative",
+      1,
+      1
+    ],
+    [
+      "Amber",
+      "15:13",
+      "15:41",
+      "busy",
+      0,
+      0
+    ],
+    [
+      "Indigo",
+      "14:40",
+      "15:18",
+      "tentative",
+      -1,
+      -1
+    ],
+    [
+      "Indigo",
+      "14:06",
+      "14:19",
+      "busy",
+      0,
+      0
+    ],
+    [
+      "Ochre",
+      "14:28",
+      "15:11",
+      "busy",
+      0,
+      0
+    ],
+    [
+      "Pearl",
+      "14:00",
+      "15:45",
+      "cancelled",
+      0,
+      0
+    ]
+  ]
+}

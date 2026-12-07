@@ -90,3 +90,5 @@ The [start-range sweep](slotfind/slot_finder_quorum.py) changes membership only 
 Try the [room quorum clinic](examples/quorum/) for reproducible calendars, worked counterexamples and independently checked start/room identities.
 
 `python3 -m slotfind.slot_finder_quorum_lab compare Q03-0402 Q03-0406` holds the calendar, 16-minute meeting and two-room threshold fixed and changes the turnaround policy. A lost start is different from a start that still works with fewer room choices; the report lists both separately.
+
+`python3 -m slotfind.slot_finder_quorum_lab at Q01-0434 09:00` explains an *omitted* start. Two rooms are free at every minute but only Cedar stays free for the full hour. The command distinguishes an actual room shortage, a handover, an off-grid start and a request outside work hours.
