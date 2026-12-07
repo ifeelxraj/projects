@@ -35,3 +35,4 @@
 {"id":"R-2195","inputs":{"symbol":"OMBR","scene":"rotation","start":12,"lag":1,"tail":15},"expected":{"cutoff":20,"tailMean":27,"worst":35,"worstStart":33,"cutStart":36,"included":8,"losing":20}}
 {"id":"R-2196","inputs":{"symbol":"OMBR","scene":"rotation","start":12,"lag":1,"tail":25},"expected":{"cutoff":15,"tailMean":24,"worst":35,"worstStart":33,"cutStart":14,"included":12,"losing":20}}
 {"id":"R-2197","inputs":{"symbol":"OMBR","scene":"rotation","start":12,"lag":5,"tail":5},"expected":{"cutoff":60,"tailMean":73,"worst":75,"worstStart":38,"cutStart":32,"included":3,"losing":26}}
+{"id":"R-2198","inputs":{"symbol":"OMBR","scene":"rotation","start":12,"lag":5,"tail":10},"expected":{"cutoff":55,"tailMean":64,"worst":75,"worstStart":38,"cutStart":45,"included":5,"losing":26}}
