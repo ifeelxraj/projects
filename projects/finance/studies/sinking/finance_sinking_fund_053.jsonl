@@ -20,3 +20,4 @@
 {"id":"G-2100","inputs":{"goal":"care","months":6,"rate":30,"pause":"last"},"expected":{"required":2476368,"target":18195279,"end":18195279,"shortOne":5,"naive":2066667,"naiveEnd":16128265,"paid":12381840,"interest":213439}}
 {"id":"G-2101","inputs":{"goal":"care","months":6,"rate":40,"pause":"none"},"expected":{"required":2055920,"target":18195279,"end":18195284,"shortOne":1,"naive":2066667,"naiveEnd":18260414,"paid":12335520,"interest":259764}}
 {"id":"G-2102","inputs":{"goal":"care","months":6,"rate":40,"pause":"first"},"expected":{"required":2472051,"target":18195279,"end":18195281,"shortOne":3,"naive":2066667,"naiveEnd":16152082,"paid":12360255,"interest":235026}}
+{"id":"G-2103","inputs":{"goal":"care","months":6,"rate":40,"pause":"middle"},"expected":{"required":2468078,"target":18195279,"end":18195280,"shortOne":4,"naive":2066667,"naiveEnd":16168847,"paid":12340390,"interest":254890}}
