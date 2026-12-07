@@ -20,3 +20,4 @@ Each chapter has 13 numbered shards of 64 one-line records: 13 timing changes (�
 | [Q02 · Across the lunch break](q02-split-shift/) | `Q02-0419` | 832 | 243 | 271 |
 | [Q03 · Setup versus cleanup](q03-turnaround/) | `Q03-0434` | 832 | 132 | 142 |
 | [Q04 · Soft holds and firm bookings](q04-tentative/) | `Q04-0402` | 832 | 338 | 110 |
+| [Q05 · Whole-building pause](q05-common-break/) | `Q05-0418` | 832 | 338 | 59 |

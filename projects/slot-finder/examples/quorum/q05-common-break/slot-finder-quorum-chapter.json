@@ -1,0 +1,73 @@
+{
+  "code": "Q05",
+  "slug": "common-break",
+  "title": "Whole-building pause",
+  "question": "Can any room bypass a break that applies to the entire building?",
+  "pivot": "Delay the West reservation and vary when the East reservation ends near the all-room pause.",
+  "windows": [
+    [
+      "08:00",
+      "10:05"
+    ]
+  ],
+  "manual": [
+    [
+      "08:44",
+      "08:51"
+    ],
+    [
+      "09:42",
+      "09:45"
+    ]
+  ],
+  "step": 5,
+  "anchor": "08:00",
+  "durations": [
+    5,
+    14,
+    27,
+    42
+  ],
+  "bookings": [
+    [
+      "West",
+      "08:12",
+      "08:43",
+      "busy",
+      1,
+      1
+    ],
+    [
+      "East",
+      "08:21",
+      "09:04",
+      "tentative",
+      0,
+      1
+    ],
+    [
+      "North",
+      "09:03",
+      "09:26",
+      "busy",
+      0,
+      0
+    ],
+    [
+      "South",
+      "08:00",
+      "08:22",
+      "busy",
+      0,
+      0
+    ],
+    [
+      "South",
+      "09:20",
+      "09:52",
+      "busy",
+      0,
+      0
+    ]
+  ]
+}
