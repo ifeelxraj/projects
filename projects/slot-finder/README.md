@@ -78,6 +78,8 @@ See [Calendar contract and scheduling math](slot-finder-calendar-guide.md) for i
 
 ### Find a whole-meeting room quorum
 
+[Walk through the handover and verify the twelve-chapter delivery](slot-finder-quorum-guide.md).
+
 `quorum --at-least N` lists grid starts where **the same N or more rooms** remain free for the entire meeting. It names all eligible rooms, not just the first N. Two rooms free for alternating halves cannot host one uninterrupted meeting. Candidates are alternatives, not reservations. All windows, resource filters, booking statuses and buffers have the same meaning as for `rooms`.
 
 ```sh
