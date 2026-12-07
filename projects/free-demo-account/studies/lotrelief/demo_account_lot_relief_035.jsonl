@@ -28,3 +28,4 @@
 {"id":"L-1388","inputs":{"symbol":"REVA","scene":"range","start":62,"schedule":"flat"},"expected":{"units":0,"fees":500,"net":6590,"fifoReal":6590,"lifoReal":6590,"poolReal":6590,"fifoBasis":0,"lifoBasis":0,"poolBasis":0}}
 {"id":"L-1389","inputs":{"symbol":"REVA","scene":"range","start":62,"schedule":"reload"},"expected":{"units":6,"fees":400,"net":7655,"fifoReal":1295,"lifoReal":1295,"poolReal":1295,"fifoBasis":910230,"lifoBasis":910230,"poolBasis":910230}}
 {"id":"L-1390","inputs":{"symbol":"REVA","scene":"range","start":62,"schedule":"small"},"expected":{"units":3,"fees":90,"net":3620,"fifoReal":440,"lifoReal":1285,"poolReal":911,"fifoBasis":455115,"lifoBasis":455960,"poolBasis":455586}}
+{"id":"L-1391","inputs":{"symbol":"REVA","scene":"range","start":62,"schedule":"split"},"expected":{"units":13,"fees":670,"net":19210,"fifoReal":5430,"lifoReal":11570,"poolReal":7932,"fifoBasis":1972165,"lifoBasis":1978305,"poolBasis":1974667}}
