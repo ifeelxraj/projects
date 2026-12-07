@@ -27,3 +27,4 @@
 {"id":"R-0307","inputs":{"symbol":"VYRA","scene":"rebound","start":315,"lag":1,"tail":15},"expected":{"cutoff":70,"tailMean":132,"worst":175,"worstStart":362,"cutStart":349,"included":8,"losing":17}}
 {"id":"R-0308","inputs":{"symbol":"VYRA","scene":"rebound","start":315,"lag":1,"tail":25},"expected":{"cutoff":40,"tailMean":102,"worst":175,"worstStart":362,"cutStart":337,"included":12,"losing":17}}
 {"id":"R-0309","inputs":{"symbol":"VYRA","scene":"rebound","start":315,"lag":5,"tail":5},"expected":{"cutoff":495,"tailMean":572,"worst":605,"worstStart":352,"cutStart":361,"included":3,"losing":17}}
+{"id":"R-0310","inputs":{"symbol":"VYRA","scene":"rebound","start":315,"lag":5,"tail":10},"expected":{"cutoff":470,"tailMean":525,"worst":605,"worstStart":352,"cutStart":351,"included":5,"losing":17}}
