@@ -33,3 +33,4 @@
 {"id":"R-2393","inputs":{"symbol":"OMBR","scene":"rebound","start":0,"lag":1,"tail":5},"expected":{"cutoff":55,"tailMean":57,"worst":60,"worstStart":39,"cutStart":40,"included":3,"losing":33}}
 {"id":"R-2394","inputs":{"symbol":"OMBR","scene":"rebound","start":0,"lag":1,"tail":10},"expected":{"cutoff":50,"tailMean":55,"worst":60,"worstStart":39,"cutStart":29,"included":5,"losing":33}}
 {"id":"R-2395","inputs":{"symbol":"OMBR","scene":"rebound","start":0,"lag":1,"tail":15},"expected":{"cutoff":35,"tailMean":52,"worst":60,"worstStart":39,"cutStart":16,"included":8,"losing":33}}
+{"id":"R-2396","inputs":{"symbol":"OMBR","scene":"rebound","start":0,"lag":1,"tail":25},"expected":{"cutoff":25,"tailMean":44,"worst":60,"worstStart":39,"cutStart":21,"included":12,"losing":33}}
