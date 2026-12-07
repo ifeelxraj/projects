@@ -28,3 +28,4 @@
 {"id":"L-0828","inputs":{"symbol":"ARVO","scene":"range","start":340,"schedule":"flat"},"expected":{"units":0,"fees":500,"net":5490,"fifoReal":5490,"lifoReal":5490,"poolReal":5490,"fifoBasis":0,"lifoBasis":0,"poolBasis":0}}
 {"id":"L-0829","inputs":{"symbol":"ARVO","scene":"range","start":340,"schedule":"reload"},"expected":{"units":6,"fees":400,"net":3615,"fifoReal":585,"lifoReal":585,"poolReal":585,"fifoBasis":561810,"lifoBasis":561810,"poolBasis":561810}}
 {"id":"L-0830","inputs":{"symbol":"ARVO","scene":"range","start":340,"schedule":"small"},"expected":{"units":3,"fees":90,"net":1930,"fifoReal":415,"lifoReal":595,"poolReal":546,"fifoBasis":280905,"lifoBasis":281085,"poolBasis":281036}}
+{"id":"L-0831","inputs":{"symbol":"ARVO","scene":"range","start":340,"schedule":"split"},"expected":{"units":13,"fees":670,"net":11315,"fifoReal":4750,"lifoReal":5535,"poolReal":5343,"fifoBasis":1217255,"lifoBasis":1218040,"poolBasis":1217848}}
