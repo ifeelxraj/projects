@@ -5,3 +5,4 @@
 {"id":"R-0485","inputs":{"symbol":"NILA","scene":"range","start":151,"lag":5,"tail":5},"expected":{"cutoff":270,"tailMean":278,"worst":285,"worstStart":159,"cutStart":161,"included":3,"losing":28}}
 {"id":"R-0486","inputs":{"symbol":"NILA","scene":"range","start":151,"lag":5,"tail":10},"expected":{"cutoff":230,"tailMean":266,"worst":285,"worstStart":159,"cutStart":163,"included":5,"losing":28}}
 {"id":"R-0487","inputs":{"symbol":"NILA","scene":"range","start":151,"lag":5,"tail":15},"expected":{"cutoff":175,"tailMean":243,"worst":285,"worstStart":159,"cutStart":152,"included":8,"losing":28}}
+{"id":"R-0488","inputs":{"symbol":"NILA","scene":"range","start":151,"lag":5,"tail":25},"expected":{"cutoff":135,"tailMean":209,"worst":285,"worstStart":159,"cutStart":155,"included":12,"losing":28}}
