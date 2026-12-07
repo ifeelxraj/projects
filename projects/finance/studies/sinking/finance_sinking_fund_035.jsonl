@@ -33,3 +33,4 @@
 {"id":"G-1393","inputs":{"goal":"roof","months":18,"rate":30,"pause":"none"},"expected":{"required":1183530,"target":26657626,"end":26657626,"shortOne":18,"naive":1108334,"naiveEnd":25269027,"paid":21303540,"interest":804086}}
 {"id":"G-1394","inputs":{"goal":"roof","months":18,"rate":30,"pause":"first"},"expected":{"required":1255045,"target":26657626,"end":26657642,"shortOne":1,"naive":1108334,"naiveEnd":24102792,"paid":21335765,"interest":771877}}
 {"id":"G-1395","inputs":{"goal":"roof","months":18,"rate":30,"pause":"middle"},"expected":{"required":1253251,"target":26657626,"end":26657628,"shortOne":15,"naive":1108334,"naiveEnd":24130406,"paid":21305267,"interest":802361}}
+{"id":"G-1396","inputs":{"goal":"roof","months":18,"rate":30,"pause":"last"},"expected":{"required":1251291,"target":26657626,"end":26657642,"shortOne":2,"naive":1108334,"naiveEnd":24160693,"paid":21271947,"interest":835695}}
