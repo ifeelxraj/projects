@@ -28,3 +28,4 @@
 {"id":"G-1508","inputs":{"goal":"roof","months":30,"rate":0,"pause":"last"},"expected":{"required":815538,"target":28200601,"end":28200602,"shortOne":28,"naive":665000,"naiveEnd":23835000,"paid":23650602,"interest":0}}
 {"id":"G-1509","inputs":{"goal":"roof","months":30,"rate":5,"pause":"none"},"expected":{"required":780379,"target":28200601,"end":28200630,"shortOne":1,"naive":665000,"naiveEnd":24714049,"paid":23411370,"interest":239260}}
 {"id":"G-1510","inputs":{"goal":"roof","months":30,"rate":5,"pause":"first"},"expected":{"required":807490,"target":28200601,"end":28200605,"shortOne":26,"naive":665000,"naiveEnd":24039337,"paid":23417210,"interest":233395}}
+{"id":"G-1511","inputs":{"goal":"roof","months":30,"rate":5,"pause":"middle"},"expected":{"required":807295,"target":28200601,"end":28200618,"shortOne":12,"naive":665000,"naiveEnd":24044043,"paid":23411555,"interest":239063}}
