@@ -13,3 +13,4 @@
 {"id":"R-0853","inputs":{"symbol":"ARVO","scene":"rebound","start":24,"lag":5,"tail":5},"expected":{"cutoff":300,"tailMean":321,"worst":340,"worstStart":29,"cutStart":32,"included":3,"losing":32}}
 {"id":"R-0854","inputs":{"symbol":"ARVO","scene":"rebound","start":24,"lag":5,"tail":10},"expected":{"cutoff":285,"tailMean":307,"worst":340,"worstStart":29,"cutStart":25,"included":5,"losing":32}}
 {"id":"R-0855","inputs":{"symbol":"ARVO","scene":"rebound","start":24,"lag":5,"tail":15},"expected":{"cutoff":235,"tailMean":297,"worst":340,"worstStart":29,"cutStart":56,"included":8,"losing":32}}
+{"id":"R-0856","inputs":{"symbol":"ARVO","scene":"rebound","start":24,"lag":5,"tail":25},"expected":{"cutoff":200,"tailMean":267,"worst":340,"worstStart":29,"cutStart":34,"included":12,"losing":32}}
