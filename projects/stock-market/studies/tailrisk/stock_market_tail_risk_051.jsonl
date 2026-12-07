@@ -3,3 +3,4 @@
 {"id":"R-2003","inputs":{"symbol":"MORI","scene":"range","start":45,"lag":1,"tail":15},"expected":{"cutoff":100,"tailMean":125,"worst":150,"worstStart":63,"cutStart":72,"included":8,"losing":26}}
 {"id":"R-2004","inputs":{"symbol":"MORI","scene":"range","start":45,"lag":1,"tail":25},"expected":{"cutoff":90,"tailMean":112,"worst":150,"worstStart":63,"cutStart":88,"included":12,"losing":26}}
 {"id":"R-2005","inputs":{"symbol":"MORI","scene":"range","start":45,"lag":5,"tail":5},"expected":{"cutoff":260,"tailMean":339,"worst":360,"worstStart":59,"cutStart":58,"included":3,"losing":35}}
+{"id":"R-2006","inputs":{"symbol":"MORI","scene":"range","start":45,"lag":5,"tail":10},"expected":{"cutoff":235,"tailMean":290,"worst":360,"worstStart":59,"cutStart":70,"included":5,"losing":35}}
