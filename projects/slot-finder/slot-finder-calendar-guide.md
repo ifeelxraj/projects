@@ -42,3 +42,11 @@ against whole shifts and real overlaps, not rounded percentages. A manual
 block applies to everyone. For machine output, `explain --format json` uses
 `null` as the manual block's resource, and separates its padded interval from
 the exact overlap. Inputs and resource labels stay local; share reports with care.
+
+## A count of free rooms is not a quorum for a meeting
+
+`rooms 09:00-10:00` asks about one exact request. `quorum --duration 1h --at-least 2` instead enumerates grid starts, keeping the names returned by the whole-request test at each qualifying start. For example, if Ash and Birch swap at 09:30 and Cedar is always available, **two** rooms can be free at every minute while **only Cedar** can host the full hour. `examples/quorum/q01-handover/` contains the raw calendar and worked evidence.
+
+For each room, subtract its own padded bookings and the common padded manual blocks from the union of working windows. A free block `[a,b)` admits grid starts `s` satisfying `a ≤ s ≤ b − duration` and `(s − anchor) mod step = 0`. The right comparison is inclusive: a meeting may finish exactly at a booking start or at **24:00**. The sweep collects room identities over those start ranges, not over occupied clock minutes. Touching work windows can be coalesced; a one-minute closure cannot. An `--anchor 24:00` is a grid phase, not permission to start a meeting tomorrow.
+
+Output defaults to chronological alternatives, which may overlap. `--near` ranks by absolute distance, breaking ties earlier; `--non-overlap` chooses one chronological track. Neither allocates rooms or guarantees an optimal multi-track timetable. [Replay the clinic](examples/quorum/) to inspect a rejected start and export a reservation-free calendar.
