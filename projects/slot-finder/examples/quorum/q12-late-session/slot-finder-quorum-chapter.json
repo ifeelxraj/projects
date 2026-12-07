@@ -1,0 +1,97 @@
+{
+  "code": "Q12",
+  "slug": "late-session",
+  "title": "The five-room review",
+  "question": "Which room identities survive a late start, a split shift, a manual pause and two soft holds together?",
+  "pivot": "Move the main review and the last huddle in opposite directions without moving the manual break.",
+  "windows": [
+    [
+      "15:00",
+      "16:04"
+    ],
+    [
+      "16:17",
+      "17:29"
+    ]
+  ],
+  "manual": [
+    [
+      "15:36",
+      "15:41"
+    ]
+  ],
+  "step": 8,
+  "anchor": "15:04",
+  "durations": [
+    8,
+    16,
+    32,
+    49
+  ],
+  "bookings": [
+    [
+      "Review",
+      "15:14",
+      "15:55",
+      "busy",
+      1,
+      1
+    ],
+    [
+      "Review",
+      "16:32",
+      "17:03",
+      "tentative",
+      0,
+      0
+    ],
+    [
+      "Annex",
+      "15:47",
+      "16:33",
+      "busy",
+      0,
+      0
+    ],
+    [
+      "Huddle",
+      "16:38",
+      "17:09",
+      "busy",
+      -1,
+      -1
+    ],
+    [
+      "Huddle",
+      "15:02",
+      "15:24",
+      "tentative",
+      0,
+      0
+    ],
+    [
+      "Media",
+      "15:21",
+      "15:53",
+      "busy",
+      0,
+      0
+    ],
+    [
+      "Media",
+      "16:46",
+      "17:14",
+      "busy",
+      0,
+      0
+    ],
+    [
+      "Quiet",
+      "15:51",
+      "16:22",
+      "cancelled",
+      0,
+      0
+    ]
+  ]
+}
