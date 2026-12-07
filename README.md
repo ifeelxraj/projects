@@ -8,7 +8,9 @@
 
 **Scenario room:** [Three labs, 2,480 checked references and the 2,500-commit delivery audit](projects/trading-terminal/trading_terminal_scenario_room.md). Open `/labs/?case=E-0050` to compare a block order with five clips and export its cost breakdown, or switch to loan payoff and portfolio drawdown. The labs never place orders or read a private desk.
 
-**Four new liquidity labs:** [Payday timing, volume benchmarks, bracket exit bounds and cash-flow-adjusted returns](projects/trading-terminal/trading_terminal_liquidity_guide.md). Start at `/labs/?case=U-0113` to see why a deposit can disguise an investment loss. Each home desk links its worked example. The guide includes the local receipt verifier and the separate 5,000-original branch audit.
+**Liquidity and return labs:** [Payday timing, volume benchmarks, bracket exit bounds and cash-flow-adjusted returns](projects/trading-terminal/trading_terminal_liquidity_guide.md). Start at `/labs/?case=U-0113` to see why a deposit can disguise an investment loss. Each home desk links its worked example. The guide includes the local receipt verifier and the separate 5,000-original branch audit.
+
+**Research labs:** [Four questions to ask of a number](projects/trading-terminal/trading_terminal_research_guide.md). At `/labs/?case=X-0016`, a positive close-price mark is not yet an executable exit. Explore savings goals, fractional loss tails and lot accounting in the same room. This edition adds 9,984 checked references and includes the separate 10,000-commit audit.
 
 ## Second Line · a backup call for two
 
