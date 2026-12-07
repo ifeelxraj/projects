@@ -9,7 +9,7 @@ import re
 import shlex
 import sys
 
-from .slot_finder_quorum_clinic import COUNT, DELAYS, PER_SHARD, POLICIES, Day, compact, records
+from .slot_finder_quorum_clinic import COUNT, DELAYS, PER_SHARD, POLICIES, Day, compact, records, validate_spec
 from .slot_finder_quorum_compare import compare
 from .slot_finder_quorum_sheet import sheet
 from .slot_finder_quorum_evidence import explain_start
@@ -27,6 +27,7 @@ def catalog(root):
     found = {}
     for p in sorted(root.glob('*/'+SPEC)):
         s = json.loads(p.read_text(encoding='utf-8'))
+        validate_spec(s)
         code = s['code']
         if not re.fullmatch(r'Q[0-9]{2}', code) or code in found or p.parent.name != code.lower()+'-'+s['slug']:
             raise ValueError('invalid chapter identity at '+str(p))
@@ -131,7 +132,7 @@ def main(argv=None, *, root=SHELF, out=None):
                       'choices': [{'start':clock(t),'end':clock(t+c['inputs']['duration']),'rooms':r} for t,r in starts],
                       'relay_timeline': [] if first is None else day.witness(first, c['inputs']['duration'])}
         print(json.dumps(result, ensure_ascii=False, indent=2), file=out)
-    except (ValueError, KeyError, OSError, IndexError) as exc:
+    except (ValueError, KeyError, OSError, IndexError, TypeError) as exc:
         print('Clinic not verified: '+str(exc), file=sys.stderr)
         return 1
     return 0

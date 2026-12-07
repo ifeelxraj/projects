@@ -3,6 +3,7 @@
 import hashlib
 from itertools import combinations
 import json
+import re
 
 from .slot_finder_calendar_reader import Booking
 from .slot_finder_quorum import options
@@ -14,6 +15,43 @@ POLICIES = {'strict': (0, 0, False), 'turnover': (3, 7, False),
             'confirmed': (0, 0, True), 'setup': (8, 2, True)}
 PER_SHARD = 64
 COUNT = len(DELAYS) * PER_SHARD
+
+
+def validate_spec(spec):
+    """Reject malformed chapter inputs before the sweep and its oracle can agree on a typo."""
+    if not isinstance(spec, dict) or set(spec) != {'code','slug','title','question','pivot','windows','manual',
+                                                  'step','anchor','durations','bookings'}:
+        raise ValueError('unexpected or missing chapter fields')
+    if not re.fullmatch(r'Q[0-9]{2}', spec['code']) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', spec['slug']):
+        raise ValueError('invalid chapter code or slug')
+    if not all(isinstance(spec[k], str) and spec[k].strip() for k in ('title','question','pivot')):
+        raise ValueError('chapter needs a title, question and timing description')
+    durations = spec['durations']
+    if (not isinstance(durations, list) or len(durations) != 4 or
+            not all(type(v) is int and 1 <= v <= DAY for v in durations) or len(set(durations)) != 4):
+        raise ValueError('expected four distinct positive whole-minute lengths')
+    if type(spec['step']) is not int or not 1 <= spec['step'] <= DAY:
+        raise ValueError('invalid grid spacing')
+    minute(spec['anchor'])
+    if not spec['windows']:
+        raise ValueError('expected a working window')
+    for a,b in spec['windows'] + spec['manual']:
+        Span(minute(a), minute(b))
+    names, moving = set(), False
+    for name, a, b, status, move_a, move_b in spec['bookings']:
+        if not isinstance(name, str) or not name or name != name.strip() or not name.isprintable():
+            raise ValueError('room names must survive calendar import unchanged')
+        if status not in ('busy','tentative','free','cancelled'):
+            raise ValueError('unrecognised booking status: '+str(status))
+        if not all(type(v) is int and v in (-1,0,1) for v in (move_a,move_b)):
+            raise ValueError('expected timing multipliers of -1, 0 or 1')
+        # Endpoints are linear in delay, so valid spans at both extremes cover the interior.
+        for delay in (DELAYS[0],DELAYS[-1]):
+            Span(minute(a)+delay*move_a, minute(b)+delay*move_b)
+        names.add(name)
+        moving = moving or bool(move_a or move_b)
+    if not 4 <= len(names) <= 8 or not moving:
+        raise ValueError('use four to eight distinct rooms and a real timing change')
 
 
 def compact(obj):
@@ -102,8 +140,7 @@ class Day:
 
 
 def records(spec):
-    if len(set(spec['durations'])) != 4 or len(spec['durations']) != 4:
-        raise ValueError('expected four distinct meeting lengths')
+    validate_spec(spec)
     n = 0
     for delay in DELAYS:
         days = {p: Day(spec, delay, p) for p in POLICIES}
