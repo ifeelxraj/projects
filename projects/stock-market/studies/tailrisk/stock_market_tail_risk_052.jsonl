@@ -5,3 +5,4 @@
 {"id":"R-2045","inputs":{"symbol":"MORI","scene":"range","start":151,"lag":5,"tail":5},"expected":{"cutoff":335,"tailMean":387,"worst":410,"worstStart":170,"cutStart":168,"included":3,"losing":29}}
 {"id":"R-2046","inputs":{"symbol":"MORI","scene":"range","start":151,"lag":5,"tail":10},"expected":{"cutoff":285,"tailMean":350,"worst":410,"worstStart":170,"cutStart":159,"included":5,"losing":29}}
 {"id":"R-2047","inputs":{"symbol":"MORI","scene":"range","start":151,"lag":5,"tail":15},"expected":{"cutoff":245,"tailMean":321,"worst":410,"worstStart":170,"cutStart":158,"included":8,"losing":29}}
+{"id":"R-2048","inputs":{"symbol":"MORI","scene":"range","start":151,"lag":5,"tail":25},"expected":{"cutoff":205,"tailMean":284,"worst":410,"worstStart":170,"cutStart":187,"included":12,"losing":29}}
