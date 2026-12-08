@@ -1,5 +1,6 @@
 """Read one bounded local JSON brief. No calendar account, remote requests or reservations."""
 
+import csv
 import json
 from pathlib import Path
 from stat import S_ISREG
@@ -34,13 +35,20 @@ def options(sub,interval_arg):
     p=sub.add_parser('allocate',help='match simultaneous sessions to distinct compatible rooms')
     p.add_argument('request',type=interval_arg,metavar='START-END');p.add_argument('--brief',required=True,metavar='FILE')
     p.add_argument('--policy',choices=tuple(POLICIES),default='strict')
+    p.add_argument('--format',choices=('json','csv'),default='json')
     p.add_argument('--require-all',action='store_true',help='exit 3 when not all sessions can be seated')
 
 
 def run(args,stdin,stdout,stderr):
     try:
         venue=parse(read_doc(args.brief,stdin));result=report(venue,args.request,args.policy)
-        print(json.dumps(result,ensure_ascii=False,indent=2),file=stdout)
+        if args.format=='csv':
+            writer=csv.writer(stdout);writer.writerow(['session','status','room','eligible_json'])
+            for row in result['assignments']:
+                writer.writerow([row['session'],'placed' if row['room'] is not None else 'unplaced',row['room'],
+                                 json.dumps(row['eligible'],ensure_ascii=False,separators=(',',':'))])
+        else:
+            print(json.dumps(result,ensure_ascii=False,indent=2),file=stdout)
         return 3 if args.require_all and not result['complete'] else 0
     except (ValueError,TypeError,KeyError) as exc:
         print('Invalid venue brief: '+str(exc),file=stderr);return 1

@@ -108,3 +108,5 @@ The [room assignment workbook](examples/allocation/) contains fictional venue br
 `python3 -m slotfind.slot_finder_assignment_lab why A01-0081 Briefing Annex` shows why a room can be eligible but **not selected**. It also names actual booking conflicts, effective buffers, missing seats and missing amenities when an edge is absent.
 
 `python3 -m slotfind.slot_finder_assignment_lab options A01-0081` asks which room choices are compatible with a **maximum** number seated. A room may meet a session's needs yet be absent from every optimal assignment for that session. Per-session options are alternatives; they cannot necessarily be combined.
+
+`allocate ... --format csv` emits one row **per requested session**, including those not placed. `eligible_json` is a JSON array inside the CSV field so commas or quotes in room names are unambiguous. For the joint shortage witness, use the default JSON format. `--require-all` has identical status semantics in either format.
