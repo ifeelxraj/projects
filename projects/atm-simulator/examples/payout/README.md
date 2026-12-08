@@ -10,3 +10,4 @@ Can this drawer make the exact amount with the notes it actually has? Start with
 | --- | --- | ---: | ---: | ---: | ---: |
 | [P01 · Why the biggest note is not always best](p01-greedy-trap/) | `P01-0001` | 412 | 328 | 44 | 152 |
 | [P02 · Two short mixes at a ticket window](p02-tie-window/) | `P02-0001` | 404 | 312 | 68 | 152 |
+| [P03 · The closed small-note cassette](p03-closed-small/) | `P03-0105` | 452 | 304 | 28 | 152 |
