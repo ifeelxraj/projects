@@ -1,0 +1,52 @@
+{
+  "code": "C01",
+  "slug": "receiving-slip",
+  "title": "Three copies on a receiving slip",
+  "question": "A duplicate crate scan and a revised grade share a slip. Which copies actually cancel?",
+  "columns": [
+    "slip",
+    "line",
+    "grade",
+    "pieces",
+    "note"
+  ],
+  "alternative": [
+    "dock-17",
+    "accepted"
+  ],
+  "revision": [
+    "DOCK-28",
+    "inspect",
+    "12"
+  ],
+  "before": [
+    [
+      "DOCK-17",
+      "A",
+      "Accepted",
+      "6",
+      "blue seal"
+    ],
+    [
+      "DOCK-17",
+      "B",
+      "Hold",
+      "3",
+      "corner dent"
+    ],
+    [
+      "DOCK-17",
+      "A",
+      "Accepted",
+      "6",
+      "blue seal"
+    ],
+    [
+      "DOCK-19",
+      "B",
+      "Accepted",
+      "12",
+      "outer tray"
+    ]
+  ]
+}
