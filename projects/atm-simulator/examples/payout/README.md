@@ -21,3 +21,4 @@ Can this drawer make the exact amount with the notes it actually has? Start with
 | [P11 · One note in every tray](p11-paper-rolls/) | `P11-0834` | 432 | 312 | 40 | 152 |
 | [P12 · A stock exchange between desks](p12-desk-exchange/) | `P12-0729` | 380 | 336 | 68 | 152 |
 | [P13 · The lunch-stamp queue](p13-lunch-stamp/) | `P13-0318` | 448 | 312 | 32 | 144 |
+| [P14 · No small ferry scrip](p14-night-ferry/) | `P14-0106` | 368 | 360 | 56 | 152 |
