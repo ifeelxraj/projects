@@ -110,3 +110,5 @@ The [room assignment workbook](examples/allocation/) contains fictional venue br
 `python3 -m slotfind.slot_finder_assignment_lab options A01-0081` asks which room choices are compatible with a **maximum** number seated. A room may meet a session's needs yet be absent from every optimal assignment for that session. Per-session options are alternatives; they cannot necessarily be combined.
 
 `allocate ... --format csv` emits one row **per requested session**, including those not placed. `eligible_json` is a JSON array inside the CSV field so commas or quotes in room names are unambiguous. For the joint shortage witness, use the default JSON format. `--require-all` has identical status semantics in either format.
+
+`python3 -m slotfind.slot_finder_assignment_lab export A01-0081 NEW_DIRECTORY` writes the **actual materialized** room and session brief plus `manifest.json`. The latter contains a checksum, JSON result, exit status and argument array for the known local `slot-finder` launcher. It is not a shell script. An existing directory is refused; a failed write can leave an incomplete new directory.
