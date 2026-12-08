@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "day": "2026-12-08",
+  "kind": "energy",
+  "name": "Moss Sun Budget Studio",
+  "purpose": "Compare daily energy and overnight storage budgets for a fictional solar-powered exhibit. This estimates watt-hours; it is not electrical installation advice.",
+  "question": "Which exhibit budget covers daytime energy, overnight use and the required reserve?",
+  "label": "Sustainable technology",
+  "rules": {
+    "yieldPct": 78,
+    "reservePct": 28,
+    "spareWh": 58,
+    "nightHours": 10
+  },
+  "fingerprint": "80d1119dbae088e7038c8fc857ab604c0e4deb8d0f553b0f1d64650448569271"
+}
