@@ -17,6 +17,7 @@ def configure(commands, dialects, positive):
         p.add_argument('--'+side+'-delimiter', choices=dialects, default='comma')
     for group in ('key','value'):
         p.add_argument('--'+group+'-mode', choices=MODES, default='exact')
+    p.add_argument('--require-unique',action='store_true',help='reject duplicate normalized keys on either side')
     p.add_argument('--trim-header', action='store_true')
     p.add_argument('--skip-blank', action='store_true')
     p.add_argument('--field-limit', type=positive, metavar='CHARS')
@@ -36,7 +37,7 @@ def compare_command(args, dialects, stdin, stdout):
         result = reconcile(left, right, keys=args.key, values=args.value, key_mode=args.key_mode,
                            value_mode=args.value_mode, before_delimiter=dialects[args.before_delimiter],
                            after_delimiter=dialects[args.after_delimiter], trim_header=args.trim_header,
-                           skip_blank=args.skip_blank)
+                           skip_blank=args.skip_blank, require_unique=args.require_unique)
     with output_stream(args.output, stdout, replace=args.replace, protected=(args.before,args.after)) as target:
         json.dump(result.report(args.details or 0, args.kind), target, ensure_ascii=False)
         target.write('\n')

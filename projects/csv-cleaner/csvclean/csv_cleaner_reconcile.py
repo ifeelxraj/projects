@@ -21,7 +21,7 @@ def text_rule(mode):
     raise OptionError('choose exact, trim or fold')
 
 
-def index_rows(table, keys, values, key_rule, value_rule, side):
+def index_rows(table, keys, values, key_rule, value_rule, side, require_unique):
     key_ix = [table.header.index(n) for n in keys]
     value_ix = [table.header.index(n) for n in values]
     groups = defaultdict(Counter)
@@ -30,6 +30,8 @@ def index_rows(table, keys, values, key_rule, value_rule, side):
             k = tuple(key_rule(row.fields[j]) for j in key_ix)
             if not all(s.strip() for s in k):
                 raise row.problem('blank component in comparison key')
+            if require_unique and k in groups:
+                raise row.problem('duplicate normalized key')
             groups[k][tuple(value_rule(row.fields[j]) for j in value_ix)] += 1
     except Problem as exc:
         raise Problem(f'{side}: {exc.message}', exc.first, exc.last) from exc
@@ -73,7 +75,7 @@ def _table(stream, delimiter, options, side):
 
 
 def reconcile(before, after, *, keys, values=None, key_mode='exact', value_mode='exact',
-              before_delimiter=',', after_delimiter=',', trim_header=False, skip_blank=False):
+              before_delimiter=',', after_delimiter=',', trim_header=False, skip_blank=False, require_unique=False):
     options = dict(trim_header=trim_header, skip_blank=skip_blank)
     left = _table(before, before_delimiter, options, 'before')
     right = _table(after, after_delimiter, options, 'after')
@@ -90,8 +92,8 @@ def reconcile(before, after, *, keys, values=None, key_mode='exact', value_mode=
     if len(set(named)) != len(named) or any(n not in left.header or n not in right.header for n in named):
         raise OptionError('keys and values must be distinct columns present on both sides')
     kr, vr = text_rule(key_mode), text_rule(value_mode)
-    a = index_rows(left, keys, values, kr, vr, 'before')
-    b = index_rows(right, keys, values, kr, vr, 'after')
+    a = index_rows(left, keys, values, kr, vr, 'before', require_unique)
+    b = index_rows(right, keys, values, kr, vr, 'after', require_unique)
     groups = []
     kinds = dict.fromkeys(KINDS, 0)
     common = removed = added = 0

@@ -34,3 +34,4 @@ python3 -m csvclean.csv_cleaner_compare_lab check C01   # omit chapter to check 
 | [C14 · Partial deliveries and retries](c14-partial-consignment/) | `C14-0157` | 960 | 84 |
 | [C15 · Reissued stationery invoice](c15-invoice-reissue/) | `C15-0861` | 960 | 84 |
 | [C16 · Signed quantities are not rounded](c16-signed-adjustments/) | `C16-0592` | 960 | 80 |
+| [C17 · When two street codes fold together](c17-casefold-street/) | `C17-0511` | 960 | 84 |
