@@ -24,6 +24,8 @@
 
 [Try the room quorum clinic](projects/slot-finder/slot-finder-quorum-guide.md). Two rooms can be available at every minute without the same two rooms lasting an hour. Inspect the handover, compare booking policies or print a self-contained case sheet. The twelve fictional chapters include 9,984 independently checked scheduling queries; no install, calendar account or network service is needed.
 
+**Simultaneous room assignments:** [Can three sessions really fit?](projects/slot-finder/slot-finder-allocation-guide.md) Follow an actual room swap, see which group proves a shortage, or export a reproducible offline seating plan. All 17 venues are fictional.
+
 ## Second Line · a backup call for two
 
 [Open the field guide](long-distance/second-line/). Make a plan on two clocks, exchange a plan and reply, then practice responding to an unexpected account change. An optional fictional coaching brief works with your own Claude Pro chat in English, Hindi or Hinglish; the app sends nothing. For the standalone version, unzip **Second-Line-offline-field-guide** from [Project checks](https://github.com/ifeelxraj/projects/actions/workflows/project-checks.yml) and open `Second-Line.html`.
