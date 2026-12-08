@@ -36,3 +36,4 @@ Can this drawer make the exact amount with the notes it actually has? Start with
 | [P26 · A closed school-fair till](p26-school-fair/) | `P26-0834` | 452 | 256 | 76 | 152 |
 | [P27 · A nondecimal stamp ladder](p27-stamp-ladder/) | `P27-0004` | 404 | 312 | 68 | 152 |
 | [P28 · The two-note bus sleeve](p28-bus-sleeve/) | `P28-0210` | 388 | 320 | 76 | 152 |
+| [P29 · Reserve one side of a balanced counter](p29-balanced-counter/) | `P29-0423` | 440 | 312 | 32 | 152 |
