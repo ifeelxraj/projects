@@ -120,3 +120,5 @@ The [room assignment workbook](examples/allocation/) contains fictional venue br
 `python3 -m slotfind.slot_finder_assignment_lab sheet A01-0081 > seating.html` makes a printable, offline view of the full assignment and any jointly constrained session group. It contains no JavaScript, external images, account links or reservation controls.
 
 `python3 -m slotfind.slot_finder_assignment_lab receipt A01-0081 > placement.json`, then `python3 -m slotfind.slot_finder_assignment_lab verify placement.json`, reproduces the case digest, exact brief, arguments, assignment digest and shortage witness. Only the case ID is resolved locally; no path or command inside a receipt is followed. Reproduction is not proof of identity or a reservation.
+
+`python3 -m slotfind.slot_finder_assignment_lab packet A01-0081 room-plan.zip` writes seven data files to a **new** ZIP. Open `seating.html` offline; read `roster.csv` for all sessions or `brief.json` for the input. The receipt can be reproduced in a clean checkout. The archive has fixed metadata, so the same case and exporter give identical bytes.
