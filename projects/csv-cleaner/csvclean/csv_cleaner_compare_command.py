@@ -4,7 +4,7 @@ import json
 
 from .csv_cleaner_columns import OptionError
 from .csv_cleaner_file_io import field_limit, input_stream, output_stream
-from .csv_cleaner_reconcile import MODES, reconcile
+from .csv_cleaner_reconcile import KINDS, MODES, reconcile
 
 
 def configure(commands, dialects, positive):
@@ -20,6 +20,7 @@ def configure(commands, dialects, positive):
     p.add_argument('--trim-header', action='store_true')
     p.add_argument('--skip-blank', action='store_true')
     p.add_argument('--field-limit', type=positive, metavar='CHARS')
+    p.add_argument('--kind',action='append',default=[],choices=KINDS[1:],help='limit details to these kinds; counts stay global')
     p.add_argument('--details', type=positive, metavar='KEYS', help='include normalized cells for this many differing keys')
     p.add_argument('-o','--output',default='-',help='publish checked JSON to a new file or stdout')
     p.add_argument('--replace',action='store_true',help='allow atomic replacement of a different file')
@@ -27,6 +28,8 @@ def configure(commands, dialects, positive):
 
 
 def compare_command(args, dialects, stdin, stdout):
+    if args.kind and not args.details:
+        raise OptionError('--kind requires --details')
     if args.before == args.after == '-':
         raise OptionError('stdin can supply only one snapshot')
     with field_limit(args.field_limit), input_stream(args.before, stdin) as left, input_stream(args.after, stdin) as right:
@@ -35,6 +38,6 @@ def compare_command(args, dialects, stdin, stdout):
                            after_delimiter=dialects[args.after_delimiter], trim_header=args.trim_header,
                            skip_blank=args.skip_blank)
     with output_stream(args.output, stdout, replace=args.replace, protected=(args.before,args.after)) as target:
-        json.dump(result.report(args.details or 0), target, ensure_ascii=False)
+        json.dump(result.report(args.details or 0, args.kind), target, ensure_ascii=False)
         target.write('\n')
     return 3 if args.fail_on_change and not result.summary['equal'] else 0
