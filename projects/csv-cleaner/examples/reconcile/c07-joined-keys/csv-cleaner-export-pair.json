@@ -1,0 +1,52 @@
+{
+  "code": "C07",
+  "slug": "joined-keys",
+  "title": "A delimiter inside a composite key",
+  "question": "Would joining tuple components with a pipe confuse these two legitimately different keys?",
+  "columns": [
+    "route",
+    "bay",
+    "task",
+    "boxes",
+    "handoff"
+  ],
+  "alternative": [
+    "a|b",
+    "load"
+  ],
+  "revision": [
+    "A|B|C",
+    "Check",
+    "pair"
+  ],
+  "before": [
+    [
+      "A|B",
+      "C",
+      "Load",
+      "2",
+      "west door"
+    ],
+    [
+      "A|B",
+      "D",
+      "Wait",
+      "3",
+      "hold by rail"
+    ],
+    [
+      "A",
+      "B|C",
+      "Load",
+      "2",
+      "east door"
+    ],
+    [
+      "A",
+      "B|D",
+      "Wait",
+      "3",
+      "opposite side"
+    ]
+  ]
+}

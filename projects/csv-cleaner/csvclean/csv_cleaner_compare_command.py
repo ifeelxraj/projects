@@ -3,7 +3,7 @@
 import json
 
 from .csv_cleaner_columns import OptionError
-from .csv_cleaner_file_io import field_limit, input_stream
+from .csv_cleaner_file_io import field_limit, input_stream, output_stream
 from .csv_cleaner_reconcile import MODES, reconcile
 
 
@@ -21,6 +21,8 @@ def configure(commands, dialects, positive):
     p.add_argument('--skip-blank', action='store_true')
     p.add_argument('--field-limit', type=positive, metavar='CHARS')
     p.add_argument('--details', type=positive, metavar='KEYS', help='include normalized cells for this many differing keys')
+    p.add_argument('-o','--output',default='-',help='publish checked JSON to a new file or stdout')
+    p.add_argument('--replace',action='store_true',help='allow atomic replacement of a different file')
     p.add_argument('--fail-on-change', action='store_true', help='exit 3 for a valid but unequal comparison')
 
 
@@ -32,6 +34,7 @@ def compare_command(args, dialects, stdin, stdout):
                            value_mode=args.value_mode, before_delimiter=dialects[args.before_delimiter],
                            after_delimiter=dialects[args.after_delimiter], trim_header=args.trim_header,
                            skip_blank=args.skip_blank)
-    json.dump(result.report(args.details or 0), stdout, ensure_ascii=False)
-    stdout.write('\n')
+    with output_stream(args.output, stdout, replace=args.replace, protected=(args.before,args.after)) as target:
+        json.dump(result.report(args.details or 0), target, ensure_ascii=False)
+        target.write('\n')
     return 3 if args.fail_on_change and not result.summary['equal'] else 0
