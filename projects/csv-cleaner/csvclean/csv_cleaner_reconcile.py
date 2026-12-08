@@ -47,12 +47,19 @@ class Comparison:
     summary: dict
     groups: list
 
-    def report(self, limit=0):
+    def report(self, limit=0, kinds=()):
         if type(limit) is not int or limit < 0:
             raise OptionError('detail limit must be nonnegative')
         out = {'keys': list(self.keys), 'values': list(self.values), 'summary': self.summary}
+        wanted = set(kinds)
+        if wanted and (not limit or not wanted.issubset(KINDS[1:])):
+            raise OptionError('choose a differing group kind together with --details')
         if limit:
             changed = [g for g in self.groups if g['kind'] != 'equal']
+            if wanted:
+                chosen = [g for g in changed if g['kind'] in wanted]
+                out['excluded_keys'] = len(changed)-len(chosen)
+                changed = chosen
             out['differences'] = changed[:limit]
             out['omitted_keys'] = max(0, len(changed)-limit)
         return out
