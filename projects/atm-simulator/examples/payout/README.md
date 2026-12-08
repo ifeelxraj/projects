@@ -19,3 +19,4 @@ Can this drawer make the exact amount with the notes it actually has? Start with
 | [P09 · The market keeps a change float](p09-market-fives/) | `P09-0005` | 496 | 256 | 32 | 152 |
 | [P10 · A three-note postal packet](p10-folded-stack/) | `P10-0003` | 440 | 320 | 32 | 144 |
 | [P11 · One note in every tray](p11-paper-rolls/) | `P11-0834` | 432 | 312 | 40 | 152 |
+| [P12 · A stock exchange between desks](p12-desk-exchange/) | `P12-0729` | 380 | 336 | 68 | 152 |
