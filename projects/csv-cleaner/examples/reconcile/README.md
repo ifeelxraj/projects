@@ -43,3 +43,4 @@ python3 -m csvclean.csv_cleaner_compare_lab check C01   # omit chapter to check 
 | [C23 · Quoted labels on an audio cue sheet](c23-cue-sheets/) | `C23-0301` | 960 | 84 |
 | [C24 · Bilingual dispatch board](c24-two-scripts/) | `C24-0464` | 960 | 88 |
 | [C25 · Reassigned volunteer badges](c25-retired-badges/) | `C25-0261` | 960 | 88 |
+| [C26 · Closing shift with overlapping files](c26-handoff-close/) | `C26-0757` | 960 | 84 |
