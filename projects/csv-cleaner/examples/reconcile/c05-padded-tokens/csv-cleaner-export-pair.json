@@ -1,0 +1,52 @@
+{
+  "code": "C05",
+  "slug": "padded-tokens",
+  "title": "Number-looking IDs are text",
+  "question": "The labels 007 and 7 look numeric. Can a comparator keep the two owners separate?",
+  "columns": [
+    "batch",
+    "slot",
+    "label",
+    "cartons",
+    "tag"
+  ],
+  "alternative": [
+    "7",
+    "short"
+  ],
+  "revision": [
+    "0007",
+    "Wide",
+    "01"
+  ],
+  "before": [
+    [
+      "007",
+      "01",
+      "Short",
+      "02",
+      "keep leading zeroes"
+    ],
+    [
+      "007",
+      "02",
+      "Long",
+      "2",
+      "pack separately"
+    ],
+    [
+      "7",
+      "01",
+      "Short",
+      "02",
+      "different batch"
+    ],
+    [
+      "17",
+      "03",
+      "Long",
+      "02",
+      "final tray"
+    ]
+  ]
+}

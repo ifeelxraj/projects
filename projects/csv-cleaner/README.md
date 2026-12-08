@@ -98,3 +98,5 @@ Column names, not positions, select keys and payloads. The default is literal te
 The [reconciliation workbook](examples/reconcile/) contains small reproducible exports, worked examples and byte-checked evidence.
 
 `python3 -m csvclean.csv_cleaner_compare_lab key C01-0709 DOCK-17` traces a fictional normalized key back to the numbered **data records** in both exports. These are not physical line numbers. Only a single unmatched copy on each side gets a field-by-field comparison; a many-row residual never gets invented partners.
+
+`python3 -m csvclean.csv_cleaner_compare_lab export C01-0709 NEW_DIRECTORY` writes two **fictional** CSV inputs and `manifest.json`, not a shell script. The manifest lists each file's delimiter, SHA-256, the `csv-cleaner` argument array and the expected summary. Run the known local launcher with those arguments from that directory. An existing directory is refused. A failed filesystem write may leave an incomplete new directory; a complete export has the manifest written last.
