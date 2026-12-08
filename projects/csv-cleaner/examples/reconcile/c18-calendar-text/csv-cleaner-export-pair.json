@@ -1,0 +1,52 @@
+{
+  "code": "C18",
+  "slug": "calendar-text",
+  "title": "Date-like labels in a register",
+  "question": "Will a literal reporting period silently become a date or lose a significant leading zero?",
+  "columns": [
+    "period",
+    "section",
+    "entry",
+    "pages",
+    "series"
+  ],
+  "alternative": [
+    "2026-1",
+    "01"
+  ],
+  "revision": [
+    "2027-01",
+    "1",
+    "page"
+  ],
+  "before": [
+    [
+      "2026-01",
+      "A",
+      "001",
+      "2",
+      "bound"
+    ],
+    [
+      "2026-01",
+      "B",
+      "1",
+      "02",
+      "stapled"
+    ],
+    [
+      "2026-1",
+      "A",
+      "001",
+      "2",
+      "legacy notation"
+    ],
+    [
+      "2026-10",
+      "C",
+      "010",
+      "4",
+      "loose cards"
+    ]
+  ]
+}
