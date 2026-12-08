@@ -1,0 +1,52 @@
+{
+  "code": "C04",
+  "slug": "repair-docket",
+  "title": "What the signed note adds",
+  "question": "A correction disappears from status-only reports. Is it still in the annotated work log?",
+  "columns": [
+    "docket",
+    "task",
+    "decision",
+    "hours",
+    "signed note"
+  ],
+  "alternative": [
+    "rk-05",
+    "ready"
+  ],
+  "revision": [
+    "RK-08",
+    "Review",
+    "1.5"
+  ],
+  "before": [
+    [
+      "RK-05",
+      "edge",
+      "Ready",
+      "1.0",
+      "checked by second desk"
+    ],
+    [
+      "RK-05",
+      "base",
+      "Wait",
+      "0.5",
+      "tool on loan"
+    ],
+    [
+      "RK-06",
+      "base",
+      "Ready",
+      "2",
+      "checked"
+    ],
+    [
+      "RK-07",
+      "face",
+      "Wait",
+      "1",
+      "paint not dry"
+    ]
+  ]
+}

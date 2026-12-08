@@ -21,3 +21,4 @@ python3 -m csvclean.csv_cleaner_compare_lab check C01   # omit chapter to check 
 | [C01 · Three copies on a receiving slip](c01-receiving-slip/) | `C01-0709` | 960 | 84 |
 | [C02 · One ticket, two storage bins](c02-bin-transfer/) | `C02-0649` | 960 | 84 |
 | [C03 · A café label in two Unicode forms](c03-cafe-accents/) | `C03-0463` | 960 | 84 |
+| [C04 · What the signed note adds](c04-repair-docket/) | `C04-0781` | 960 | 84 |
