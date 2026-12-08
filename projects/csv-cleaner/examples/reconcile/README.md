@@ -1,0 +1,21 @@
+# CSV reconciliation workbook
+
+Each chapter starts with a small, handwritten, fictional export. The checker materializes **two actual delimited tables**, reads them with the production comparison engine, and compares every normalized key, residual cell tuple and multiplicity to an independent sorted-list oracle working on the logical source rows. Records are generated regression cases, not observed customer data.
+
+```sh
+# from projects/csv-cleaner
+python3 -m csvclean.csv_cleaner_compare_lab list
+python3 -m csvclean.csv_cleaner_compare_lab show C01-0709
+python3 -m csvclean.csv_cleaner_compare_lab check C01   # omit chapter to check all published cases
+```
+
+**Reading a case.** `before_only` and `after_only` are occurrence counts, not the number of keys and not a proposed edit script. First cancel identical copies within each key. A residual on just one side is a surplus. One unmatched row on each side can be compared directly; multiple residuals stay **unpaired**. The digest covers all groups including equal ones. Equality applies to the selected fields and policy only.
+
+- **Edit:** retain, omit, repeat, revise, rekey, move a secondary identifier, change key/value spelling or padding, swap or restate two payloads, clear a note, change a unit, or add an ID.
+- **Delivery:** straightforward snapshot; a reordered resend with an extra occurrence; an archive with a carried row; or overlapping extracts with repeated lines. The files also use different delimiters and header orders. No guessed dialects.
+- **View:** `headline` compares just the main value under the first key. `ledger` includes every other column. `line` uses two key components and two value fields. `annotated` includes the final note as well.
+- **Policy:** literal text; trimmed keys and values; NFC Unicode case-folded, trimmed keys only; or folded keys and values. No automatic parsing of numbers, units or dates.
+
+| Chapter | Worked case | Queries | Equal under chosen settings |
+| --- | --- | ---: | ---: |
+| [C01 · Three copies on a receiving slip](c01-receiving-slip/) | `C01-0709` | 960 | 84 |

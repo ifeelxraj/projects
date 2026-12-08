@@ -3,6 +3,7 @@ from dataclasses import asdict
 import json
 import sys
 
+from .csv_cleaner_compare_command import configure as configure_compare, compare_command
 from .csv_cleaner_profile import profile
 from .csv_cleaner_schema import rules_for
 from .csv_cleaner_cell_edits import CellEdits
@@ -43,6 +44,7 @@ def positive(text):
 def parser():
     root = argparse.ArgumentParser(prog="csv-cleaner", description="Check and clean delimited tables.")
     commands = root.add_subparsers(dest="command", required=True)
+    configure_compare(commands, DIALECTS, positive)
     check = commands.add_parser("validate", help="check the header and every row width")
     source_options(check)
     rule_options(check)
@@ -78,9 +80,10 @@ def main(argv=None, *, stdin=None, stdout=None, stderr=None):
     stdin = sys.stdin if stdin is None else stdin
     stdout = sys.stdout if stdout is None else stdout
     stderr = sys.stderr if stderr is None else stderr
-    options = dict(delimiter=DIALECTS[args.delimiter], skip_blank=args.skip_blank,
-                   trim_header=args.trim_header)
     try:
+        if args.command == 'compare':
+            return compare_command(args, DIALECTS, stdin, stdout)
+        options = dict(delimiter=DIALECTS[args.delimiter], skip_blank=args.skip_blank, trim_header=args.trim_header)
         with field_limit(args.field_limit), input_stream(args.input, stdin) as source:
             if args.command == "schema":
                 header = Table(source, **options).header
