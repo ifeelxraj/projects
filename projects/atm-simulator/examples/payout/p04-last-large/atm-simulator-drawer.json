@@ -1,0 +1,33 @@
+{
+  "code": "P04",
+  "slug": "last-large",
+  "title": "Save the last large voucher",
+  "question": "Does reserving the largest face help the next customer while still serving this one?",
+  "faces": [
+    400,
+    200,
+    50
+  ],
+  "stock": [
+    2,
+    5,
+    4
+  ],
+  "requests": [
+    400,
+    1,
+    50,
+    51,
+    49,
+    450,
+    600,
+    650,
+    2000,
+    2001,
+    1950,
+    399,
+    200
+  ],
+  "cap": 3,
+  "worked": 423
+}
