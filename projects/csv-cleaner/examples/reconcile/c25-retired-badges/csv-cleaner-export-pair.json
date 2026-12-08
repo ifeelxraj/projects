@@ -1,0 +1,52 @@
+{
+  "code": "C25",
+  "slug": "retired-badges",
+  "title": "Reassigned volunteer badges",
+  "question": "A retired badge appears as a new ID. Can the report avoid assuming two people are the same?",
+  "columns": [
+    "badge",
+    "desk",
+    "role",
+    "days",
+    "stamp"
+  ],
+  "alternative": [
+    "vr-3",
+    "guide"
+  ],
+  "revision": [
+    "VR-21",
+    "Host",
+    "week"
+  ],
+  "before": [
+    [
+      "VR-3",
+      "door",
+      "Guide",
+      "2",
+      "silver"
+    ],
+    [
+      "VR-3",
+      "table",
+      "Clerk",
+      "1",
+      "silver"
+    ],
+    [
+      "VR-7",
+      "door",
+      "Guide",
+      "2",
+      "copper"
+    ],
+    [
+      "VR-9",
+      "floor",
+      "Host",
+      "3",
+      "green"
+    ]
+  ]
+}

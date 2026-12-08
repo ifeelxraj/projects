@@ -42,3 +42,4 @@ python3 -m csvclean.csv_cleaner_compare_lab check C01   # omit chapter to check 
 | [C22 · A booking and a waitlist entry](c22-room-reservations/) | `C22-0381` | 960 | 88 |
 | [C23 · Quoted labels on an audio cue sheet](c23-cue-sheets/) | `C23-0301` | 960 | 84 |
 | [C24 · Bilingual dispatch board](c24-two-scripts/) | `C24-0464` | 960 | 88 |
+| [C25 · Reassigned volunteer badges](c25-retired-badges/) | `C25-0261` | 960 | 88 |
