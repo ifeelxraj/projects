@@ -1,0 +1,52 @@
+{
+  "code": "C03",
+  "slug": "cafe-accents",
+  "title": "A café label in two Unicode forms",
+  "question": "Is a decomposed accent a new counter ID or a different spelling of the same one?",
+  "columns": [
+    "counter",
+    "station",
+    "roast",
+    "bags",
+    "card"
+  ],
+  "alternative": [
+    "CAFÉ",
+    "réserve"
+  ],
+  "revision": [
+    "Annexe",
+    "House",
+    "case"
+  ],
+  "before": [
+    [
+      "Café",
+      "grind",
+      "Réserve",
+      "2",
+      "opening stock"
+    ],
+    [
+      "Café",
+      "brew",
+      "House",
+      "4",
+      "filter"
+    ],
+    [
+      "Café",
+      "grind",
+      "Réserve",
+      "2",
+      "backup"
+    ],
+    [
+      "Terrasse",
+      "serve",
+      "Blond",
+      "1",
+      "late shift"
+    ]
+  ]
+}
