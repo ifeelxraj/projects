@@ -1,0 +1,52 @@
+{
+  "code": "C16",
+  "slug": "signed-adjustments",
+  "title": "Signed quantities are not rounded",
+  "question": "Do +02, 2 and -2 remain distinct text when the business value is a signed movement?",
+  "columns": [
+    "voucher",
+    "pocket",
+    "delta",
+    "scale",
+    "basis"
+  ],
+  "alternative": [
+    "n-07",
+    "2"
+  ],
+  "revision": [
+    "N-14",
+    "-02",
+    "tens"
+  ],
+  "before": [
+    [
+      "N-07",
+      "old",
+      "+02",
+      "ones",
+      "credit"
+    ],
+    [
+      "N-07",
+      "new",
+      "-2",
+      "ones",
+      "return"
+    ],
+    [
+      "N-09",
+      "old",
+      "2",
+      "ones",
+      "literal"
+    ],
+    [
+      "N-11",
+      "audit",
+      "+2",
+      "ones",
+      "counter"
+    ]
+  ]
+}
