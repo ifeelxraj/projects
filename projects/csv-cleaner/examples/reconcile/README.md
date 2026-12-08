@@ -32,3 +32,4 @@ python3 -m csvclean.csv_cleaner_compare_lab check C01   # omit chapter to check 
 | [C12 · The row the archive still carries](c12-archive-carry/) | `C12-0933` | 960 | 84 |
 | [C13 · Dispatch and return on one reference](c13-returns-ledger/) | `C13-0757` | 960 | 84 |
 | [C14 · Partial deliveries and retries](c14-partial-consignment/) | `C14-0157` | 960 | 84 |
+| [C15 · Reissued stationery invoice](c15-invoice-reissue/) | `C15-0861` | 960 | 84 |
