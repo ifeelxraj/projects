@@ -1,0 +1,59 @@
+{
+  "code": "C14",
+  "slug": "partial-consignment",
+  "title": "Partial deliveries and retries",
+  "question": "Can a repeated partial delivery be counted once too often even when all parcel marks look identical?",
+  "columns": [
+    "manifest",
+    "parcel",
+    "arrival",
+    "pieces",
+    "stamp"
+  ],
+  "alternative": [
+    "mf4",
+    "partial"
+  ],
+  "revision": [
+    "MF6",
+    "Complete",
+    "10"
+  ],
+  "before": [
+    [
+      "MF4",
+      "P1",
+      "Partial",
+      "3",
+      "gate stamp"
+    ],
+    [
+      "MF4",
+      "P2",
+      "Final",
+      "7",
+      "late van"
+    ],
+    [
+      "MF4",
+      "P1",
+      "Partial",
+      "3",
+      "gate stamp"
+    ],
+    [
+      "MF4",
+      "P1",
+      "Partial",
+      "3",
+      "gate stamp"
+    ],
+    [
+      "MF5",
+      "P3",
+      "Final",
+      "4",
+      "night van"
+    ]
+  ]
+}
