@@ -6,6 +6,7 @@ Open an edition's `index.html` in a browser, or serve its directory using any st
 
 | IST edition | Project | Kind |
 | --- | --- | --- |
+| [2026-12-07](2026-12-07/) | Cobalt Import Contract Desk | Data engineering |
 | [2026-12-06](2026-12-06/) | Quartz Tool Contract Bench | Claude tool development |
 | [2026-12-05](2026-12-05/) | Azure Source Ledger | OSINT source verification |
 | [2026-12-04](2026-12-04/) | Flint Interface Proof | Interface accessibility |
