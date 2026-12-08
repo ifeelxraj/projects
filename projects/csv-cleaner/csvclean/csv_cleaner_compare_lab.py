@@ -8,6 +8,7 @@ import re
 import sys
 
 from .csv_cleaner_compare_exports import export_files, export_pair
+from .csv_cleaner_compare_sheet import sheet
 from .csv_cleaner_compare_trace import key_trace
 from .csv_cleaner_reconcile_cases import COUNT, SPAN, Pair, compact, coordinate, records, validate
 
@@ -57,6 +58,7 @@ def main(argv=None,*,root=SHELF,out=None):
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(required=True,dest='cmd')
     sub.add_parser('list');sub.add_parser('check').add_argument('chapter',nargs='?')
     sub.add_parser('show').add_argument('id')
+    sub.add_parser('sheet',help='print an offline HTML evidence sheet').add_argument('id')
     export=sub.add_parser('export',help='write the two exact fictional snapshots into a new directory')
     export.add_argument('id');export.add_argument('directory',type=Path)
     trace=sub.add_parser('key',help='trace one normalized key back to fictional source records')
@@ -68,6 +70,8 @@ def main(argv=None,*,root=SHELF,out=None):
         elif a.cmd=='check': result=[check(*books[k]) for k in ([a.chapter] if a.chapter else books)]
         else:
             c,pair,r=replay(books,a.id)
+            if a.cmd=='sheet':
+                out.write(sheet(c,pair,r));return 0
             if a.cmd=='export':
                 export_pair(a.directory,export_files(c,pair,r));result={'id':a.id,'directory':str(a.directory)}
             elif a.cmd=='key': result=key_trace(c,pair,r,a.components)

@@ -1,0 +1,52 @@
+{
+  "code": "C12",
+  "slug": "archive-carry",
+  "title": "The row the archive still carries",
+  "question": "Does a retained archive row cancel a new arrival with the same ID but different payload?",
+  "columns": [
+    "accession",
+    "drawer",
+    "state",
+    "sheets",
+    "annotation"
+  ],
+  "alternative": [
+    "folio-11",
+    "filed"
+  ],
+  "revision": [
+    "FOLIO-20",
+    "Bound",
+    "set"
+  ],
+  "before": [
+    [
+      "FOLIO-11",
+      "A",
+      "Filed",
+      "3",
+      "pencil mark"
+    ],
+    [
+      "FOLIO-11",
+      "B",
+      "Loose",
+      "6",
+      "numbered"
+    ],
+    [
+      "FOLIO-12",
+      "A",
+      "Indexed",
+      "2",
+      "blue tab"
+    ],
+    [
+      "FOLIO-13",
+      "C",
+      "Filed",
+      "8",
+      "linen cover"
+    ]
+  ]
+}

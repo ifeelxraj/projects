@@ -104,3 +104,5 @@ The [reconciliation workbook](examples/reconcile/) contains small reproducible e
 For a named comparison report, use `compare ... -o NEW.json`. `--replace` opts into atomic replacement of an existing report, never either input or its hard-link/symlink alias. A late invalid row leaves the previous report untouched. A **valid difference** still publishes the completed report when `--fail-on-change` returns 3.
 
 To review just overlapping duplicate keys with residuals on both sides, add `--kind unpaired --details 10`. Filtering happens **before** the example limit. `excluded_keys` counts differences outside the filter; `omitted_keys` counts additional matching differences not shown. Summary counts and `--fail-on-change` always describe the **whole** comparison.
+
+For a printable fictional comparison, run `python3 -m csvclean.csv_cleaner_compare_lab sheet C01-0709 > evidence.html`. Open it locally. It lists matched and residual counts, normalized key and payload columns, and all differing groups. No JavaScript, remote resources or live file inputs are used by the sheet.
