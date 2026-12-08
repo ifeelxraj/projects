@@ -1,0 +1,59 @@
+{
+  "code": "C19",
+  "slug": "edition-runs",
+  "title": "A duplicate that is a second edition",
+  "question": "Three identical impressions and one changed proof share a label. Which counts belong to which side?",
+  "columns": [
+    "edition",
+    "plate",
+    "ink",
+    "sheets",
+    "press"
+  ],
+  "alternative": [
+    "ed-a",
+    "black"
+  ],
+  "revision": [
+    "ED-C",
+    "Blue",
+    "12"
+  ],
+  "before": [
+    [
+      "ED-A",
+      "front",
+      "Black",
+      "6",
+      "north press"
+    ],
+    [
+      "ED-A",
+      "back",
+      "Umber",
+      "3",
+      "south press"
+    ],
+    [
+      "ED-A",
+      "front",
+      "Black",
+      "6",
+      "north press"
+    ],
+    [
+      "ED-A",
+      "front",
+      "Black",
+      "6",
+      "north press"
+    ],
+    [
+      "ED-B",
+      "back",
+      "Black",
+      "9",
+      "east press"
+    ]
+  ]
+}
