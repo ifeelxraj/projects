@@ -8,6 +8,7 @@ import re
 import sys
 from .slot_finder_assignment_cases import COUNT,SPAN,SHELF,SITTINGS,Workbook,chapters,compact
 from .slot_finder_venue import report
+from .slot_finder_assignment_views import Context, VIEWS, configure
 
 
 def shard(j):
@@ -53,10 +54,14 @@ def replay(books,ident):
 def main(argv=None,*,root=SHELF,out=None):
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(required=True,dest='cmd')
     sub.add_parser('list');check_p=sub.add_parser('check');check_p.add_argument('chapter',nargs='?');check_p.add_argument('--complete',action='store_true')
-    sub.add_parser('show').add_argument('id');a=p.parse_args(argv)
+    sub.add_parser('show').add_argument('id');configure(sub);a=p.parse_args(argv)
     try:
         books=published(root)
         if a.cmd=='list': result=[{'chapter':k,'title':ch.card['title'],'sitting':SITTINGS[ch.wave],'worked':worked(ch),'cases':COUNT} for k,(_,ch) in books.items()]
+        elif a.cmd in VIEWS:
+            result=VIEWS[a.cmd][0](Context(*replay(books,a.id)),a)
+            if isinstance(result,str):
+                (out or sys.stdout).write(result);return 0
         elif a.cmd=='check':
             if a.complete and (a.chapter or set(books)!=set(chapters(root))):raise ValueError('complete check requires every sitting')
             result=[check(*books[k]) for k in ([a.chapter] if a.chapter else books)]
