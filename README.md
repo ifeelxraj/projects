@@ -12,6 +12,10 @@
 
 **Research labs:** [Four questions to ask of a number](projects/trading-terminal/trading_terminal_research_guide.md). At `/labs/?case=X-0016`, a positive close-price mark is not yet an executable exit. Explore savings goals, fractional loss tails and lot accounting in the same room. This edition adds 9,984 checked references and includes the separate 10,000-commit audit.
 
+## CSV Cleaner · compare two exports
+
+[Trace the receiving slip](projects/csv-cleaner/csv-cleaner-comparison-guide.md). When keys repeat, the tool cancels identical copies before showing what remains. Try it on your own CSVs, or print a checked fictional case and send its two source exports with a verification receipt.
+
 ## Slot Finder · which rooms stay free?
 
 [Try the room quorum clinic](projects/slot-finder/slot-finder-quorum-guide.md). Two rooms can be available at every minute without the same two rooms lasting an hour. Inspect the handover, compare booking policies or print a self-contained case sheet. The twelve fictional chapters include 9,984 independently checked scheduling queries; no install, calendar account or network service is needed.
