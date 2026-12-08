@@ -6,6 +6,7 @@ from .slot_finder_assignment_outage import outage
 from .slot_finder_assignment_greedy import greedy
 from .slot_finder_assignment_sheet import sheet
 from .slot_finder_assignment_receipt import receipt
+from .slot_finder_assignment_packet import packet
 from .slot_finder_assignment_why import why
 
 
@@ -18,6 +19,7 @@ class Context(NamedTuple):
 
 
 VIEWS = {
+    'packet': (packet, 'write a reproducible offline allocation packet to a new ZIP', ('file',)),
     'receipt': (receipt, 'emit a reproducible allocation receipt', ()),
     'sheet': (sheet, 'print an offline HTML assignment and shortage witness', ()),
     'greedy': (greedy, 'contrast first-fit with a maximum allocation and one actual improvement path', ()),
