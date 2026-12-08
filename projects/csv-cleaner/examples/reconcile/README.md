@@ -37,3 +37,4 @@ python3 -m csvclean.csv_cleaner_compare_lab check C01   # omit chapter to check 
 | [C17 · When two street codes fold together](c17-casefold-street/) | `C17-0511` | 960 | 84 |
 | [C18 · Date-like labels in a register](c18-calendar-text/) | `C18-0455` | 960 | 72 |
 | [C19 · A duplicate that is a second edition](c19-edition-runs/) | `C19-0121` | 960 | 84 |
+| [C20 · Names with spaces and accents](c20-named-headers/) | `C20-0233` | 960 | 84 |

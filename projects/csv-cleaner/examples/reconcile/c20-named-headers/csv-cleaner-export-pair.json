@@ -1,0 +1,52 @@
+{
+  "code": "C20",
+  "slug": "named-headers",
+  "title": "Names with spaces and accents",
+  "question": "How do projected fields stay aligned when both the header order and delimiter change?",
+  "columns": [
+    "référence",
+    "sous lot",
+    "aspect",
+    "compte",
+    "détail"
+  ],
+  "alternative": [
+    "fe-1",
+    "lisse"
+  ],
+  "revision": [
+    "FE-9",
+    "Mat",
+    "paquet"
+  ],
+  "before": [
+    [
+      "FE-1",
+      "A",
+      "Lisse",
+      "2",
+      "étiquette"
+    ],
+    [
+      "FE-1",
+      "B",
+      "Rude",
+      "4",
+      "isolé"
+    ],
+    [
+      "FE-2",
+      "A",
+      "Lisse",
+      "2",
+      "compté"
+    ],
+    [
+      "FE-3",
+      "C",
+      "Rude",
+      "1",
+      "retour"
+    ]
+  ]
+}
