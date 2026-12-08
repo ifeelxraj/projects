@@ -2,6 +2,7 @@
 from typing import NamedTuple
 from .slot_finder_assignment_options import options
 from .slot_finder_assignment_export import export
+from .slot_finder_assignment_outage import outage
 from .slot_finder_assignment_why import why
 
 
@@ -14,6 +15,7 @@ class Context(NamedTuple):
 
 
 VIEWS = {
+    'outage': (outage, 'replay the sitting with one room temporarily unavailable', ('room',)),
     'export': (export, 'write a local fictional brief and replay manifest into a new directory', ('directory',)),
     'options': (options, 'list each room and missing outcome possible in a maximum placement', ()),
     'why': (why, 'explain eligibility and selection for one session and room', ('session','room')),
