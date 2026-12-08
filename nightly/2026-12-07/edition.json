@@ -1,0 +1,17 @@
+{
+  "format": 2,
+  "day": "2026-12-07",
+  "kind": "data-quality",
+  "name": "Cobalt Import Contract Desk",
+  "purpose": "Validate small synthetic measurement tables before import: identifiers, units, ranges and sampling gaps. Nothing is uploaded or written to a database.",
+  "question": "Which table is ready for import under this measurement contract?",
+  "label": "Data engineering",
+  "rules": {
+    "unit": "percent",
+    "low": 7,
+    "high": 97,
+    "minRows": 4,
+    "gapMinutes": 9
+  },
+  "fingerprint": "90370be470645c499d10da624f84399756a9361a6be778a3d4d56eb36f9b5dc5"
+}
