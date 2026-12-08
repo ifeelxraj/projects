@@ -12,6 +12,10 @@
 
 **Research labs:** [Four questions to ask of a number](projects/trading-terminal/trading_terminal_research_guide.md). At `/labs/?case=X-0016`, a positive close-price mark is not yet an executable exit. Explore savings goals, fractional loss tails and lot accounting in the same room. This edition adds 9,984 checked references and includes the separate 10,000-commit audit.
 
+## ATM simulator · can this drawer make the exact amount?
+
+[Try the two-note payout](projects/atm-simulator/atm-simulator-payout-guide.md). Taking a large note first can falsely refuse a payable request. Compare the exact mixes, see what a note cap rules out, or print a checked fictional drawer and its receipt. No real account or bank connection is involved.
+
 ## CSV Cleaner · compare two exports
 
 [Trace the receiving slip](projects/csv-cleaner/csv-cleaner-comparison-guide.md). When keys repeat, the tool cancels identical copies before showing what remains. Try it on your own CSVs, or print a checked fictional case and send its two source exports with a verification receipt.
@@ -71,7 +75,7 @@ that program works.
 | [Tapehouse · trading terminal](projects/trading-terminal/) | Place and settle virtual market and limit orders. | [Paper exchange engine](projects/trading-terminal/trading_terminal_exchange.mjs) | Runnable · terminal + execution lab |
 | [Signal School](projects/signal-school/) | Diagnose a project from synthetic evidence and verify the proposed repairs. | [Decision scorer](projects/signal-school/signal_school_engine.mjs) | Runnable · evidence lab |
 | [Phasepress](projects/phasepress/) | Compose and export an animated editorial website in the browser. | [HTML publisher](projects/phasepress/phasepress_render.mjs) | Runnable · kinetic site studio |
-| [ATM simulator](projects/atm-simulator/) | Use a pretend ATM: deposit money, withdraw it, and see the new balance. No real banking. | [The ATM menu and prompts](projects/atm-simulator/src/atm_simulator_session.cpp) | Complete |
+| [ATM simulator](projects/atm-simulator/) | Deposit and withdraw fictional money, or quote an exact note mix from a limited drawer. No real banking. | [The ATM menu and prompts](projects/atm-simulator/src/atm_simulator_session.cpp) | Complete |
 | [CSV cleaner](projects/csv-cleaner/) | Check a spreadsheet saved as CSV, spot bad rows, and write a tidy copy without editing the original. | [How a row gets cleaned](projects/csv-cleaner/csvclean/csv_cleaner_pipeline.py) | Complete |
 | [Slot finder](projects/slot-finder/) | Give it working hours and room bookings; it tells you when a meeting will fit. | [How it finds gaps between bookings](projects/slot-finder/slotfind/slot_finder_free_time.py) | Complete |
 
