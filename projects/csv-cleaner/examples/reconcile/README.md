@@ -23,3 +23,4 @@ python3 -m csvclean.csv_cleaner_compare_lab check C01   # omit chapter to check 
 | [C03 · A café label in two Unicode forms](c03-cafe-accents/) | `C03-0463` | 960 | 84 |
 | [C04 · What the signed note adds](c04-repair-docket/) | `C04-0781` | 960 | 84 |
 | [C05 · Number-looking IDs are text](c05-padded-tokens/) | `C05-0453` | 960 | 76 |
+| [C06 · Versioned components](c06-parts-revision/) | `C06-0205` | 960 | 84 |
