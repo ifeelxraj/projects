@@ -5,6 +5,7 @@ from .slot_finder_assignment_export import export
 from .slot_finder_assignment_outage import outage
 from .slot_finder_assignment_greedy import greedy
 from .slot_finder_assignment_sheet import sheet
+from .slot_finder_assignment_receipt import receipt
 from .slot_finder_assignment_why import why
 
 
@@ -17,6 +18,7 @@ class Context(NamedTuple):
 
 
 VIEWS = {
+    'receipt': (receipt, 'emit a reproducible allocation receipt', ()),
     'sheet': (sheet, 'print an offline HTML assignment and shortage witness', ()),
     'greedy': (greedy, 'contrast first-fit with a maximum allocation and one actual improvement path', ()),
     'outage': (outage, 'replay the sitting with one room temporarily unavailable', ('room',)),
