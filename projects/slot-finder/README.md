@@ -122,3 +122,5 @@ The [room assignment workbook](examples/allocation/) contains fictional venue br
 `python3 -m slotfind.slot_finder_assignment_lab receipt A01-0081 > placement.json`, then `python3 -m slotfind.slot_finder_assignment_lab verify placement.json`, reproduces the case digest, exact brief, arguments, assignment digest and shortage witness. Only the case ID is resolved locally; no path or command inside a receipt is followed. Reproduction is not proof of identity or a reservation.
 
 `python3 -m slotfind.slot_finder_assignment_lab packet A01-0081 room-plan.zip` writes seven data files to a **new** ZIP. Open `seating.html` offline; read `roster.csv` for all sessions or `brief.json` for the input. The receipt can be reproduced in a clean checkout. The archive has fixed metadata, so the same case and exporter give identical bytes.
+
+`python3 -m slotfind.slot_finder_assignment_lab inspect A01-0081 room-plan.zip` checks all seven files against **the specified case**. It neither extracts files nor follows paths or commands inside an archive. A matching checksum list alone would not prove that the brief and result agree; inspection reproduces both.

@@ -7,6 +7,7 @@ from .slot_finder_assignment_greedy import greedy
 from .slot_finder_assignment_sheet import sheet
 from .slot_finder_assignment_receipt import receipt
 from .slot_finder_assignment_packet import packet
+from .slot_finder_assignment_inspect import inspect
 from .slot_finder_assignment_why import why
 
 
@@ -19,6 +20,7 @@ class Context(NamedTuple):
 
 
 VIEWS = {
+    'inspect': (inspect, 'compare a packet with the locally reproduced case without extracting files', ('file',)),
     'packet': (packet, 'write a reproducible offline allocation packet to a new ZIP', ('file',)),
     'receipt': (receipt, 'emit a reproducible allocation receipt', ()),
     'sheet': (sheet, 'print an offline HTML assignment and shortage witness', ()),
