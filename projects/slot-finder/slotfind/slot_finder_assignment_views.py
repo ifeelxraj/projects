@@ -3,6 +3,7 @@ from typing import NamedTuple
 from .slot_finder_assignment_options import options
 from .slot_finder_assignment_export import export
 from .slot_finder_assignment_outage import outage
+from .slot_finder_assignment_greedy import greedy
 from .slot_finder_assignment_why import why
 
 
@@ -15,6 +16,7 @@ class Context(NamedTuple):
 
 
 VIEWS = {
+    'greedy': (greedy, 'contrast first-fit with a maximum allocation and one actual improvement path', ()),
     'outage': (outage, 'replay the sitting with one room temporarily unavailable', ('room',)),
     'export': (export, 'write a local fictional brief and replay manifest into a new directory', ('directory',)),
     'options': (options, 'list each room and missing outcome possible in a maximum placement', ()),
