@@ -1,0 +1,59 @@
+{
+  "code": "C13",
+  "slug": "returns-ledger",
+  "title": "Dispatch and return on one reference",
+  "question": "A return attached to a dispatch changes direction without erasing the original receipt.",
+  "columns": [
+    "ref",
+    "leg",
+    "movement",
+    "cases",
+    "seal"
+  ],
+  "alternative": [
+    "tx-2",
+    "out"
+  ],
+  "revision": [
+    "TX-6",
+    "Inbound",
+    "lot"
+  ],
+  "before": [
+    [
+      "TX-2",
+      "out",
+      "Out",
+      "4",
+      "green"
+    ],
+    [
+      "TX-2",
+      "back",
+      "Return",
+      "1",
+      "red"
+    ],
+    [
+      "TX-2",
+      "out",
+      "Out",
+      "4",
+      "green"
+    ],
+    [
+      "TX-3",
+      "out",
+      "Out",
+      "3",
+      "grey"
+    ],
+    [
+      "TX-4",
+      "back",
+      "Return",
+      "2",
+      "blue"
+    ]
+  ]
+}
