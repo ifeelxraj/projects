@@ -97,3 +97,5 @@ The result lists face values in descending order. `quote.use` and `quote.left` f
 The [cash drawer workbook](examples/payout/) has worked fictional payouts and independently checked inventory scenarios.
 
 Use `python3 -m payout.atm_simulator_payout_lab compare P02-0001` to hold the drawer and amount fixed and compare all four objectives. `distinct_choices` counts different dispensable note vectors, not policy names. Preferences cannot override the cap.
+
+`--hold 100:2` sets a hard physical floor: two 100-cent notes cannot be dispensed. Repeat for distinct existing faces. Unlike `reserve-small`, a hold may make a payout impossible. With holds, `spendable` is the opening stock minus protected notes; `quote.left` includes all notes physically left, even protected ones. Refusals leave the full opening stock intact.

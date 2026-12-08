@@ -12,3 +12,4 @@ Can this drawer make the exact amount with the notes it actually has? Start with
 | [P02 · Two short mixes at a ticket window](p02-tie-window/) | `P02-0001` | 404 | 312 | 68 | 152 |
 | [P03 · The closed small-note cassette](p03-closed-small/) | `P03-0105` | 452 | 304 | 28 | 152 |
 | [P04 · Save the last large voucher](p04-last-large/) | `P04-0423` | 428 | 328 | 28 | 152 |
+| [P05 · A pair at the admissions desk](p05-pair-counter/) | `P05-0212` | 392 | 328 | 64 | 152 |
