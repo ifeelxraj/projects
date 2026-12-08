@@ -23,3 +23,4 @@ Can this drawer make the exact amount with the notes it actually has? Start with
 | [P13 · The lunch-stamp queue](p13-lunch-stamp/) | `P13-0318` | 448 | 312 | 32 | 144 |
 | [P14 · No small ferry scrip](p14-night-ferry/) | `P14-0106` | 368 | 360 | 56 | 152 |
 | [P15 · The greatest common factor is not enough](p15-value-wall/) | `P15-0001` | 364 | 392 | 28 | 152 |
+| [P16 · Two sizes of parcel change](p16-parcel-lane/) | `P16-0008` | 384 | 312 | 80 | 160 |

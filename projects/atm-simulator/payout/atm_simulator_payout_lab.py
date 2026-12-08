@@ -8,6 +8,7 @@ import re
 import sys
 from .atm_simulator_payout_near import neighbors
 from .atm_simulator_payout_sheet import sheet
+from .atm_simulator_payout_receipt import receipt, read_receipt, verify
 from .atm_simulator_payout_compare import compare
 from .atm_simulator_payout_cases import COUNT, SPAN, compact, record, records, validate
 
@@ -57,6 +58,8 @@ def main(argv=None,*,root=SHELF,out=None):
     sub.add_parser('compare',help='compare objective choices at fixed stock and note cap').add_argument('id')
     sub.add_parser('near',help='show the closest strictly lower and higher positive payable amounts').add_argument('id')
     sub.add_parser('sheet',help='write an offline evidence sheet as HTML').add_argument('id')
+    sub.add_parser('receipt',help='emit a fictional case receipt').add_argument('id')
+    sub.add_parser('verify',help='reproduce a saved case receipt').add_argument('file',type=Path)
     a=p.parse_args(argv)
     try:
         books=catalog(root)
@@ -65,6 +68,8 @@ def main(argv=None,*,root=SHELF,out=None):
         elif a.cmd=='near': result=neighbors(replay(books,a.id)[0])
         elif a.cmd=='sheet':
             (out or sys.stdout).write(sheet(*replay(books,a.id)));return 0
+        elif a.cmd=='receipt': result=receipt(replay(books,a.id)[0])
+        elif a.cmd=='verify': result=verify(read_receipt(a.file),books,replay)
         elif a.cmd=='check': result=[check(*books[k]) for k in ([a.chapter] if a.chapter else books)]
         else:
             r,s=replay(books,a.id); result={**r,'title':s['title'],'question':s['question']}
