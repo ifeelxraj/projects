@@ -38,3 +38,4 @@ python3 -m csvclean.csv_cleaner_compare_lab check C01   # omit chapter to check 
 | [C18 · Date-like labels in a register](c18-calendar-text/) | `C18-0455` | 960 | 72 |
 | [C19 · A duplicate that is a second edition](c19-edition-runs/) | `C19-0121` | 960 | 84 |
 | [C20 · Names with spaces and accents](c20-named-headers/) | `C20-0233` | 960 | 84 |
+| [C21 · A shelf card belongs to multiple copies](c21-library-copies/) | `C21-0077` | 960 | 84 |
