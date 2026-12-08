@@ -1,0 +1,11 @@
+# Cash drawer workbook
+
+Can this drawer make the exact amount with the notes it actually has? Start with a worked quote below. Cassettes contain **fictional notes** denominated in integer cents. A payout is a vector of note counts in descending face order, never an ordered sequence or a bank transfer.
+
+- `fewest-large` and `fewest-small` minimize note count, then prefer larger or smaller faces on a tie. `reserve-small` and `reserve-large` minimize use of the named extreme face first, then minimize count, then prefer larger notes. The whole-payout note cap is applied **before** comparing objectives.
+- `short-stock` means the drawer lacks total value. `no-exact-mix` means it has enough value but cannot assemble the exact amount. `note-limit` means exact mixes exist but all exceed the cap. None consumes stock. Even `ready` is a hypothetical quote.
+- The production solver joins two partial-inventory tables. An independent reference enumerates entire note vectors and eliminates candidates in objective order. Both must agree on every field before stored bytes pass `python3 -m payout.atm_simulator_payout_lab check` (from `projects/atm-simulator`).
+
+| Drawer | Worked quote | Ready | No exact mix | Note limit | Short stock |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [P01 · Why the biggest note is not always best](p01-greedy-trap/) | `P01-0001` | 412 | 328 | 44 | 152 |
