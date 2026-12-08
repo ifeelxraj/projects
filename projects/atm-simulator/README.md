@@ -109,3 +109,5 @@ With `--compare-reversed`, the queue runs a second time from the **same opening 
 Print a case with `python3 -m payout.atm_simulator_payout_lab sheet P01-0001 > payout.html`. Open the HTML locally. It shows opening stock, notes used, physical stock left, and why the original request was ready or refused. No scripts, servers, active account or external assets are needed.
 
 `python3 -m payout.atm_simulator_payout_lab receipt P07-0002 > example.json` records the exact local argument list and return status, opening value, hypothetical payout, closing value and case digest. Use `python3 -m payout.atm_simulator_payout_lab verify example.json` to recompute the complete receipt. `verify` never executes the supplied arguments or treats a digest as proof of who created the file.
+
+From the repository root, `python3 tools/projects_atm_simulator_roundtrip.py --chapter P01` tests the public CLI's arguments, evidence and exit codes for every stock-state/request combination in that drawer. It separately runs its worked case through the standalone launcher. Omit `--chapter` to cover all published drawers.
