@@ -1,0 +1,52 @@
+{
+  "code": "C21",
+  "slug": "library-copies",
+  "title": "A shelf card belongs to multiple copies",
+  "question": "A missing card is not proof that all copies with that catalogue number were withdrawn.",
+  "columns": [
+    "catalogue",
+    "copy",
+    "shelf",
+    "loan",
+    "card"
+  ],
+  "alternative": [
+    "bk-77",
+    "north"
+  ],
+  "revision": [
+    "BK-91",
+    "Annex",
+    "short"
+  ],
+  "before": [
+    [
+      "BK-77",
+      "A",
+      "North",
+      "week",
+      "card one"
+    ],
+    [
+      "BK-77",
+      "B",
+      "South",
+      "week",
+      "card two"
+    ],
+    [
+      "BK-77",
+      "A",
+      "North",
+      "week",
+      "card one"
+    ],
+    [
+      "BK-80",
+      "D",
+      "South",
+      "day",
+      "display"
+    ]
+  ]
+}
