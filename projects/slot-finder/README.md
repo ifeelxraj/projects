@@ -98,3 +98,7 @@ Try the [room quorum clinic](examples/quorum/) for reproducible calendars, worke
 For an offline handout, run `python3 -m slotfind.slot_finder_quorum_lab sheet Q01-0434 > handover.html`. Open the file locally or print it. It contains the checked alternatives, a minute-by-minute handover witness if one exists, and the fictional raw bookings. It has no scripts, external fonts or account data.
 
 For `quorum`, `--near HH:MM` ranks eligible starts by distance (earlier first at ties); `--non-overlap` instead packs a single chronological track. `--limit N` is applied **after** either operation. Each result keeps its own eligible room list; packing does not allocate individual rooms or optimize simultaneous sessions.
+
+### Allocate simultaneous sessions, not just free rooms
+
+`./slot-finder allocate 09:30-10:00 --brief examples/slot-finder-allocation-demo.json --require-all` gives the open table **Booth** and reserves **Annex** for the slides session in this hypothetical plan. Giving the open table its first eligible room would strand the slides. Every placed session has a distinct room meeting all its needs for the whole interval. The command maximizes the number placed, then selects a stable answer in sorted session and room order (an unplaced session sorts last). It does not make reservations. `--require-all` returns 3 for a valid partial result, not for a malformed brief.
