@@ -108,3 +108,5 @@ To review just overlapping duplicate keys with residuals on both sides, add `--k
 For a printable fictional comparison, run `python3 -m csvclean.csv_cleaner_compare_lab sheet C01-0709 > evidence.html`. Open it locally. It lists matched and residual counts, normalized key and payload columns, and all differing groups. No JavaScript, remote resources or live file inputs are used by the sheet.
 
 Use `python3 -m csvclean.csv_cleaner_compare_lab receipt C01-0709 > case.json`, then `python3 -m csvclean.csv_cleaner_compare_lab verify case.json`. The verifier resolves only the published local case ID and reproduces the input hashes, counts and complete group digest. It never runs a command or follows a path supplied inside a receipt. Reproduction is **not** proof of authorship.
+
+If the source contract promises one row per key, add `--require-unique`. This validates each side **after** key normalization, even if repeated rows would otherwise cancel exactly. A violation reports the side and physical record span, not the key value, and publishes no report. Leave it off for legitimate multi-line keys.
