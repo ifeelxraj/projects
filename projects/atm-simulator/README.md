@@ -105,3 +105,5 @@ Try `python3 -m payout.atm_simulator_payout_queue 600 350 500 --cassette 400:1 -
 With `--compare-reversed`, the queue runs a second time from the **same opening drawer**, not from the first run's leftovers. `changed_request_numbers` compares outcome reasons by original one-based position even when amounts repeat. Reversing a queue is a counterfactual, not advice to reorder customers.
 
 `python3 -m payout.atm_simulator_payout_lab near P07-0002` looks on both sides of a request. Each neighbor must be positive, strictly different, and payable from the same starting stock under the original note cap. A missing side is `null`. Showing a neighbor never changes the requested amount or dispenses it.
+
+Print a case with `python3 -m payout.atm_simulator_payout_lab sheet P01-0001 > payout.html`. Open the HTML locally. It shows opening stock, notes used, physical stock left, and why the original request was ready or refused. No scripts, servers, active account or external assets are needed.
