@@ -106,3 +106,5 @@ For a named comparison report, use `compare ... -o NEW.json`. `--replace` opts i
 To review just overlapping duplicate keys with residuals on both sides, add `--kind unpaired --details 10`. Filtering happens **before** the example limit. `excluded_keys` counts differences outside the filter; `omitted_keys` counts additional matching differences not shown. Summary counts and `--fail-on-change` always describe the **whole** comparison.
 
 For a printable fictional comparison, run `python3 -m csvclean.csv_cleaner_compare_lab sheet C01-0709 > evidence.html`. Open it locally. It lists matched and residual counts, normalized key and payload columns, and all differing groups. No JavaScript, remote resources or live file inputs are used by the sheet.
+
+Use `python3 -m csvclean.csv_cleaner_compare_lab receipt C01-0709 > case.json`, then `python3 -m csvclean.csv_cleaner_compare_lab verify case.json`. The verifier resolves only the published local case ID and reproduces the input hashes, counts and complete group digest. It never runs a command or follows a path supplied inside a receipt. Reproduction is **not** proof of authorship.

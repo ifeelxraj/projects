@@ -1,0 +1,52 @@
+{
+  "code": "C15",
+  "slug": "invoice-reissue",
+  "title": "Reissued stationery invoice",
+  "question": "A unit change and an extra reissue are independent facts. What evidence remains after exact cancellations?",
+  "columns": [
+    "invoice",
+    "line",
+    "paper",
+    "unit",
+    "remark"
+  ],
+  "alternative": [
+    "iv-42",
+    "cream"
+  ],
+  "revision": [
+    "IV-50",
+    "Ivory",
+    "ream"
+  ],
+  "before": [
+    [
+      "IV-42",
+      "1",
+      "Cream",
+      "sheet",
+      "proof copy"
+    ],
+    [
+      "IV-42",
+      "2",
+      "White",
+      "ream",
+      "boxed"
+    ],
+    [
+      "IV-43",
+      "1",
+      "White",
+      "sheet",
+      "proof copy"
+    ],
+    [
+      "IV-44",
+      "3",
+      "Grey",
+      "pad",
+      "carry forward"
+    ]
+  ]
+}
