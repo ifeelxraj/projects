@@ -29,3 +29,4 @@ python3 -m csvclean.csv_cleaner_compare_lab check C01   # omit chapter to check 
 | [C09 · Re-exported permit columns](c09-permit-columns/) | `C09-0029` | 960 | 84 |
 | [C10 · Embedded physical newlines](c10-folded-notes/) | `C10-0813` | 960 | 84 |
 | [C11 · A bundle headline hides a swap](c11-bundle-summary/) | `C11-0641` | 960 | 84 |
+| [C12 · The row the archive still carries](c12-archive-carry/) | `C12-0933` | 960 | 84 |
