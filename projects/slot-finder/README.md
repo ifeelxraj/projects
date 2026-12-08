@@ -102,3 +102,5 @@ For `quorum`, `--near HH:MM` ranks eligible starts by distance (earlier first at
 ### Allocate simultaneous sessions, not just free rooms
 
 `./slot-finder allocate 09:30-10:00 --brief examples/slot-finder-allocation-demo.json --require-all` gives the open table **Booth** and reserves **Annex** for the slides session in this hypothetical plan. Giving the open table its first eligible room would strand the slides. Every placed session has a distinct room meeting all its needs for the whole interval. The command maximizes the number placed, then selects a stable answer in sorted session and room order (an unplaced session sorts last). It does not make reservations. `--require-all` returns 3 for a valid partial result, not for a malformed brief.
+
+The [room assignment workbook](examples/allocation/) contains fictional venue briefs, named worked allocations and independently reproduced shortage certificates.

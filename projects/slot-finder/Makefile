@@ -10,3 +10,9 @@ demo:
 
 clinic:
 	$(PYTHON) -m slotfind.slot_finder_quorum_lab check
+
+.PHONY: allocations
+allocations:
+	$(PYTHON) -m slotfind.slot_finder_assignment_lab check
+
+test: allocations
