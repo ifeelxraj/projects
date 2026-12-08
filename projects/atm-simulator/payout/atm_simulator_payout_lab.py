@@ -9,6 +9,7 @@ import sys
 from .atm_simulator_payout_near import neighbors
 from .atm_simulator_payout_sheet import sheet
 from .atm_simulator_payout_receipt import receipt, read_receipt, verify
+from .atm_simulator_payout_kit import kit, publish
 from .atm_simulator_payout_compare import compare
 from .atm_simulator_payout_cases import COUNT, SPAN, compact, record, records, validate
 
@@ -60,6 +61,8 @@ def main(argv=None,*,root=SHELF,out=None):
     sub.add_parser('sheet',help='write an offline evidence sheet as HTML').add_argument('id')
     sub.add_parser('receipt',help='emit a fictional case receipt').add_argument('id')
     sub.add_parser('verify',help='reproduce a saved case receipt').add_argument('file',type=Path)
+    pack=sub.add_parser('kit',help='save a new ZIP of a fictional exercise and evidence')
+    pack.add_argument('id');pack.add_argument('file',type=Path)
     a=p.parse_args(argv)
     try:
         books=catalog(root)
@@ -70,6 +73,8 @@ def main(argv=None,*,root=SHELF,out=None):
             (out or sys.stdout).write(sheet(*replay(books,a.id)));return 0
         elif a.cmd=='receipt': result=receipt(replay(books,a.id)[0])
         elif a.cmd=='verify': result=verify(read_receipt(a.file),books,replay)
+        elif a.cmd=='kit':
+            content=kit(*replay(books,a.id));publish(a.file,content);result={'id':a.id,'bytes':len(content)}
         elif a.cmd=='check': result=[check(*books[k]) for k in ([a.chapter] if a.chapter else books)]
         else:
             r,s=replay(books,a.id); result={**r,'title':s['title'],'question':s['question']}
