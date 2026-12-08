@@ -1,0 +1,35 @@
+{
+  "code": "P22",
+  "slug": "crate-tags",
+  "title": "Two crate tags for one shipment",
+  "question": "What mix fills the tag order if only one tag from each tray is available?",
+  "faces": [
+    300,
+    160,
+    100,
+    40
+  ],
+  "stock": [
+    3,
+    4,
+    3,
+    5
+  ],
+  "requests": [
+    400,
+    1,
+    40,
+    41,
+    39,
+    300,
+    340,
+    320,
+    460,
+    500,
+    2040,
+    2041,
+    2000
+  ],
+  "cap": 2,
+  "worked": 834
+}
