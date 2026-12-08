@@ -95,3 +95,5 @@ The optional `./atm-simulator-payout 600 --cassette 400:2 --cassette 300:3 --cas
 The result lists face values in descending order. `quote.use` and `quote.left` follow that order. `--max-notes` limits the entire payout. `exact_plans` counts distinct note **mixes**, not permutations, before the limit; `eligible_plans` applies it. `--require-ready` returns status 3 for a valid refusal, 0 for a ready quote and 2 for usage errors. Inventory stays unchanged on a refusal.
 
 The [cash drawer workbook](examples/payout/) has worked fictional payouts and independently checked inventory scenarios.
+
+Use `python3 -m payout.atm_simulator_payout_lab compare P02-0001` to hold the drawer and amount fixed and compare all four objectives. `distinct_choices` counts different dispensable note vectors, not policy names. Preferences cannot override the cap.
