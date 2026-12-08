@@ -118,3 +118,5 @@ The [room assignment workbook](examples/allocation/) contains fictional venue br
 `python3 -m slotfind.slot_finder_assignment_lab greedy A01-0081` demonstrates the first-fit trap. An alternating path takes an eligible occupied room, moves its current session, and ends at a free room. Applying the **whole** path adds exactly one placement. It is not a sequence of actual calendar writes and one improvement need not yet reach the maximum.
 
 `python3 -m slotfind.slot_finder_assignment_lab sheet A01-0081 > seating.html` makes a printable, offline view of the full assignment and any jointly constrained session group. It contains no JavaScript, external images, account links or reservation controls.
+
+`python3 -m slotfind.slot_finder_assignment_lab receipt A01-0081 > placement.json`, then `python3 -m slotfind.slot_finder_assignment_lab verify placement.json`, reproduces the case digest, exact brief, arguments, assignment digest and shortage witness. Only the case ID is resolved locally; no path or command inside a receipt is followed. Reproduction is not proof of identity or a reservation.
