@@ -101,3 +101,5 @@ Use `python3 -m payout.atm_simulator_payout_lab compare P02-0001` to hold the dr
 `--hold 100:2` sets a hard physical floor: two 100-cent notes cannot be dispensed. Repeat for distinct existing faces. Unlike `reserve-small`, a hold may make a payout impossible. With holds, `spendable` is the opening stock minus protected notes; `quote.left` includes all notes physically left, even protected ones. Refusals leave the full opening stock intact.
 
 Try `python3 -m payout.atm_simulator_payout_queue 600 350 500 --cassette 400:1 --cassette 300:2 --cassette 100:2`. Each ready quote uses the remaining notes for the next request. The middle request cannot be assembled and consumes nothing. This is an in-memory queue, not an account withdrawal or persistent reservation. `paid_cents` reconciles the opening and closing value.
+
+With `--compare-reversed`, the queue runs a second time from the **same opening drawer**, not from the first run's leftovers. `changed_request_numbers` compares outcome reasons by original one-based position even when amounts repeat. Reversing a queue is a counterfactual, not advice to reorder customers.
