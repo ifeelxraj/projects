@@ -1,0 +1,59 @@
+{
+  "code": "C26",
+  "slug": "handoff-close",
+  "title": "Closing shift with overlapping files",
+  "question": "At handoff both sides carry retry copies and a payload correction. What can be claimed without guessing row lineage?",
+  "columns": [
+    "handoff",
+    "tray",
+    "result",
+    "batches",
+    "signoff"
+  ],
+  "alternative": [
+    "hx-02",
+    "sealed"
+  ],
+  "revision": [
+    "HX-21",
+    "Review",
+    "pair"
+  ],
+  "before": [
+    [
+      "HX-02",
+      "A",
+      "Sealed",
+      "4",
+      "blue tag"
+    ],
+    [
+      "HX-02",
+      "B",
+      "Open",
+      "2",
+      "needs count"
+    ],
+    [
+      "HX-02",
+      "A",
+      "Sealed",
+      "4",
+      "blue tag"
+    ],
+    [
+      "HX-07",
+      "A",
+      "Open",
+      "3",
+      "earlier shift"
+    ],
+    [
+      "HX-12",
+      "C",
+      "Sealed",
+      "5",
+      "packed today"
+    ]
+  ]
+}

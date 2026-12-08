@@ -2,7 +2,7 @@
 
 Give it a table saved as a CSV file, like a spreadsheet of shop stock. It can
 spot a row with missing columns, remove unwanted spaces, and write a cleaned
-copy. It reads one row at a time. Use Python 3.9 or later; no install or network
+copy. The cleaning pipeline reads one row at a time. Use Python 3.9 or later; no install or network
 connection is needed.
 
 ## Try it
@@ -48,6 +48,7 @@ named in the rest of the filename; they aren't extra programs to run.
 | `validate [FILE]` | Count data rows and columns, or report input line ranges. `--max-errors N` can collect multiple bad rows. `--json` emits the report on stdout even for invalid data. |
 | `clean [FILE]` | Canonical quoted CSV with CRLF record endings. No sorting or type conversion. Named output is published only after all rows pass. |
 | `profile [FILE]` | JSON row count and, per column, empty count, whitespace-only count, and maximum length in Unicode code points. No cell samples. |
+| `compare BEFORE AFTER --key NAME` | Count matching and residual occurrences under named keys; optional bounded details. [Worked receiving-slip comparison](csv-cleaner-comparison-guide.md). |
 | `schema [FILE]` | A starter JSON rule file using the header only; this is **not** a data validation pass. |
 
 Omit `FILE` or use `-` for stdin. Named files and pipes are UTF-8, with an
@@ -81,7 +82,7 @@ safe to execute or interpret as formulas in a spreadsheet.
   shell redirection back onto the input; the shell truncates before startup.
 - Status `0` means success, `1` invalid CSV/data, `2` usage, configuration,
   encoding or I/O error. `--field-limit CHARS` bounds a single parsed field;
-  otherwise Python's CSV parser limit applies. Memory depends on record width,
+  otherwise Python's CSV parser limit applies. For the streaming commands, memory depends on record width,
   maximum record size and the configured diagnostic limit, not total row count.
 
 For the rule grammar, key ordering and JSON report contract, see [Validating a data contract](csv-cleaner-schema-guide.md).
