@@ -1,0 +1,52 @@
+{
+  "code": "C06",
+  "slug": "parts-revision",
+  "title": "Versioned components",
+  "question": "Two revisions share a part code. Which payload change survives when drawing revisions join the key?",
+  "columns": [
+    "part",
+    "drawing",
+    "finish",
+    "quantity",
+    "revision note"
+  ],
+  "alternative": [
+    "br-3",
+    "matte"
+  ],
+  "revision": [
+    "BR-12",
+    "Satin",
+    "25"
+  ],
+  "before": [
+    [
+      "BR-3",
+      "R1",
+      "Matte",
+      "10",
+      "older drawing"
+    ],
+    [
+      "BR-3",
+      "R2",
+      "Bright",
+      "10",
+      "modern drawing"
+    ],
+    [
+      "BR-3",
+      "R1",
+      "Matte",
+      "10",
+      "older drawing"
+    ],
+    [
+      "BR-8",
+      "R3",
+      "Bright",
+      "5",
+      "approved"
+    ]
+  ]
+}
