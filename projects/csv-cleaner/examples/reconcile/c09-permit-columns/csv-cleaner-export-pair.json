@@ -1,0 +1,52 @@
+{
+  "code": "C09",
+  "slug": "permit-columns",
+  "title": "Re-exported permit columns",
+  "question": "Can a reordered semicolon export still show a duplicated inspection rather than a field change?",
+  "columns": [
+    "permit",
+    "stage",
+    "verdict",
+    "days",
+    "memo"
+  ],
+  "alternative": [
+    "pt-21",
+    "pass"
+  ],
+  "revision": [
+    "PT-25",
+    "Hold",
+    "14"
+  ],
+  "before": [
+    [
+      "PT-21",
+      "entry",
+      "Pass",
+      "7",
+      "initial"
+    ],
+    [
+      "PT-21",
+      "exit",
+      "Hold",
+      "3",
+      "second gate"
+    ],
+    [
+      "PT-22",
+      "entry",
+      "Pass",
+      "7",
+      "reissue"
+    ],
+    [
+      "PT-23",
+      "renew",
+      "Wait",
+      "2",
+      "return visit"
+    ]
+  ]
+}

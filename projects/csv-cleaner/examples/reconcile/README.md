@@ -26,3 +26,4 @@ python3 -m csvclean.csv_cleaner_compare_lab check C01   # omit chapter to check 
 | [C06 · Versioned components](c06-parts-revision/) | `C06-0205` | 960 | 84 |
 | [C07 · A delimiter inside a composite key](c07-joined-keys/) | `C07-0329` | 960 | 84 |
 | [C08 · Whitespace at shift handover](c08-shift-whitespace/) | `C08-0394` | 960 | 84 |
+| [C09 · Re-exported permit columns](c09-permit-columns/) | `C09-0029` | 960 | 84 |
