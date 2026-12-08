@@ -1,0 +1,66 @@
+{
+  "code": "C02",
+  "slug": "bin-transfer",
+  "title": "One ticket, two storage bins",
+  "question": "A ticket exchanges states between bins. Does ignoring the bin hide the move?",
+  "columns": [
+    "ticket",
+    "bin",
+    "state",
+    "pallets",
+    "mark"
+  ],
+  "alternative": [
+    "tr-08",
+    "stored"
+  ],
+  "revision": [
+    "TR-10",
+    "Routed",
+    "4"
+  ],
+  "before": [
+    [
+      "TR-08",
+      "B1",
+      "Stored",
+      "2",
+      "north wall"
+    ],
+    [
+      "TR-08",
+      "B2",
+      "Open",
+      "2",
+      "south wall"
+    ],
+    [
+      "TR-08",
+      "B2",
+      "Open",
+      "2",
+      "south wall"
+    ],
+    [
+      "TR-09",
+      "B3",
+      "Stored",
+      "1",
+      "top shelf"
+    ],
+    [
+      "TR-09",
+      "B1",
+      "Routed",
+      "1",
+      "lower shelf"
+    ],
+    [
+      "TR-11",
+      "B4",
+      "Open",
+      "5",
+      "floor"
+    ]
+  ]
+}
