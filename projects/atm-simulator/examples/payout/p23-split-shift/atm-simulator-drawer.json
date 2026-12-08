@@ -1,0 +1,35 @@
+{
+  "code": "P23",
+  "slug": "split-shift",
+  "title": "New stock before the late shift",
+  "question": "Does more large stock help a request that must be exact to the last unit?",
+  "faces": [
+    180,
+    110,
+    60,
+    20
+  ],
+  "stock": [
+    2,
+    3,
+    4,
+    3
+  ],
+  "requests": [
+    230,
+    1,
+    20,
+    21,
+    19,
+    180,
+    200,
+    220,
+    290,
+    310,
+    990,
+    991,
+    970
+  ],
+  "cap": 4,
+  "worked": 625
+}
