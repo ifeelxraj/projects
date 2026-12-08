@@ -1,0 +1,52 @@
+{
+  "code": "C08",
+  "slug": "shift-whitespace",
+  "title": "Whitespace at shift handover",
+  "question": "A padded shift code is not an extra team unless the key policy treats whitespace literally.",
+  "columns": [
+    "team",
+    "shift",
+    "duty",
+    "hours",
+    "board"
+  ],
+  "alternative": [
+    "east crew",
+    "reset"
+  ],
+  "revision": [
+    "Night crew",
+    "Standby",
+    "4"
+  ],
+  "before": [
+    [
+      "East Crew",
+      "AM",
+      "Reset",
+      "3",
+      "early start"
+    ],
+    [
+      "East Crew",
+      "PM",
+      "Guide",
+      "4",
+      "late finish"
+    ],
+    [
+      "West Crew",
+      "AM",
+      "Reset",
+      "3",
+      "west gate"
+    ],
+    [
+      "West Crew",
+      "EVE",
+      "Guide",
+      "2",
+      "late check"
+    ]
+  ]
+}
