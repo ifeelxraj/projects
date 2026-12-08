@@ -1,0 +1,52 @@
+{
+  "code": "C24",
+  "slug": "two-scripts",
+  "title": "Bilingual dispatch board",
+  "question": "A Devanagari route code and its Latin transliteration are not interchangeable under Unicode case folding.",
+  "columns": [
+    "रूट",
+    "stop",
+    "कार्य",
+    "copies",
+    "टिप्पणी"
+  ],
+  "alternative": [
+    "NEELA",
+    "रोक"
+  ],
+  "revision": [
+    "नील-२",
+    "प्रेषित",
+    "जोड़ी"
+  ],
+  "before": [
+    [
+      "नील",
+      "A",
+      "रोक",
+      "2",
+      "नीली पट्टी"
+    ],
+    [
+      "नील",
+      "B",
+      "जारी",
+      "1",
+      "दूसरा पड़ाव"
+    ],
+    [
+      "NEELA",
+      "A",
+      "रोक",
+      "2",
+      "alternate board"
+    ],
+    [
+      "पीत",
+      "C",
+      "जारी",
+      "3",
+      "पीली पट्टी"
+    ]
+  ]
+}
