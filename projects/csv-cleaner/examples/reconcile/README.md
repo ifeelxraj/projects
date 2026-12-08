@@ -39,3 +39,4 @@ python3 -m csvclean.csv_cleaner_compare_lab check C01   # omit chapter to check 
 | [C19 · A duplicate that is a second edition](c19-edition-runs/) | `C19-0121` | 960 | 84 |
 | [C20 · Names with spaces and accents](c20-named-headers/) | `C20-0233` | 960 | 84 |
 | [C21 · A shelf card belongs to multiple copies](c21-library-copies/) | `C21-0077` | 960 | 84 |
+| [C22 · A booking and a waitlist entry](c22-room-reservations/) | `C22-0381` | 960 | 88 |
