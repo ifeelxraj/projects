@@ -34,3 +34,4 @@ Can this drawer make the exact amount with the notes it actually has? Start with
 | [P24 · A nearly empty middle tray](p24-thin-middle/) | `P24-0735` | 420 | 336 | 28 | 152 |
 | [P25 · Same reasoning with tiny cent values](p25-scale-room/) | `P25-0006` | 488 | 192 | 104 | 152 |
 | [P26 · A closed school-fair till](p26-school-fair/) | `P26-0834` | 452 | 256 | 76 | 152 |
+| [P27 · A nondecimal stamp ladder](p27-stamp-ladder/) | `P27-0004` | 404 | 312 | 68 | 152 |
