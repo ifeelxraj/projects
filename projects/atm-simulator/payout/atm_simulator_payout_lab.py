@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import sys
+from .atm_simulator_payout_near import neighbors
 from .atm_simulator_payout_compare import compare
 from .atm_simulator_payout_cases import COUNT, SPAN, compact, record, records, validate
 
@@ -53,11 +54,13 @@ def main(argv=None,*,root=SHELF,out=None):
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='cmd',required=True)
     sub.add_parser('list');sub.add_parser('check').add_argument('chapter',nargs='?');sub.add_parser('show').add_argument('id')
     sub.add_parser('compare',help='compare objective choices at fixed stock and note cap').add_argument('id')
+    sub.add_parser('near',help='show the closest strictly lower and higher positive payable amounts').add_argument('id')
     a=p.parse_args(argv)
     try:
         books=catalog(root)
         if a.cmd=='list': result=[dict(code=k,title=s['title'],worked=f"{k}-{s['worked']:04}",cases=COUNT) for k,(_,s) in books.items()]
         elif a.cmd=='compare': result=compare(replay(books,a.id)[0])
+        elif a.cmd=='near': result=neighbors(replay(books,a.id)[0])
         elif a.cmd=='check': result=[check(*books[k]) for k in ([a.chapter] if a.chapter else books)]
         else:
             r,s=replay(books,a.id); result={**r,'title':s['title'],'question':s['question']}
