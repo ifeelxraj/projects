@@ -3,6 +3,7 @@ from contextlib import nullcontext
 from itertools import islice
 import sys
 
+from . import slot_finder_allocate_command as allocate_command
 from .slot_finder_calendar_reader import CalendarError, SelectionError, bookings
 from .slot_finder_schedule import prepare
 from .slot_finder_quorum import options as quorum_options, rank as rank_quorum
@@ -60,6 +61,7 @@ def schedule_options(cmd, formats=("text", "json", "csv")):
 def parser():
     root = argparse.ArgumentParser(prog="slot-finder", description="Plan one local day in whole minutes.")
     commands = root.add_subparsers(dest="command", required=True)
+    allocate_command.options(commands, interval_arg)
     free = commands.add_parser("free", help="list shared free blocks")
     schedule_options(free)
     free.add_argument("--min", type=positive_minutes, default=1, metavar="MINUTES", help="minimum useful free block")
@@ -103,6 +105,8 @@ def main(argv=None, *, stdin=None, stdout=None, stderr=None):
     stdout = sys.stdout if stdout is None else stdout
     stderr = sys.stderr if stderr is None else stderr
     stdin = sys.stdin if stdin is None else stdin
+    if args.command == "allocate":
+        return allocate_command.run(args, stdin, stdout, stderr)
     if args.calendar.count("-") > 1:
         print("stdin can only be used once", file=stderr)
         return 2

@@ -1,0 +1,2248 @@
+[
+  {
+    "slug": "media-workshop",
+    "title": "The one screen in the media workshop",
+    "question": "Can a flexible briefing leave the only projector room for a film session?",
+    "opening": 540,
+    "upgrade": "quiet",
+    "standby": {
+      "name": "Edit",
+      "people": 4,
+      "needs": [
+        "quiet"
+      ]
+    },
+    "brief": {
+      "windows": [
+        "09:00-14:45"
+      ],
+      "rooms": [
+        {
+          "name": "Annex",
+          "seats": 18,
+          "amenities": [
+            "screen",
+            "quiet"
+          ],
+          "bookings": [
+            {
+              "when": "09:42-10:07",
+              "status": "busy"
+            },
+            {
+              "when": "11:08-11:31",
+              "status": "tentative"
+            },
+            {
+              "when": "13:20-13:43",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Booth",
+          "seats": 8,
+          "amenities": [],
+          "bookings": [
+            {
+              "when": "10:02-10:27",
+              "status": "tentative"
+            },
+            {
+              "when": "11:21-11:46",
+              "status": "busy"
+            },
+            {
+              "when": "13:43-14:05",
+              "status": "tentative"
+            }
+          ]
+        },
+        {
+          "name": "Cove",
+          "seats": 12,
+          "amenities": [
+            "sink",
+            "bench"
+          ],
+          "bookings": [
+            {
+              "when": "09:48-10:05",
+              "status": "cancelled"
+            },
+            {
+              "when": "11:35-11:55",
+              "status": "tentative"
+            },
+            {
+              "when": "13:06-13:24",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Deck",
+          "seats": 4,
+          "amenities": [
+            "quiet"
+          ],
+          "bookings": [
+            {
+              "when": "09:30-09:44",
+              "status": "free"
+            },
+            {
+              "when": "11:00-11:17",
+              "status": "busy"
+            },
+            {
+              "when": "13:26-13:51",
+              "status": "tentative"
+            }
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "name": "Briefing",
+          "people": 6,
+          "needs": []
+        },
+        {
+          "name": "Film",
+          "people": 12,
+          "needs": [
+            "screen"
+          ]
+        },
+        {
+          "name": "Wash",
+          "people": 6,
+          "needs": [
+            "sink"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "ceramics-fair",
+    "title": "Two wet tables at a ceramics fair",
+    "question": "Which wet-table groups can run together without sharing a sink?",
+    "opening": 510,
+    "upgrade": "bench",
+    "standby": {
+      "name": "Trims",
+      "people": 6,
+      "needs": [
+        "bench"
+      ]
+    },
+    "brief": {
+      "windows": [
+        "08:30-11:17",
+        "11:31-14:15"
+      ],
+      "rooms": [
+        {
+          "name": "Clay",
+          "seats": 14,
+          "amenities": [
+            "sink",
+            "wheel"
+          ],
+          "bookings": [
+            {
+              "when": "09:34-09:59",
+              "status": "tentative"
+            },
+            {
+              "when": "10:53-11:18",
+              "status": "busy"
+            },
+            {
+              "when": "13:15-13:37",
+              "status": "tentative"
+            }
+          ]
+        },
+        {
+          "name": "Glaze",
+          "seats": 10,
+          "amenities": [
+            "sink",
+            "bench"
+          ],
+          "bookings": [
+            {
+              "when": "09:20-09:37",
+              "status": "cancelled"
+            },
+            {
+              "when": "11:07-11:27",
+              "status": "tentative"
+            },
+            {
+              "when": "12:38-12:56",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Loft",
+          "seats": 16,
+          "amenities": [
+            "display"
+          ],
+          "bookings": [
+            {
+              "when": "09:02-09:16",
+              "status": "free"
+            },
+            {
+              "when": "10:32-10:49",
+              "status": "busy"
+            },
+            {
+              "when": "12:58-13:23",
+              "status": "tentative"
+            }
+          ]
+        },
+        {
+          "name": "Porch",
+          "seats": 7,
+          "amenities": [
+            "bench"
+          ],
+          "bookings": [
+            {
+              "when": "08:37-08:54",
+              "status": "busy"
+            },
+            {
+              "when": "10:49-11:12",
+              "status": "busy"
+            },
+            {
+              "when": "13:20-13:45",
+              "status": "tentative"
+            }
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "name": "Color",
+          "people": 6,
+          "needs": [
+            "sink"
+          ]
+        },
+        {
+          "name": "Forms",
+          "people": 10,
+          "needs": [
+            "wheel"
+          ]
+        },
+        {
+          "name": "Labels",
+          "people": 8,
+          "needs": [
+            "display"
+          ]
+        },
+        {
+          "name": "Rinse",
+          "people": 5,
+          "needs": [
+            "sink"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "reading-day",
+    "title": "Quiet rooms at reading day",
+    "question": "Does a large silent room remain available for a reading circle for the whole slot?",
+    "opening": 555,
+    "upgrade": "loop",
+    "standby": {
+      "name": "Readers",
+      "people": 6,
+      "needs": [
+        "quiet"
+      ]
+    },
+    "brief": {
+      "windows": [
+        "09:15-12:03",
+        "12:17-15:00"
+      ],
+      "rooms": [
+        {
+          "name": "Aster",
+          "seats": 12,
+          "amenities": [
+            "quiet",
+            "loop"
+          ],
+          "bookings": [
+            {
+              "when": "10:07-10:24",
+              "status": "cancelled"
+            },
+            {
+              "when": "11:54-12:14",
+              "status": "tentative"
+            },
+            {
+              "when": "13:25-13:43",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Birch",
+          "seats": 7,
+          "amenities": [
+            "quiet"
+          ],
+          "bookings": [
+            {
+              "when": "09:49-10:03",
+              "status": "free"
+            },
+            {
+              "when": "11:19-11:36",
+              "status": "busy"
+            },
+            {
+              "when": "13:45-14:10",
+              "status": "tentative"
+            }
+          ]
+        },
+        {
+          "name": "Elm",
+          "seats": 21,
+          "amenities": [
+            "board"
+          ],
+          "bookings": [
+            {
+              "when": "09:24-09:41",
+              "status": "busy"
+            },
+            {
+              "when": "11:36-11:59",
+              "status": "busy"
+            },
+            {
+              "when": "14:07-14:32",
+              "status": "tentative"
+            }
+          ]
+        },
+        {
+          "name": "Fern",
+          "seats": 8,
+          "amenities": [
+            "loop"
+          ],
+          "bookings": [
+            {
+              "when": "09:41-09:59",
+              "status": "tentative"
+            },
+            {
+              "when": "12:04-12:31",
+              "status": "busy"
+            },
+            {
+              "when": "13:29-13:54",
+              "status": "busy"
+            }
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "name": "Circle",
+          "people": 10,
+          "needs": [
+            "quiet"
+          ]
+        },
+        {
+          "name": "Notes",
+          "people": 5,
+          "needs": []
+        },
+        {
+          "name": "Story",
+          "people": 7,
+          "needs": [
+            "loop"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "repair-cafe",
+    "title": "Benches in the repair café",
+    "question": "Can the broadest bench be spared for the session that needs both power and tools?",
+    "opening": 525,
+    "upgrade": "tools",
+    "standby": {
+      "name": "Intake",
+      "people": 5,
+      "needs": []
+    },
+    "brief": {
+      "windows": [
+        "08:45-14:30"
+      ],
+      "rooms": [
+        {
+          "name": "Bench A",
+          "seats": 11,
+          "amenities": [
+            "power",
+            "tools"
+          ],
+          "bookings": [
+            {
+              "when": "09:21-09:35",
+              "status": "free"
+            },
+            {
+              "when": "10:51-11:08",
+              "status": "busy"
+            },
+            {
+              "when": "13:17-13:42",
+              "status": "tentative"
+            }
+          ]
+        },
+        {
+          "name": "Bench B",
+          "seats": 9,
+          "amenities": [
+            "power"
+          ],
+          "bookings": [
+            {
+              "when": "08:56-09:13",
+              "status": "busy"
+            },
+            {
+              "when": "11:08-11:31",
+              "status": "busy"
+            },
+            {
+              "when": "13:39-14:04",
+              "status": "tentative"
+            }
+          ]
+        },
+        {
+          "name": "Desk",
+          "seats": 15,
+          "amenities": [
+            "tools"
+          ],
+          "bookings": [
+            {
+              "when": "09:13-09:31",
+              "status": "tentative"
+            },
+            {
+              "when": "11:36-12:03",
+              "status": "busy"
+            },
+            {
+              "when": "13:01-13:26",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Shelf",
+          "seats": 6,
+          "amenities": [
+            "lamp"
+          ],
+          "bookings": [
+            {
+              "when": "09:27-09:48",
+              "status": "busy"
+            },
+            {
+              "when": "09:34-09:45",
+              "status": "tentative"
+            },
+            {
+              "when": "10:56-11:15",
+              "status": "free"
+            },
+            {
+              "when": "13:51-14:09",
+              "status": "busy"
+            }
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "name": "Checks",
+          "people": 7,
+          "needs": [
+            "power"
+          ]
+        },
+        {
+          "name": "Fixes",
+          "people": 8,
+          "needs": [
+            "power",
+            "tools"
+          ]
+        },
+        {
+          "name": "Labels",
+          "people": 4,
+          "needs": [
+            "lamp"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "language-house",
+    "title": "Parallel language circles",
+    "question": "When there are enough seats in total, do the individual rooms and listening loops fit?",
+    "opening": 600,
+    "upgrade": "board",
+    "standby": {
+      "name": "Pairs",
+      "people": 5,
+      "needs": [
+        "quiet"
+      ]
+    },
+    "brief": {
+      "windows": [
+        "10:00-12:46",
+        "13:04-15:45"
+      ],
+      "rooms": [
+        {
+          "name": "Blue",
+          "seats": 13,
+          "amenities": [
+            "loop",
+            "board"
+          ],
+          "bookings": [
+            {
+              "when": "10:05-10:22",
+              "status": "busy"
+            },
+            {
+              "when": "12:17-12:40",
+              "status": "busy"
+            },
+            {
+              "when": "14:48-15:13",
+              "status": "tentative"
+            }
+          ]
+        },
+        {
+          "name": "Gold",
+          "seats": 20,
+          "amenities": [
+            "board"
+          ],
+          "bookings": [
+            {
+              "when": "10:22-10:40",
+              "status": "tentative"
+            },
+            {
+              "when": "12:45-13:12",
+              "status": "busy"
+            },
+            {
+              "when": "14:10-14:35",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Green",
+          "seats": 6,
+          "amenities": [
+            "loop"
+          ],
+          "bookings": [
+            {
+              "when": "10:36-10:57",
+              "status": "busy"
+            },
+            {
+              "when": "10:43-10:54",
+              "status": "tentative"
+            },
+            {
+              "when": "12:05-12:24",
+              "status": "free"
+            },
+            {
+              "when": "15:00-15:18",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Red",
+          "seats": 8,
+          "amenities": [
+            "quiet"
+          ],
+          "bookings": [
+            {
+              "when": "10:42-11:07",
+              "status": "busy"
+            },
+            {
+              "when": "12:08-12:31",
+              "status": "tentative"
+            },
+            {
+              "when": "14:20-14:43",
+              "status": "busy"
+            }
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "name": "Chat",
+          "people": 6,
+          "needs": []
+        },
+        {
+          "name": "Listen",
+          "people": 10,
+          "needs": [
+            "loop"
+          ]
+        },
+        {
+          "name": "Write",
+          "people": 9,
+          "needs": [
+            "board"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "archive-room",
+    "title": "An archive open house",
+    "question": "Which groups are competing for the same climate-controlled room?",
+    "opening": 500,
+    "upgrade": "table",
+    "standby": {
+      "name": "Study",
+      "people": 4,
+      "needs": [
+        "lamp"
+      ]
+    },
+    "brief": {
+      "windows": [
+        "08:20-11:07",
+        "11:20-14:05"
+      ],
+      "rooms": [
+        {
+          "name": "Atlas",
+          "seats": 10,
+          "amenities": [
+            "dry",
+            "table"
+          ],
+          "bookings": [
+            {
+              "when": "08:44-09:02",
+              "status": "tentative"
+            },
+            {
+              "when": "11:07-11:34",
+              "status": "busy"
+            },
+            {
+              "when": "12:32-12:57",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Index",
+          "seats": 6,
+          "amenities": [
+            "dry"
+          ],
+          "bookings": [
+            {
+              "when": "08:58-09:19",
+              "status": "busy"
+            },
+            {
+              "when": "09:05-09:16",
+              "status": "tentative"
+            },
+            {
+              "when": "10:27-10:46",
+              "status": "free"
+            },
+            {
+              "when": "13:22-13:40",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Map",
+          "seats": 18,
+          "amenities": [
+            "table",
+            "lamp"
+          ],
+          "bookings": [
+            {
+              "when": "09:04-09:29",
+              "status": "busy"
+            },
+            {
+              "when": "10:30-10:53",
+              "status": "tentative"
+            },
+            {
+              "when": "12:42-13:05",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Page",
+          "seats": 9,
+          "amenities": [
+            "lamp"
+          ],
+          "bookings": [
+            {
+              "when": "09:24-09:49",
+              "status": "tentative"
+            },
+            {
+              "when": "10:43-11:08",
+              "status": "busy"
+            },
+            {
+              "when": "13:05-13:27",
+              "status": "tentative"
+            }
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "name": "Bind",
+          "people": 7,
+          "needs": [
+            "dry"
+          ]
+        },
+        {
+          "name": "Chart",
+          "people": 8,
+          "needs": [
+            "table"
+          ]
+        },
+        {
+          "name": "Folio",
+          "people": 8,
+          "needs": [
+            "dry"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "market-demo",
+    "title": "Market demonstration kitchens",
+    "question": "Can a short demonstration avoid a cleanup booking that affects the next group?",
+    "opening": 570,
+    "upgrade": "sink",
+    "standby": {
+      "name": "Prep",
+      "people": 5,
+      "needs": [
+        "bench"
+      ]
+    },
+    "brief": {
+      "windows": [
+        "09:30-15:15"
+      ],
+      "rooms": [
+        {
+          "name": "Apron",
+          "seats": 12,
+          "amenities": [
+            "sink",
+            "heat"
+          ],
+          "bookings": [
+            {
+              "when": "10:10-10:31",
+              "status": "busy"
+            },
+            {
+              "when": "10:17-10:28",
+              "status": "tentative"
+            },
+            {
+              "when": "11:39-11:58",
+              "status": "free"
+            },
+            {
+              "when": "14:34-14:52",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Basin",
+          "seats": 9,
+          "amenities": [
+            "sink"
+          ],
+          "bookings": [
+            {
+              "when": "10:16-10:41",
+              "status": "busy"
+            },
+            {
+              "when": "11:42-12:05",
+              "status": "tentative"
+            },
+            {
+              "when": "13:54-14:17",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Counter",
+          "seats": 18,
+          "amenities": [
+            "heat",
+            "screen"
+          ],
+          "bookings": [
+            {
+              "when": "10:36-11:01",
+              "status": "tentative"
+            },
+            {
+              "when": "11:55-12:20",
+              "status": "busy"
+            },
+            {
+              "when": "14:17-14:39",
+              "status": "tentative"
+            }
+          ]
+        },
+        {
+          "name": "Yard",
+          "seats": 7,
+          "amenities": [
+            "bench"
+          ],
+          "bookings": [
+            {
+              "when": "10:22-10:39",
+              "status": "cancelled"
+            },
+            {
+              "when": "12:09-12:29",
+              "status": "tentative"
+            },
+            {
+              "when": "13:40-13:58",
+              "status": "busy"
+            }
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "name": "Cook",
+          "people": 11,
+          "needs": [
+            "heat"
+          ]
+        },
+        {
+          "name": "Rinse",
+          "people": 8,
+          "needs": [
+            "sink"
+          ]
+        },
+        {
+          "name": "Talk",
+          "people": 7,
+          "needs": [
+            "screen"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "music-school",
+    "title": "Rehearsals at the music school",
+    "question": "Can general rehearsals avoid displacing the one group that needs a piano?",
+    "opening": 540,
+    "upgrade": "stand",
+    "standby": {
+      "name": "Duo",
+      "people": 4,
+      "needs": [
+        "quiet"
+      ]
+    },
+    "brief": {
+      "windows": [
+        "09:00-11:49",
+        "12:02-14:45"
+      ],
+      "rooms": [
+        {
+          "name": "Alto",
+          "seats": 16,
+          "amenities": [
+            "piano",
+            "quiet"
+          ],
+          "bookings": [
+            {
+              "when": "09:48-10:13",
+              "status": "busy"
+            },
+            {
+              "when": "11:14-11:37",
+              "status": "tentative"
+            },
+            {
+              "when": "13:26-13:49",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Bass",
+          "seats": 14,
+          "amenities": [
+            "stand"
+          ],
+          "bookings": [
+            {
+              "when": "10:08-10:33",
+              "status": "tentative"
+            },
+            {
+              "when": "11:27-11:52",
+              "status": "busy"
+            },
+            {
+              "when": "13:49-14:11",
+              "status": "tentative"
+            }
+          ]
+        },
+        {
+          "name": "Flute",
+          "seats": 8,
+          "amenities": [
+            "quiet",
+            "stand"
+          ],
+          "bookings": [
+            {
+              "when": "09:54-10:11",
+              "status": "cancelled"
+            },
+            {
+              "when": "11:41-12:01",
+              "status": "tentative"
+            },
+            {
+              "when": "13:12-13:30",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Reed",
+          "seats": 6,
+          "amenities": [
+            "piano"
+          ],
+          "bookings": [
+            {
+              "when": "09:36-09:50",
+              "status": "free"
+            },
+            {
+              "when": "11:06-11:23",
+              "status": "busy"
+            },
+            {
+              "when": "13:32-13:57",
+              "status": "tentative"
+            }
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "name": "Band",
+          "people": 11,
+          "needs": []
+        },
+        {
+          "name": "Keys",
+          "people": 10,
+          "needs": [
+            "piano"
+          ]
+        },
+        {
+          "name": "Trio",
+          "people": 6,
+          "needs": [
+            "stand"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "makers-hall",
+    "title": "Makers hall power tables",
+    "question": "What if the only room with both a drawing board and power is tentatively booked?",
+    "opening": 535,
+    "upgrade": "board",
+    "standby": {
+      "name": "Plan",
+      "people": 6,
+      "needs": [
+        "quiet"
+      ]
+    },
+    "brief": {
+      "windows": [
+        "08:55-11:41",
+        "11:58-14:40"
+      ],
+      "rooms": [
+        {
+          "name": "Bay",
+          "seats": 20,
+          "amenities": [
+            "board",
+            "power"
+          ],
+          "bookings": [
+            {
+              "when": "09:57-10:22",
+              "status": "tentative"
+            },
+            {
+              "when": "11:16-11:41",
+              "status": "busy"
+            },
+            {
+              "when": "13:38-14:00",
+              "status": "tentative"
+            }
+          ]
+        },
+        {
+          "name": "Cabin",
+          "seats": 11,
+          "amenities": [
+            "power"
+          ],
+          "bookings": [
+            {
+              "when": "09:43-10:00",
+              "status": "cancelled"
+            },
+            {
+              "when": "11:30-11:50",
+              "status": "tentative"
+            },
+            {
+              "when": "13:01-13:19",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Draft",
+          "seats": 14,
+          "amenities": [
+            "board"
+          ],
+          "bookings": [
+            {
+              "when": "09:25-09:39",
+              "status": "free"
+            },
+            {
+              "when": "10:55-11:12",
+              "status": "busy"
+            },
+            {
+              "when": "13:21-13:46",
+              "status": "tentative"
+            }
+          ]
+        },
+        {
+          "name": "Nook",
+          "seats": 9,
+          "amenities": [
+            "quiet"
+          ],
+          "bookings": [
+            {
+              "when": "09:00-09:17",
+              "status": "busy"
+            },
+            {
+              "when": "11:12-11:35",
+              "status": "busy"
+            },
+            {
+              "when": "13:43-14:08",
+              "status": "tentative"
+            }
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "name": "Assemble",
+          "people": 9,
+          "needs": [
+            "power"
+          ]
+        },
+        {
+          "name": "Design",
+          "people": 12,
+          "needs": [
+            "board",
+            "power"
+          ]
+        },
+        {
+          "name": "Sketch",
+          "people": 8,
+          "needs": [
+            "board"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "garden-show",
+    "title": "The garden show classroom",
+    "question": "Which sessions can use a covered room while a seed tray is in use?",
+    "opening": 480,
+    "upgrade": "water",
+    "standby": {
+      "name": "Salad",
+      "people": 8,
+      "needs": [
+        "water",
+        "cover"
+      ]
+    },
+    "brief": {
+      "windows": [
+        "08:00-13:45"
+      ],
+      "rooms": [
+        {
+          "name": "Glass",
+          "seats": 17,
+          "amenities": [
+            "water",
+            "cover"
+          ],
+          "bookings": [
+            {
+              "when": "08:50-09:07",
+              "status": "cancelled"
+            },
+            {
+              "when": "10:37-10:57",
+              "status": "tentative"
+            },
+            {
+              "when": "12:08-12:26",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Hut",
+          "seats": 10,
+          "amenities": [
+            "cover"
+          ],
+          "bookings": [
+            {
+              "when": "08:32-08:46",
+              "status": "free"
+            },
+            {
+              "when": "10:02-10:19",
+              "status": "busy"
+            },
+            {
+              "when": "12:28-12:53",
+              "status": "tentative"
+            }
+          ]
+        },
+        {
+          "name": "Patio",
+          "seats": 12,
+          "amenities": [
+            "water"
+          ],
+          "bookings": [
+            {
+              "when": "08:07-08:24",
+              "status": "busy"
+            },
+            {
+              "when": "10:19-10:42",
+              "status": "busy"
+            },
+            {
+              "when": "12:50-13:15",
+              "status": "tentative"
+            }
+          ]
+        },
+        {
+          "name": "Shed",
+          "seats": 7,
+          "amenities": [
+            "table"
+          ],
+          "bookings": [
+            {
+              "when": "08:24-08:42",
+              "status": "tentative"
+            },
+            {
+              "when": "10:47-11:14",
+              "status": "busy"
+            },
+            {
+              "when": "12:12-12:37",
+              "status": "busy"
+            }
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "name": "Beds",
+          "people": 9,
+          "needs": [
+            "cover"
+          ]
+        },
+        {
+          "name": "Seed",
+          "people": 11,
+          "needs": [
+            "water"
+          ]
+        },
+        {
+          "name": "Tools",
+          "people": 6,
+          "needs": [
+            "table"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "local-cinema",
+    "title": "Studios at a local cinema",
+    "question": "Does the small projection room free the larger one for the full audience?",
+    "opening": 615,
+    "upgrade": "audio",
+    "standby": {
+      "name": "Critique",
+      "people": 5,
+      "needs": [
+        "quiet"
+      ]
+    },
+    "brief": {
+      "windows": [
+        "10:15-13:03",
+        "13:15-16:00"
+      ],
+      "rooms": [
+        {
+          "name": "Cut",
+          "seats": 9,
+          "amenities": [
+            "screen"
+          ],
+          "bookings": [
+            {
+              "when": "10:49-11:03",
+              "status": "free"
+            },
+            {
+              "when": "12:19-12:36",
+              "status": "busy"
+            },
+            {
+              "when": "14:45-15:10",
+              "status": "tentative"
+            }
+          ]
+        },
+        {
+          "name": "Frame",
+          "seats": 24,
+          "amenities": [
+            "screen",
+            "audio"
+          ],
+          "bookings": [
+            {
+              "when": "10:24-10:41",
+              "status": "busy"
+            },
+            {
+              "when": "12:36-12:59",
+              "status": "busy"
+            },
+            {
+              "when": "15:07-15:32",
+              "status": "tentative"
+            }
+          ]
+        },
+        {
+          "name": "Mix",
+          "seats": 13,
+          "amenities": [
+            "audio"
+          ],
+          "bookings": [
+            {
+              "when": "10:41-10:59",
+              "status": "tentative"
+            },
+            {
+              "when": "13:04-13:31",
+              "status": "busy"
+            },
+            {
+              "when": "14:29-14:54",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Rest",
+          "seats": 7,
+          "amenities": [
+            "quiet"
+          ],
+          "bookings": [
+            {
+              "when": "10:55-11:16",
+              "status": "busy"
+            },
+            {
+              "when": "11:02-11:13",
+              "status": "tentative"
+            },
+            {
+              "when": "12:24-12:43",
+              "status": "free"
+            },
+            {
+              "when": "15:19-15:37",
+              "status": "busy"
+            }
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "name": "Clip",
+          "people": 8,
+          "needs": [
+            "screen"
+          ]
+        },
+        {
+          "name": "Dub",
+          "people": 10,
+          "needs": [
+            "audio"
+          ]
+        },
+        {
+          "name": "Feature",
+          "people": 18,
+          "needs": [
+            "screen"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "map-club",
+    "title": "The map club survey day",
+    "question": "Which team can move to a plain desk so that a light-table team fits?",
+    "opening": 545,
+    "upgrade": "light",
+    "standby": {
+      "name": "Read",
+      "people": 6,
+      "needs": [
+        "light",
+        "chart"
+      ]
+    },
+    "brief": {
+      "windows": [
+        "09:05-11:54",
+        "12:06-14:50"
+      ],
+      "rooms": [
+        {
+          "name": "Delta",
+          "seats": 15,
+          "amenities": [
+            "light",
+            "chart"
+          ],
+          "bookings": [
+            {
+              "when": "09:16-09:33",
+              "status": "busy"
+            },
+            {
+              "when": "11:28-11:51",
+              "status": "busy"
+            },
+            {
+              "when": "13:59-14:24",
+              "status": "tentative"
+            }
+          ]
+        },
+        {
+          "name": "Grid",
+          "seats": 8,
+          "amenities": [
+            "chart"
+          ],
+          "bookings": [
+            {
+              "when": "09:33-09:51",
+              "status": "tentative"
+            },
+            {
+              "when": "11:56-12:23",
+              "status": "busy"
+            },
+            {
+              "when": "13:21-13:46",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Key",
+          "seats": 10,
+          "amenities": [],
+          "bookings": [
+            {
+              "when": "09:47-10:08",
+              "status": "busy"
+            },
+            {
+              "when": "09:54-10:05",
+              "status": "tentative"
+            },
+            {
+              "when": "11:16-11:35",
+              "status": "free"
+            },
+            {
+              "when": "14:11-14:29",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "North",
+          "seats": 7,
+          "amenities": [
+            "light"
+          ],
+          "bookings": [
+            {
+              "when": "09:53-10:18",
+              "status": "busy"
+            },
+            {
+              "when": "11:19-11:42",
+              "status": "tentative"
+            },
+            {
+              "when": "13:31-13:54",
+              "status": "busy"
+            }
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "name": "Draw",
+          "people": 8,
+          "needs": [
+            "chart"
+          ]
+        },
+        {
+          "name": "Trace",
+          "people": 11,
+          "needs": [
+            "light"
+          ]
+        },
+        {
+          "name": "Walk",
+          "people": 7,
+          "needs": []
+        }
+      ]
+    }
+  },
+  {
+    "slug": "textile-studio",
+    "title": "Textile studio rotations",
+    "question": "When only the ample sewing room has an iron, which sessions must be separated?",
+    "opening": 520,
+    "upgrade": "iron",
+    "standby": {
+      "name": "Fold",
+      "people": 7,
+      "needs": []
+    },
+    "brief": {
+      "windows": [
+        "08:40-14:25"
+      ],
+      "rooms": [
+        {
+          "name": "Cutting",
+          "seats": 16,
+          "amenities": [
+            "iron",
+            "table"
+          ],
+          "bookings": [
+            {
+              "when": "09:02-09:20",
+              "status": "tentative"
+            },
+            {
+              "when": "11:25-11:52",
+              "status": "busy"
+            },
+            {
+              "when": "12:50-13:15",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Hem",
+          "seats": 9,
+          "amenities": [
+            "table"
+          ],
+          "bookings": [
+            {
+              "when": "09:16-09:37",
+              "status": "busy"
+            },
+            {
+              "when": "09:23-09:34",
+              "status": "tentative"
+            },
+            {
+              "when": "10:45-11:04",
+              "status": "free"
+            },
+            {
+              "when": "13:40-13:58",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Loom",
+          "seats": 12,
+          "amenities": [
+            "loom"
+          ],
+          "bookings": [
+            {
+              "when": "09:22-09:47",
+              "status": "busy"
+            },
+            {
+              "when": "10:48-11:11",
+              "status": "tentative"
+            },
+            {
+              "when": "13:00-13:23",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Press",
+          "seats": 6,
+          "amenities": [
+            "iron"
+          ],
+          "bookings": [
+            {
+              "when": "09:42-10:07",
+              "status": "tentative"
+            },
+            {
+              "when": "11:01-11:26",
+              "status": "busy"
+            },
+            {
+              "when": "13:23-13:45",
+              "status": "tentative"
+            }
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "name": "Cloth",
+          "people": 9,
+          "needs": [
+            "table"
+          ]
+        },
+        {
+          "name": "Finish",
+          "people": 8,
+          "needs": [
+            "iron"
+          ]
+        },
+        {
+          "name": "Weave",
+          "people": 10,
+          "needs": [
+            "loom"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "math-circle",
+    "title": "Shared boards at the math circle",
+    "question": "Can a large proof session and small board sessions use distinct rooms?",
+    "opening": 605,
+    "upgrade": "screen",
+    "standby": {
+      "name": "Quiz",
+      "people": 6,
+      "needs": []
+    },
+    "brief": {
+      "windows": [
+        "10:05-12:52",
+        "13:08-15:50"
+      ],
+      "rooms": [
+        {
+          "name": "Arc",
+          "seats": 19,
+          "amenities": [
+            "board",
+            "screen"
+          ],
+          "bookings": [
+            {
+              "when": "10:43-11:04",
+              "status": "busy"
+            },
+            {
+              "when": "10:50-11:01",
+              "status": "tentative"
+            },
+            {
+              "when": "12:12-12:31",
+              "status": "free"
+            },
+            {
+              "when": "15:07-15:25",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Cone",
+          "seats": 10,
+          "amenities": [
+            "board"
+          ],
+          "bookings": [
+            {
+              "when": "10:49-11:14",
+              "status": "busy"
+            },
+            {
+              "when": "12:15-12:38",
+              "status": "tentative"
+            },
+            {
+              "when": "14:27-14:50",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Cube",
+          "seats": 11,
+          "amenities": [
+            "screen"
+          ],
+          "bookings": [
+            {
+              "when": "11:09-11:34",
+              "status": "tentative"
+            },
+            {
+              "when": "12:28-12:53",
+              "status": "busy"
+            },
+            {
+              "when": "14:50-15:12",
+              "status": "tentative"
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "seats": 8,
+          "amenities": [
+            "quiet"
+          ],
+          "bookings": [
+            {
+              "when": "10:55-11:12",
+              "status": "cancelled"
+            },
+            {
+              "when": "12:42-13:02",
+              "status": "tentative"
+            },
+            {
+              "when": "14:13-14:31",
+              "status": "busy"
+            }
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "name": "Algebra",
+          "people": 9,
+          "needs": [
+            "board"
+          ]
+        },
+        {
+          "name": "Proof",
+          "people": 15,
+          "needs": [
+            "board"
+          ]
+        },
+        {
+          "name": "Visual",
+          "people": 9,
+          "needs": [
+            "screen"
+          ]
+        },
+        {
+          "name": "Write",
+          "people": 5,
+          "needs": [
+            "quiet"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "storybook",
+    "title": "The storybook festival",
+    "question": "Which stories lose a room to a puppet session rather than to a shortage of seats?",
+    "opening": 495,
+    "upgrade": "stage",
+    "standby": {
+      "name": "Panel",
+      "people": 11,
+      "needs": [
+        "loop"
+      ]
+    },
+    "brief": {
+      "windows": [
+        "08:15-11:03",
+        "11:19-14:00"
+      ],
+      "rooms": [
+        {
+          "name": "Fable",
+          "seats": 15,
+          "amenities": [
+            "stage",
+            "loop"
+          ],
+          "bookings": [
+            {
+              "when": "09:01-09:26",
+              "status": "busy"
+            },
+            {
+              "when": "10:27-10:50",
+              "status": "tentative"
+            },
+            {
+              "when": "12:39-13:02",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Leaf",
+          "seats": 8,
+          "amenities": [
+            "loop"
+          ],
+          "bookings": [
+            {
+              "when": "09:21-09:46",
+              "status": "tentative"
+            },
+            {
+              "when": "10:40-11:05",
+              "status": "busy"
+            },
+            {
+              "when": "13:02-13:24",
+              "status": "tentative"
+            }
+          ]
+        },
+        {
+          "name": "Nest",
+          "seats": 12,
+          "amenities": [
+            "quiet"
+          ],
+          "bookings": [
+            {
+              "when": "09:07-09:24",
+              "status": "cancelled"
+            },
+            {
+              "when": "10:54-11:14",
+              "status": "tentative"
+            },
+            {
+              "when": "12:25-12:43",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Tale",
+          "seats": 6,
+          "amenities": [
+            "stage"
+          ],
+          "bookings": [
+            {
+              "when": "08:49-09:03",
+              "status": "free"
+            },
+            {
+              "when": "10:19-10:36",
+              "status": "busy"
+            },
+            {
+              "when": "12:45-13:10",
+              "status": "tentative"
+            }
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "name": "Chat",
+          "people": 6,
+          "needs": [
+            "loop"
+          ]
+        },
+        {
+          "name": "Puppets",
+          "people": 10,
+          "needs": [
+            "stage"
+          ]
+        },
+        {
+          "name": "Whisper",
+          "people": 8,
+          "needs": [
+            "quiet"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "print-room",
+    "title": "Print-room open day",
+    "question": "What changes if a press session overlaps a room reset by just one minute?",
+    "opening": 565,
+    "upgrade": "sink",
+    "standby": {
+      "name": "Sort",
+      "people": 6,
+      "needs": [
+        "table"
+      ]
+    },
+    "brief": {
+      "windows": [
+        "09:25-15:10"
+      ],
+      "rooms": [
+        {
+          "name": "Block",
+          "seats": 14,
+          "amenities": [
+            "press",
+            "sink"
+          ],
+          "bookings": [
+            {
+              "when": "10:33-10:58",
+              "status": "tentative"
+            },
+            {
+              "when": "11:52-12:17",
+              "status": "busy"
+            },
+            {
+              "when": "14:14-14:36",
+              "status": "tentative"
+            }
+          ]
+        },
+        {
+          "name": "Ink",
+          "seats": 10,
+          "amenities": [
+            "sink"
+          ],
+          "bookings": [
+            {
+              "when": "10:19-10:36",
+              "status": "cancelled"
+            },
+            {
+              "when": "12:06-12:26",
+              "status": "tentative"
+            },
+            {
+              "when": "13:37-13:55",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Proof",
+          "seats": 12,
+          "amenities": [
+            "lamp",
+            "table"
+          ],
+          "bookings": [
+            {
+              "when": "10:01-10:15",
+              "status": "free"
+            },
+            {
+              "when": "11:31-11:48",
+              "status": "busy"
+            },
+            {
+              "when": "13:57-14:22",
+              "status": "tentative"
+            }
+          ]
+        },
+        {
+          "name": "Type",
+          "seats": 7,
+          "amenities": [
+            "press"
+          ],
+          "bookings": [
+            {
+              "when": "09:36-09:53",
+              "status": "busy"
+            },
+            {
+              "when": "11:48-12:11",
+              "status": "busy"
+            },
+            {
+              "when": "14:19-14:44",
+              "status": "tentative"
+            }
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "name": "Etch",
+          "people": 9,
+          "needs": [
+            "press"
+          ]
+        },
+        {
+          "name": "Proofs",
+          "people": 10,
+          "needs": [
+            "lamp"
+          ]
+        },
+        {
+          "name": "Wash",
+          "people": 8,
+          "needs": [
+            "sink"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "science-expo",
+    "title": "Final sitting of the science expo",
+    "question": "Can a general exhibit yield the large display room to the demonstration that needs it?",
+    "opening": 530,
+    "upgrade": "display",
+    "standby": {
+      "name": "Circuit",
+      "people": 7,
+      "needs": [
+        "power"
+      ]
+    },
+    "brief": {
+      "windows": [
+        "08:50-11:36",
+        "11:51-14:35"
+      ],
+      "rooms": [
+        {
+          "name": "Aperture",
+          "seats": 23,
+          "amenities": [
+            "display",
+            "power"
+          ],
+          "bookings": [
+            {
+              "when": "09:38-09:55",
+              "status": "cancelled"
+            },
+            {
+              "when": "11:25-11:45",
+              "status": "tentative"
+            },
+            {
+              "when": "12:56-13:14",
+              "status": "busy"
+            }
+          ]
+        },
+        {
+          "name": "Cell",
+          "seats": 9,
+          "amenities": [
+            "power",
+            "bench"
+          ],
+          "bookings": [
+            {
+              "when": "09:20-09:34",
+              "status": "free"
+            },
+            {
+              "when": "10:50-11:07",
+              "status": "busy"
+            },
+            {
+              "when": "13:16-13:41",
+              "status": "tentative"
+            }
+          ]
+        },
+        {
+          "name": "Lens",
+          "seats": 14,
+          "amenities": [
+            "display"
+          ],
+          "bookings": [
+            {
+              "when": "08:55-09:12",
+              "status": "busy"
+            },
+            {
+              "when": "11:07-11:30",
+              "status": "busy"
+            },
+            {
+              "when": "13:38-14:03",
+              "status": "tentative"
+            }
+          ]
+        },
+        {
+          "name": "Wave",
+          "seats": 8,
+          "amenities": [
+            "quiet"
+          ],
+          "bookings": [
+            {
+              "when": "09:12-09:30",
+              "status": "tentative"
+            },
+            {
+              "when": "11:35-12:02",
+              "status": "busy"
+            },
+            {
+              "when": "13:00-13:25",
+              "status": "busy"
+            }
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "name": "Exhibit",
+          "people": 8,
+          "needs": []
+        },
+        {
+          "name": "Lab",
+          "people": 8,
+          "needs": [
+            "bench"
+          ]
+        },
+        {
+          "name": "Optics",
+          "people": 18,
+          "needs": [
+            "display"
+          ]
+        },
+        {
+          "name": "Sound",
+          "people": 6,
+          "needs": [
+            "quiet"
+          ]
+        }
+      ]
+    }
+  }
+]
