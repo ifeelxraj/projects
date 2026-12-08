@@ -9,6 +9,7 @@ import sys
 from .slot_finder_assignment_cases import COUNT,SPAN,SHELF,SITTINGS,Workbook,chapters,compact
 from .slot_finder_assignment_receipt import verify
 from .slot_finder_allocate_command import read_doc
+from .slot_finder_assignment_relations import relations
 from .slot_finder_venue import report
 from .slot_finder_assignment_views import Context, VIEWS, configure
 
@@ -55,6 +56,7 @@ def replay(books,ident):
 
 def main(argv=None,*,root=SHELF,out=None):
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(required=True,dest='cmd')
+    sub.add_parser('relations',help='compare durations, rosters and booking rules').add_argument('chapter',nargs='?')
     sub.add_parser('list');check_p=sub.add_parser('check');check_p.add_argument('chapter',nargs='?');check_p.add_argument('--complete',action='store_true')
     sub.add_parser('verify',help='reproduce a local receipt').add_argument('file')
     sub.add_parser('show').add_argument('id');configure(sub);a=p.parse_args(argv)
@@ -66,6 +68,7 @@ def main(argv=None,*,root=SHELF,out=None):
             if isinstance(result,str):
                 (out or sys.stdout).write(result);return 0
         elif a.cmd=='verify': result=verify(read_doc(a.file),lambda ident:Context(*replay(books,ident)))
+        elif a.cmd=='relations':result=[relations(*books[k]) for k in ([a.chapter] if a.chapter else books)]
         elif a.cmd=='check':
             if a.complete and (a.chapter or set(books)!=set(chapters(root))):raise ValueError('complete check requires every sitting')
             result=[check(*books[k]) for k in ([a.chapter] if a.chapter else books)]
