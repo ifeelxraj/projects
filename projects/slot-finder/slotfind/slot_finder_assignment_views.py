@@ -1,0 +1,22 @@
+"""Named case-based workbook views. Only a successfully reproduced case reaches a view."""
+from typing import NamedTuple
+from .slot_finder_assignment_why import why
+
+
+class Context(NamedTuple):
+    case: dict
+    chapter: object
+    brief: dict
+    venue: object
+    when: object
+
+
+VIEWS = {
+    'why': (why, 'explain eligibility and selection for one session and room', ('session','room')),
+}
+
+
+def configure(sub):
+    for name,(_,description,params) in VIEWS.items():
+        p=sub.add_parser(name,help=description);p.add_argument('id')
+        for param in params:p.add_argument(param)
