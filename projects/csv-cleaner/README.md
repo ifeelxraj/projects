@@ -85,3 +85,12 @@ safe to execute or interpret as formulas in a spreadsheet.
   maximum record size and the configured diagnostic limit, not total row count.
 
 For the rule grammar, key ordering and JSON report contract, see [Validating a data contract](csv-cleaner-schema-guide.md).
+
+## Compare two snapshots without inventing row identities
+
+```sh
+./csv-cleaner compare before.csv after.tsv --key order --key line \
+  --value status --after-delimiter tab --fail-on-change
+```
+
+Column names, not positions, select keys and payloads. The default is literal text: `01` is not `1`. Within each key, cancel identical **copies** first. Show counts by default; `--details 5` includes normalized cell values for up to five differing keys, in sorted-key order. A residual of one row on each side is reported as one-for-one; larger two-sided residuals stay unpaired. This is a comparison, not evidence of which real row changed. Exit 3 only with `--fail-on-change` and a valid difference; invalid data is 1 and configuration/I/O errors are 2. This command keeps the distinct key/payload combinations in memory.
