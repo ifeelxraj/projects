@@ -10,6 +10,7 @@ import sys
 from .csv_cleaner_compare_exports import export_files, export_pair
 from .csv_cleaner_compare_sheet import sheet
 from .csv_cleaner_compare_receipt import receipt, load_receipt, verify
+from .csv_cleaner_compare_packet import packet, publish_packet
 from .csv_cleaner_compare_trace import key_trace
 from .csv_cleaner_reconcile_cases import COUNT, SPAN, Pair, compact, coordinate, records, validate
 
@@ -64,6 +65,8 @@ def main(argv=None,*,root=SHELF,out=None):
     export.add_argument('id');export.add_argument('directory',type=Path)
     sub.add_parser('receipt',help='emit an offline case receipt').add_argument('id')
     sub.add_parser('verify',help='reproduce a saved case receipt locally').add_argument('file',type=Path)
+    pack=sub.add_parser('packet',help='save the fictional sources, receipt and offline sheet as a new ZIP')
+    pack.add_argument('id');pack.add_argument('file',type=Path)
     trace=sub.add_parser('key',help='trace one normalized key back to fictional source records')
     trace.add_argument('id');trace.add_argument('components',nargs='+')
     a=p.parse_args(argv)
@@ -78,6 +81,8 @@ def main(argv=None,*,root=SHELF,out=None):
                 out.write(sheet(c,pair,r));return 0
             if a.cmd=='export':
                 export_pair(a.directory,export_files(c,pair,r));result={'id':a.id,'directory':str(a.directory)}
+            elif a.cmd=='packet':
+                content=packet(c,pair,r);publish_packet(a.file,content);result={'id':c['id'],'bytes':len(content)}
             elif a.cmd=='receipt': result=receipt(c,pair,r)
             elif a.cmd=='key': result=key_trace(c,pair,r,a.components)
             else: result={**c,'title':pair.spec['title'],'question':pair.spec['question'],'comparison':r.report(len(r.groups))}

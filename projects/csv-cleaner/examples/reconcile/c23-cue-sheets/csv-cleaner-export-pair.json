@@ -1,0 +1,52 @@
+{
+  "code": "C23",
+  "slug": "cue-sheets",
+  "title": "Quoted labels on an audio cue sheet",
+  "question": "Are embedded quotes and punctuation preserved when raw cues are replayed through the public command?",
+  "columns": [
+    "set",
+    "cue",
+    "mix",
+    "takes",
+    "slate"
+  ],
+  "alternative": [
+    "act \"b\"",
+    "dry"
+  ],
+  "revision": [
+    "ACT \"C\"",
+    "Room",
+    "pair"
+  ],
+  "before": [
+    [
+      "ACT \"B\"",
+      "1",
+      "Dry",
+      "2",
+      "say \"in\", then fade"
+    ],
+    [
+      "ACT \"B\"",
+      "2",
+      "Live",
+      "4",
+      "up; down"
+    ],
+    [
+      "ACT | D",
+      "1",
+      "Live",
+      "2",
+      "left\tright"
+    ],
+    [
+      "ACT, E",
+      "3",
+      "Dry",
+      "1",
+      "cue\nexit"
+    ]
+  ]
+}
