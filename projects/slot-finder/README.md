@@ -106,3 +106,5 @@ For `quorum`, `--near HH:MM` ranks eligible starts by distance (earlier first at
 The [room assignment workbook](examples/allocation/) contains fictional venue briefs, named worked allocations and independently reproduced shortage certificates.
 
 `python3 -m slotfind.slot_finder_assignment_lab why A01-0081 Briefing Annex` shows why a room can be eligible but **not selected**. It also names actual booking conflicts, effective buffers, missing seats and missing amenities when an edge is absent.
+
+`python3 -m slotfind.slot_finder_assignment_lab options A01-0081` asks which room choices are compatible with a **maximum** number seated. A room may meet a session's needs yet be absent from every optimal assignment for that session. Per-session options are alternatives; they cannot necessarily be combined.
