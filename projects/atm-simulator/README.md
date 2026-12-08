@@ -87,3 +87,9 @@ make test         # C++ unit suites + Python 3 end-to-end tests; no packages nee
 make test-ubsan   # same checks with the compiler's undefined-behavior sanitizer
 make clean        # remove this project's build/ directory
 ```
+
+## Quote a physical note mix
+
+The optional `./atm-simulator-payout 600 --cassette 400:2 --cassette 300:3 --cassette 100:4` command asks for **600 cents** from a classroom drawer with two 400-cent, three 300-cent and four 100-cent notes. It finds two 300-cent notes instead of greedily taking three notes (400 + 100 + 100). This Python 3 tool neither signs in nor changes the C++ account. All values are fictional; use integer cents, **not** decimal currency strings.
+
+The result lists face values in descending order. `quote.use` and `quote.left` follow that order. `--max-notes` limits the entire payout. `exact_plans` counts distinct note **mixes**, not permutations, before the limit; `eligible_plans` applies it. `--require-ready` returns status 3 for a valid refusal, 0 for a ready quote and 2 for usage errors. Inventory stays unchanged on a refusal.
