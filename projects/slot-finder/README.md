@@ -114,3 +114,5 @@ The [room assignment workbook](examples/allocation/) contains fictional venue br
 `python3 -m slotfind.slot_finder_assignment_lab export A01-0081 NEW_DIRECTORY` writes the **actual materialized** room and session brief plus `manifest.json`. The latter contains a checksum, JSON result, exit status and argument array for the known local `slot-finder` launcher. It is not a shell script. An existing directory is refused; a failed write can leave an incomplete new directory.
 
 `python3 -m slotfind.slot_finder_assignment_lab outage A01-0081 Annex` closes one fictional room, then optimizes the entire sitting again. `lost_places` measures capacity, while `changed_assignments` identifies individual moves. The original brief is untouched; changed canonical choices are not necessarily forced moves in every optimum.
+
+`python3 -m slotfind.slot_finder_assignment_lab greedy A01-0081` demonstrates the first-fit trap. An alternating path takes an eligible occupied room, moves its current session, and ends at a free room. Applying the **whole** path adds exactly one placement. It is not a sequence of actual calendar writes and one improvement need not yet reach the maximum.
