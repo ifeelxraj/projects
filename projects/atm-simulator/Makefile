@@ -40,3 +40,9 @@ test-ubsan:
 .PHONY: demo
 demo: $(BUILD)/atm
 	./$(BUILD)/atm --opening-balance 25.00 --cash-limit 7.00 < examples/atm-simulator-mini-statement.in
+
+.PHONY: payout-check
+payout-check:
+	python3 -m payout.atm_simulator_payout_lab check
+
+test: payout-check
