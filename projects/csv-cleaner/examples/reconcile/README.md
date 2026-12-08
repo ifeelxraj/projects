@@ -41,3 +41,4 @@ python3 -m csvclean.csv_cleaner_compare_lab check C01   # omit chapter to check 
 | [C21 · A shelf card belongs to multiple copies](c21-library-copies/) | `C21-0077` | 960 | 84 |
 | [C22 · A booking and a waitlist entry](c22-room-reservations/) | `C22-0381` | 960 | 88 |
 | [C23 · Quoted labels on an audio cue sheet](c23-cue-sheets/) | `C23-0301` | 960 | 84 |
+| [C24 · Bilingual dispatch board](c24-two-scripts/) | `C24-0464` | 960 | 88 |
