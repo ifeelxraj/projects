@@ -1,0 +1,52 @@
+{
+  "code": "C17",
+  "slug": "casefold-street",
+  "title": "When two street codes fold together",
+  "question": "A case fold can merge two raw keys. Does the comparison still preserve every delivery copy?",
+  "columns": [
+    "district",
+    "stop",
+    "service",
+    "runs",
+    "sign"
+  ],
+  "alternative": [
+    "STRASSE",
+    "tag"
+  ],
+  "revision": [
+    "Allee",
+    "Extra",
+    "Satz"
+  ],
+  "before": [
+    [
+      "Straße",
+      "1",
+      "Tag",
+      "2",
+      "north loop"
+    ],
+    [
+      "Straße",
+      "2",
+      "Nacht",
+      "1",
+      "night loop"
+    ],
+    [
+      "STRASSE",
+      "1",
+      "Tag",
+      "2",
+      "alternate sign"
+    ],
+    [
+      "Gasse",
+      "3",
+      "Tag",
+      "4",
+      "east loop"
+    ]
+  ]
+}
