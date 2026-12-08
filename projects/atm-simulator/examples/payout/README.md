@@ -15,3 +15,4 @@ Can this drawer make the exact amount with the notes it actually has? Start with
 | [P05 · A pair at the admissions desk](p05-pair-counter/) | `P05-0212` | 392 | 328 | 64 | 152 |
 | [P06 · A gap in an otherwise funded till](p06-quarter-gap/) | `P06-0005` | 328 | 400 | 64 | 144 |
 | [P07 · Three slots in the shuttle envelope](p07-shuttle-cap/) | `P07-0002` | 432 | 288 | 64 | 152 |
+| [P08 · A one-cassette refill](p08-kiosk-refill/) | `P08-0527` | 412 | 352 | 28 | 144 |
