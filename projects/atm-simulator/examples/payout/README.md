@@ -13,3 +13,4 @@ Can this drawer make the exact amount with the notes it actually has? Start with
 | [P03 · The closed small-note cassette](p03-closed-small/) | `P03-0105` | 452 | 304 | 28 | 152 |
 | [P04 · Save the last large voucher](p04-last-large/) | `P04-0423` | 428 | 328 | 28 | 152 |
 | [P05 · A pair at the admissions desk](p05-pair-counter/) | `P05-0212` | 392 | 328 | 64 | 152 |
+| [P06 · A gap in an otherwise funded till](p06-quarter-gap/) | `P06-0005` | 328 | 400 | 64 | 144 |
