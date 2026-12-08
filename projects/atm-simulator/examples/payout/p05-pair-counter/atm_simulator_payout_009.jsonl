@@ -1,1 +1,2 @@
 {"expected":{"eligible_plans":4,"exact_plans":4,"left":[1,2,4],"minimum_notes":3,"outcome":"ready","use":[1,1,1]},"id":"P05-0577","inputs":{"amount":2000,"cap":null,"chapter":"P05","faces":[1200,600,200],"policy":"fewest-large","state":"small-refill","stock":[2,3,5]}}
+{"expected":{"eligible_plans":0,"exact_plans":4,"left":[2,3,5],"minimum_notes":3,"outcome":"note-limit","use":null},"id":"P05-0578","inputs":{"amount":2000,"cap":2,"chapter":"P05","faces":[1200,600,200],"policy":"fewest-large","state":"small-refill","stock":[2,3,5]}}
