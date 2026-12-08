@@ -38,3 +38,4 @@ Can this drawer make the exact amount with the notes it actually has? Start with
 | [P28 · The two-note bus sleeve](p28-bus-sleeve/) | `P28-0210` | 388 | 320 | 76 | 152 |
 | [P29 · Reserve one side of a balanced counter](p29-balanced-counter/) | `P29-0423` | 440 | 312 | 32 | 152 |
 | [P30 · The odd-value scrapbook desk](p30-scrap-book/) | `P30-0106` | 456 | 256 | 72 | 152 |
+| [P31 · After a winter top-up](p31-winter-till/) | `P31-0629` | 436 | 320 | 28 | 152 |
