@@ -19,3 +19,4 @@ python3 -m csvclean.csv_cleaner_compare_lab check C01   # omit chapter to check 
 | Chapter | Worked case | Queries | Equal under chosen settings |
 | --- | --- | ---: | ---: |
 | [C01 · Three copies on a receiving slip](c01-receiving-slip/) | `C01-0709` | 960 | 84 |
+| [C02 · One ticket, two storage bins](c02-bin-transfer/) | `C02-0649` | 960 | 84 |
