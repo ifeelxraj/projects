@@ -1,0 +1,52 @@
+{
+  "code": "C10",
+  "slug": "folded-notes",
+  "title": "Embedded physical newlines",
+  "question": "A quoted note covers multiple physical lines. Is it still one occurrence after cross-dialect parsing?",
+  "columns": [
+    "work",
+    "piece",
+    "colour",
+    "rolls",
+    "note"
+  ],
+  "alternative": [
+    "loom,1",
+    "indigo"
+  ],
+  "revision": [
+    "LOOM,5",
+    "Ochre",
+    "half"
+  ],
+  "before": [
+    [
+      "LOOM,1",
+      "edge",
+      "Indigo",
+      "2",
+      "first pass\r\nsecond, \"narrow\" pass"
+    ],
+    [
+      "LOOM,1",
+      "body",
+      "Saffron",
+      "4",
+      "match|stripe"
+    ],
+    [
+      "LOOM,2",
+      "edge",
+      "Indigo",
+      "2",
+      "left\tright"
+    ],
+    [
+      "LOOM,3",
+      "hem",
+      "Saffron",
+      "1",
+      "one; length"
+    ]
+  ]
+}
