@@ -1,0 +1,52 @@
+{
+  "code": "C22",
+  "slug": "room-reservations",
+  "title": "A booking and a waitlist entry",
+  "question": "What happens when a waitlisted line is moved onto a key which already has a confirmed line?",
+  "columns": [
+    "booking",
+    "room",
+    "state",
+    "seats",
+    "request"
+  ],
+  "alternative": [
+    "res-1",
+    "confirmed"
+  ],
+  "revision": [
+    "RES-9",
+    "Standby",
+    "12"
+  ],
+  "before": [
+    [
+      "RES-1",
+      "Loft",
+      "Confirmed",
+      "8",
+      "projector"
+    ],
+    [
+      "RES-1",
+      "Hall",
+      "Wait",
+      "8",
+      "quiet"
+    ],
+    [
+      "RES-2",
+      "Loft",
+      "Wait",
+      "4",
+      "whiteboard"
+    ],
+    [
+      "RES-1",
+      "Hall",
+      "Confirmed",
+      "8",
+      "late change"
+    ]
+  ]
+}
