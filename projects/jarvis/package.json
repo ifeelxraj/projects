@@ -1,0 +1,9 @@
+{
+  "name": "jarvis-local-desk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A private command desk for notes, tasks, timers and deadline-aware focus plans",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node jarvis-server.mjs", "cli": "node jarvis-cli.mjs", "demo": "node jarvis-cli.mjs --demo", "test": "node --test test/*.test.mjs" }
+}

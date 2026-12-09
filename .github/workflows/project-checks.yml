@@ -17,6 +17,10 @@ jobs:
           python3 tools/projects_catalog_check.py
           python3 tools/projects_evening_batch.py check
           python3 -m unittest discover -s tools/tests
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Check Jarvis local skills, planner, server and terminal demo
+        run: make -C projects/jarvis test demo
 
   atm:
     runs-on: ubuntu-latest
