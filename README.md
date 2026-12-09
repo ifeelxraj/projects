@@ -1,5 +1,9 @@
 # Small projects
 
+## Jarvis · your personal command desk
+
+[Open Jarvis](projects/jarvis/) for a local workspace that remembers notes, tracks tasks and plans focus blocks around deadlines. Run `cd projects/jarvis && npm start` with Node 22+. No account or API key; a local language model is optional.
+
 ## Tapehouse · trade a fictional day, then explain the result
 
 [Open the trading terminal guide](projects/trading-terminal/). Buy ten shares, advance five simulated minutes, sell, and reconcile every paisa in the journal. [Stock market](projects/stock-market/) has a sector screener and price alerts; [free demo account](projects/free-demo-account/) starts with ₹10 lakh in virtual cash; [finance](projects/finance/) compares monthly spending scenarios without moving funds. **All quotes and companies are fictional.** Start all four with Node 22.13+ and `node projects/trading-terminal/trading_terminal_server.mjs`, then open `http://127.0.0.1:4310/` locally. No paid provider, sign-up email or npm runtime dependency.
@@ -71,6 +75,7 @@ that program works.
 
 | Project | What it's for | A good first code file | Status |
 | --- | --- | --- | --- |
+| [Jarvis](projects/jarvis/) | Capture tasks and notes, plan a focus block and use a private command stream. | [The local command engine](projects/jarvis/public/jarvis-engine.mjs) | Runnable · web desk + CLI |
 | [Tapehouse · stock market](projects/stock-market/) | Explore a fictional intraday equity tape. | [Replay and quotes](projects/stock-market/stock_market_tape.mjs) | Runnable · screener + drawdown lab |
 | [Tapehouse · finance planner](projects/finance/) | Compare monthly cash flow, reserves and one-off expenses. | [Cash-flow projection](projects/finance/finance_runway.mjs) | Runnable · cash flow + payoff lab |
 | [Tapehouse · free demo account](projects/free-demo-account/) | Open and reconnect a private virtual-money desk. | [Transactional desk store](projects/free-demo-account/demo_account_store.mjs) | Runnable · paper desk + cost attribution |

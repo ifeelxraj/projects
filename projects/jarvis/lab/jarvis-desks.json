@@ -1,0 +1,750 @@
+[
+  {
+    "slug": "launch-review",
+    "title": "Launch review",
+    "question": "Can the review notes reach the handoff without losing two quick checks?",
+    "hint": "The sign-off cutoff and the editable layout estimate belong to different tasks. Moving one does not buy more time for the other.",
+    "tasks": [
+      {
+        "title": "Sign off hero copy",
+        "minutes": 14,
+        "priority": "high",
+        "due": 22
+      },
+      {
+        "title": "Check compact layout",
+        "minutes": 19,
+        "priority": "normal",
+        "due": 53
+      },
+      {
+        "title": "Proof the changelog",
+        "minutes": 9,
+        "priority": "low",
+        "due": null
+      },
+      {
+        "title": "Run the keyboard pass",
+        "minutes": 17,
+        "priority": "high",
+        "due": 41
+      },
+      {
+        "title": "File review notes",
+        "minutes": 7,
+        "priority": "low",
+        "due": null
+      }
+    ],
+    "walk_in": {
+      "title": "Check translated copy",
+      "minutes": 11,
+      "priority": "normal",
+      "due": 38
+    }
+  },
+  {
+    "slug": "reading-room",
+    "title": "Reading room",
+    "question": "Can a librarian prepare the requested folios before the reading slot?",
+    "hint": "The index lookup is short but not urgent by default. Watch the result when it competes for the same minutes as the folio preparation.",
+    "tasks": [
+      {
+        "title": "Prepare requested folios",
+        "minutes": 18,
+        "priority": "high",
+        "due": 30
+      },
+      {
+        "title": "Sort the returns trolley",
+        "minutes": 24,
+        "priority": "normal",
+        "due": null
+      },
+      {
+        "title": "Check index references",
+        "minutes": 8,
+        "priority": "low",
+        "due": 44
+      },
+      {
+        "title": "Replace shelf labels",
+        "minutes": 12,
+        "priority": "normal",
+        "due": 47
+      },
+      {
+        "title": "Enter circulation totals",
+        "minutes": 10,
+        "priority": "low",
+        "due": null
+      }
+    ],
+    "walk_in": {
+      "title": "Set out reading stands",
+      "minutes": 6,
+      "priority": "high",
+      "due": 24
+    }
+  },
+  {
+    "slug": "audio-edit",
+    "title": "Audio edit",
+    "question": "Should the editor finish the cue patch or spend the block cleaning a longer take?",
+    "hint": "A longer block can change the chosen set, not just extend the previously selected tasks.",
+    "tasks": [
+      {
+        "title": "Patch the opening cue",
+        "minutes": 12,
+        "priority": "high",
+        "due": 17
+      },
+      {
+        "title": "Clean the interview take",
+        "minutes": 27,
+        "priority": "high",
+        "due": 64
+      },
+      {
+        "title": "Label alternate takes",
+        "minutes": 6,
+        "priority": "low",
+        "due": null
+      },
+      {
+        "title": "Check headphone levels",
+        "minutes": 11,
+        "priority": "normal",
+        "due": 33
+      },
+      {
+        "title": "Write the edit log",
+        "minutes": 8,
+        "priority": "normal",
+        "due": null
+      }
+    ],
+    "walk_in": {
+      "title": "Bounce a rehearsal clip",
+      "minutes": 16,
+      "priority": "high",
+      "due": 46
+    }
+  },
+  {
+    "slug": "garden-shift",
+    "title": "Garden shift",
+    "question": "Which jobs fit before the shade moves across the planting bed?",
+    "hint": "An estimate overrun affects feasibility even if the priority order stays unchanged.",
+    "tasks": [
+      {
+        "title": "Plant shade seedlings",
+        "minutes": 21,
+        "priority": "high",
+        "due": 34
+      },
+      {
+        "title": "Amend the raised bed",
+        "minutes": 22,
+        "priority": "normal",
+        "due": 57
+      },
+      {
+        "title": "Count seed packets",
+        "minutes": 7,
+        "priority": "low",
+        "due": null
+      },
+      {
+        "title": "Test the drip line",
+        "minutes": 13,
+        "priority": "high",
+        "due": 35
+      },
+      {
+        "title": "Wash planting trays",
+        "minutes": 9,
+        "priority": "low",
+        "due": null
+      }
+    ],
+    "walk_in": {
+      "title": "Stake a young vine",
+      "minutes": 10,
+      "priority": "normal",
+      "due": 31
+    }
+  },
+  {
+    "slug": "exhibit-install",
+    "title": "Exhibit install",
+    "question": "Can the team finish the fragile display before the visitor walkthrough?",
+    "hint": "A task can fit by itself but still displace two others. Use the number of optimal sets to see whether the displayed arrangement is forced.",
+    "tasks": [
+      {
+        "title": "Set the display mount",
+        "minutes": 24,
+        "priority": "high",
+        "due": 33
+      },
+      {
+        "title": "Align the wall captions",
+        "minutes": 16,
+        "priority": "normal",
+        "due": 49
+      },
+      {
+        "title": "Check the route map",
+        "minutes": 8,
+        "priority": "low",
+        "due": null
+      },
+      {
+        "title": "Inspect the case lighting",
+        "minutes": 18,
+        "priority": "high",
+        "due": 50
+      },
+      {
+        "title": "Pack the spare fittings",
+        "minutes": 6,
+        "priority": "low",
+        "due": null
+      }
+    ],
+    "walk_in": {
+      "title": "Measure a plinth recess",
+      "minutes": 13,
+      "priority": "normal",
+      "due": 40
+    }
+  },
+  {
+    "slug": "field-survey",
+    "title": "Field survey",
+    "question": "Which observations can be prepared before the survey window closes?",
+    "hint": "The added walk-in has its own deadline. It can improve the score without increasing the planning horizon.",
+    "tasks": [
+      {
+        "title": "Record shade readings",
+        "minutes": 16,
+        "priority": "high",
+        "due": 25
+      },
+      {
+        "title": "Catalog sample labels",
+        "minutes": 23,
+        "priority": "normal",
+        "due": null
+      },
+      {
+        "title": "Sketch the transect",
+        "minutes": 11,
+        "priority": "normal",
+        "due": 58
+      },
+      {
+        "title": "Calibrate the rain gauge",
+        "minutes": 14,
+        "priority": "high",
+        "due": 37
+      },
+      {
+        "title": "Dry the field notebook",
+        "minutes": 5,
+        "priority": "low",
+        "due": null
+      }
+    ],
+    "walk_in": {
+      "title": "Measure a second plot",
+      "minutes": 19,
+      "priority": "high",
+      "due": 48
+    }
+  },
+  {
+    "slug": "study-session",
+    "title": "Study session",
+    "question": "How much of a mixed revision queue fits before the tutorial?",
+    "hint": "A normal-priority pair can beat one high-priority task. Jarvis scores the complete feasible set, not merely the first item.",
+    "tasks": [
+      {
+        "title": "Prepare tutorial questions",
+        "minutes": 11,
+        "priority": "high",
+        "due": 19
+      },
+      {
+        "title": "Solve the practice set",
+        "minutes": 26,
+        "priority": "high",
+        "due": 66
+      },
+      {
+        "title": "Summarize key terms",
+        "minutes": 9,
+        "priority": "normal",
+        "due": null
+      },
+      {
+        "title": "Review worked examples",
+        "minutes": 15,
+        "priority": "normal",
+        "due": 45
+      },
+      {
+        "title": "Organize index cards",
+        "minutes": 6,
+        "priority": "low",
+        "due": null
+      }
+    ],
+    "walk_in": {
+      "title": "Check a proof outline",
+      "minutes": 12,
+      "priority": "normal",
+      "due": 29
+    }
+  },
+  {
+    "slug": "kitchen-prep",
+    "title": "Kitchen prep",
+    "question": "Which preparation can be finished before the service check?",
+    "hint": "A finished handoff item no longer occupies the focus block. The remaining items still need to meet their own cutoffs.",
+    "tasks": [
+      {
+        "title": "Portion the lunch batch",
+        "minutes": 17,
+        "priority": "high",
+        "due": 26
+      },
+      {
+        "title": "Prep the garnish tray",
+        "minutes": 18,
+        "priority": "normal",
+        "due": 42
+      },
+      {
+        "title": "Label storage tubs",
+        "minutes": 5,
+        "priority": "low",
+        "due": null
+      },
+      {
+        "title": "Check serving weights",
+        "minutes": 12,
+        "priority": "high",
+        "due": 32
+      },
+      {
+        "title": "List tomorrow’s stock",
+        "minutes": 10,
+        "priority": "low",
+        "due": null
+      }
+    ],
+    "walk_in": {
+      "title": "Measure a second batch",
+      "minutes": 14,
+      "priority": "normal",
+      "due": 39
+    }
+  },
+  {
+    "slug": "repair-bench",
+    "title": "Repair bench",
+    "question": "Can a bench technician finish the inspection before pickup?",
+    "hint": "An earlier cutoff can make a job impossible even when the block has unused time. More free time after the cutoff does not fix that.",
+    "tasks": [
+      {
+        "title": "Inspect the bicycle hub",
+        "minutes": 19,
+        "priority": "high",
+        "due": 29
+      },
+      {
+        "title": "Adjust the test wheel",
+        "minutes": 21,
+        "priority": "normal",
+        "due": 54
+      },
+      {
+        "title": "Index replacement parts",
+        "minutes": 7,
+        "priority": "low",
+        "due": null
+      },
+      {
+        "title": "Check the cable run",
+        "minutes": 16,
+        "priority": "high",
+        "due": 42
+      },
+      {
+        "title": "Return bench tools",
+        "minutes": 6,
+        "priority": "low",
+        "due": null
+      }
+    ],
+    "walk_in": {
+      "title": "True a spare wheel",
+      "minutes": 18,
+      "priority": "normal",
+      "due": 47
+    }
+  },
+  {
+    "slug": "photo-desk",
+    "title": "Photo desk",
+    "question": "What gets delivered before the contact-sheet review?",
+    "hint": "Compare a tight and a relaxed cutoff at the same horizon. The difference is deadline pressure, not a new priority.",
+    "tasks": [
+      {
+        "title": "Select cover frames",
+        "minutes": 13,
+        "priority": "high",
+        "due": 21
+      },
+      {
+        "title": "Balance the indoor set",
+        "minutes": 28,
+        "priority": "normal",
+        "due": 70
+      },
+      {
+        "title": "Tag reference frames",
+        "minutes": 8,
+        "priority": "low",
+        "due": null
+      },
+      {
+        "title": "Check print cropping",
+        "minutes": 14,
+        "priority": "high",
+        "due": 36
+      },
+      {
+        "title": "Write caption notes",
+        "minutes": 9,
+        "priority": "normal",
+        "due": null
+      }
+    ],
+    "walk_in": {
+      "title": "Prepare a test print",
+      "minutes": 11,
+      "priority": "normal",
+      "due": 34
+    }
+  },
+  {
+    "slug": "radio-hour",
+    "title": "Radio hour",
+    "question": "Which checks finish before the presenter goes on air?",
+    "hint": "The rush workload brings a later job forward. Earliest-deadline order certifies that the chosen subset can actually run.",
+    "tasks": [
+      {
+        "title": "Verify the running order",
+        "minutes": 10,
+        "priority": "high",
+        "due": 15
+      },
+      {
+        "title": "Trim the guest segment",
+        "minutes": 25,
+        "priority": "normal",
+        "due": 52
+      },
+      {
+        "title": "Read listener messages",
+        "minutes": 7,
+        "priority": "low",
+        "due": null
+      },
+      {
+        "title": "Check station identifiers",
+        "minutes": 15,
+        "priority": "high",
+        "due": 31
+      },
+      {
+        "title": "Archive cue notes",
+        "minutes": 8,
+        "priority": "low",
+        "due": null
+      }
+    ],
+    "walk_in": {
+      "title": "Time the news break",
+      "minutes": 9,
+      "priority": "high",
+      "due": 26
+    }
+  },
+  {
+    "slug": "community-hall",
+    "title": "Community hall",
+    "question": "What can the coordinator finish before the doors open?",
+    "hint": "Not every unfinished item is equally valuable. The urgency control applies to the signs, not to the entire queue.",
+    "tasks": [
+      {
+        "title": "Set up the welcome desk",
+        "minutes": 20,
+        "priority": "high",
+        "due": 28
+      },
+      {
+        "title": "Arrange the seating rows",
+        "minutes": 24,
+        "priority": "normal",
+        "due": 59
+      },
+      {
+        "title": "Place the entry signs",
+        "minutes": 8,
+        "priority": "normal",
+        "due": null
+      },
+      {
+        "title": "Check the access route",
+        "minutes": 11,
+        "priority": "high",
+        "due": 32
+      },
+      {
+        "title": "Stack spare leaflets",
+        "minutes": 5,
+        "priority": "low",
+        "due": null
+      }
+    ],
+    "walk_in": {
+      "title": "Check a second entrance",
+      "minutes": 13,
+      "priority": "high",
+      "due": 43
+    }
+  },
+  {
+    "slug": "design-crit",
+    "title": "Design critique",
+    "question": "Which artifacts are ready for the first feedback round?",
+    "hint": "If scores tie, count matters before slack. Inspect both the used minutes and the chosen IDs rather than judging by the longest occupied block.",
+    "tasks": [
+      {
+        "title": "Prepare the critique board",
+        "minutes": 22,
+        "priority": "high",
+        "due": 32
+      },
+      {
+        "title": "Refine the flow diagram",
+        "minutes": 17,
+        "priority": "normal",
+        "due": 48
+      },
+      {
+        "title": "Annotate visual examples",
+        "minutes": 10,
+        "priority": "normal",
+        "due": null
+      },
+      {
+        "title": "Run the contrast check",
+        "minutes": 13,
+        "priority": "high",
+        "due": 34
+      },
+      {
+        "title": "Sort the draft cards",
+        "minutes": 7,
+        "priority": "low",
+        "due": null
+      }
+    ],
+    "walk_in": {
+      "title": "Mock up an error state",
+      "minutes": 16,
+      "priority": "normal",
+      "due": 45
+    }
+  },
+  {
+    "slug": "archive-intake",
+    "title": "Archive intake",
+    "question": "Can the deposit be documented before intake closes?",
+    "hint": "The preservation task and loose catalog work have different time constraints. A partially completed task is not counted as a delivered result.",
+    "tasks": [
+      {
+        "title": "Check deposit condition",
+        "minutes": 15,
+        "priority": "high",
+        "due": 23
+      },
+      {
+        "title": "Transcribe the intake log",
+        "minutes": 29,
+        "priority": "normal",
+        "due": 68
+      },
+      {
+        "title": "Number the folders",
+        "minutes": 6,
+        "priority": "low",
+        "due": null
+      },
+      {
+        "title": "Cross-check box labels",
+        "minutes": 17,
+        "priority": "normal",
+        "due": 46
+      },
+      {
+        "title": "Prepare storage sleeves",
+        "minutes": 8,
+        "priority": "low",
+        "due": null
+      }
+    ],
+    "walk_in": {
+      "title": "Photograph a damaged cover",
+      "minutes": 12,
+      "priority": "high",
+      "due": 27
+    }
+  },
+  {
+    "slug": "stage-call",
+    "title": "Stage call",
+    "question": "Can the stage crew complete the cue check before call time?",
+    "hint": "An extra request can force a new optimal set. Jarvis does not promise that an earlier recommendation survives a changed queue.",
+    "tasks": [
+      {
+        "title": "Walk the opening cues",
+        "minutes": 18,
+        "priority": "high",
+        "due": 24
+      },
+      {
+        "title": "Measure the scene change",
+        "minutes": 20,
+        "priority": "normal",
+        "due": 55
+      },
+      {
+        "title": "Mark rehearsal props",
+        "minutes": 9,
+        "priority": "low",
+        "due": null
+      },
+      {
+        "title": "Verify the light preset",
+        "minutes": 14,
+        "priority": "high",
+        "due": 38
+      },
+      {
+        "title": "File the call sheet",
+        "minutes": 6,
+        "priority": "normal",
+        "due": null
+      }
+    ],
+    "walk_in": {
+      "title": "Check a curtain cue",
+      "minutes": 10,
+      "priority": "high",
+      "due": 29
+    }
+  },
+  {
+    "slug": "ceramics-studio",
+    "title": "Ceramics studio",
+    "question": "What can be completed before the glazing table is needed?",
+    "hint": "The gap between horizon and used time is real slack, not a promise that an arbitrary extra task can fit before its deadline.",
+    "tasks": [
+      {
+        "title": "Prepare the glaze batch",
+        "minutes": 16,
+        "priority": "high",
+        "due": 24
+      },
+      {
+        "title": "Trim a set of bowls",
+        "minutes": 31,
+        "priority": "normal",
+        "due": 74
+      },
+      {
+        "title": "Catalog test tiles",
+        "minutes": 7,
+        "priority": "low",
+        "due": null
+      },
+      {
+        "title": "Check the drying rack",
+        "minutes": 11,
+        "priority": "normal",
+        "due": 30
+      },
+      {
+        "title": "Wash the measuring jars",
+        "minutes": 9,
+        "priority": "low",
+        "due": null
+      }
+    ],
+    "walk_in": {
+      "title": "Mix a trial pigment",
+      "minutes": 14,
+      "priority": "normal",
+      "due": 42
+    }
+  },
+  {
+    "slug": "editorial-close",
+    "title": "Editorial close",
+    "question": "Can a small editorial team close the lead article before copy deadline?",
+    "hint": "Look for the first longer block that changes the winning set. The score cannot fall when only the block grows, but individual assignments can change.",
+    "tasks": [
+      {
+        "title": "Approve the lead edit",
+        "minutes": 23,
+        "priority": "high",
+        "due": 34
+      },
+      {
+        "title": "Fact-check the sidebar",
+        "minutes": 22,
+        "priority": "high",
+        "due": 60
+      },
+      {
+        "title": "Proof photo credits",
+        "minutes": 8,
+        "priority": "low",
+        "due": null
+      },
+      {
+        "title": "Review the page proof",
+        "minutes": 16,
+        "priority": "normal",
+        "due": 44
+      },
+      {
+        "title": "Update the issue index",
+        "minutes": 10,
+        "priority": "normal",
+        "due": null
+      }
+    ],
+    "walk_in": {
+      "title": "Check a replacement quote",
+      "minutes": 12,
+      "priority": "high",
+      "due": 35
+    }
+  }
+]

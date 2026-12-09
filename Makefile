@@ -1,6 +1,7 @@
 .PHONY: test catalog
 
 test: catalog couples-test tapehouse-test
+	$(MAKE) -C projects/jarvis test
 	$(MAKE) -C projects/atm-simulator test
 	$(MAKE) -C projects/csv-cleaner test
 	$(MAKE) -C projects/slot-finder test
@@ -14,6 +15,7 @@ catalog:
 
 .PHONY: demo
 demo: couples-demo tapehouse-demo
+	$(MAKE) -C projects/jarvis demo
 	$(MAKE) -C projects/atm-simulator demo
 	$(MAKE) -C projects/csv-cleaner demo
 	$(MAKE) -C projects/slot-finder demo

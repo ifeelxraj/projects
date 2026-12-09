@@ -1,0 +1,7 @@
+{
+  "name": "jarvis-browser-check",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node jarvis-journey.mjs" },
+  "devDependencies": { "playwright-core": "1.49.1" }
+}
