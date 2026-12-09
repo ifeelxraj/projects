@@ -64,6 +64,8 @@ Browser tasks, notes and the timer use `localStorage` on the current origin. Con
 
 [Reproduce a fictional focus decision](examples/focus-lab/). Compare time budgets, inspect alternative optimal sets, or print a worked example without modifying your own queue. Run `node jarvis-lab.mjs list` for available cases.
 
+[Open the 17 worked playbooks](examples/focus-guides/). For a concrete first run: `node jarvis-lab.mjs replay J01-0398`. The launch review scores **9 points in 30 minutes**, compared with 8 for the priority-first shortcut. All 74,970 checked cases use fictional queues.
+
 ## Verification
 
 `npm test` (or `make test`) runs the no-dependency unit, CLI and HTTP tests, including an independent exhaustive planner oracle. Local-model tests supply a fake response and check the bridge's contract; they do not require or claim to exercise a real installed model. `make demo` exercises a complete local session.
