@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1014" />
+    <title>JARVIS — Personal command desk</title>
+    <link rel="icon" href="./jarvis-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./jarvis-console.css" />
+    <script type="module" src="./jarvis-app.mjs"></script>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="i-console" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="16" rx="3" />
+          <path d="m7 9 3 3-3 3m6 0h4" />
+        </symbol>
+        <symbol id="i-task" viewBox="0 0 24 24">
+          <rect x="4" y="4" width="16" height="16" rx="3" />
+          <path d="m8 12 3 3 5-6" />
+        </symbol>
+        <symbol id="i-memory" viewBox="0 0 24 24">
+          <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" />
+        </symbol>
+        <symbol id="i-timer" viewBox="0 0 24 24">
+          <circle cx="12" cy="14" r="7.5" />
+          <path d="M12 14V9m-3-7h6m-3 0v3m6 2 2-2" />
+        </symbol>
+        <symbol id="i-book" viewBox="0 0 24 24">
+          <path
+            d="M3 5c3.1-.9 6-.6 9 1.4 3-2 5.9-2.3 9-1.4v14c-3-.9-6-.6-9 1.4-3-2-6-2.3-9-1.4V5Zm9 1.4v14"
+          />
+        </symbol>
+        <symbol id="i-sliders" viewBox="0 0 24 24">
+          <path d="M4 7h4m5 0h7M4 17h9m5 0h2" />
+          <circle cx="10.5" cy="7" r="2.5" />
+          <circle cx="15.5" cy="17" r="2.5" />
+        </symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></symbol>
+        <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 13h5l3-8 4 14 3-8 2 2h3" /></symbol>
+        <symbol id="i-send" viewBox="0 0 24 24"><path d="m4 4 17 8-17 8 3-8-3-8Zm3 8h14" /></symbol>
+        <symbol id="i-mic" viewBox="0 0 24 24">
+          <rect x="9" y="2" width="6" height="13" rx="3" />
+          <path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8" />
+        </symbol>
+        <symbol id="i-voice" viewBox="0 0 24 24">
+          <path d="M5 10v4m3-7v10m4-14v18m4-14v10m3-7v4" />
+        </symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m14 2-9 12h6l-1 8 9-13h-6l1-7Z" /></symbol>
+        <symbol id="i-log" viewBox="0 0 24 24">
+          <path d="M6 3h10l3 3v15H6V3Zm8 0v5h5M9 12h7m-7 4h5" />
+        </symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></symbol>
+        <symbol id="i-diag" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" /></symbol>
+        <symbol id="i-chip" viewBox="0 0 24 24">
+          <rect x="6" y="6" width="12" height="12" rx="2" />
+          <rect x="9" y="9" width="6" height="6" rx="1" />
+          <path d="M9 3v3m6-3v3m-6 12v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3" />
+        </symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24">
+          <rect x="5" y="10" width="14" height="11" rx="2" />
+          <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" />
+        </symbol>
+        <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z" /></symbol>
+        <symbol id="i-stop" viewBox="0 0 24 24">
+          <rect x="6" y="6" width="12" height="12" rx="1" />
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#main">Skip to workspace</a>
+    <div class="shell">
+      <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+        <div class="brand">
+          <img src="./jarvis-mark.svg" width="39" height="39" alt="" />
+          <div>
+            <strong>JARVIS<span>.</span></strong
+            ><small>PERSONAL SYSTEM</small>
+          </div>
+          <button id="close-nav" class="icon-btn mobile-only" aria-label="Close navigation">
+            <svg class="ic"><use href="#i-close" /></svg>
+          </button>
+        </div>
+        <div class="workspace-tag"><span class="signal"></span> Personal workspace</div>
+        <nav aria-label="Main">
+          <p class="nav-label">WORKSPACE</p>
+          <button class="nav active" data-page="console" aria-current="page">
+            <svg class="ic"><use href="#i-console" /></svg>Command center
+          </button>
+          <button class="nav" data-page="tasks">
+            <svg class="ic"><use href="#i-task" /></svg>Task queue<span class="nav-count" id="task-count"
+              >0</span
+            >
+          </button>
+          <button class="nav" data-page="memory">
+            <svg class="ic"><use href="#i-memory" /></svg>Memory
+          </button>
+          <button class="nav" data-page="focus">
+            <svg class="ic"><use href="#i-timer" /></svg>Focus timer
+          </button>
+          <p class="nav-label second">SYSTEM</p>
+          <button class="nav" data-page="library">
+            <svg class="ic"><use href="#i-book" /></svg>Command library
+          </button>
+          <button class="nav" data-page="settings">
+            <svg class="ic"><use href="#i-sliders" /></svg>Preferences
+          </button>
+        </nav>
+        <div class="operator">
+          <span class="avatar">OP</span>
+          <div><b>Local operator</b><small>On-device workspace</small></div>
+          <svg class="ic"><use href="#i-lock" /></svg>
+        </div>
+      </aside>
+      <button id="scrim" hidden aria-label="Close navigation"></button>
+      <div class="workarea">
+        <header class="top">
+          <div class="crumb">
+            <button
+              id="open-nav"
+              class="icon-btn mobile-only"
+              aria-label="Open navigation"
+              aria-expanded="false"
+              aria-controls="sidebar"
+            >
+              <svg class="ic"><use href="#i-menu" /></svg></button
+            ><svg class="ic desk-ico"><use href="#i-console" /></svg><span>Workspace</span><i>/</i
+            ><strong id="crumb">Command center</strong>
+          </div>
+          <div class="top-right">
+            <span id="date-stamp"></span><span class="live"><i></i>LOCAL CORE</span>
+          </div>
+        </header>
+        <main id="main" tabindex="-1">
+          <div id="storage-alert" role="status" hidden></div>
+          <section class="page" id="page-console" aria-label="Command center">
+            <div class="hero">
+              <div class="hero-grid"></div>
+              <img class="core-art" src="./jarvis-core.svg" alt="" aria-hidden="true" />
+              <div class="hero-info">
+                <div class="overline core-label">
+                  <span class="signal"></span> INTELLIGENCE CORE <i></i> ONLINE
+                </div>
+                <h1>At your service<span>.</span></h1>
+                <p>Your personal command desk for tasks, memory, and focus.</p>
+                <div class="hero-meta">
+                  <svg class="ic"><use href="#i-chip" /></svg> JARVIS OS <span>/</span> V1.0
+                </div>
+              </div>
+              <span class="fig">FIG. 01 &nbsp; / &nbsp; CORE FIELD</span>
+            </div>
+            <div class="dashboard">
+              <section class="panel chat">
+                <div class="panel-head">
+                  <div class="title-lock">
+                    <span class="box-icon"
+                      ><svg class="ic"><use href="#i-console" /></svg
+                    ></span>
+                    <h2>Command stream</h2>
+                  </div>
+                  <span class="sub-label"><i class="signal"></i> LIVE</span>
+                </div>
+                <div
+                  class="chatlog"
+                  id="chat-log"
+                  role="log"
+                  aria-label="Conversation"
+                  aria-live="polite"
+                ></div>
+                <form id="composer" class="composer">
+                  <label class="sr" for="prompt">Command for Jarvis</label>
+                  <div class="input-frame">
+                    <span class="chev">›</span
+                    ><input
+                      id="prompt"
+                      type="text"
+                      autocomplete="off"
+                      placeholder="Give Jarvis a command…"
+                      maxlength="1400"
+                    /><button
+                      type="button"
+                      class="mic-btn"
+                      id="mic"
+                      title="Dictate a command"
+                      aria-label="Dictate a command"
+                    >
+                      <svg class="ic"><use href="#i-mic" /></svg></button
+                    ><button type="submit" class="send" title="Send command" aria-label="Send command">
+                      <svg class="ic"><use href="#i-send" /></svg>
+                    </button>
+                  </div>
+                  <div class="composer-foot">
+                    <span><span class="tiny-dot"></span> Built-in skills</span
+                    ><span><kbd>↵</kbd> to send</span>
+                  </div>
+                </form>
+              </section>
+              <div class="rail">
+                <section class="panel quick">
+                  <div class="rail-title">
+                    <div class="title-lock">
+                      <svg class="ic accent"><use href="#i-bolt" /></svg>
+                      <h2>Quick actions</h2>
+                    </div>
+                    <span class="code">01 / 03</span>
+                  </div>
+                  <button class="action" data-quick="brief">
+                    <span class="tile blue"
+                      ><svg class="ic"><use href="#i-log" /></svg></span
+                    ><span><b>Daily briefing</b><small>Get a workspace summary</small></span
+                    ><svg class="ic tail"><use href="#i-diag" /></svg>
+                  </button>
+                  <button class="action" data-quick="task">
+                    <span class="tile violet"
+                      ><svg class="ic"><use href="#i-task" /></svg></span
+                    ><span><b>Add a task</b><small>Put work in your queue</small></span
+                    ><svg class="ic tail"><use href="#i-diag" /></svg>
+                  </button>
+                  <button class="action" data-quick="note">
+                    <span class="tile mint"
+                      ><svg class="ic"><use href="#i-memory" /></svg></span
+                    ><span><b>Capture a note</b><small>Save a thought to memory</small></span
+                    ><svg class="ic tail"><use href="#i-diag" /></svg>
+                  </button>
+                </section>
+                <section class="panel mini-focus">
+                  <div class="rail-title">
+                    <div class="title-lock">
+                      <svg class="ic accent"><use href="#i-timer" /></svg>
+                      <h2>Focus session</h2>
+                    </div>
+                    <span class="code" id="mini-status">IDLE</span>
+                  </div>
+                  <div class="focus-row">
+                    <div>
+                      <b class="digits" id="mini-time">25:00</b
+                      ><small id="mini-label">Default focus block</small>
+                    </div>
+                    <button
+                      class="round-btn"
+                      id="mini-toggle"
+                      aria-label="Start 25-minute focus session"
+                    >
+                      <svg class="ic"><use href="#i-play" /></svg>
+                    </button>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+          <section class="page detail" id="page-tasks" hidden>
+            <div class="overline">WORKSPACE / TASKS</div>
+            <h1>Task queue<span>.</span></h1>
+            <p class="intro">
+              Set an estimate and a priority. Jarvis can turn the queue into a focus plan.
+            </p>
+            <form class="panel detail-form" id="add-task">
+              <h2>Capture a task</h2>
+              <label
+                >Task name<input required maxlength="240" id="task-name" placeholder="What needs doing?"
+              /></label>
+              <div class="fields">
+                <label
+                  >Minutes<input
+                    type="number"
+                    id="task-minutes"
+                    value="15"
+                    min="1"
+                    max="240"
+                    required /></label
+                ><label
+                  >Priority<select id="task-priority">
+                    <option>normal</option>
+                    <option>high</option>
+                    <option>low</option>
+                  </select></label
+                ><label
+                  >Deadline <small>(optional, local)</small><input type="datetime-local" id="task-due"
+                /></label>
+              </div>
+              <div class="form-foot">
+                <span role="status" id="task-feedback"></span
+                ><button class="primary">Add to queue</button>
+              </div>
+            </form>
+            <div class="list-head">
+              <h2>Your tasks</h2>
+              <select id="task-filter" aria-label="Filter tasks">
+                <option value="open">Open</option>
+                <option value="done">Completed</option>
+                <option value="all">All tasks</option>
+              </select>
+            </div>
+            <div class="records" id="task-list"></div>
+            <form class="panel inline-form" id="plan-form">
+              <label for="plan-minutes">Plan my next</label
+              ><input id="plan-minutes" type="number" min="1" max="240" value="30" required /><span
+                >minutes</span
+              ><button class="secondary">Build plan →</button>
+            </form>
+          </section>
+          <section class="page detail" id="page-memory" hidden>
+            <div class="overline">WORKSPACE / NOTES</div>
+            <h1>Memory<span>.</span></h1>
+            <p class="intro">A searchable notebook, saved only in this browser.</p>
+            <form class="panel detail-form" id="add-note">
+              <label
+                >Capture a thought<input
+                  id="note-text"
+                  placeholder="Something worth keeping…"
+                  maxlength="1000"
+                  required
+              /></label>
+              <div class="form-foot">
+                <span role="status" id="note-feedback"></span><button class="primary">Save note</button>
+              </div>
+            </form>
+            <div class="list-head">
+              <h2>Saved notes</h2>
+              <input
+                id="note-search"
+                type="search"
+                aria-label="Search notes"
+                placeholder="Search memory…"
+              />
+            </div>
+            <div class="records" id="note-list"></div>
+          </section>
+          <section class="page detail" id="page-focus" hidden>
+            <div class="overline">WORKSPACE / TIMER</div>
+            <h1>Focus timer<span>.</span></h1>
+            <p class="intro">One uninterrupted block. Leave the desk open to see the finish alert.</p>
+            <div class="panel focus-panel">
+              <div class="overline" id="focus-status">READY TO FOCUS</div>
+              <div id="focus-time" class="big-digits">25:00</div>
+              <p id="focus-label">No session running</p>
+              <div class="presets" id="presets">
+                <button type="button" data-min="5">5 min</button
+                ><button type="button" data-min="15">15 min</button
+                ><button type="button" class="selected" data-min="25">25 min</button
+                ><button type="button" data-min="50">50 min</button>
+              </div>
+              <button class="primary" id="focus-toggle">Start session</button>
+            </div>
+          </section>
+          <section class="page detail" id="page-library" hidden>
+            <div class="overline">SYSTEM / REFERENCE</div>
+            <h1>Command library<span>.</span></h1>
+            <p class="intro">
+              Click an example to edit it in the command stream. Nothing runs until you send it.
+            </p>
+            <div class="library" id="commands"></div>
+          </section>
+          <section class="page detail" id="page-settings" hidden>
+            <div class="overline">SYSTEM / PREFERENCES</div>
+            <h1>Preferences<span>.</span></h1>
+            <p class="intro">Your desk works without a sign-in or an API key.</p>
+            <div class="panel settings">
+              <h2>Spoken replies</h2>
+              <p>
+                Opt in to hear replies using an installed on-device voice. Dictation, if supported, asks
+                separately before opening the microphone.
+              </p>
+              <label class="check"><input type="checkbox" id="speak" /> Read replies aloud</label
+              ><small id="voice-state"></small>
+              <hr />
+              <h2>Local language model</h2>
+              <p id="model-state">Checking local model availability…</p>
+              <code>/ask Explain a Pomodoro session</code>
+              <hr />
+              <h2>Workspace storage</h2>
+              <p>
+                Tasks, notes, and the timer stay in this browser’s local storage. Conversation history
+                ends on refresh. There is no account or server-side copy. Use a private device for
+                personal notes.
+              </p>
+              <button class="secondary" id="download-data">Export workspace JSON</button>
+            </div>
+          </section>
+          <footer class="footnote">
+            <span
+              ><svg class="ic"><use href="#i-lock" /></svg> LOCAL-FIRST WORKSPACE</span
+            ><span>JARVIS &nbsp; / &nbsp; SYSTEM 1.0</span>
+          </footer>
+        </main>
+      </div>
+    </div>
+    <dialog id="voice-dialog">
+      <div class="overline">VOICE INPUT</div>
+      <h2>Dictate a command?</h2>
+      <p>
+        Your browser may send audio to its speech service. Jarvis doesn’t record audio, listen in the
+        background, or send the resulting text until you press Send.
+      </p>
+      <div class="dialog-actions">
+        <button class="secondary" id="voice-no">Cancel</button
+        ><button class="primary" id="voice-yes">Use microphone</button>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </body>
+</html>
