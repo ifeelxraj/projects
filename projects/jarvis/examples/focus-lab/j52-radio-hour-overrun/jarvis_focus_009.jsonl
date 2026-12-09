@@ -61,3 +61,4 @@
 {"id":"J52-0845","input":{"minutes":90,"shift":1,"extra":9,"urgency":"normal","physical":"4db3c7cb4c47e08d7ea05018514b24e7646e5e23be801a47209ee54a36c233e7"},"expected":{"ids":[1,2,3,5],"used":59,"points":12,"optima":1,"feasible":20}}
 {"id":"J52-0846","input":{"minutes":90,"shift":1,"extra":9,"urgency":"high","physical":"e9f39670663fbdacf9a4c5f7299e42a4831a503e12ae99590718c65b7059773e"},"expected":{"ids":[1,2,3,5],"used":59,"points":14,"optima":1,"feasible":20}}
 {"id":"J52-0847","input":{"minutes":90,"shift":6,"extra":-4,"urgency":"low","physical":"0e4bae4246963510dd052e4c8378a6e609f14371b0fa66fa8fa9e3960a979491"},"expected":{"ids":[1,2,3,5],"used":46,"points":10,"optima":1,"feasible":24}}
+{"id":"J52-0848","input":{"minutes":90,"shift":6,"extra":-4,"urgency":"normal","physical":"356dc7e6c280211de7c96cefb1809f0773bb2385e7d527032c3b4259ab00b057"},"expected":{"ids":[1,2,3,5],"used":46,"points":12,"optima":1,"feasible":24}}
