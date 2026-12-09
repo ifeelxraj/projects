@@ -3,6 +3,7 @@ NODE ?= node
 
 test:
 	$(NODE) --test test/*.test.mjs
+	$(NODE) jarvis-lab.mjs check > /dev/null
 
 demo:
 	$(NODE) jarvis-cli.mjs --demo

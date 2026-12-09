@@ -60,6 +60,10 @@ Browser tasks, notes and the timer use `localStorage` on the current origin. Con
 - [`public/index.html`](public/index.html), [`public/jarvis-app.mjs`](public/jarvis-app.mjs) and [`public/jarvis-console.css`](public/jarvis-console.css): accessible controls, optional browser speech, responsive views, and local artwork.
 - [`jarvis-server.mjs`](jarvis-server.mjs) and [`jarvis-cli.mjs`](jarvis-cli.mjs): entry points. All application files live in this directory.
 
+## Focus lab
+
+[Reproduce a fictional focus decision](examples/focus-lab/). Compare time budgets, inspect alternative optimal sets, or print a worked example without modifying your own queue. Run `node jarvis-lab.mjs list` for available cases.
+
 ## Verification
 
 `npm test` (or `make test`) runs the no-dependency unit, CLI and HTTP tests, including an independent exhaustive planner oracle. Local-model tests supply a fake response and check the bridge's contract; they do not require or claim to exercise a real installed model. `make demo` exercises a complete local session.
