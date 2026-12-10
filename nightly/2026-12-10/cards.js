@@ -186,3 +186,4 @@ NightCards.push({"answer":[87,3,69],"options":[[45,66,87],[3,21,39],[21,45,69]],
 NightCards.push({"answer":[96,39,6],"options":[[54,75,96],[3,21,39],[6,18,30]],"target":[3.0,6.0],"title":"Coral Garden"});
 NightCards.push({"answer":[105,12,30],"options":[[57,81,105],[12,36,60],[24,27,30]],"target":[3.0,21.0],"title":"Ruby Crossing"});
 NightCards.push({"answer":[75,15,51],"options":[[51,75,99],[6,15,24],[39,45,51]],"target":[2.0,9.0],"title":"Spring Atrium"});
+NightCards.push({"answer":[54,27,21],"options":[[6,30,54],[15,21,27],[18,21,24]],"target":[2.0,6.0],"title":"Evening Cottage"});
