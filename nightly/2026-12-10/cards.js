@@ -98,3 +98,4 @@ NightCards.push({"answer":[93,15,30],"options":[[51,72,93],[15,30,45],[24,30,36]
 NightCards.push({"answer":[93,27,18],"options":[[45,69,93],[6,27,48],[18,30,42]],"target":[3.0,3.0],"title":"Ivory Workshop"});
 NightCards.push({"answer":[84,21,9],"options":[[63,84,105],[21,30,39],[9,18,27]],"target":[3.0,24.0],"title":"Starry Cottage"});
 NightCards.push({"answer":[96,36,9],"options":[[54,75,96],[21,36,51],[9,30,51]],"target":[3.0,6.0],"title":"Equinox Station"});
+NightCards.push({"answer":[96,66,12],"options":[[60,78,96],[36,51,66],[3,12,21]],"target":[2.0,18.0],"title":"Golden Library"});
