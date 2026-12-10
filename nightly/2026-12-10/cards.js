@@ -43,3 +43,4 @@ NightCards.push({"answer":[75,36,30],"options":[[51,75,99],[15,36,57],[30,45,60]
 NightCards.push({"answer":[72,6,27],"options":[[48,60,72],[6,12,18],[18,27,36]],"target":[3.0,6.0],"title":"Ivory Station"});
 NightCards.push({"answer":[63,39,21],"options":[[45,54,63],[15,39,63],[15,18,21]],"target":[2.0,3.0],"title":"Breezy Ferry"});
 NightCards.push({"answer":[63,48,9],"options":[[54,63,72],[30,48,66],[3,6,9]],"target":[2.0,6.0],"title":"Summer Cove"});
+NightCards.push({"answer":[90,27,3],"options":[[42,66,90],[27,45,63],[3,9,15]],"target":[3.0,30.0],"title":"Autumn Gallery"});
