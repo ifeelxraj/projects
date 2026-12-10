@@ -12,3 +12,4 @@ NightCards.push({"answer":[39,12,3],"options":[[3,21,39],[6,9,12],[3,24,45]],"ta
 NightCards.push({"answer":[60,6,9],"options":[[54,60,66],[6,24,42],[9,27,45]],"target":[4.0,15.0],"title":"Velvet Bistro"});
 NightCards.push({"answer":[57,3,24],"options":[[48,57,66],[3,21,39],[15,24,33]],"target":[3.0,3.0],"title":"Morning Cove"});
 NightCards.push({"answer":[54,39,3],"options":[[48,51,54],[15,39,63],[3,6,9]],"target":[2.0,12.0],"title":"Solstice Bistro"});
+NightCards.push({"answer":[45,12,6],"options":[[27,36,45],[12,36,60],[3,6,9]],"target":[3.0,9.0],"title":"Violet Harbor"});
