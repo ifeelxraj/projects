@@ -196,3 +196,4 @@ NightCards.push({"answer":[81,9,39],"options":[[33,57,81],[9,33,57],[39,57,75]],
 NightCards.push({"answer":[33,15,9],"options":[[9,21,33],[15,33,51],[9,15,21]],"target":[2.0,9.0],"title":"Midnight Pavilion"});
 NightCards.push({"answer":[105,33,15],"options":[[57,81,105],[33,51,69],[9,15,21]],"target":[3.0,9.0],"title":"Midnight Terrace"});
 NightCards.push({"answer":[93,15,33],"options":[[45,69,93],[6,15,24],[33,57,81]],"target":[2.0,45.0],"title":"Misty Jetty"});
+NightCards.push({"answer":[84,27,12],"options":[[36,60,84],[27,45,63],[3,12,21]],"target":[3.0,6.0],"title":"Dawn Courtyard"});
