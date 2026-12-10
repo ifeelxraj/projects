@@ -16,3 +16,4 @@ NightCards.push({"answer":[45,12,6],"options":[[27,36,45],[12,36,60],[3,6,9]],"t
 NightCards.push({"answer":[75,24,48],"options":[[27,51,75],[24,48,72],[12,30,48]],"target":[2.0,3.0],"title":"Ivory Lake"});
 NightCards.push({"answer":[81,6,36],"options":[[39,60,81],[6,15,24],[36,42,48]],"target":[2.0,39.0],"title":"Midnight Cove"});
 NightCards.push({"answer":[42,9,6],"options":[[39,42,45],[9,15,21],[6,12,18]],"target":[3.0,12.0],"title":"Violet Island"});
+NightCards.push({"answer":[84,18,60],"options":[[42,63,84],[18,27,36],[12,36,60]],"target":[2.0,6.0],"title":"Indigo Balcony"});
