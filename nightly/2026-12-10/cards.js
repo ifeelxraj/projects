@@ -65,3 +65,4 @@ NightCards.push({"answer":[81,30,36],"options":[[57,81,105],[18,30,42],[15,36,57
 NightCards.push({"answer":[66,42,6],"options":[[18,42,66],[42,60,78],[6,18,30]],"target":[2.0,18.0],"title":"Sunset Arcade"});
 NightCards.push({"answer":[60,18,36],"options":[[60,66,72],[15,18,21],[18,36,54]],"target":[2.0,6.0],"title":"Starry Terrace"});
 NightCards.push({"answer":[63,6,12],"options":[[51,57,63],[6,30,54],[12,30,48]],"target":[4.0,9.0],"title":"Equinox Bistro"});
+NightCards.push({"answer":[60,21,3],"options":[[54,60,66],[21,36,51],[3,18,33]],"target":[3.0,12.0],"title":"Silver Harbor"});
