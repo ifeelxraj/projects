@@ -110,3 +110,4 @@ NightCards.push({"answer":[39,9,9],"options":[[18,39,60],[9,12,15],[9,18,27]],"t
 NightCards.push({"answer":[54,18,18],"options":[[18,36,54],[18,39,60],[3,18,33]],"target":[2.0,18.0],"title":"Equinox Crossing"});
 NightCards.push({"answer":[51,36,12],"options":[[3,27,51],[30,33,36],[12,27,42]],"target":[2.0,3.0],"title":"Breezy Library"});
 NightCards.push({"answer":[45,12,18],"options":[[15,30,45],[12,24,36],[12,15,18]],"target":[2.0,15.0],"title":"Silver Promenade"});
+NightCards.push({"answer":[87,39,33],"options":[[57,72,87],[3,21,39],[33,45,57]],"target":[2.0,15.0],"title":"Golden Arcade"});
