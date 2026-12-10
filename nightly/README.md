@@ -6,6 +6,7 @@ Open an edition's `index.html` in a browser, or serve its directory using any st
 
 | IST edition | Project | Kind |
 | --- | --- | --- |
+| [2026-12-09](2026-12-09/) | Moss Mix Capacity Desk | Audio production |
 | [2026-12-08](2026-12-08/) | Moss Sun Budget Studio | Sustainable technology |
 | [2026-12-07](2026-12-07/) | Cobalt Import Contract Desk | Data engineering |
 | [2026-12-06](2026-12-06/) | Quartz Tool Contract Bench | Claude tool development |
