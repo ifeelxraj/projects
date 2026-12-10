@@ -159,3 +159,4 @@ NightCards.push({"answer":[81,36,30],"options":[[63,81,99],[12,36,60],[30,45,60]
 NightCards.push({"answer":[51,3,9],"options":[[45,51,57],[3,15,27],[9,21,33]],"target":[5.0,3.0],"title":"Jade Conservatory"});
 NightCards.push({"answer":[108,36,6],"options":[[66,87,108],[36,60,84],[6,30,54]],"target":[3.0,24.0],"title":"Breezy Footbridge"});
 NightCards.push({"answer":[66,18,33],"options":[[57,66,75],[6,12,18],[3,18,33]],"target":[2.0,15.0],"title":"Moonrise Atrium"});
+NightCards.push({"answer":[60,36,6],"options":[[18,39,60],[30,33,36],[6,24,42]],"target":[2.0,18.0],"title":"Ivory Balcony"});
