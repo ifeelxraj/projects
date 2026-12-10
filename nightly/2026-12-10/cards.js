@@ -63,3 +63,4 @@ NightCards.push({"answer":[51,3,15],"options":[[33,42,51],[3,24,45],[15,30,45]],
 NightCards.push({"answer":[75,18,48],"options":[[57,75,93],[3,18,33],[39,48,57]],"target":[2.0,9.0],"title":"Midnight Lookout"});
 NightCards.push({"answer":[81,30,36],"options":[[57,81,105],[18,30,42],[15,36,57]],"target":[2.0,15.0],"title":"Ivory Courtyard"});
 NightCards.push({"answer":[66,42,6],"options":[[18,42,66],[42,60,78],[6,18,30]],"target":[2.0,18.0],"title":"Sunset Arcade"});
+NightCards.push({"answer":[60,18,36],"options":[[60,66,72],[15,18,21],[18,36,54]],"target":[2.0,6.0],"title":"Starry Terrace"});
