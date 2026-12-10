@@ -27,3 +27,4 @@ NightCards.push({"answer":[66,33,9],"options":[[24,45,66],[33,42,51],[9,27,45]],
 NightCards.push({"answer":[51,15,9],"options":[[33,51,69],[15,30,45],[9,33,57]],"target":[3.0,3.0],"title":"Autumn Station"});
 NightCards.push({"answer":[90,15,33],"options":[[42,66,90],[15,39,63],[33,45,57]],"target":[2.0,42.0],"title":"Summer Market"});
 NightCards.push({"answer":[51,27,21],"options":[[36,51,66],[3,15,27],[21,42,63]],"target":[2.0,3.0],"title":"Sunny Crossing"});
+NightCards.push({"answer":[75,3,45],"options":[[51,75,99],[3,6,9],[27,36,45]],"target":[2.0,27.0],"title":"Violet Jetty"});
