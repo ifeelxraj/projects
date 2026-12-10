@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "day": "2026-12-09",
+  "kind": "audio",
+  "name": "Moss Mix Capacity Desk",
+  "purpose": "Budget a small podcast mix using actual PCM sample size, channel count, crossfade length and program duration. No microphone or audio upload is needed.",
+  "question": "Which mix fits the delivery window and uncompressed audio budget?",
+  "label": "Audio production",
+  "rules": {
+    "minSeconds": 63,
+    "maxSeconds": 158,
+    "maxMiB": 42,
+    "maxGap": 11
+  },
+  "fingerprint": "8735f882145e7bd941bb1da6b8b50c56b4bace387b389b1459728f5ac46d6047"
+}
