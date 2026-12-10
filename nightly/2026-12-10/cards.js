@@ -30,3 +30,4 @@ NightCards.push({"answer":[51,27,21],"options":[[36,51,66],[3,15,27],[21,42,63]]
 NightCards.push({"answer":[75,3,45],"options":[[51,75,99],[3,6,9],[27,36,45]],"target":[2.0,27.0],"title":"Violet Jetty"});
 NightCards.push({"answer":[93,42,3],"options":[[57,75,93],[30,42,54],[3,24,45]],"target":[3.0,3.0],"title":"Moonrise Lookout"});
 NightCards.push({"answer":[60,9,33],"options":[[18,39,60],[6,9,12],[33,48,63]],"target":[2.0,18.0],"title":"Opal Meadow"});
+NightCards.push({"answer":[54,33,15],"options":[[33,54,75],[9,21,33],[15,33,51]],"target":[2.0,6.0],"title":"Coral Cottage"});
