@@ -194,3 +194,4 @@ NightCards.push({"answer":[48,18,18],"options":[[33,48,63],[12,18,24],[6,18,30]]
 NightCards.push({"answer":[87,42,36],"options":[[63,75,87],[24,42,60],[15,36,57]],"target":[2.0,9.0],"title":"Sunny Pavilion"});
 NightCards.push({"answer":[81,9,39],"options":[[33,57,81],[9,33,57],[39,57,75]],"target":[2.0,33.0],"title":"Jade Bistro"});
 NightCards.push({"answer":[33,15,9],"options":[[9,21,33],[15,33,51],[9,15,21]],"target":[2.0,9.0],"title":"Midnight Pavilion"});
+NightCards.push({"answer":[105,33,15],"options":[[57,81,105],[33,51,69],[9,15,21]],"target":[3.0,9.0],"title":"Midnight Terrace"});
