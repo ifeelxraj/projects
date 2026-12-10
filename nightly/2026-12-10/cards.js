@@ -38,3 +38,4 @@ NightCards.push({"answer":[39,9,15],"options":[[15,27,39],[9,27,45],[15,30,45]],
 NightCards.push({"answer":[63,18,9],"options":[[45,54,63],[18,21,24],[9,27,45]],"target":[3.0,9.0],"title":"Jade Atrium"});
 NightCards.push({"answer":[78,30,30],"options":[[63,78,93],[6,30,54],[24,30,36]],"target":[2.0,18.0],"title":"Summer Arcade"});
 NightCards.push({"answer":[36,27,6],"options":[[15,36,57],[3,27,51],[6,24,42]],"target":[2.0,3.0],"title":"Indigo Jetty"});
+NightCards.push({"answer":[90,15,57],"options":[[48,69,90],[15,27,39],[21,39,57]],"target":[2.0,18.0],"title":"Dusk Bistro"});
