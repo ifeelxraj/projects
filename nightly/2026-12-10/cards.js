@@ -108,3 +108,4 @@ NightCards.push({"answer":[78,24,18],"options":[[36,57,78],[24,45,66],[9,18,27]]
 NightCards.push({"answer":[75,12,21],"options":[[63,75,87],[12,33,54],[3,21,39]],"target":[3.0,9.0],"title":"Midnight Promenade"});
 NightCards.push({"answer":[39,9,9],"options":[[18,39,60],[9,12,15],[9,18,27]],"target":[3.0,3.0],"title":"Dawn Cottage"});
 NightCards.push({"answer":[54,18,18],"options":[[18,36,54],[18,39,60],[3,18,33]],"target":[2.0,18.0],"title":"Equinox Crossing"});
+NightCards.push({"answer":[51,36,12],"options":[[3,27,51],[30,33,36],[12,27,42]],"target":[2.0,3.0],"title":"Breezy Library"});
