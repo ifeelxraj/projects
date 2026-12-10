@@ -56,3 +56,4 @@ NightCards.push({"answer":[66,18,30],"options":[[66,72,78],[15,18,21],[12,30,48]
 NightCards.push({"answer":[60,6,21],"options":[[57,60,63],[6,21,36],[21,30,39]],"target":[3.0,6.0],"title":"Dusk Lake"});
 NightCards.push({"answer":[54,9,33],"options":[[30,42,54],[9,15,21],[12,33,54]],"target":[2.0,12.0],"title":"Golden Cove"});
 NightCards.push({"answer":[75,3,33],"options":[[57,75,93],[3,27,51],[33,36,39]],"target":[3.0,3.0],"title":"Autumn Terrace"});
+NightCards.push({"answer":[75,21,51],"options":[[63,75,87],[18,21,24],[15,33,51]],"target":[2.0,3.0],"title":"Velvet Footbridge"});
