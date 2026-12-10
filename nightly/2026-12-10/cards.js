@@ -143,3 +143,4 @@ NightCards.push({"answer":[54,39,9],"options":[[6,30,54],[24,39,54],[3,9,15]],"t
 NightCards.push({"answer":[57,12,42],"options":[[45,51,57],[9,12,15],[18,42,66]],"target":[2.0,3.0],"title":"Autumn Market"});
 NightCards.push({"answer":[84,18,6],"options":[[63,84,105],[6,12,18],[6,24,42]],"target":[4.0,12.0],"title":"Jade Cove"});
 NightCards.push({"answer":[99,27,57],"options":[[51,75,99],[27,51,75],[15,36,57]],"target":[2.0,15.0],"title":"Sunny Orchard"});
+NightCards.push({"answer":[69,6,12],"options":[[57,63,69],[6,21,36],[12,18,24]],"target":[4.0,15.0],"title":"Golden Bistro"});
