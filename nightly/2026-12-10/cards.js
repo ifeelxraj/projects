@@ -10,3 +10,4 @@ NightCards.push({"answer":[51,18,3],"options":[[27,51,75],[15,18,21],[3,24,45]],
 NightCards.push({"answer":[81,27,9],"options":[[63,81,99],[21,24,27],[9,27,45]],"target":[3.0,9.0],"title":"Dusk Cove"});
 NightCards.push({"answer":[39,12,3],"options":[[3,21,39],[6,9,12],[3,24,45]],"target":[3.0,9.0],"title":"Summer Bistro"});
 NightCards.push({"answer":[60,6,9],"options":[[54,60,66],[6,24,42],[9,27,45]],"target":[4.0,15.0],"title":"Velvet Bistro"});
+NightCards.push({"answer":[57,3,24],"options":[[48,57,66],[3,21,39],[15,24,33]],"target":[3.0,3.0],"title":"Morning Cove"});
