@@ -36,3 +36,4 @@ NightCards.push({"answer":[57,21,6],"options":[[54,57,60],[21,24,27],[6,30,54]],
 NightCards.push({"answer":[96,21,18],"options":[[48,72,96],[21,42,63],[15,18,21]],"target":[3.0,18.0],"title":"Equinox Lookout"});
 NightCards.push({"answer":[39,9,15],"options":[[15,27,39],[9,27,45],[15,30,45]],"target":[2.0,15.0],"title":"Velvet Terrace"});
 NightCards.push({"answer":[63,18,9],"options":[[45,54,63],[18,21,24],[9,27,45]],"target":[3.0,9.0],"title":"Jade Atrium"});
+NightCards.push({"answer":[78,30,30],"options":[[63,78,93],[6,30,54],[24,30,36]],"target":[2.0,18.0],"title":"Summer Arcade"});
