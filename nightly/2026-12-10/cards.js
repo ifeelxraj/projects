@@ -7,3 +7,4 @@ NightCards.push({"answer":[69,6,15],"options":[[45,69,93],[6,12,18],[15,21,27]],
 NightCards.push({"answer":[84,45,3],"options":[[36,60,84],[45,69,93],[3,6,9]],"target":[2.0,36.0],"title":"Ivory Loft"});
 NightCards.push({"answer":[84,33,33],"options":[[66,84,102],[18,33,48],[9,33,57]],"target":[2.0,18.0],"title":"Ivory Promenade"});
 NightCards.push({"answer":[51,18,3],"options":[[27,51,75],[15,18,21],[3,24,45]],"target":[3.0,9.0],"title":"Winter Atrium"});
+NightCards.push({"answer":[81,27,9],"options":[[63,81,99],[21,24,27],[9,27,45]],"target":[3.0,9.0],"title":"Dusk Cove"});
