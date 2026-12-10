@@ -164,3 +164,4 @@ NightCards.push({"answer":[99,63,33],"options":[[57,78,99],[27,45,63],[21,33,45]
 NightCards.push({"answer":[63,9,15],"options":[[51,57,63],[9,21,33],[15,27,39]],"target":[3.0,15.0],"title":"Misty Atrium"});
 NightCards.push({"answer":[39,12,18],"options":[[9,24,39],[12,24,36],[12,18,24]],"target":[2.0,9.0],"title":"Solstice Cove"});
 NightCards.push({"answer":[72,21,15],"options":[[36,54,72],[21,45,69],[15,24,33]],"target":[2.0,36.0],"title":"Sunrise Ferry"});
+NightCards.push({"answer":[33,3,6],"options":[[27,30,33],[3,15,27],[6,18,30]],"target":[4.0,6.0],"title":"Sunset Cove"});
