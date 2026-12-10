@@ -183,3 +183,4 @@ NightCards.push({"answer":[54,27,15],"options":[[12,33,54],[27,42,57],[3,9,15]],
 NightCards.push({"answer":[51,21,27],"options":[[30,51,72],[15,21,27],[3,27,51]],"target":[2.0,3.0],"title":"Rainy Courtyard"});
 NightCards.push({"answer":[78,15,15],"options":[[66,72,78],[15,30,45],[15,27,39]],"target":[3.0,18.0],"title":"Spring Pavilion"});
 NightCards.push({"answer":[87,3,69],"options":[[45,66,87],[3,21,39],[21,45,69]],"target":[2.0,15.0],"title":"Golden Gallery"});
+NightCards.push({"answer":[96,39,6],"options":[[54,75,96],[3,21,39],[6,18,30]],"target":[3.0,6.0],"title":"Coral Garden"});
