@@ -111,3 +111,4 @@ NightCards.push({"answer":[54,18,18],"options":[[18,36,54],[18,39,60],[3,18,33]]
 NightCards.push({"answer":[51,36,12],"options":[[3,27,51],[30,33,36],[12,27,42]],"target":[2.0,3.0],"title":"Breezy Library"});
 NightCards.push({"answer":[45,12,18],"options":[[15,30,45],[12,24,36],[12,15,18]],"target":[2.0,15.0],"title":"Silver Promenade"});
 NightCards.push({"answer":[87,39,33],"options":[[57,72,87],[3,21,39],[33,45,57]],"target":[2.0,15.0],"title":"Golden Arcade"});
+NightCards.push({"answer":[96,33,6],"options":[[60,78,96],[33,36,39],[6,21,36]],"target":[3.0,18.0],"title":"Jade Balcony"});
