@@ -189,3 +189,4 @@ NightCards.push({"answer":[75,15,51],"options":[[51,75,99],[6,15,24],[39,45,51]]
 NightCards.push({"answer":[54,27,21],"options":[[6,30,54],[15,21,27],[18,21,24]],"target":[2.0,6.0],"title":"Evening Cottage"});
 NightCards.push({"answer":[57,12,36],"options":[[39,57,75],[3,12,21],[21,36,51]],"target":[2.0,9.0],"title":"Coral Footbridge"});
 NightCards.push({"answer":[39,30,6],"options":[[33,36,39],[6,30,54],[6,9,12]],"target":[2.0,3.0],"title":"Velvet Balcony"});
+NightCards.push({"answer":[69,15,12],"options":[[63,69,75],[15,30,45],[12,33,54]],"target":[3.0,15.0],"title":"Ruby Workshop"});
