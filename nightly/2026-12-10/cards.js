@@ -148,3 +148,4 @@ NightCards.push({"answer":[66,33,9],"options":[[66,81,96],[3,18,33],[3,6,9]],"ta
 NightCards.push({"answer":[63,9,15],"options":[[39,51,63],[9,24,39],[15,39,63]],"target":[3.0,15.0],"title":"Violet Ferry"});
 NightCards.push({"answer":[66,3,18],"options":[[63,66,69],[3,21,39],[12,15,18]],"target":[4.0,3.0],"title":"Ruby Pavilion"});
 NightCards.push({"answer":[93,33,12],"options":[[45,69,93],[27,33,39],[9,12,15]],"target":[3.0,3.0],"title":"Sunrise Pier"});
+NightCards.push({"answer":[84,21,27],"options":[[36,60,84],[21,30,39],[15,27,39]],"target":[2.0,36.0],"title":"Opal Gallery"});
