@@ -100,3 +100,4 @@ NightCards.push({"answer":[84,21,9],"options":[[63,84,105],[21,30,39],[9,18,27]]
 NightCards.push({"answer":[96,36,9],"options":[[54,75,96],[21,36,51],[9,30,51]],"target":[3.0,6.0],"title":"Equinox Station"});
 NightCards.push({"answer":[96,66,12],"options":[[60,78,96],[36,51,66],[3,12,21]],"target":[2.0,18.0],"title":"Golden Library"});
 NightCards.push({"answer":[99,30,3],"options":[[63,81,99],[30,39,48],[3,6,9]],"target":[3.0,33.0],"title":"Velvet Workshop"});
+NightCards.push({"answer":[57,12,39],"options":[[57,78,99],[3,12,21],[21,39,57]],"target":[2.0,6.0],"title":"Equinox Courtyard"});
