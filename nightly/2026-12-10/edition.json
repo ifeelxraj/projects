@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "day": "2026-12-10",
+  "kind": "planner",
+  "name": "Stitch Relay",
+  "purpose": "Estimate how many joint craft sessions are needed when both partners add stitches to the same shared target.",
+  "rules": {
+    "name": "Stitch Relay",
+    "purpose": "Estimate how many joint craft sessions are needed when both partners add stitches to the same shared target.",
+    "inputs": [
+      {
+        "label": "Stitches in the pattern",
+        "unit": "stitches"
+      },
+      {
+        "label": "Your stitches per call",
+        "unit": "stitches"
+      },
+      {
+        "label": "Their stitches per call",
+        "unit": "stitches"
+      }
+    ],
+    "outputs": [
+      {
+        "label": "Calls to finish",
+        "unit": "calls",
+        "formula": "ceil(a/(b+c))"
+      },
+      {
+        "label": "Stitches in last call",
+        "unit": "stitches",
+        "formula": "a-(ceil(a/(b+c))-1)*(b+c)"
+      }
+    ],
+    "example": {
+      "values": [
+        120,
+        20,
+        30
+      ],
+      "expected": [
+        3,
+        20
+      ]
+    }
+  },
+  "fingerprint": "6f60309ade5d646601db37e8cec276a464786d49081512603ac634fb78faaedd"
+}
