@@ -52,3 +52,4 @@ NightCards.push({"answer":[84,12,27],"options":[[63,84,105],[12,30,48],[27,45,63
 NightCards.push({"answer":[87,12,69],"options":[[66,87,108],[6,9,12],[45,57,69]],"target":[2.0,6.0],"title":"Equinox Jetty"});
 NightCards.push({"answer":[63,24,6],"options":[[45,63,81],[24,42,60],[6,18,30]],"target":[3.0,3.0],"title":"Solstice Promenade"});
 NightCards.push({"answer":[51,21,21],"options":[[51,72,93],[21,27,33],[3,12,21]],"target":[2.0,9.0],"title":"Solstice Island"});
+NightCards.push({"answer":[66,18,30],"options":[[66,72,78],[15,18,21],[12,30,48]],"target":[2.0,18.0],"title":"Sunrise Crossing"});
