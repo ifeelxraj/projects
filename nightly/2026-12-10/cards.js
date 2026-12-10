@@ -45,3 +45,4 @@ NightCards.push({"answer":[63,39,21],"options":[[45,54,63],[15,39,63],[15,18,21]
 NightCards.push({"answer":[63,48,9],"options":[[54,63,72],[30,48,66],[3,6,9]],"target":[2.0,6.0],"title":"Summer Cove"});
 NightCards.push({"answer":[90,27,3],"options":[[42,66,90],[27,45,63],[3,9,15]],"target":[3.0,30.0],"title":"Autumn Gallery"});
 NightCards.push({"answer":[57,6,21],"options":[[45,57,69],[6,15,24],[21,30,39]],"target":[3.0,3.0],"title":"Golden Island"});
+NightCards.push({"answer":[57,24,24],"options":[[57,75,93],[6,15,24],[18,24,30]],"target":[2.0,9.0],"title":"Summer Pier"});
