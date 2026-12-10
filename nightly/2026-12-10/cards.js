@@ -198,3 +198,4 @@ NightCards.push({"answer":[105,33,15],"options":[[57,81,105],[33,51,69],[9,15,21
 NightCards.push({"answer":[93,15,33],"options":[[45,69,93],[6,15,24],[33,57,81]],"target":[2.0,45.0],"title":"Misty Jetty"});
 NightCards.push({"answer":[84,27,12],"options":[[36,60,84],[27,45,63],[3,12,21]],"target":[3.0,6.0],"title":"Dawn Courtyard"});
 NightCards.push({"answer":[63,6,21],"options":[[48,63,78],[6,21,36],[21,33,45]],"target":[3.0,9.0],"title":"Opal Library"});
+NightCards.push({"answer":[24,3,18],"options":[[24,48,72],[3,6,9],[6,18,30]],"target":[2.0,3.0],"title":"Spring Footbridge"});
