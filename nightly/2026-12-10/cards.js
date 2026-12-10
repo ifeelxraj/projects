@@ -124,3 +124,4 @@ NightCards.push({"answer":[87,36,6],"options":[[51,69,87],[21,36,51],[6,30,54]],
 NightCards.push({"answer":[114,39,6],"options":[[66,90,114],[18,39,60],[3,6,9]],"target":[3.0,24.0],"title":"Morning Conservatory"});
 NightCards.push({"answer":[87,66,12],"options":[[63,75,87],[30,48,66],[9,12,15]],"target":[2.0,9.0],"title":"Sunny Terrace"});
 NightCards.push({"answer":[90,30,48],"options":[[54,72,90],[21,30,39],[18,33,48]],"target":[2.0,12.0],"title":"Winter Gallery"});
+NightCards.push({"answer":[66,30,12],"options":[[24,45,66],[6,18,30],[6,12,18]],"target":[2.0,24.0],"title":"Dusk Lighthouse"});
