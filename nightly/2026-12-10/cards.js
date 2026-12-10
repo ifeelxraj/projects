@@ -96,3 +96,4 @@ NightCards.push({"answer":[57,21,3],"options":[[45,51,57],[6,21,36],[3,21,39]],"
 NightCards.push({"answer":[60,27,21],"options":[[12,36,60],[21,24,27],[21,39,57]],"target":[2.0,12.0],"title":"Indigo Pier"});
 NightCards.push({"answer":[93,15,30],"options":[[51,72,93],[15,30,45],[24,30,36]],"target":[3.0,3.0],"title":"Moonrise Orchard"});
 NightCards.push({"answer":[93,27,18],"options":[[45,69,93],[6,27,48],[18,30,42]],"target":[3.0,3.0],"title":"Ivory Workshop"});
+NightCards.push({"answer":[84,21,9],"options":[[63,84,105],[21,30,39],[9,18,27]],"target":[3.0,24.0],"title":"Starry Cottage"});
