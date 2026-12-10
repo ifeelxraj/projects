@@ -33,3 +33,4 @@ NightCards.push({"answer":[60,9,33],"options":[[18,39,60],[6,9,12],[33,48,63]],"
 NightCards.push({"answer":[54,33,15],"options":[[33,54,75],[9,21,33],[15,33,51]],"target":[2.0,6.0],"title":"Coral Cottage"});
 NightCards.push({"answer":[72,6,54],"options":[[60,72,84],[3,6,9],[6,30,54]],"target":[2.0,12.0],"title":"Dawn Library"});
 NightCards.push({"answer":[57,21,6],"options":[[54,57,60],[21,24,27],[6,30,54]],"target":[3.0,3.0],"title":"Starry Pier"});
+NightCards.push({"answer":[96,21,18],"options":[[48,72,96],[21,42,63],[15,18,21]],"target":[3.0,18.0],"title":"Equinox Lookout"});
