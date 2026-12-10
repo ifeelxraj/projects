@@ -177,3 +177,4 @@ NightCards.push({"answer":[84,45,27],"options":[[54,69,84],[21,33,45],[3,15,27]]
 NightCards.push({"answer":[84,3,27],"options":[[54,69,84],[3,15,27],[27,45,63]],"target":[3.0,24.0],"title":"Sunny Lookout"});
 NightCards.push({"answer":[72,15,27],"options":[[30,51,72],[15,33,51],[27,51,75]],"target":[2.0,30.0],"title":"Summer Loft"});
 NightCards.push({"answer":[39,3,9],"options":[[18,39,60],[3,6,9],[9,15,21]],"target":[4.0,3.0],"title":"Equinox Conservatory"});
+NightCards.push({"answer":[66,12,9],"options":[[66,87,108],[3,12,21],[9,12,15]],"target":[4.0,3.0],"title":"Sunny Atrium"});
