@@ -18,3 +18,4 @@ NightCards.push({"answer":[81,6,36],"options":[[39,60,81],[6,15,24],[36,42,48]],
 NightCards.push({"answer":[42,9,6],"options":[[39,42,45],[9,15,21],[6,12,18]],"target":[3.0,12.0],"title":"Violet Island"});
 NightCards.push({"answer":[84,18,60],"options":[[42,63,84],[18,27,36],[12,36,60]],"target":[2.0,6.0],"title":"Indigo Balcony"});
 NightCards.push({"answer":[69,39,15],"options":[[45,69,93],[18,39,60],[9,15,21]],"target":[2.0,15.0],"title":"Ivory Atrium"});
+NightCards.push({"answer":[75,24,48],"options":[[45,60,75],[6,24,42],[6,27,48]],"target":[2.0,3.0],"title":"Silver Jetty"});
