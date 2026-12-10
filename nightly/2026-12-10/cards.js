@@ -89,3 +89,4 @@ NightCards.push({"answer":[99,6,39],"options":[[57,78,99],[6,27,48],[21,39,57]],
 NightCards.push({"answer":[75,12,18],"options":[[45,60,75],[12,18,24],[18,24,30]],"target":[3.0,15.0],"title":"Silver Courtyard"});
 NightCards.push({"answer":[66,6,18],"options":[[48,66,84],[6,12,18],[18,36,54]],"target":[3.0,18.0],"title":"Rainy Lake"});
 NightCards.push({"answer":[66,39,3],"options":[[24,45,66],[39,60,81],[3,18,33]],"target":[2.0,24.0],"title":"Rainy Market"});
+NightCards.push({"answer":[42,21,15],"options":[[42,60,78],[3,12,21],[3,9,15]],"target":[2.0,6.0],"title":"Ivory Meadow"});
