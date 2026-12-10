@@ -126,3 +126,4 @@ NightCards.push({"answer":[87,66,12],"options":[[63,75,87],[30,48,66],[9,12,15]]
 NightCards.push({"answer":[90,30,48],"options":[[54,72,90],[21,30,39],[18,33,48]],"target":[2.0,12.0],"title":"Winter Gallery"});
 NightCards.push({"answer":[66,30,12],"options":[[24,45,66],[6,18,30],[6,12,18]],"target":[2.0,24.0],"title":"Dusk Lighthouse"});
 NightCards.push({"answer":[69,30,3],"options":[[45,69,93],[30,39,48],[3,27,51]],"target":[3.0,3.0],"title":"Sunrise Gallery"});
+NightCards.push({"answer":[102,60,30],"options":[[66,84,102],[36,48,60],[9,30,51]],"target":[2.0,12.0],"title":"Midnight Harbor"});
