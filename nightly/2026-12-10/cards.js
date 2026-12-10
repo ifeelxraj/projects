@@ -122,3 +122,4 @@ NightCards.push({"answer":[57,33,9],"options":[[15,36,57],[15,33,51],[9,24,39]],
 NightCards.push({"answer":[72,18,24],"options":[[30,51,72],[18,36,54],[24,36,48]],"target":[2.0,30.0],"title":"Evening Meadow"});
 NightCards.push({"answer":[87,36,6],"options":[[51,69,87],[21,36,51],[6,30,54]],"target":[3.0,3.0],"title":"Rainy Lookout"});
 NightCards.push({"answer":[114,39,6],"options":[[66,90,114],[18,39,60],[3,6,9]],"target":[3.0,24.0],"title":"Morning Conservatory"});
+NightCards.push({"answer":[87,66,12],"options":[[63,75,87],[30,48,66],[9,12,15]],"target":[2.0,9.0],"title":"Sunny Terrace"});
