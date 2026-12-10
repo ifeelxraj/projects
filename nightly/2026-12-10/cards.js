@@ -103,3 +103,4 @@ NightCards.push({"answer":[99,30,3],"options":[[63,81,99],[30,39,48],[3,6,9]],"t
 NightCards.push({"answer":[57,12,39],"options":[[57,78,99],[3,12,21],[21,39,57]],"target":[2.0,6.0],"title":"Equinox Courtyard"});
 NightCards.push({"answer":[72,6,18],"options":[[60,72,84],[6,27,48],[18,30,42]],"target":[3.0,24.0],"title":"Rainy Meadow"});
 NightCards.push({"answer":[69,3,33],"options":[[33,51,69],[3,18,33],[33,51,69]],"target":[2.0,33.0],"title":"Velvet Lighthouse"});
+NightCards.push({"answer":[69,45,15],"options":[[21,45,69],[9,27,45],[15,18,21]],"target":[2.0,9.0],"title":"Autumn Workshop"});
