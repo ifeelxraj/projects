@@ -71,3 +71,4 @@ NightCards.push({"answer":[39,18,12],"options":[[39,57,75],[12,15,18],[6,9,12]],
 NightCards.push({"answer":[78,9,39],"options":[[30,54,78],[3,9,15],[39,60,81]],"target":[2.0,30.0],"title":"Amber Arcade"});
 NightCards.push({"answer":[99,3,39],"options":[[63,81,99],[3,18,33],[39,42,45]],"target":[3.0,15.0],"title":"Silver Crossing"});
 NightCards.push({"answer":[75,15,21],"options":[[63,69,75],[15,33,51],[12,21,30]],"target":[3.0,3.0],"title":"Golden Lighthouse"});
+NightCards.push({"answer":[36,18,12],"options":[[6,21,36],[9,18,27],[12,15,18]],"target":[2.0,6.0],"title":"Dusk Conservatory"});
