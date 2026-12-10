@@ -117,3 +117,4 @@ NightCards.push({"answer":[54,6,15],"options":[[33,54,75],[6,18,30],[15,27,39]],
 NightCards.push({"answer":[63,27,3],"options":[[45,54,63],[21,24,27],[3,27,51]],"target":[3.0,3.0],"title":"Ruby Orchard"});
 NightCards.push({"answer":[63,51,3],"options":[[63,87,111],[48,51,54],[3,9,15]],"target":[2.0,9.0],"title":"Morning Pier"});
 NightCards.push({"answer":[66,33,12],"options":[[66,87,108],[3,18,33],[12,15,18]],"target":[2.0,21.0],"title":"Sunrise Lake"});
+NightCards.push({"answer":[78,33,3],"options":[[63,78,93],[33,54,75],[3,27,51]],"target":[3.0,6.0],"title":"Equinox Cove"});
