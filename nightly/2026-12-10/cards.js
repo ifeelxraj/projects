@@ -90,3 +90,4 @@ NightCards.push({"answer":[75,12,18],"options":[[45,60,75],[12,18,24],[18,24,30]
 NightCards.push({"answer":[66,6,18],"options":[[48,66,84],[6,12,18],[18,36,54]],"target":[3.0,18.0],"title":"Rainy Lake"});
 NightCards.push({"answer":[66,39,3],"options":[[24,45,66],[39,60,81],[3,18,33]],"target":[2.0,24.0],"title":"Rainy Market"});
 NightCards.push({"answer":[42,21,15],"options":[[42,60,78],[3,12,21],[3,9,15]],"target":[2.0,6.0],"title":"Ivory Meadow"});
+NightCards.push({"answer":[93,18,6],"options":[[57,75,93],[18,21,24],[6,9,12]],"target":[4.0,21.0],"title":"Equinox Gallery"});
