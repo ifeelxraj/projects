@@ -75,7 +75,7 @@ that program works.
 
 | Project | What it's for | A good first code file | Status |
 | --- | --- | --- | --- |
-| [Jarvis](projects/jarvis/) | Capture tasks and notes, plan a focus block and use a private command stream. | [The local command engine](projects/jarvis/public/jarvis-engine.mjs) | Runnable · web desk + CLI |
+| [Jarvis](projects/jarvis/) | Capture tasks and notes, plan a focus block and use a private command stream. | [The local command engine](projects/jarvis/public/jarvis-engine.mjs) | Runnable · web desk + CLI; [backup preview and restore](projects/jarvis/#back-up-or-restore-a-workspace) |
 | [Tapehouse · stock market](projects/stock-market/) | Explore a fictional intraday equity tape. | [Replay and quotes](projects/stock-market/stock_market_tape.mjs) | Runnable · screener + drawdown lab |
 | [Tapehouse · finance planner](projects/finance/) | Compare monthly cash flow, reserves and one-off expenses. | [Cash-flow projection](projects/finance/finance_runway.mjs) | Runnable · cash flow + payoff lab |
 | [Tapehouse · free demo account](projects/free-demo-account/) | Open and reconnect a private virtual-money desk. | [Transactional desk store](projects/free-demo-account/demo_account_store.mjs) | Runnable · paper desk + cost attribution |
