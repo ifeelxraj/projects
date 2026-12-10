@@ -78,3 +78,4 @@ NightCards.push({"answer":[57,15,27],"options":[[57,63,69],[3,9,15],[24,27,30]],
 NightCards.push({"answer":[87,30,18],"options":[[39,63,87],[30,54,78],[12,18,24]],"target":[2.0,39.0],"title":"Autumn Island"});
 NightCards.push({"answer":[81,21,12],"options":[[60,81,102],[21,33,45],[12,21,30]],"target":[3.0,15.0],"title":"Spring Balcony"});
 NightCards.push({"answer":[87,33,3],"options":[[57,72,87],[33,36,39],[3,9,15]],"target":[3.0,15.0],"title":"Rainy Station"});
+NightCards.push({"answer":[48,6,12],"options":[[33,48,63],[6,12,18],[12,18,24]],"target":[3.0,12.0],"title":"Golden Crossing"});
