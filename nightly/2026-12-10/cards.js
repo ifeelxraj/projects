@@ -74,3 +74,4 @@ NightCards.push({"answer":[75,15,21],"options":[[63,69,75],[15,33,51],[12,21,30]
 NightCards.push({"answer":[36,18,12],"options":[[6,21,36],[9,18,27],[12,15,18]],"target":[2.0,6.0],"title":"Dusk Conservatory"});
 NightCards.push({"answer":[66,45,3],"options":[[18,42,66],[45,48,51],[3,9,15]],"target":[2.0,18.0],"title":"Solstice Ferry"});
 NightCards.push({"answer":[57,24,24],"options":[[57,81,105],[18,21,24],[24,42,60]],"target":[2.0,9.0],"title":"Equinox Lake"});
+NightCards.push({"answer":[57,15,27],"options":[[57,63,69],[3,9,15],[24,27,30]],"target":[2.0,15.0],"title":"Opal Jetty"});
