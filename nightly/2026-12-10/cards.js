@@ -40,3 +40,4 @@ NightCards.push({"answer":[78,30,30],"options":[[63,78,93],[6,30,54],[24,30,36]]
 NightCards.push({"answer":[36,27,6],"options":[[15,36,57],[3,27,51],[6,24,42]],"target":[2.0,3.0],"title":"Indigo Jetty"});
 NightCards.push({"answer":[90,15,57],"options":[[48,69,90],[15,27,39],[21,39,57]],"target":[2.0,18.0],"title":"Dusk Bistro"});
 NightCards.push({"answer":[75,36,30],"options":[[51,75,99],[15,36,57],[30,45,60]],"target":[2.0,9.0],"title":"Spring Pier"});
+NightCards.push({"answer":[72,6,27],"options":[[48,60,72],[6,12,18],[18,27,36]],"target":[3.0,6.0],"title":"Ivory Station"});
