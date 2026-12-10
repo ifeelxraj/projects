@@ -168,3 +168,4 @@ NightCards.push({"answer":[33,3,6],"options":[[27,30,33],[3,15,27],[6,18,30]],"t
 NightCards.push({"answer":[60,15,12],"options":[[48,60,72],[15,30,45],[12,27,42]],"target":[3.0,6.0],"title":"Violet Lighthouse"});
 NightCards.push({"answer":[39,24,6],"options":[[39,48,57],[18,24,30],[6,27,48]],"target":[2.0,9.0],"title":"Evening Pavilion"});
 NightCards.push({"answer":[84,42,39],"options":[[66,75,84],[18,42,66],[18,39,60]],"target":[2.0,3.0],"title":"Summer Library"});
+NightCards.push({"answer":[57,21,6],"options":[[39,48,57],[21,45,69],[3,6,9]],"target":[3.0,3.0],"title":"Sunset Market"});
