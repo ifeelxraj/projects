@@ -54,3 +54,4 @@ NightCards.push({"answer":[63,24,6],"options":[[45,63,81],[24,42,60],[6,18,30]],
 NightCards.push({"answer":[51,21,21],"options":[[51,72,93],[21,27,33],[3,12,21]],"target":[2.0,9.0],"title":"Solstice Island"});
 NightCards.push({"answer":[66,18,30],"options":[[66,72,78],[15,18,21],[12,30,48]],"target":[2.0,18.0],"title":"Sunrise Crossing"});
 NightCards.push({"answer":[60,6,21],"options":[[57,60,63],[6,21,36],[21,30,39]],"target":[3.0,6.0],"title":"Dusk Lake"});
+NightCards.push({"answer":[54,9,33],"options":[[30,42,54],[9,15,21],[12,33,54]],"target":[2.0,12.0],"title":"Golden Cove"});
