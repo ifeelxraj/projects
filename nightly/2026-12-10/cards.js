@@ -120,3 +120,4 @@ NightCards.push({"answer":[66,33,12],"options":[[66,87,108],[3,18,33],[12,15,18]
 NightCards.push({"answer":[78,33,3],"options":[[63,78,93],[33,54,75],[3,27,51]],"target":[3.0,6.0],"title":"Equinox Cove"});
 NightCards.push({"answer":[57,33,9],"options":[[15,36,57],[15,33,51],[9,24,39]],"target":[2.0,15.0],"title":"Morning Crossing"});
 NightCards.push({"answer":[72,18,24],"options":[[30,51,72],[18,36,54],[24,36,48]],"target":[2.0,30.0],"title":"Evening Meadow"});
+NightCards.push({"answer":[87,36,6],"options":[[51,69,87],[21,36,51],[6,30,54]],"target":[3.0,3.0],"title":"Rainy Lookout"});
