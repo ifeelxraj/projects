@@ -139,3 +139,4 @@ NightCards.push({"answer":[63,6,54],"options":[[63,84,105],[6,24,42],[6,30,54]],
 NightCards.push({"answer":[42,27,6],"options":[[42,57,72],[15,27,39],[6,30,54]],"target":[2.0,9.0],"title":"Winter Garden"});
 NightCards.push({"answer":[66,18,39],"options":[[51,66,81],[18,30,42],[18,39,60]],"target":[2.0,9.0],"title":"Sunny Promenade"});
 NightCards.push({"answer":[60,15,39],"options":[[60,69,78],[15,30,45],[21,30,39]],"target":[2.0,6.0],"title":"Morning Bistro"});
+NightCards.push({"answer":[54,39,9],"options":[[6,30,54],[24,39,54],[3,9,15]],"target":[2.0,6.0],"title":"Misty Loft"});
