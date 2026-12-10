@@ -376,7 +376,17 @@
                 ends on refresh. There is no account or server-side copy. Use a private device for
                 personal notes.
               </p>
-              <button class="secondary" id="download-data">Export workspace JSON</button>
+              <p>
+                Export a copy before restoring another desk. You can inspect a backup file on this
+                device before deciding whether to replace your workspace.
+              </p>
+              <div class="backup-actions">
+                <button class="secondary" id="download-data">Export workspace JSON</button>
+                <button class="secondary" id="choose-backup" aria-haspopup="dialog">Preview backup…</button>
+                <input id="backup-file" type="file" accept=".json,application/json" aria-label="Jarvis workspace backup" hidden />
+              </div>
+              <p id="backup-report" role="status"></p>
+              <button class="secondary" id="undo-restore" hidden>Undo last restore</button>
             </div>
           </section>
           <footer class="footnote">
@@ -387,6 +397,28 @@
         </main>
       </div>
     </div>
+    <dialog id="backup-dialog" aria-labelledby="backup-heading" aria-describedby="backup-warning">
+      <div class="overline">WORKSPACE / LOCAL FILE</div>
+      <h2 id="backup-heading">Review workspace backup</h2>
+      <p id="backup-warning">
+        Restoring replaces this browser’s tasks, notes and timer. It does not merge desks.
+        Nothing has changed yet.
+      </p>
+      <p class="backup-file-line">File: <bdi id="backup-name"></bdi></p>
+      <div class="backup-desks">
+        <section><h3>Current desk</h3><p id="backup-current"></p></section>
+        <section><h3>From backup</h3><p id="backup-incoming"></p></section>
+      </div>
+      <details id="backup-details">
+        <summary>Inspect backup items</summary>
+        <ul id="backup-items"></ul>
+      </details>
+      <p id="backup-problem" role="status"></p>
+      <div class="dialog-actions">
+        <button class="secondary" id="cancel-restore" autofocus>Cancel</button>
+        <button class="primary" id="confirm-restore" disabled>Replace workspace</button>
+      </div>
+    </dialog>
     <dialog id="voice-dialog">
       <div class="overline">VOICE INPUT</div>
       <h2>Dictate a command?</h2>

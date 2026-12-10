@@ -8,7 +8,7 @@ const PUBLIC = new URL('./public/', import.meta.url);
 const FILES = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
   ['/index.html', ['index.html', 'text/html; charset=utf-8']],
-  ...['jarvis-app', 'jarvis-engine', 'jarvis-math', 'jarvis-planner', 'jarvis-state'].map((n) => [
+  ...['jarvis-app', 'jarvis-backup', 'jarvis-backup-view', 'jarvis-engine', 'jarvis-math', 'jarvis-planner', 'jarvis-state'].map((n) => [
     `/${n}.mjs`,
     [`${n}.mjs`, 'text/javascript; charset=utf-8'],
   ]),

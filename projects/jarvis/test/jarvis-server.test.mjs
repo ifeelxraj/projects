@@ -25,6 +25,8 @@ test('self-contained desk serves its assets; local commands need no model', asyn
   for (const f of [
     '/',
     '/jarvis-app.mjs',
+    '/jarvis-backup.mjs',
+    '/jarvis-backup-view.mjs',
     '/jarvis-engine.mjs',
     '/jarvis-mark.svg',
     '/jarvis-core.svg',

@@ -21,6 +21,10 @@ jobs:
         with: { node-version: '22' }
       - name: Check Jarvis local skills, planner, server and terminal demo
         run: make -C projects/jarvis test demo
+      - name: Check the Jarvis browser desk and offline workspace restore in Chrome
+        run: |
+          npm ci --prefix projects/jarvis/browser --ignore-scripts --no-audit --no-fund
+          CHROME_PATH="$(command -v google-chrome)" npm --prefix projects/jarvis/browser test
 
   atm:
     runs-on: ubuntu-latest

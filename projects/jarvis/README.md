@@ -51,13 +51,23 @@ Open the **loopback** address from the startup instructions. Type `/ask Explain 
 
 ## Storage and privacy
 
-Browser tasks, notes and the timer use `localStorage` on the current origin. Conversation text is held in memory and disappears on reload. Other devices have their own workspaces; this is not encrypted storage or an authenticated multi-user service. Avoid sensitive notes on a shared device. If storage is blocked, full or unreadable, the desk warns you instead of overwriting it. **Preferences → Export workspace JSON** downloads a readable snapshot. To erase the desk, remove its site data in browser settings. No telemetry, analytics or server-side conversation log.
+Browser tasks, notes and the timer use `localStorage` on the current origin. Conversation text is held in memory and disappears on reload. Other devices have their own workspaces; this is not encrypted storage or an authenticated multi-user service. Avoid sensitive notes on a shared device. If storage is blocked, full or unreadable, the desk warns you instead of overwriting it. To erase the desk, remove its site data in browser settings. No telemetry, analytics or server-side conversation log.
+
+### Back up or restore a workspace
+
+1. In **Preferences → Workspace storage**, choose **Export workspace JSON**. Keep `jarvis-workspace.json` somewhere private: it is a readable file, not encrypted. Export the *destination* desk too if you want a lasting way back.
+2. On the destination browser, choose **Preview backup…** and select the file. Compare the current and incoming task, completed-task and note counts and timer. Expand **Inspect backup items** to read the incoming records. Nothing is uploaded, merged or written by preview. **Cancel** or **Escape** leaves the desk alone.
+3. Choose **Replace workspace** only when you want the backup *instead of* the current desk. It restores task IDs, completion, estimates, priorities, deadlines, note timestamps and the saved ID sequence. An active timer keeps its original end time; an expired or not-yet-started timer is skipped. Chat and voice settings are not in the file.
+4. Made a mistake? **Undo last restore** in Preferences recovers the previous desk until another workspace change or a reload. Undo lives only in this tab. For later recovery, preview and restore the copy you exported in step 1.
+
+Jarvis accepts its version 1 UTF-8 JSON exports (up to 2 MiB). A newer version, missing or unknown fields, duplicate IDs, or invalid records are refused, not partially imported. If another tab changes the desk during review, cancel and preview again. A refused storage write leaves the current desk in place. If saving is already paused because storage is blocked or unreadable, you can still inspect a file or export the session, but not replace the saved data. To recover without clearing that data, open Jarvis in a fresh browser profile with storage enabled and restore there.
 
 ## Where to start reading
 
 - [`public/jarvis-engine.mjs`](public/jarvis-engine.mjs): parse an explicit command into a reply and a new state. Unknown commands do not write anything.
 - [`public/jarvis-planner.mjs`](public/jarvis-planner.mjs): deadline-aware dynamic programming, shared by the web and terminal. [`public/jarvis-state.mjs`](public/jarvis-state.mjs) validates persisted records; [`public/jarvis-math.mjs`](public/jarvis-math.mjs) is the arithmetic grammar.
 - [`public/index.html`](public/index.html), [`public/jarvis-app.mjs`](public/jarvis-app.mjs) and [`public/jarvis-console.css`](public/jarvis-console.css): accessible controls, optional browser speech, responsive views, and local artwork.
+- [`public/jarvis-backup.mjs`](public/jarvis-backup.mjs): read and validate a bounded local file, prepare a replacement, and check for intervening edits before restore or undo. [`public/jarvis-backup-view.mjs`](public/jarvis-backup-view.mjs) connects those operations to the review dialog.
 - [`jarvis-server.mjs`](jarvis-server.mjs) and [`jarvis-cli.mjs`](jarvis-cli.mjs): entry points. All application files live in this directory.
 
 ## Focus lab
@@ -70,7 +80,7 @@ Browser tasks, notes and the timer use `localStorage` on the current origin. Con
 
 `npm test` (or `make test`) runs the no-dependency unit, CLI and HTTP tests, including an independent exhaustive planner oracle. Local-model tests supply a fake response and check the bridge's contract; they do not require or claim to exercise a real installed model. `make demo` exercises a complete local session.
 
-The optional [browser journey](browser/jarvis-journey.mjs) uses a temporary server, isolated browser storage and an installed Chrome/Chromium. It covers task capture, deadline planning, timer expiry, note search, persistence, export, no-model behavior and all six views at 320px. From this folder:
+The [browser journey](browser/jarvis-journey.mjs) uses a temporary server, isolated browser storage and an installed Chrome/Chromium. It covers task capture, deadline planning, timer expiry, note search, persistence, export, no-model behavior and all six views at 320px. It also [restores a real download in a second browser profile](browser/jarvis-restore-journey.mjs), including cancel, refusal, offline replacement, undo and reload. Project checks run it in Chrome; running it locally is optional. From this folder:
 
 ```sh
 npm ci --prefix browser --ignore-scripts --no-audit --no-fund

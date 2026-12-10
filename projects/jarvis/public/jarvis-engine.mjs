@@ -1,6 +1,6 @@
 import { focusPlan, MAX_TASKS, MAX_MINUTES, POINTS } from './jarvis-planner.mjs';
 import { calculate } from './jarvis-math.mjs';
-import { idText, label, clockText, MAX_NOTES } from './jarvis-state.mjs';
+import { idText, label, clockText, MAX_NOTES, nextItemId } from './jarvis-state.mjs';
 
 export const COMMANDS = Object.freeze([
   ['Daily briefing', 'daily briefing', 'See open tasks, deadlines and your timer.'],
@@ -110,7 +110,7 @@ export function respond(input, state, now = Date.now()) {
     if ((m = /^(?:add (?:a )?task|task|remind me to)\s*[:：]?\s+(.+)$/i.exec(s))) {
       if (state.tasks.length >= MAX_TASKS)
         throw new Error('Your queue is full. Remove a finished task before adding another.');
-      const t = newTask(m[1], state.seq + 1, now);
+      const t = newTask(m[1], nextItemId(state), now);
       return reply(
         'task',
         `Added ${taskId(t.id)}: ${t.title}. ${t.minutes} minutes, ${t.priority} priority.${t.due ? ' Due ' + new Date(t.due).toLocaleString() + '.' : ''}`,
@@ -167,7 +167,7 @@ export function respond(input, state, now = Date.now()) {
     }
     if ((m = /^(?:note\s*:\s*|(?:save (?:a )?note|take a note|remember)\s*:?\s+)(.+)$/i.exec(s))) {
       if (state.notes.length >= MAX_NOTES) throw new Error('Memory is full. Forget a note by ID first.');
-      const n = { id: state.seq + 1, text: label(m[1], 1000), at: now };
+      const n = { id: nextItemId(state), text: label(m[1], 1000), at: now };
       return reply('note', `Filed ${noteId(n.id)} in memory: ${n.text}`, {
         ...state,
         seq: n.id,

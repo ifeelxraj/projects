@@ -1,3 +1,4 @@
+import { mountBackupView } from './jarvis-backup-view.mjs';
 import { COMMANDS, respond } from './jarvis-engine.mjs';
 import { clockText, freshState, idText, readState, STORAGE_KEY } from './jarvis-state.mjs';
 
@@ -42,8 +43,18 @@ try {
     'Session-only mode: storage is unavailable or unreadable. Existing saved data will not be overwritten.',
   );
 }
+const backup = mountBackupView({
+  getDesk: () => state,
+  canSave: () => canSave,
+  // A confirmed replacement is already persisted; never route it through the session-only fallback.
+  setDesk(next) {
+    state = next;
+    render();
+  },
+});
 function save(next) {
   if (next === state) return;
+  backup.changed();
   state = next;
   if (!canSave) return;
   try {
@@ -55,8 +66,9 @@ function save(next) {
 }
 window.addEventListener('storage', (e) => {
   if (!canSave || (e.key !== STORAGE_KEY && e.key !== null)) return;
+  backup.changed();
   try {
-    state = readState(e.newValue);
+    state = readState(localStorage.getItem(STORAGE_KEY));
     render();
   } catch {
     canSave = false;
@@ -79,6 +91,7 @@ function menu(open) {
 }
 function showPage(page, push = true) {
   if (!Object.hasOwn(names, page)) page = 'console';
+  if (page !== 'settings') backup.leave();
   for (const [key] of Object.entries(names)) $(`page-${key}`).hidden = key !== page;
   for (const b of document.querySelectorAll('.nav')) {
     b.classList.toggle('active', b.dataset.page === page);
@@ -225,6 +238,7 @@ $('composer').addEventListener('submit', async (e) => {
   $('prompt').focus();
 });
 document.addEventListener('keydown', (e) => {
+  if (document.querySelector('dialog[open]')) return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
     showPage('console');

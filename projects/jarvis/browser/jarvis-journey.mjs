@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { chromium } from 'playwright-core';
 import { makeServer } from '../jarvis-server.mjs';
+import { checkRestore } from './jarvis-restore-journey.mjs';
 
 const server = makeServer();
 server.listen(0, '127.0.0.1');
@@ -99,11 +100,8 @@ try {
       path: join(process.env.JARVIS_SCREEN_DIR, 'jarvis-mobile.png'),
       fullPage: true,
     });
-  const second = await browser.newContext();
-  const clean = await second.newPage();
-  await clean.goto(origin + '/#memory');
-  await clean.locator('#note-list').filter({ hasText: 'No saved notes' }).waitFor();
-  await second.close();
+  await checkRestore(browser, origin, await readFile(await file.path()), saved);
+  assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('jarvis:desk:v1'))), saved);
   assert.deepEqual(issues, []);
   console.log(
     'Desktop and 320px phone passed: task, real plan, timer expiry, note search, calculation, reload, export, unsupported model, and separate device storage. No external request.',
