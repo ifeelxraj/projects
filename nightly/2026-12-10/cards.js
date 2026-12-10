@@ -69,3 +69,4 @@ NightCards.push({"answer":[60,21,3],"options":[[54,60,66],[21,36,51],[3,18,33]],
 NightCards.push({"answer":[54,33,3],"options":[[18,36,54],[33,57,81],[3,18,33]],"target":[2.0,18.0],"title":"Misty Bistro"});
 NightCards.push({"answer":[39,18,12],"options":[[39,57,75],[12,15,18],[6,9,12]],"target":[2.0,9.0],"title":"Golden Cottage"});
 NightCards.push({"answer":[78,9,39],"options":[[30,54,78],[3,9,15],[39,60,81]],"target":[2.0,30.0],"title":"Amber Arcade"});
+NightCards.push({"answer":[99,3,39],"options":[[63,81,99],[3,18,33],[39,42,45]],"target":[3.0,15.0],"title":"Silver Crossing"});
