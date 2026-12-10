@@ -50,3 +50,4 @@ NightCards.push({"answer":[51,21,27],"options":[[51,54,57],[21,30,39],[3,27,51]]
 NightCards.push({"answer":[63,51,3],"options":[[33,48,63],[9,30,51],[3,18,33]],"target":[2.0,9.0],"title":"Dusk Pier"});
 NightCards.push({"answer":[84,12,27],"options":[[63,84,105],[12,30,48],[27,45,63]],"target":[3.0,6.0],"title":"Violet Balcony"});
 NightCards.push({"answer":[87,12,69],"options":[[66,87,108],[6,9,12],[45,57,69]],"target":[2.0,6.0],"title":"Equinox Jetty"});
+NightCards.push({"answer":[63,24,6],"options":[[45,63,81],[24,42,60],[6,18,30]],"target":[3.0,3.0],"title":"Solstice Promenade"});
