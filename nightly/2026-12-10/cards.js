@@ -129,3 +129,4 @@ NightCards.push({"answer":[69,30,3],"options":[[45,69,93],[30,39,48],[3,27,51]],
 NightCards.push({"answer":[102,60,30],"options":[[66,84,102],[36,48,60],[9,30,51]],"target":[2.0,12.0],"title":"Midnight Harbor"});
 NightCards.push({"answer":[75,36,12],"options":[[27,51,75],[36,48,60],[3,12,21]],"target":[2.0,27.0],"title":"Starry Atrium"});
 NightCards.push({"answer":[45,21,21],"options":[[15,30,45],[12,21,30],[9,21,33]],"target":[2.0,3.0],"title":"Sunny Library"});
+NightCards.push({"answer":[111,18,27],"options":[[63,87,111],[18,39,60],[27,36,45]],"target":[3.0,21.0],"title":"Indigo Lighthouse"});
