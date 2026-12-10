@@ -131,3 +131,4 @@ NightCards.push({"answer":[75,36,12],"options":[[27,51,75],[36,48,60],[3,12,21]]
 NightCards.push({"answer":[45,21,21],"options":[[15,30,45],[12,21,30],[9,21,33]],"target":[2.0,3.0],"title":"Sunny Library"});
 NightCards.push({"answer":[111,18,27],"options":[[63,87,111],[18,39,60],[27,36,45]],"target":[3.0,21.0],"title":"Indigo Lighthouse"});
 NightCards.push({"answer":[69,15,9],"options":[[57,69,81],[15,39,63],[9,33,57]],"target":[3.0,21.0],"title":"Misty Ferry"});
+NightCards.push({"answer":[45,9,9],"options":[[33,39,45],[9,21,33],[9,21,33]],"target":[3.0,9.0],"title":"Autumn Footbridge"});
