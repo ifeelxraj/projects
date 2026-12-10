@@ -67,3 +67,4 @@ NightCards.push({"answer":[60,18,36],"options":[[60,66,72],[15,18,21],[18,36,54]
 NightCards.push({"answer":[63,6,12],"options":[[51,57,63],[6,30,54],[12,30,48]],"target":[4.0,9.0],"title":"Equinox Bistro"});
 NightCards.push({"answer":[60,21,3],"options":[[54,60,66],[21,36,51],[3,18,33]],"target":[3.0,12.0],"title":"Silver Harbor"});
 NightCards.push({"answer":[54,33,3],"options":[[18,36,54],[33,57,81],[3,18,33]],"target":[2.0,18.0],"title":"Misty Bistro"});
+NightCards.push({"answer":[39,18,12],"options":[[39,57,75],[12,15,18],[6,9,12]],"target":[2.0,9.0],"title":"Golden Cottage"});
