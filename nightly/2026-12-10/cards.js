@@ -162,3 +162,4 @@ NightCards.push({"answer":[66,18,33],"options":[[57,66,75],[6,12,18],[3,18,33]],
 NightCards.push({"answer":[60,36,6],"options":[[18,39,60],[30,33,36],[6,24,42]],"target":[2.0,18.0],"title":"Ivory Balcony"});
 NightCards.push({"answer":[99,63,33],"options":[[57,78,99],[27,45,63],[21,33,45]],"target":[2.0,3.0],"title":"Indigo Meadow"});
 NightCards.push({"answer":[63,9,15],"options":[[51,57,63],[9,21,33],[15,27,39]],"target":[3.0,15.0],"title":"Misty Atrium"});
+NightCards.push({"answer":[39,12,18],"options":[[9,24,39],[12,24,36],[12,18,24]],"target":[2.0,9.0],"title":"Solstice Cove"});
