@@ -1,0 +1,15 @@
+{
+  "format": 2,
+  "day": "2026-12-12",
+  "kind": "recovery",
+  "name": "Pearl Restore Point Desk",
+  "purpose": "Compare fictional backup records against a recovery-time and data-loss budget. This is a recovery tabletop, not a test of any real backup.",
+  "question": "Which documented restore point meets this exercise’s recovery requirements?",
+  "label": "Ransomware recovery",
+  "rules": {
+    "rpoHours": 8,
+    "rtoMinutes": 219,
+    "drillDays": 45
+  },
+  "fingerprint": "36c06b0b02e301a871e7def197073d32ba70b24f2319bf46f9d0be6cb82778e9"
+}
