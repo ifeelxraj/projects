@@ -6,6 +6,7 @@ Open an edition's `index.html` in a browser, or serve its directory using any st
 
 | IST edition | Project | Kind |
 | --- | --- | --- |
+| [2026-12-11](2026-12-11/) | Willow Frame Desk | Claude storyboard & video |
 | [2026-12-10](2026-12-10/) | Stitch Relay | Planning workbench |
 | [2026-12-09](2026-12-09/) | Moss Mix Capacity Desk | Audio production |
 | [2026-12-08](2026-12-08/) | Moss Sun Budget Studio | Sustainable technology |

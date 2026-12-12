@@ -1,0 +1,24 @@
+{
+  "format": 2,
+  "day": "2026-12-11",
+  "kind": "claude-video",
+  "name": "Willow Frame Desk",
+  "purpose": "Turn a short, structured storyboard into a captioned motion graphic. Draft it yourself or use the provided brief in Claude. This browser renders the video locally.",
+  "question": "Which shot list fits the edit brief and can go straight to the renderer?",
+  "label": "Claude storyboard & video",
+  "rules": {
+    "width": 480,
+    "height": 270,
+    "fps": 12,
+    "shots": 4,
+    "minFrames": 7,
+    "maxFrames": 27,
+    "captionLimit": 38,
+    "motifs": [
+      "orbit",
+      "tiles",
+      "wave"
+    ]
+  },
+  "fingerprint": "23cf97da3bd2ebe860bc9b7ecf1e2fafd19c56b5dbfbc952ad392d007c73373d"
+}
