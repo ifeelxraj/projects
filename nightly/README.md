@@ -6,6 +6,7 @@ Open an edition's `index.html` in a browser, or serve its directory using any st
 
 | IST edition | Project | Kind |
 | --- | --- | --- |
+| [2026-12-14](2026-12-14/) | Glass Report Handoff Desk | Phishing response |
 | [2026-12-13](2026-12-13/) | Sable Release Observatory | Software reliability |
 | [2026-12-12](2026-12-12/) | Pearl Restore Point Desk | Ransomware recovery |
 | [2026-12-11](2026-12-11/) | Willow Frame Desk | Claude storyboard & video |

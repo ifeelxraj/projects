@@ -1,0 +1,15 @@
+{
+  "format": 2,
+  "day": "2026-12-14",
+  "kind": "phishing",
+  "name": "Glass Report Handoff Desk",
+  "purpose": "Practice handling an already-reported suspicious message using incident metadata, an independently verified contact and the right support team. No message bodies or addresses.",
+  "question": "Which report has enough documented follow-up for a handoff?",
+  "label": "Phishing response",
+  "rules": {
+    "ackMinutes": 66,
+    "handoffMinutes": 52,
+    "updateHours": 21
+  },
+  "fingerprint": "d9126eab3be75e0bff2c48335f8cde893c24c90b0b976845e33bd76b17554f76"
+}
