@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "day": "2026-12-13",
+  "kind": "release",
+  "name": "Sable Release Observatory",
+  "purpose": "Review synthetic canary measurements, error rate, latency and spare capacity before recommending a release for review.",
+  "question": "Which measurement window meets the published release-review budget?",
+  "label": "Software reliability",
+  "rules": {
+    "minRequests": 9000,
+    "maxErrorBps": 14,
+    "p95Ms": 464,
+    "sparePct": 12
+  },
+  "fingerprint": "3b6a1d245bb9cc777465fc775477294eaf65b11024c172c4d836fe8125a9b10f"
+}
