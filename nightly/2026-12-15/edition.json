@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "day": "2026-12-15",
+  "kind": "accessibility",
+  "name": "Elm Interface Proof",
+  "purpose": "Check real sRGB text contrast, target dimensions, focus visibility and reduced motion. Meeting this limited profile is not a full accessibility certification.",
+  "question": "Which interface sample meets all the checks in this design brief?",
+  "label": "Interface accessibility",
+  "rules": {
+    "contrast100": 700,
+    "targetPx": 44,
+    "textPx": 18,
+    "motionMs": 306
+  },
+  "fingerprint": "1d0c1c2eccdae5fe1177fc8842a55edcde531bc501a9aa8ea174ff27779edb9b"
+}
