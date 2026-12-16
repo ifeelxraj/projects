@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "day": "2026-12-16",
+  "kind": "osint",
+  "name": "Ivory Source Ledger",
+  "purpose": "Review a fictional public-service claim. Trace records to independent original sources, distinguish reprints and surface contradictory or withdrawn evidence. No people or live lookups.",
+  "question": "Which evidence packet has enough independent, current originals to merit review?",
+  "label": "OSINT source verification",
+  "rules": {
+    "maxAge": 58,
+    "origins": 3,
+    "archived": 1,
+    "archiveAge": 39
+  },
+  "fingerprint": "89a1e2ee8e52b53f0b32cea66a4735675229547ed959296b6fca2efe98eb7ec8"
+}
