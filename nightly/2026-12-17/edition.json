@@ -1,0 +1,26 @@
+{
+  "format": 2,
+  "day": "2026-12-17",
+  "kind": "claude-tools",
+  "name": "Cotton Tool Contract Bench",
+  "purpose": "Build a Claude-compatible tool definition and test example inputs against its JSON schema locally. Export a prompt pack or expose the validator as a read-only Claude tool. No model call or account is required.",
+  "question": "Which proposed tool input conforms to the published contract?",
+  "label": "Claude tool development",
+  "rules": {
+    "tool": "file_workshop",
+    "task": "a workshop listing",
+    "text": "session",
+    "qty": "seats",
+    "category": "track",
+    "choices": [
+      "craft",
+      "design",
+      "science"
+    ],
+    "minText": 8,
+    "maxText": 70,
+    "minQty": 6,
+    "maxQty": 516
+  },
+  "fingerprint": "2f345a48a8693ce452cbdfe1b114d7ef950794e1b0a6469b3556d26144a39bfb"
+}
