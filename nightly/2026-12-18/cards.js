@@ -1,0 +1,3 @@
+'use strict';
+globalThis.NightCards = [];
+NightCards.push({"answer":1,"records":[{"rows":[{"id":472,"minute":85,"unit":"percent","value":24},{"id":473,"minute":106,"unit":"percent","value":37},{"id":472,"minute":111,"unit":"percent","value":13}]},{"rows":[{"id":472,"minute":85,"unit":"percent","value":24},{"id":473,"minute":106,"unit":"percent","value":37},{"id":474,"minute":111,"unit":"percent","value":13}]},{"rows":[{"id":472,"minute":85,"unit":"percent","value":24},{"id":473,"minute":106,"unit":"percent","value":37},{"id":474,"minute":111,"unit":"percent","value":102}]}],"title":"Cobalt Library","witness":["unique",null,"range"]});

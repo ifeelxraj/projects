@@ -6,6 +6,7 @@ Open an edition's `index.html` in a browser, or serve its directory using any st
 
 | IST edition | Project | Kind |
 | --- | --- | --- |
+| [2026-12-18](2026-12-18/) | Azure Import Contract Desk | Data engineering |
 | [2026-12-17](2026-12-17/) | Cotton Tool Contract Bench | Claude tool development |
 | [2026-12-16](2026-12-16/) | Ivory Source Ledger | OSINT source verification |
 | [2026-12-15](2026-12-15/) | Elm Interface Proof | Interface accessibility |
