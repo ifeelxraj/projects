@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "day": "2026-12-19",
+  "kind": "energy",
+  "name": "Slate Sun Budget Studio",
+  "purpose": "Compare daily energy and overnight storage budgets for a fictional solar-powered exhibit. This estimates watt-hours; it is not electrical installation advice.",
+  "question": "Which exhibit budget covers daytime energy, overnight use and the required reserve?",
+  "label": "Sustainable technology",
+  "rules": {
+    "yieldPct": 67,
+    "reservePct": 38,
+    "spareWh": 123,
+    "nightHours": 7
+  },
+  "fingerprint": "238ac428071e21ef4e2d89b330343b3b7eb893d9f0cdfd5e62323dde05ee8fcd"
+}
