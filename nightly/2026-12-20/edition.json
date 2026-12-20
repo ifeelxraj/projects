@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "day": "2026-12-20",
+  "kind": "audio",
+  "name": "Chalk Mix Capacity Desk",
+  "purpose": "Budget a small podcast mix using actual PCM sample size, channel count, crossfade length and program duration. No microphone or audio upload is needed.",
+  "question": "Which mix fits the delivery window and uncompressed audio budget?",
+  "label": "Audio production",
+  "rules": {
+    "minSeconds": 22,
+    "maxSeconds": 162,
+    "maxMiB": 76,
+    "maxGap": 12
+  },
+  "fingerprint": "05116386886b36c881e2bf67e3a4e66410b86494b0c8a9b4337fae9969a701cc"
+}
