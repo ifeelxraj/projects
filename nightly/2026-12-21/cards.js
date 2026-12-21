@@ -106,3 +106,4 @@ NightCards.push({"answer":[1,4,5,9],"goal":2423,"title":"Jade Harbor"});
 NightCards.push({"answer":[1,3,5,10,11],"goal":167,"title":"Violet Lighthouse"});
 NightCards.push({"answer":[2,3,4,5,6,9,10,11],"goal":2989,"title":"Starry Arcade"});
 NightCards.push({"answer":[0,3,10],"goal":3707,"title":"Spring Terrace"});
+NightCards.push({"answer":[2,3,5,7,9,10],"goal":1613,"title":"Ruby Gallery"});
