@@ -153,3 +153,4 @@ NightCards.push({"answer":[0,1,2,3,5,7,9,11],"goal":2224,"title":"Rainy Cottage"
 NightCards.push({"answer":[1,2,3,7,8],"goal":2411,"title":"Misty Ferry"});
 NightCards.push({"answer":[2,3,5,8,9,10],"goal":996,"title":"Violet Terrace"});
 NightCards.push({"answer":[0,1,2,3,5,7,8,9],"goal":377,"title":"Sunrise Terrace"});
+NightCards.push({"answer":[1,2,4,7,10],"goal":1906,"title":"Misty Crossing"});
