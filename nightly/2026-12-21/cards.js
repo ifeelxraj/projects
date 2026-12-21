@@ -40,3 +40,4 @@ NightCards.push({"answer":[0,2,4,6,8],"goal":1086,"title":"Midnight Pavilion"});
 NightCards.push({"answer":[0,1,2,3,4,7,8],"goal":2056,"title":"Dawn Island"});
 NightCards.push({"answer":[0,4,6,8,9,10,11],"goal":122,"title":"Moonrise Loft"});
 NightCards.push({"answer":[0,1,2,6,8],"goal":1384,"title":"Ruby Promenade"});
+NightCards.push({"answer":[1,2,3,6,8,10],"goal":2835,"title":"Jade Lighthouse"});
