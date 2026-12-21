@@ -37,3 +37,4 @@ NightCards.push({"answer":[0,1,2,11],"goal":3185,"title":"Violet Pier"});
 NightCards.push({"answer":[0,1,4,5,6,7,10],"goal":1340,"title":"Dawn Harbor"});
 NightCards.push({"answer":[1,3,4,6,7,10,11],"goal":942,"title":"Dawn Bistro"});
 NightCards.push({"answer":[0,2,4,6,8],"goal":1086,"title":"Midnight Pavilion"});
+NightCards.push({"answer":[0,1,2,3,4,7,8],"goal":2056,"title":"Dawn Island"});
