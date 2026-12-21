@@ -32,3 +32,4 @@ NightCards.push({"answer":[0,1,2,4,7,10],"goal":1857,"title":"Violet Workshop"})
 NightCards.push({"answer":[2,3,4,7,8,10,11],"goal":1781,"title":"Evening Cottage"});
 NightCards.push({"answer":[4,8,11],"goal":2201,"title":"Violet Footbridge"});
 NightCards.push({"answer":[0,1,5,8,9,10],"goal":3861,"title":"Ivory Courtyard"});
+NightCards.push({"answer":[0,3,4,5,9,10,11],"goal":4034,"title":"Breezy Workshop"});
