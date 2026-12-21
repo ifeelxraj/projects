@@ -140,3 +140,4 @@ NightCards.push({"answer":[2,4,7,8,9,11],"goal":1725,"title":"Equinox Arcade"});
 NightCards.push({"answer":[0,2,3,4,7,8,11],"goal":198,"title":"Velvet Bistro"});
 NightCards.push({"answer":[1,4,6,8],"goal":135,"title":"Evening Pavilion"});
 NightCards.push({"answer":[3,4,5,6,7,11],"goal":905,"title":"Sunny Crossing"});
+NightCards.push({"answer":[2,3,5,6,9,10,11],"goal":2813,"title":"Starry Market"});
