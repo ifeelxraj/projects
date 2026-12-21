@@ -118,3 +118,4 @@ NightCards.push({"answer":[0,8,9],"goal":3890,"title":"Solstice Library"});
 NightCards.push({"answer":[0,1,2,3,7,8,10],"goal":3928,"title":"Dawn Garden"});
 NightCards.push({"answer":[0,3,4,5,6,8,10,11],"goal":19,"title":"Sunny Courtyard"});
 NightCards.push({"answer":[0,2,7,8,10],"goal":1814,"title":"Violet Jetty"});
+NightCards.push({"answer":[0,1,5,6,7,8],"goal":877,"title":"Jade Jetty"});
