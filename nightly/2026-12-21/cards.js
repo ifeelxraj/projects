@@ -299,3 +299,4 @@ NightCards.push({"answer":[3,4,6,8,9,11],"goal":3585,"title":"Solstice Ferry"});
 NightCards.push({"answer":[0,1,5,6,7,8,10,11],"goal":3493,"title":"Ruby Ferry"});
 NightCards.push({"answer":[0,2,3,5,11],"goal":542,"title":"Dawn Courtyard"});
 NightCards.push({"answer":[1,7,8,10,11],"goal":2919,"title":"Indigo Pavilion"});
+NightCards.push({"answer":[0,1,2,3,4,5,7,9,10,11],"goal":4064,"title":"Opal Loft"});
