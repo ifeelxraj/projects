@@ -55,3 +55,4 @@ NightCards.push({"answer":[4,8,9],"goal":3665,"title":"Opal Pier"});
 NightCards.push({"answer":[0,2,7,9,10,11],"goal":223,"title":"Indigo Workshop"});
 NightCards.push({"answer":[0,1,3,5,6,7,11],"goal":748,"title":"Solstice Balcony"});
 NightCards.push({"answer":[1,6,7,8],"goal":1407,"title":"Indigo Orchard"});
+NightCards.push({"answer":[1,4,5,6,8,11],"goal":3694,"title":"Dusk Garden"});
