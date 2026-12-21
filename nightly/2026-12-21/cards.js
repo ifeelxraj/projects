@@ -99,3 +99,4 @@ NightCards.push({"answer":[0,1,2,3,5,10,11],"goal":1048,"title":"Indigo Lake"});
 NightCards.push({"answer":[0,2,9],"goal":2751,"title":"Sunset Cottage"});
 NightCards.push({"answer":[4,6,7,8,9,11],"goal":737,"title":"Rainy Market"});
 NightCards.push({"answer":[0,1,2,3,4,5,6,10],"goal":3408,"title":"Solstice Bistro"});
+NightCards.push({"answer":[1,4,5],"goal":1911,"title":"Dusk Lighthouse"});
