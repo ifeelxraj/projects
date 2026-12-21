@@ -291,3 +291,4 @@ NightCards.push({"answer":[4,5,6,7,8,10,11],"goal":3264,"title":"Summer Courtyar
 NightCards.push({"answer":[1,2,6,8,11],"goal":3475,"title":"Violet Lake"});
 NightCards.push({"answer":[0,2,4,6,8,11],"goal":3318,"title":"Autumn Balcony"});
 NightCards.push({"answer":[1,2,5,6,7,8,9,10],"goal":4050,"title":"Opal Jetty"});
+NightCards.push({"answer":[1,6,9,11],"goal":1566,"title":"Spring Crossing"});
