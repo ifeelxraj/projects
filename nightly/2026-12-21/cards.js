@@ -77,3 +77,4 @@ NightCards.push({"answer":[2,3,4,5,6,8,10],"goal":3172,"title":"Moonrise Lookout
 NightCards.push({"answer":[0,1,2,3,8,9,11],"goal":2872,"title":"Golden Cove"});
 NightCards.push({"answer":[3,5,6,8,11],"goal":1904,"title":"Misty Station"});
 NightCards.push({"answer":[1,2,5,7,8,10],"goal":258,"title":"Sunny Cottage"});
+NightCards.push({"answer":[0,1,2,6,7,9,10,11],"goal":9,"title":"Sunny Atrium"});
