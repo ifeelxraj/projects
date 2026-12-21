@@ -209,3 +209,4 @@ NightCards.push({"answer":[0,4,6,8,10,11],"goal":3706,"title":"Rainy Orchard"});
 NightCards.push({"answer":[0,1,3,4,5,7,10,11],"goal":1388,"title":"Morning Pavilion"});
 NightCards.push({"answer":[0,3,6,7,10],"goal":2563,"title":"Misty Lighthouse"});
 NightCards.push({"answer":[0,6,7,8,9,11],"goal":898,"title":"Sunrise Balcony"});
+NightCards.push({"answer":[0,1,2,4,7,8,9,11],"goal":1672,"title":"Jade Terrace"});
