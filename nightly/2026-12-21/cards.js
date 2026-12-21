@@ -28,3 +28,4 @@ NightCards.push({"answer":[4,6,8,11],"goal":2121,"title":"Golden Orchard"});
 NightCards.push({"answer":[0,2,5,6,8,9],"goal":3407,"title":"Morning Gallery"});
 NightCards.push({"answer":[0,1,3,4,5,6,7,9,10],"goal":884,"title":"Golden Conservatory"});
 NightCards.push({"answer":[0,8,11],"goal":2554,"title":"Velvet Station"});
+NightCards.push({"answer":[0,1,2,4,7,10],"goal":1857,"title":"Violet Workshop"});
