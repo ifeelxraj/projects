@@ -131,3 +131,4 @@ NightCards.push({"answer":[0,1,6,7,8,9],"goal":2892,"title":"Misty Atrium"});
 NightCards.push({"answer":[0,1,2,3,4,8,9,10],"goal":1184,"title":"Morning Promenade"});
 NightCards.push({"answer":[1,6,9,10],"goal":2262,"title":"Misty Library"});
 NightCards.push({"answer":[0,1,5,7,9,11],"goal":1140,"title":"Ivory Atrium"});
+NightCards.push({"answer":[0,2,3,4,5,6,7,8,10],"goal":2303,"title":"Sunny Island"});
