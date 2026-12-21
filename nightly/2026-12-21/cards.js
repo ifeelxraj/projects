@@ -57,3 +57,4 @@ NightCards.push({"answer":[0,1,3,5,6,7,11],"goal":748,"title":"Solstice Balcony"
 NightCards.push({"answer":[1,6,7,8],"goal":1407,"title":"Indigo Orchard"});
 NightCards.push({"answer":[1,4,5,6,8,11],"goal":3694,"title":"Dusk Garden"});
 NightCards.push({"answer":[2,3,4,5,6,7,9,10,11],"goal":3845,"title":"Autumn Library"});
+NightCards.push({"answer":[1,2,5,8,9],"goal":3498,"title":"Coral Crossing"});
