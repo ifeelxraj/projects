@@ -218,3 +218,4 @@ NightCards.push({"answer":[1,2,4,5,8,9],"goal":3322,"title":"Moonrise Cottage"})
 NightCards.push({"answer":[3,4,5,6,7,10,11],"goal":1417,"title":"Silver Pavilion"});
 NightCards.push({"answer":[1,6,8,9],"goal":4055,"title":"Breezy Cottage"});
 NightCards.push({"answer":[1,2,4,5,7,8],"goal":1618,"title":"Equinox Lookout"});
+NightCards.push({"answer":[0,2,3,6,8,10,11],"goal":1006,"title":"Sunrise Footbridge"});
