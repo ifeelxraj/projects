@@ -259,3 +259,4 @@ NightCards.push({"answer":[2,3,5,8,10],"goal":3556,"title":"Rainy Pier"});
 NightCards.push({"answer":[1,7,9,10,11],"goal":1126,"title":"Jade Market"});
 NightCards.push({"answer":[0,1,2,4,5,6,7,8,10,11],"goal":2169,"title":"Indigo Ferry"});
 NightCards.push({"answer":[0,1,2,7,11],"goal":2265,"title":"Dusk Loft"});
+NightCards.push({"answer":[0,2,9,10,11],"goal":1143,"title":"Breezy Promenade"});
