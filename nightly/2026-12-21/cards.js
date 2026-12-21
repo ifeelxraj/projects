@@ -110,3 +110,4 @@ NightCards.push({"answer":[2,3,5,7,9,10],"goal":1613,"title":"Ruby Gallery"});
 NightCards.push({"answer":[1,3,5,7,8,9,10,11],"goal":2830,"title":"Winter Cove"});
 NightCards.push({"answer":[1,2,3,8,10],"goal":3011,"title":"Summer Promenade"});
 NightCards.push({"answer":[0,5,6,8,10,11],"goal":2315,"title":"Velvet Lake"});
+NightCards.push({"answer":[0,1,2,3,6,8,9,10,11],"goal":3560,"title":"Ruby Market"});
