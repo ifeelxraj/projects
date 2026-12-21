@@ -199,3 +199,4 @@ NightCards.push({"answer":[4,6,7,8,9],"goal":2601,"title":"Rainy Conservatory"})
 NightCards.push({"answer":[1,2,3,5,6,8,10],"goal":3378,"title":"Jade Atrium"});
 NightCards.push({"answer":[0,1,4,6,7,10,11],"goal":3029,"title":"Evening Gallery"});
 NightCards.push({"answer":[2,4,6,8],"goal":1037,"title":"Coral Island"});
+NightCards.push({"answer":[0,1,4,7,8,9],"goal":2764,"title":"Ivory Lake"});
