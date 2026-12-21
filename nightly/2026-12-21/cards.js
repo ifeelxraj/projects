@@ -265,3 +265,4 @@ NightCards.push({"answer":[0,4,5,7,11],"goal":2850,"title":"Sunset Promenade"});
 NightCards.push({"answer":[0,6,7,9,10,11],"goal":1155,"title":"Dawn Balcony"});
 NightCards.push({"answer":[1,3,6,7,8,9,10,11],"goal":3583,"title":"Midnight Island"});
 NightCards.push({"answer":[2,3,5,6,7],"goal":3741,"title":"Autumn Harbor"});
+NightCards.push({"answer":[0,3,5,7,9,10],"goal":754,"title":"Sunny Station"});
