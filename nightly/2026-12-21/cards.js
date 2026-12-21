@@ -1,3 +1,4 @@
 'use strict';
 globalThis.NightCards = [];
 NightCards.push({"answer":[2,4,5,8,9],"goal":3324,"title":"Autumn Station"});
+NightCards.push({"answer":[0,1,6,8,9,11],"goal":1836,"title":"Jade Station"});
