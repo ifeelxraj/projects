@@ -261,3 +261,4 @@ NightCards.push({"answer":[0,1,2,4,5,6,7,8,10,11],"goal":2169,"title":"Indigo Fe
 NightCards.push({"answer":[0,1,2,7,11],"goal":2265,"title":"Dusk Loft"});
 NightCards.push({"answer":[0,2,9,10,11],"goal":1143,"title":"Breezy Promenade"});
 NightCards.push({"answer":[0,2,5,7,8,10,11],"goal":2559,"title":"Winter Workshop"});
+NightCards.push({"answer":[0,4,5,7,11],"goal":2850,"title":"Sunset Promenade"});
