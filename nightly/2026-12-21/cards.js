@@ -176,3 +176,4 @@ NightCards.push({"answer":[1,3,7,9,11],"goal":2606,"title":"Breezy Balcony"});
 NightCards.push({"answer":[0,2,4,5,7,8,11],"goal":3759,"title":"Jade Workshop"});
 NightCards.push({"answer":[0,4,7,8,11],"goal":3074,"title":"Starry Harbor"});
 NightCards.push({"answer":[1,3,4,7,8,9],"goal":695,"title":"Rainy Workshop"});
+NightCards.push({"answer":[0,1,2,3,4,5,7,11],"goal":2016,"title":"Midnight Harbor"});
