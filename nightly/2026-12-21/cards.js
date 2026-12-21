@@ -116,3 +116,4 @@ NightCards.push({"answer":[2,4,6,9,10,11],"goal":1476,"title":"Autumn Garden"});
 NightCards.push({"answer":[1,2,4,5,7,8,9,10,11],"goal":1690,"title":"Misty Arcade"});
 NightCards.push({"answer":[0,8,9],"goal":3890,"title":"Solstice Library"});
 NightCards.push({"answer":[0,1,2,3,7,8,10],"goal":3928,"title":"Dawn Garden"});
+NightCards.push({"answer":[0,3,4,5,6,8,10,11],"goal":19,"title":"Sunny Courtyard"});
