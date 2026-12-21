@@ -212,3 +212,4 @@ NightCards.push({"answer":[0,6,7,8,9,11],"goal":898,"title":"Sunrise Balcony"});
 NightCards.push({"answer":[0,1,2,4,7,8,9,11],"goal":1672,"title":"Jade Terrace"});
 NightCards.push({"answer":[0,6,8],"goal":482,"title":"Velvet Workshop"});
 NightCards.push({"answer":[6,7,8,9,10,11],"goal":1457,"title":"Rainy Atrium"});
+NightCards.push({"answer":[5,6,7,8,9,10,11],"goal":912,"title":"Summer Ferry"});
