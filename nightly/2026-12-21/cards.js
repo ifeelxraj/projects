@@ -276,3 +276,4 @@ NightCards.push({"answer":[2,4,6,8,9,10,11],"goal":1221,"title":"Evening Crossin
 NightCards.push({"answer":[4,5,6,7,8],"goal":520,"title":"Autumn Atrium"});
 NightCards.push({"answer":[5,6,7,9,11],"goal":1169,"title":"Dusk Arcade"});
 NightCards.push({"answer":[0,3,4,6,9,10,11],"goal":2355,"title":"Sunset Arcade"});
+NightCards.push({"answer":[4,6,7,8,11],"goal":3297,"title":"Autumn Island"});
