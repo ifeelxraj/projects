@@ -226,3 +226,4 @@ NightCards.push({"answer":[4,6,11],"goal":2376,"title":"Ruby Loft"});
 NightCards.push({"answer":[0,2,5,6,7,8],"goal":2023,"title":"Coral Balcony"});
 NightCards.push({"answer":[0,3,4,5,6,7,9,10],"goal":882,"title":"Summer Meadow"});
 NightCards.push({"answer":[1,3,4,8,11],"goal":215,"title":"Sunrise Crossing"});
+NightCards.push({"answer":[0,3,5,6,8,9],"goal":395,"title":"Indigo Conservatory"});
