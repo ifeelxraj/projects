@@ -251,3 +251,4 @@ NightCards.push({"answer":[0,3,5,7,8,11],"goal":827,"title":"Ivory Loft"});
 NightCards.push({"answer":[0,1,2,3,7,8,9,11],"goal":3984,"title":"Silver Loft"});
 NightCards.push({"answer":[0,1,6,9,10],"goal":2277,"title":"Sunrise Market"});
 NightCards.push({"answer":[4,5,6,7,9,11],"goal":1473,"title":"Silver Bistro"});
+NightCards.push({"answer":[0,4,5,6,8,10,11],"goal":2139,"title":"Golden Meadow"});
