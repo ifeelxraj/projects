@@ -42,3 +42,4 @@ NightCards.push({"answer":[0,4,6,8,9,10,11],"goal":122,"title":"Moonrise Loft"})
 NightCards.push({"answer":[0,1,2,6,8],"goal":1384,"title":"Ruby Promenade"});
 NightCards.push({"answer":[1,2,3,6,8,10],"goal":2835,"title":"Jade Lighthouse"});
 NightCards.push({"answer":[0,3,7,8,9,10,11],"goal":3354,"title":"Autumn Arcade"});
+NightCards.push({"answer":[0,3,4,5],"goal":3850,"title":"Sunset Loft"});
