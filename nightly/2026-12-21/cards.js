@@ -174,3 +174,4 @@ NightCards.push({"answer":[0,2,3,5,7,8,9,10],"goal":1919,"title":"Solstice Pier"
 NightCards.push({"answer":[2,3,7,9],"goal":1644,"title":"Golden Market"});
 NightCards.push({"answer":[1,3,7,9,11],"goal":2606,"title":"Breezy Balcony"});
 NightCards.push({"answer":[0,2,4,5,7,8,11],"goal":3759,"title":"Jade Workshop"});
+NightCards.push({"answer":[0,4,7,8,11],"goal":3074,"title":"Starry Harbor"});
