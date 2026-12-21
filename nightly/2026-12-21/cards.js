@@ -75,3 +75,4 @@ NightCards.push({"answer":[1,2,3,4,7,8,9,10,11],"goal":2291,"title":"Ruby Statio
 NightCards.push({"answer":[3,5,8,10],"goal":2408,"title":"Equinox Orchard"});
 NightCards.push({"answer":[2,3,4,5,6,8,10],"goal":3172,"title":"Moonrise Lookout"});
 NightCards.push({"answer":[0,1,2,3,8,9,11],"goal":2872,"title":"Golden Cove"});
+NightCards.push({"answer":[3,5,6,8,11],"goal":1904,"title":"Misty Station"});
