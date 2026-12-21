@@ -263,3 +263,4 @@ NightCards.push({"answer":[0,2,9,10,11],"goal":1143,"title":"Breezy Promenade"})
 NightCards.push({"answer":[0,2,5,7,8,10,11],"goal":2559,"title":"Winter Workshop"});
 NightCards.push({"answer":[0,4,5,7,11],"goal":2850,"title":"Sunset Promenade"});
 NightCards.push({"answer":[0,6,7,9,10,11],"goal":1155,"title":"Dawn Balcony"});
+NightCards.push({"answer":[1,3,6,7,8,9,10,11],"goal":3583,"title":"Midnight Island"});
