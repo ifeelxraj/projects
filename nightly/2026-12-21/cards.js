@@ -104,3 +104,4 @@ NightCards.push({"answer":[0,2,4,5,7,8,9],"goal":2151,"title":"Midnight Courtyar
 NightCards.push({"answer":[0,1,3,4,5,6,7,11],"goal":956,"title":"Sunset Market"});
 NightCards.push({"answer":[1,4,5,9],"goal":2423,"title":"Jade Harbor"});
 NightCards.push({"answer":[1,3,5,10,11],"goal":167,"title":"Violet Lighthouse"});
+NightCards.push({"answer":[2,3,4,5,6,9,10,11],"goal":2989,"title":"Starry Arcade"});
