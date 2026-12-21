@@ -256,3 +256,4 @@ NightCards.push({"answer":[1,3,8,9,10],"goal":335,"title":"Sunset Station"});
 NightCards.push({"answer":[1,3,4,5,6,10],"goal":2543,"title":"Coral Lookout"});
 NightCards.push({"answer":[0,2,3,6,7,9,10,11],"goal":2119,"title":"Sunrise Library"});
 NightCards.push({"answer":[2,3,5,8,10],"goal":3556,"title":"Rainy Pier"});
+NightCards.push({"answer":[1,7,9,10,11],"goal":1126,"title":"Jade Market"});
