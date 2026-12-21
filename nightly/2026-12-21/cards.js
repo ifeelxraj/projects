@@ -279,3 +279,4 @@ NightCards.push({"answer":[0,3,4,6,9,10,11],"goal":2355,"title":"Sunset Arcade"}
 NightCards.push({"answer":[4,6,7,8,11],"goal":3297,"title":"Autumn Island"});
 NightCards.push({"answer":[1,4,7,8,9,10],"goal":3327,"title":"Evening Cove"});
 NightCards.push({"answer":[0,1,2,3,6,7,10,11],"goal":1601,"title":"Breezy Harbor"});
+NightCards.push({"answer":[1,7,9,10],"goal":3246,"title":"Sunset Jetty"});
