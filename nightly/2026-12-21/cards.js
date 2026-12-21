@@ -12,3 +12,4 @@ NightCards.push({"answer":[0,2,3,6,7,8,10,11],"goal":1862,"title":"Ivory Cove"})
 NightCards.push({"answer":[2,8,9,10],"goal":3469,"title":"Evening Lookout"});
 NightCards.push({"answer":[1,2,4,10,11],"goal":2834,"title":"Violet Garden"});
 NightCards.push({"answer":[0,1,2,3,4,9,10,11],"goal":3433,"title":"Ruby Workshop"});
+NightCards.push({"answer":[2,7,10],"goal":1572,"title":"Solstice Island"});
