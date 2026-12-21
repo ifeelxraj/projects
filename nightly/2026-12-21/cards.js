@@ -225,3 +225,4 @@ NightCards.push({"answer":[0,1,3,6,7,8,9,11],"goal":3020,"title":"Dusk Pier"});
 NightCards.push({"answer":[4,6,11],"goal":2376,"title":"Ruby Loft"});
 NightCards.push({"answer":[0,2,5,6,7,8],"goal":2023,"title":"Coral Balcony"});
 NightCards.push({"answer":[0,3,4,5,6,7,9,10],"goal":882,"title":"Summer Meadow"});
+NightCards.push({"answer":[1,3,4,8,11],"goal":215,"title":"Sunrise Crossing"});
