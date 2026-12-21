@@ -19,3 +19,4 @@ NightCards.push({"answer":[0,3,4,10],"goal":3883,"title":"Equinox Terrace"});
 NightCards.push({"answer":[2,3,5,6,8,10],"goal":3380,"title":"Silver Island"});
 NightCards.push({"answer":[0,1,2,3,4,6,8,10,11],"goal":696,"title":"Violet Orchard"});
 NightCards.push({"answer":[1,2,5,9,10],"goal":2731,"title":"Violet Library"});
+NightCards.push({"answer":[2,8,9,10,11],"goal":1349,"title":"Sunset Harbor"});
