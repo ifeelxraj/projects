@@ -80,3 +80,4 @@ NightCards.push({"answer":[1,2,5,7,8,10],"goal":258,"title":"Sunny Cottage"});
 NightCards.push({"answer":[0,1,2,6,7,9,10,11],"goal":9,"title":"Sunny Atrium"});
 NightCards.push({"answer":[0,6,7,8,11],"goal":3458,"title":"Rainy Promenade"});
 NightCards.push({"answer":[1,2,3,4,7,10],"goal":3898,"title":"Coral Station"});
+NightCards.push({"answer":[1,4,5,6,7,10,11],"goal":3527,"title":"Evening Terrace"});
