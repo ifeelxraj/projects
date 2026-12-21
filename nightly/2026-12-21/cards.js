@@ -296,3 +296,4 @@ NightCards.push({"answer":[1,4,5,8,9,10],"goal":3702,"title":"Jade Pier"});
 NightCards.push({"answer":[0,2,5,6,8,9,11],"goal":1415,"title":"Misty Island"});
 NightCards.push({"answer":[0,2,6,9],"goal":2671,"title":"Jade Library"});
 NightCards.push({"answer":[3,4,6,8,9,11],"goal":3585,"title":"Solstice Ferry"});
+NightCards.push({"answer":[0,1,5,6,7,8,10,11],"goal":3493,"title":"Ruby Ferry"});
