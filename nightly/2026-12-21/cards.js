@@ -73,3 +73,4 @@ NightCards.push({"answer":[2,3,4,6,9],"goal":836,"title":"Dawn Arcade"});
 NightCards.push({"answer":[0,2,3,5,7,11],"goal":1718,"title":"Solstice Footbridge"});
 NightCards.push({"answer":[1,2,3,4,7,8,9,10,11],"goal":2291,"title":"Ruby Station"});
 NightCards.push({"answer":[3,5,8,10],"goal":2408,"title":"Equinox Orchard"});
+NightCards.push({"answer":[2,3,4,5,6,8,10],"goal":3172,"title":"Moonrise Lookout"});
