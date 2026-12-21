@@ -239,3 +239,4 @@ NightCards.push({"answer":[1,2,6,9,10,11],"goal":1170,"title":"Dawn Promenade"})
 NightCards.push({"answer":[0,1,2,3,4,5,7,8,11],"goal":1761,"title":"Summer Market"});
 NightCards.push({"answer":[2,3,4,5,8],"goal":2740,"title":"Indigo Bistro"});
 NightCards.push({"answer":[0,3,4,5,7,8],"goal":2723,"title":"Coral Pavilion"});
+NightCards.push({"answer":[1,2,4,6,8,9,11],"goal":707,"title":"Jade Lake"});
