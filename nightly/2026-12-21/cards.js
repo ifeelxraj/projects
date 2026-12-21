@@ -235,3 +235,4 @@ NightCards.push({"answer":[2,3,10,11],"goal":524,"title":"Golden Station"});
 NightCards.push({"answer":[1,2,3,4,5,6,8],"goal":2658,"title":"Autumn Crossing"});
 NightCards.push({"answer":[0,2,4,5,6,8,11],"goal":2775,"title":"Coral Jetty"});
 NightCards.push({"answer":[0,5,7,10],"goal":1210,"title":"Breezy Library"});
+NightCards.push({"answer":[1,2,6,9,10,11],"goal":1170,"title":"Dawn Promenade"});
