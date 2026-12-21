@@ -192,3 +192,4 @@ NightCards.push({"answer":[0,1,2,3,4,6,7,10],"goal":4057,"title":"Velvet Footbri
 NightCards.push({"answer":[0,1,4,7,9],"goal":3021,"title":"Dawn Workshop"});
 NightCards.push({"answer":[1,4,5,9,10,11],"goal":1983,"title":"Evening Market"});
 NightCards.push({"answer":[2,4,5,6,8,9,11],"goal":1252,"title":"Ivory Conservatory"});
+NightCards.push({"answer":[1,2,3,6],"goal":3090,"title":"Dawn Lookout"});
