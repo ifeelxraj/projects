@@ -294,3 +294,4 @@ NightCards.push({"answer":[1,2,5,6,7,8,9,10],"goal":4050,"title":"Opal Jetty"});
 NightCards.push({"answer":[1,6,9,11],"goal":1566,"title":"Spring Crossing"});
 NightCards.push({"answer":[1,4,5,8,9,10],"goal":3702,"title":"Jade Pier"});
 NightCards.push({"answer":[0,2,5,6,8,9,11],"goal":1415,"title":"Misty Island"});
+NightCards.push({"answer":[0,2,6,9],"goal":2671,"title":"Jade Library"});
