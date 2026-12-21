@@ -163,3 +163,4 @@ NightCards.push({"answer":[0,1,2,3,11],"goal":1081,"title":"Autumn Workshop"});
 NightCards.push({"answer":[4,5,6,7,8,9],"goal":3080,"title":"Rainy Balcony"});
 NightCards.push({"answer":[0,1,3,4,5,7,8,9,10,11],"goal":2669,"title":"Rainy Arcade"});
 NightCards.push({"answer":[3,7,10],"goal":2784,"title":"Midnight Bistro"});
+NightCards.push({"answer":[2,3,6,7,8,9],"goal":1981,"title":"Indigo Arcade"});
