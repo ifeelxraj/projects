@@ -23,3 +23,4 @@ NightCards.push({"answer":[2,8,9,10,11],"goal":1349,"title":"Sunset Harbor"});
 NightCards.push({"answer":[0,2,4,7,9,10,11],"goal":399,"title":"Winter Island"});
 NightCards.push({"answer":[1,3,7,9],"goal":742,"title":"Breezy Lookout"});
 NightCards.push({"answer":[1,2,5,6,7,10],"goal":211,"title":"Moonrise Island"});
+NightCards.push({"answer":[0,1,5,6,7,9,10,11],"goal":676,"title":"Jade Arcade"});
