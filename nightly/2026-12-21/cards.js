@@ -215,3 +215,4 @@ NightCards.push({"answer":[6,7,8,9,10,11],"goal":1457,"title":"Rainy Atrium"});
 NightCards.push({"answer":[5,6,7,8,9,10,11],"goal":912,"title":"Summer Ferry"});
 NightCards.push({"answer":[0,1,4,5,6],"goal":1940,"title":"Winter Jetty"});
 NightCards.push({"answer":[1,2,4,5,8,9],"goal":3322,"title":"Moonrise Cottage"});
+NightCards.push({"answer":[3,4,5,6,7,10,11],"goal":1417,"title":"Silver Pavilion"});
