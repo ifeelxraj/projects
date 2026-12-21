@@ -157,3 +157,4 @@ NightCards.push({"answer":[1,2,4,7,10],"goal":1906,"title":"Misty Crossing"});
 NightCards.push({"answer":[1,3,4,8,9,11],"goal":3799,"title":"Starry Island"});
 NightCards.push({"answer":[0,4,5,7,8,9,10,11],"goal":547,"title":"Ruby Garden"});
 NightCards.push({"answer":[2,3,9,10],"goal":1220,"title":"Amber Meadow"});
+NightCards.push({"answer":[0,4,6,9,10,11],"goal":379,"title":"Indigo Crossing"});
