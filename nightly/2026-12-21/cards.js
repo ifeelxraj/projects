@@ -134,3 +134,4 @@ NightCards.push({"answer":[0,1,5,7,9,11],"goal":1140,"title":"Ivory Atrium"});
 NightCards.push({"answer":[0,2,3,4,5,6,7,8,10],"goal":2303,"title":"Sunny Island"});
 NightCards.push({"answer":[5,6,7,9,10],"goal":2649,"title":"Evening Promenade"});
 NightCards.push({"answer":[0,4,5,6,9,11],"goal":346,"title":"Moonrise Jetty"});
+NightCards.push({"answer":[0,2,5,6,7,9,10,11],"goal":1582,"title":"Opal Workshop"});
