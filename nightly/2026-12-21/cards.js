@@ -50,3 +50,4 @@ NightCards.push({"answer":[0,3,4,7,10,11],"goal":843,"title":"Ivory Ferry"});
 NightCards.push({"answer":[0,2,3,4,6,9,11],"goal":3007,"title":"Ivory Meadow"});
 NightCards.push({"answer":[2,5,7,8,11],"goal":4044,"title":"Rainy Station"});
 NightCards.push({"answer":[0,1,2,4,5,6,9],"goal":3352,"title":"Misty Garden"});
+NightCards.push({"answer":[1,2,3,6,8,9,11],"goal":3035,"title":"Sunset Bistro"});
