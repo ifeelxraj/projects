@@ -190,3 +190,4 @@ NightCards.push({"answer":[0,2,6,11],"goal":3239,"title":"Equinox Lake"});
 NightCards.push({"answer":[0,3,4,6,7,9],"goal":851,"title":"Violet Bistro"});
 NightCards.push({"answer":[0,1,2,3,4,6,7,10],"goal":4057,"title":"Velvet Footbridge"});
 NightCards.push({"answer":[0,1,4,7,9],"goal":3021,"title":"Dawn Workshop"});
+NightCards.push({"answer":[1,4,5,9,10,11],"goal":1983,"title":"Evening Market"});
