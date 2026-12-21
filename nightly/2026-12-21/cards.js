@@ -91,3 +91,4 @@ NightCards.push({"answer":[1,4,5,6,11],"goal":3951,"title":"Coral Bistro"});
 NightCards.push({"answer":[0,1,2,5,7,8,10],"goal":305,"title":"Spring Arcade"});
 NightCards.push({"answer":[2,3,4,5,6,7,9,11],"goal":2309,"title":"Ruby Harbor"});
 NightCards.push({"answer":[0,6,7,10],"goal":587,"title":"Silver Balcony"});
+NightCards.push({"answer":[0,2,6,8,9,10],"goal":3438,"title":"Coral Garden"});
