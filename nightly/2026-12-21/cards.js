@@ -123,3 +123,4 @@ NightCards.push({"answer":[0,3,4,5,6,7,11],"goal":954,"title":"Spring Bistro"});
 NightCards.push({"answer":[0,1,2,6,9],"goal":2665,"title":"Sunrise Workshop"});
 NightCards.push({"answer":[0,3,5,6,9,10],"goal":1674,"title":"Moonrise Courtyard"});
 NightCards.push({"answer":[1,2,3,5,6,9,10,11],"goal":2811,"title":"Sunny Gallery"});
+NightCards.push({"answer":[0,1,4,9],"goal":3941,"title":"Ruby Lighthouse"});
