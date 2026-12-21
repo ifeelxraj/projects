@@ -220,3 +220,4 @@ NightCards.push({"answer":[1,6,8,9],"goal":4055,"title":"Breezy Cottage"});
 NightCards.push({"answer":[1,2,4,5,7,8],"goal":1618,"title":"Equinox Lookout"});
 NightCards.push({"answer":[0,2,3,6,8,10,11],"goal":1006,"title":"Sunrise Footbridge"});
 NightCards.push({"answer":[1,5,9],"goal":2087,"title":"Morning Footbridge"});
+NightCards.push({"answer":[1,5,8,9,10,11],"goal":2030,"title":"Summer Pier"});
