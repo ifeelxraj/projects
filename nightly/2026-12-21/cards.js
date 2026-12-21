@@ -45,3 +45,4 @@ NightCards.push({"answer":[0,3,7,8,9,10,11],"goal":3354,"title":"Autumn Arcade"}
 NightCards.push({"answer":[0,3,4,5],"goal":3850,"title":"Sunset Loft"});
 NightCards.push({"answer":[4,5,6,8,10,11],"goal":2152,"title":"Midnight Workshop"});
 NightCards.push({"answer":[0,1,3,4,5,6,7,8,10],"goal":3189,"title":"Violet Meadow"});
+NightCards.push({"answer":[2,8,9,11],"goal":837,"title":"Dawn Cove"});
