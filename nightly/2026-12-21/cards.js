@@ -201,3 +201,4 @@ NightCards.push({"answer":[0,1,4,6,7,10,11],"goal":3029,"title":"Evening Gallery
 NightCards.push({"answer":[2,4,6,8],"goal":1037,"title":"Coral Island"});
 NightCards.push({"answer":[0,1,4,7,8,9],"goal":2764,"title":"Ivory Lake"});
 NightCards.push({"answer":[0,1,2,6,7,9,11],"goal":1545,"title":"Spring Pier"});
+NightCards.push({"answer":[1,6,10],"goal":1750,"title":"Solstice Pavilion"});
