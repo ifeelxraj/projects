@@ -138,3 +138,4 @@ NightCards.push({"answer":[0,2,5,6,7,9,10,11],"goal":1582,"title":"Opal Workshop
 NightCards.push({"answer":[0,1,2,4,10],"goal":1001,"title":"Ruby Library"});
 NightCards.push({"answer":[2,4,7,8,9,11],"goal":1725,"title":"Equinox Arcade"});
 NightCards.push({"answer":[0,2,3,4,7,8,11],"goal":198,"title":"Velvet Bistro"});
+NightCards.push({"answer":[1,4,6,8],"goal":135,"title":"Evening Pavilion"});
