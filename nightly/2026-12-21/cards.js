@@ -146,3 +146,4 @@ NightCards.push({"answer":[0,1,2,4,6,9],"goal":2873,"title":"Sunrise Pier"});
 NightCards.push({"answer":[1,2,3,4,5,6,9,10],"goal":867,"title":"Indigo Balcony"});
 NightCards.push({"answer":[1,4,5,11],"goal":4031,"title":"Velvet Meadow"});
 NightCards.push({"answer":[0,1,2,3,4,6,10],"goal":2929,"title":"Solstice Terrace"});
+NightCards.push({"answer":[0,1,3,4,5,6,7,10,11],"goal":1468,"title":"Breezy Terrace"});
