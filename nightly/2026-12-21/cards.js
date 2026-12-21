@@ -187,3 +187,4 @@ NightCards.push({"answer":[0,2,4,5,6],"goal":798,"title":"Breezy Footbridge"});
 NightCards.push({"answer":[2,3,4,5,7,9],"goal":285,"title":"Dusk Harbor"});
 NightCards.push({"answer":[2,4,5,6,8,9,10,11],"goal":740,"title":"Equinox Station"});
 NightCards.push({"answer":[0,2,6,11],"goal":3239,"title":"Equinox Lake"});
+NightCards.push({"answer":[0,3,4,6,7,9],"goal":851,"title":"Violet Bistro"});
