@@ -60,3 +60,4 @@ NightCards.push({"answer":[2,3,4,5,6,7,9,10,11],"goal":3845,"title":"Autumn Libr
 NightCards.push({"answer":[1,2,5,8,9],"goal":3498,"title":"Coral Crossing"});
 NightCards.push({"answer":[4,5,7,8,9,10],"goal":2776,"title":"Violet Arcade"});
 NightCards.push({"answer":[2,4,5,6,9,10,11],"goal":997,"title":"Spring Conservatory"});
+NightCards.push({"answer":[7,8,11],"goal":3425,"title":"Rainy Terrace"});
