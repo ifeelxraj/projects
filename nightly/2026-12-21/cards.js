@@ -64,3 +64,4 @@ NightCards.push({"answer":[7,8,11],"goal":3425,"title":"Rainy Terrace"});
 NightCards.push({"answer":[1,2,4,6,7,10],"goal":1954,"title":"Dawn Atrium"});
 NightCards.push({"answer":[0,1,3,4,5,6,8,9,10],"goal":1757,"title":"Opal Crossing"});
 NightCards.push({"answer":[2,4,7,8,9],"goal":3701,"title":"Velvet Promenade"});
+NightCards.push({"answer":[0,1,2,5,8,9],"goal":3481,"title":"Silver Atrium"});
