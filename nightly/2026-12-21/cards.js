@@ -182,3 +182,4 @@ NightCards.push({"answer":[0,1,4,5,9,11],"goal":396,"title":"Sunrise Station"});
 NightCards.push({"answer":[0,1,3,5,7,9,10,11],"goal":2620,"title":"Midnight Atrium"});
 NightCards.push({"answer":[1,4,5,9,10],"goal":3959,"title":"Silver Crossing"});
 NightCards.push({"answer":[0,1,4,5,7,8],"goal":749,"title":"Ivory Market"});
+NightCards.push({"answer":[2,3,4,6,8,9,10,11],"goal":3213,"title":"Rainy Lighthouse"});
