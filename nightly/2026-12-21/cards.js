@@ -95,3 +95,4 @@ NightCards.push({"answer":[0,2,6,8,9,10],"goal":3438,"title":"Coral Garden"});
 NightCards.push({"answer":[0,1,2,3,5,6,9,10,11],"goal":2760,"title":"Equinox Footbridge"});
 NightCards.push({"answer":[0,5,6,11],"goal":3594,"title":"Morning Market"});
 NightCards.push({"answer":[1,2,3,4,5,11],"goal":891,"title":"Golden Jetty"});
+NightCards.push({"answer":[0,1,2,3,5,10,11],"goal":1048,"title":"Indigo Lake"});
