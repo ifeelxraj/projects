@@ -196,3 +196,4 @@ NightCards.push({"answer":[1,2,3,6],"goal":3090,"title":"Dawn Lookout"});
 NightCards.push({"answer":[0,2,4,6,7,8,10],"goal":1686,"title":"Breezy Courtyard"});
 NightCards.push({"answer":[0,1,3,6,8,9,10],"goal":428,"title":"Opal Pavilion"});
 NightCards.push({"answer":[4,6,7,8,9],"goal":2601,"title":"Rainy Conservatory"});
+NightCards.push({"answer":[1,2,3,5,6,8,10],"goal":3378,"title":"Jade Atrium"});
