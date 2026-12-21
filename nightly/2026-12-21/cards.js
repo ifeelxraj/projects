@@ -66,3 +66,4 @@ NightCards.push({"answer":[0,1,3,4,5,6,8,9,10],"goal":1757,"title":"Opal Crossin
 NightCards.push({"answer":[2,4,7,8,9],"goal":3701,"title":"Velvet Promenade"});
 NightCards.push({"answer":[0,1,2,5,8,9],"goal":3481,"title":"Silver Atrium"});
 NightCards.push({"answer":[2,3,4,5,7,8,11],"goal":1748,"title":"Velvet Conservatory"});
+NightCards.push({"answer":[2,3,7],"goal":2156,"title":"Breezy Garden"});
