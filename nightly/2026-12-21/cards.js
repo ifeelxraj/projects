@@ -48,3 +48,4 @@ NightCards.push({"answer":[0,1,3,4,5,6,7,8,10],"goal":3189,"title":"Violet Meado
 NightCards.push({"answer":[2,8,9,11],"goal":837,"title":"Dawn Cove"});
 NightCards.push({"answer":[0,3,4,7,10,11],"goal":843,"title":"Ivory Ferry"});
 NightCards.push({"answer":[0,2,3,4,6,9,11],"goal":3007,"title":"Ivory Meadow"});
+NightCards.push({"answer":[2,5,7,8,11],"goal":4044,"title":"Rainy Station"});
