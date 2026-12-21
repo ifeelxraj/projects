@@ -281,3 +281,4 @@ NightCards.push({"answer":[1,4,7,8,9,10],"goal":3327,"title":"Evening Cove"});
 NightCards.push({"answer":[0,1,2,3,6,7,10,11],"goal":1601,"title":"Breezy Harbor"});
 NightCards.push({"answer":[1,7,9,10],"goal":3246,"title":"Sunset Jetty"});
 NightCards.push({"answer":[0,1,4,5,6,8,10],"goal":149,"title":"Ivory Footbridge"});
+NightCards.push({"answer":[0,2,4,5,8,9,10,11],"goal":519,"title":"Spring Footbridge"});
