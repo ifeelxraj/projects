@@ -85,3 +85,4 @@ NightCards.push({"answer":[0,5,8,10],"goal":275,"title":"Summer Arcade"});
 NightCards.push({"answer":[0,1,2,4,9,10],"goal":3561,"title":"Moonrise Pier"});
 NightCards.push({"answer":[0,1,2,4,5,10,11],"goal":3328,"title":"Midnight Promenade"});
 NightCards.push({"answer":[0,1,3,4,6],"goal":2557,"title":"Morning Cottage"});
+NightCards.push({"answer":[0,1,4,7,8,10],"goal":716,"title":"Midnight Lake"});
