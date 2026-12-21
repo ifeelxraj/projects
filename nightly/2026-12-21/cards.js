@@ -268,3 +268,4 @@ NightCards.push({"answer":[2,3,5,6,7],"goal":3741,"title":"Autumn Harbor"});
 NightCards.push({"answer":[0,3,5,7,9,10],"goal":754,"title":"Sunny Station"});
 NightCards.push({"answer":[0,3,4,7,8,9,10,11],"goal":3146,"title":"Sunrise Cove"});
 NightCards.push({"answer":[5,6,9,10],"goal":3825,"title":"Summer Orchard"});
+NightCards.push({"answer":[0,3,4,5,7,10],"goal":3490,"title":"Sunrise Courtyard"});
