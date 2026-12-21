@@ -272,3 +272,4 @@ NightCards.push({"answer":[0,3,4,5,7,10],"goal":3490,"title":"Sunrise Courtyard"
 NightCards.push({"answer":[0,1,6,7,8,10,11],"goal":2948,"title":"Sunrise Island"});
 NightCards.push({"answer":[1,2,3,5,8],"goal":3042,"title":"Amber Crossing"});
 NightCards.push({"answer":[1,3,4,6,8,10],"goal":3791,"title":"Autumn Meadow"});
+NightCards.push({"answer":[2,4,6,8,9,10,11],"goal":1221,"title":"Evening Crossing"});
