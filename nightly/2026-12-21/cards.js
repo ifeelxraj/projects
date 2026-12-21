@@ -87,3 +87,4 @@ NightCards.push({"answer":[0,1,2,4,5,10,11],"goal":3328,"title":"Midnight Promen
 NightCards.push({"answer":[0,1,3,4,6],"goal":2557,"title":"Morning Cottage"});
 NightCards.push({"answer":[0,1,4,7,8,10],"goal":716,"title":"Midnight Lake"});
 NightCards.push({"answer":[0,1,3,5,6,7,8,11],"goal":1005,"title":"Summer Atrium"});
+NightCards.push({"answer":[1,4,5,6,11],"goal":3951,"title":"Coral Bistro"});
