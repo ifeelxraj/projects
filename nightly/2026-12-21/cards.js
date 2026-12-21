@@ -15,3 +15,4 @@ NightCards.push({"answer":[0,1,2,3,4,9,10,11],"goal":3433,"title":"Ruby Workshop
 NightCards.push({"answer":[2,7,10],"goal":1572,"title":"Solstice Island"});
 NightCards.push({"answer":[0,1,2,3,6,7],"goal":2185,"title":"Silver Harbor"});
 NightCards.push({"answer":[0,1,2,7,8,10,11],"goal":4056,"title":"Summer Harbor"});
+NightCards.push({"answer":[0,3,4,10],"goal":3883,"title":"Equinox Terrace"});
