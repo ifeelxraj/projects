@@ -222,3 +222,4 @@ NightCards.push({"answer":[0,2,3,6,8,10,11],"goal":1006,"title":"Sunrise Footbri
 NightCards.push({"answer":[1,5,9],"goal":2087,"title":"Morning Footbridge"});
 NightCards.push({"answer":[1,5,8,9,10,11],"goal":2030,"title":"Summer Pier"});
 NightCards.push({"answer":[0,1,3,6,7,8,9,11],"goal":3020,"title":"Dusk Pier"});
+NightCards.push({"answer":[4,6,11],"goal":2376,"title":"Ruby Loft"});
