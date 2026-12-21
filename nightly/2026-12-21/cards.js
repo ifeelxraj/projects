@@ -70,3 +70,4 @@ NightCards.push({"answer":[2,3,7],"goal":2156,"title":"Breezy Garden"});
 NightCards.push({"answer":[1,2,7,8,9,10],"goal":2339,"title":"Velvet Cottage"});
 NightCards.push({"answer":[0,1,3,4,5,7,8,9],"goal":1189,"title":"Dusk Bistro"});
 NightCards.push({"answer":[2,3,4,6,9],"goal":836,"title":"Dawn Arcade"});
+NightCards.push({"answer":[0,2,3,5,7,11],"goal":1718,"title":"Solstice Footbridge"});
