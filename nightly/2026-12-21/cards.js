@@ -286,3 +286,4 @@ NightCards.push({"answer":[2,3,4,8,11],"goal":1117,"title":"Golden Island"});
 NightCards.push({"answer":[4,6,7,9,11],"goal":992,"title":"Winter Crossing"});
 NightCards.push({"answer":[1,4,5,6,7,8,10,11],"goal":3270,"title":"Amber Courtyard"});
 NightCards.push({"answer":[0,2,4,9,11],"goal":807,"title":"Amber Promenade"});
+NightCards.push({"answer":[0,2,3,5,9,11],"goal":3102,"title":"Sunny Market"});
