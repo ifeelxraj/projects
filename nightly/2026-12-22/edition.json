@@ -1,0 +1,24 @@
+{
+  "format": 2,
+  "day": "2026-12-22",
+  "kind": "claude-video",
+  "name": "Quartz Frame Desk",
+  "purpose": "Turn a short, structured storyboard into a captioned motion graphic. Draft it yourself or use the provided brief in Claude. This browser renders the video locally.",
+  "question": "Which shot list fits the edit brief and can go straight to the renderer?",
+  "label": "Claude storyboard & video",
+  "rules": {
+    "width": 360,
+    "height": 360,
+    "fps": 10,
+    "shots": 2,
+    "minFrames": 10,
+    "maxFrames": 24,
+    "captionLimit": 61,
+    "motifs": [
+      "orbit",
+      "steps",
+      "tiles"
+    ]
+  },
+  "fingerprint": "1b1a25fe5c2c678cc18394d8f24c050af8dad8f9355b498d0c620b3b269eaf7f"
+}

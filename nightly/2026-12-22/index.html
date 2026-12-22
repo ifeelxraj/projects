@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Fieldwork · Evening Studio</title>
+    <link rel="stylesheet" href="studio.css" />
+    <script defer src="rules.js"></script>
+    <script defer src="cards.js"></script>
+    <script defer src="play.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#workbench">Skip to the workbench</a>
+    <header>
+      <strong>FW<span> / </span>LAB</strong><span>Fieldwork Editions</span
+      ><small id="edition"></small>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="eyebrow">FIELD MANUAL &nbsp; / &nbsp; <span id="topic"></span></p>
+        <h1 id="name">Evening Studio</h1>
+        <p id="purpose"></p>
+        <p class="tags">
+          <span>Offline workbench</span><span id="count"></span><span>No account</span>
+        </p>
+      </section>
+      <noscript>Enable JavaScript for this local workbench.</noscript>
+      <div class="brief">
+        <p class="eyebrow">01 &nbsp; / &nbsp; THE BRIEF</p>
+        <h2>Acceptance criteria</h2>
+        <p id="policy"></p>
+      </div>
+      <section class="panel" id="workbench" tabindex="-1">
+        <p class="eyebrow">02 &nbsp; / &nbsp; WORKBENCH</p>
+        <h2 id="work-title">Test a record</h2>
+        <p id="work-help">
+          Start with a synthetic record. Change its JSON and inspect the result. Nothing
+          leaves this page.
+        </p>
+        <label for="editor">Record JSON</label
+        ><textarea id="editor" rows="7" spellcheck="false" maxlength="30000"></textarea>
+        <div class="tools">
+          <button id="evaluate">Evaluate record</button
+          ><button class="quiet" id="starter">Restore starter</button
+          ><button class="quiet" id="review-download">Download review note</button>
+        </div>
+        <p id="verdict" role="status" aria-live="polite"></p>
+        <ul id="findings" class="findings"></ul>
+        <div id="special"></div>
+      </section>
+      <section class="panel" id="table">
+        <p class="eyebrow">03 &nbsp; / &nbsp; CASE FILES</p>
+        <h2 id="card-title"></h2>
+        <nav aria-label="Case library">
+          <label for="deck">Case</label
+          ><select id="deck"></select
+          ><button class="quiet" id="previous" aria-label="Previous case">←</button
+          ><button class="quiet" id="next" aria-label="Next case">→</button>
+        </nav>
+        <fieldset>
+          <legend id="question"></legend>
+          <div id="records" class="records"></div>
+        </fieldset>
+        <div class="tools">
+          <button id="decide">Check decision</button
+          ><button class="quiet" id="hint">Get a hint</button
+          ><button class="quiet" id="reset">Start again</button>
+        </div>
+        <p id="status" class="note" role="status" aria-live="polite">
+          Select a candidate to review.
+        </p>
+      </section>
+    </main>
+    <footer>Fieldwork Editions <span>✦</span> Independent tools for curious people.</footer>
+  </body>
+</html>

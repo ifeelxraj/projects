@@ -6,6 +6,7 @@ Open an edition's `index.html` in a browser, or serve its directory using any st
 
 | IST edition | Project | Kind |
 | --- | --- | --- |
+| [2026-12-22](2026-12-22/) | Quartz Frame Desk | Claude storyboard & video |
 | [2026-12-21](2026-12-21/) | Summer Station Lantern Club | Switchboard game |
 | [2026-12-20](2026-12-20/) | Chalk Mix Capacity Desk | Audio production |
 | [2026-12-19](2026-12-19/) | Slate Sun Budget Studio | Sustainable technology |
