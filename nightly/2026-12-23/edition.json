@@ -1,0 +1,15 @@
+{
+  "format": 2,
+  "day": "2026-12-23",
+  "kind": "recovery",
+  "name": "Maple Restore Point Desk",
+  "purpose": "Compare fictional backup records against a recovery-time and data-loss budget. This is a recovery tabletop, not a test of any real backup.",
+  "question": "Which documented restore point meets this exercise’s recovery requirements?",
+  "label": "Ransomware recovery",
+  "rules": {
+    "rpoHours": 19,
+    "rtoMinutes": 117,
+    "drillDays": 90
+  },
+  "fingerprint": "aea30dbe701a95fccbe2e2ab0344c2a2200dbfd0f14cee65575617c108a4cfe0"
+}
