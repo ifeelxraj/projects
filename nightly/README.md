@@ -6,6 +6,7 @@ Open an edition's `index.html` in a browser, or serve its directory using any st
 
 | IST edition | Project | Kind |
 | --- | --- | --- |
+| [2026-12-24](2026-12-24/) | Slate Release Observatory | Software reliability |
 | [2026-12-23](2026-12-23/) | Maple Restore Point Desk | Ransomware recovery |
 | [2026-12-22](2026-12-22/) | Quartz Frame Desk | Claude storyboard & video |
 | [2026-12-21](2026-12-21/) | Summer Station Lantern Club | Switchboard game |

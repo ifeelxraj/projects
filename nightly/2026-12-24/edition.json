@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "day": "2026-12-24",
+  "kind": "release",
+  "name": "Slate Release Observatory",
+  "purpose": "Review synthetic canary measurements, error rate, latency and spare capacity before recommending a release for review.",
+  "question": "Which measurement window meets the published release-review budget?",
+  "label": "Software reliability",
+  "rules": {
+    "minRequests": 6600,
+    "maxErrorBps": 68,
+    "p95Ms": 592,
+    "sparePct": 13
+  },
+  "fingerprint": "aa93068687ad9a8d9b6faa4d9a99481e3b6989375a62cb6217895bd7f2382a7e"
+}
