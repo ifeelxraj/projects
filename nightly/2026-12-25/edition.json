@@ -1,0 +1,15 @@
+{
+  "format": 2,
+  "day": "2026-12-25",
+  "kind": "phishing",
+  "name": "Amber Report Handoff Desk",
+  "purpose": "Practice handling an already-reported suspicious message using incident metadata, an independently verified contact and the right support team. No message bodies or addresses.",
+  "question": "Which report has enough documented follow-up for a handoff?",
+  "label": "Phishing response",
+  "rules": {
+    "ackMinutes": 66,
+    "handoffMinutes": 64,
+    "updateHours": 14
+  },
+  "fingerprint": "de896f3be1863c1142c331d5998e93a3df9783f41fbef2b9e99987fe36cc1803"
+}

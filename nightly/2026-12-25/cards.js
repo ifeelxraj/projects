@@ -1,0 +1,3 @@
+'use strict';
+globalThis.NightCards = [];
+NightCards.push({"answer":1,"records":[{"ack_minute":444,"assigned_desk":"payment support","effect":"a payment was made","evidence_recorded":true,"handoff_minute":465,"next_update_hours":15,"reported_minute":416,"separate_channel":true},{"ack_minute":444,"assigned_desk":"payment support","effect":"a payment was made","evidence_recorded":true,"handoff_minute":465,"next_update_hours":4,"reported_minute":416,"separate_channel":true},{"ack_minute":444,"assigned_desk":"payment support","effect":"a payment was made","evidence_recorded":true,"handoff_minute":513,"next_update_hours":4,"reported_minute":416,"separate_channel":true}],"title":"Cedar Press","witness":["update",null,"handoff"]});
