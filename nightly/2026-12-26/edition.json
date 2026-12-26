@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "day": "2026-12-26",
+  "kind": "accessibility",
+  "name": "Sable Interface Proof",
+  "purpose": "Check real sRGB text contrast, target dimensions, focus visibility and reduced motion. Meeting this limited profile is not a full accessibility certification.",
+  "question": "Which interface sample meets all the checks in this design brief?",
+  "label": "Interface accessibility",
+  "rules": {
+    "contrast100": 450,
+    "targetPx": 33,
+    "textPx": 21,
+    "motionMs": 94
+  },
+  "fingerprint": "54449dd9e39a5f26f658b6770003658ccce7d3b3313e79f08deeec5b34a77ba1"
+}
