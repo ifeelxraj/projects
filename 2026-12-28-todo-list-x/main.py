@@ -51,5 +51,12 @@ def log_event(event, details=None):
     return entry
 
 
+def sanitize(text):
+    """Remove potentially unsafe characters."""
+    if not isinstance(text, str):
+        return text
+    return text.strip().replace("<", "").replace(">", "")
+
+
 if __name__ == "__main__":
     main()
